@@ -10,7 +10,7 @@ originais, versionado, comparável por `git diff` e publicado como texto estrutu
 - A tradução parte do hebraico e do grego. A transliteração é só apoio de leitura.
 - Ninguém edita o texto gerado. Toda decisão humana fica em um glossário, uma regra ou uma exceção.
 - Cada fase grava um arquivo intermediário, que pode ser inspecionado.
-- Dados de terceiros ficam em `third_party/`, com licença e crédito no `NOTICE`.
+- Dados de terceiros ficam em `assets/`, com licença e crédito no `NOTICE`.
 
 ## Entregas
 

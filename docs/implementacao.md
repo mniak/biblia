@@ -4,21 +4,24 @@
 
 | Caminho | Responsabilidade |
 |---|---|
-| `pkg/morphhb` | Lê o XML OSIS e devolve os tokens |
-| `pkg/pipeline/tsv.go` | Leitura e escrita de TSV |
-| `pkg/pipeline/token.go` | Token e arquivo de tokens |
-| `pkg/pipeline/glossary.go` | Atualização do glossário |
-| `pkg/pipeline/gloss.go` | Aplicação do glossário |
-| `pkg/pipeline/render.go` | Texto final |
-| `cmd/translate` | Comandos `import`, `glossary`, `gloss`, `render` |
+| `tools/pkg/morphhb` | Lê o XML OSIS e devolve os tokens |
+| `tools/pkg/pipeline/tsv.go` | Leitura e escrita de TSV |
+| `tools/pkg/pipeline/token.go` | Token e arquivo de tokens |
+| `tools/pkg/pipeline/glossary.go` | Atualização do glossário |
+| `tools/pkg/pipeline/gloss.go` | Aplicação do glossário |
+| `tools/pkg/pipeline/render.go` | Texto final |
+| `tools/cmd/translate` | Comandos `import`, `glossary`, `gloss`, `render` |
 
 ## Comandos
 
+O programa é executado a partir da raiz do repositório.
+
 ```
-go run ./cmd import RUT
-go run ./cmd glossary -t pt-literal
-go run ./cmd gloss -t pt-literal RUT
-go run ./cmd render -t pt-literal RUT
+go -C tools build -o biblia ./cmd
+tools/biblia import RUT
+tools/biblia glossary -t pt-literal
+tools/biblia gloss -t pt-literal RUT
+tools/biblia render -t pt-literal RUT
 ```
 
 Ou `make` (`make T=<nome>`, `make glossary T=pt-literal`, `make test`).
@@ -44,10 +47,10 @@ Para criar uma tradução nova: `make glossary T=<nome>`.
 
 ## Testes
 
-`go test ./pkg/morphhb/ ./pkg/pipeline/` cobre qere/ketiv, sufixos, preservação do glossário,
+`make test` cobre qere/ketiv, sufixos, preservação do glossário,
 omissão com `-` e palavras faltantes.
 
 ## Adicionar um livro do AT
 
-Copie o XML do mesmo commit do morphhb para `third_party/morphhb/` e rode
+Copie o XML do mesmo commit do morphhb para `assets/morphhb/` e rode
 `make BOOK=<CÓDIGO> SOURCE=<Arquivo>.xml`, depois `make glossary`.

@@ -10,7 +10,8 @@
             "request": "launch",
             "mode": "auto",
             "cwd": "${workspaceFolder}",
-            "program": "${workspaceFolder}/cmd",
+            "program": "${workspaceFolder}/tools/cmd",
+            "dlvCwd": "${workspaceFolder}/tools",
             "args": [
                 "transliterate", "old-testament",
                 "--source", "wlc",
@@ -24,7 +25,8 @@
             "request": "launch",
             "mode": "auto",
             "cwd": "${workspaceFolder}",
-            "program": "${workspaceFolder}/cmd",
+            "program": "${workspaceFolder}/tools/cmd",
+            "dlvCwd": "${workspaceFolder}/tools",
             "args": [
                 "transliterate", "new-testament",
                 "--source", "byzantine",
