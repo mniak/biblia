@@ -56,8 +56,8 @@ func TestPredefinedRanges(t *testing.T) {
 		{name: "Prophets", r: Prophets, count: 17, first: Isaiah, last: Malachi},
 		{name: "Gospels", r: Gospels, count: 4, first: Matthew, last: John},
 		{name: "HistoricalBooksNT", r: HistoricalBooksNT, count: 1, first: Acts, last: Acts},
-		{name: "PaulineEpistles", r: PaulineEpistles, count: 0, first: Romans, last: Philemon},
-		{name: "GeneralEpistles", r: GeneralEpistles, count: 0, first: Hebrews, last: Jude},
+		{name: "PaulineEpistles", r: PaulineEpistles, count: 13, first: Romans, last: Philemon},
+		{name: "GeneralEpistles", r: GeneralEpistles, count: 8, first: Hebrews, last: Jude},
 		{name: "Apocalyptic", r: Apocalyptic, count: 1, first: Revelation, last: Revelation},
 	}
 
