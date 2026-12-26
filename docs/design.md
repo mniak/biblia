@@ -1,88 +1,88 @@
 # Design
 
-## Fluxo
+## Flow
 
 ```
 assets/morphhb ─ import ─▶ intermediate/1-tokens ─┬─ glossary ─▶ translations/<t>/glossary.tsv
-                                                │                        │
-                                                └──────── gloss ◀────────┘
-                                                            ▼
-                                                  intermediate/2-glossed/<t>
-                                                            ▼ render
-                                                      output/<t>
+                                                  │                        │
+                                                  └──────── gloss ◀────────┘
+                                                              ▼
+                                                    intermediate/2-glossed/<t>
+                                                              ▼ render
+                                                        output/<t>
 ```
 
-A fase `rules` (entrega 2) entrará entre `gloss` e `render`, gravando em `intermediate/3-ruled/<t>`.
+The `rules` stage (delivery 2) will go between `gloss` and `render`, writing to `intermediate/3-ruled/<t>`.
 
-## Pastas
+## Directories
 
-| Pasta | Conteúdo | Você edita? | No git? |
+| Directory | Content | Do you edit it? | In git? |
 |---|---|---|---|
-| `assets/` | Entrada: fontes de terceiros (textos e tipografia) | Não | Sim |
-| `translations/<t>/` | Para editar: seu trabalho | **Sim** | Sim |
-| `intermediate/` | Arquivos intermediários, recriáveis | Não | Não |
-| `output/<t>/` | Resultado final | Não | Sim |
-| `tools/` | Código (módulo Go); o binário `tools/biblia` fica fora do git | | Sim |
-| `docs/` | Documentação | | Sim |
+| `assets/` | Input: third-party sources (texts and fonts) | No | Yes |
+| `translations/<t>/` | To be edited: your work | **Yes** | Yes |
+| `intermediate/` | Intermediate files, reproducible | No | No |
+| `output/<t>/` | Final result | No | Yes |
+| `tools/` | Code (Go module); the `tools/biblia` binary stays out of git | | Yes |
+| `docs/` | Documentation | | Yes |
 
-## Fonte do AT
+## Old Testament source
 
-morphhb (Open Scriptures Hebrew Bible): texto do WLC, lema (número de Strong) e morfologia por parte
-de palavra. Lemas e morfologia são CC BY 4.0; o texto é domínio público.
+morphhb (Open Scriptures Hebrew Bible): WLC text, lemma (Strong's number) and morphology for each part
+of a word. Lemmas and morphology are CC BY 4.0; the text is public domain.
 
-## Unidade de tradução: o segmento
+## Translation unit: the segment
 
-`וַ/יְהִ֗י` são dois segmentos: `c` (e) e `1961` (ser). Cada um é uma linha.
+`וַ/יְהִ֗י` is two segments: `c` (and) and `1961` (to be). Each one is a row.
 
-Sufixos pronominais não têm lema no morphhb. A chave deles é `+` seguido do código morfológico,
-por exemplo `+Sp3ms` (dele).
+Pronominal suffixes have no lemma in morphhb. Their key is `+` followed by the morphology code,
+for example `+Sp3ms` (his).
 
-Letras depois do número distinguem homônimos (`1350 a`). O `+` no fim (`1035+`) marca a primeira
-parte de um nome composto (Belém).
+Letters after the number tell homonyms apart (`1350 a`). A trailing `+` (`1035+`) marks the first
+part of a compound name (Bethlehem).
 
-## Formatos
+## Formats
 
-Todos os intermediários são TSV (UTF-8, com cabeçalho). Campos não podem conter tab nem quebra de linha.
+All intermediate files are TSV (UTF-8, with a header). Fields cannot contain tabs or line breaks.
 
-### `intermediate/1-tokens/<LIVRO>.tsv`
+### `intermediate/1-tokens/<BOOK>.tsv`
 
-| Coluna | Significado |
+| Column | Meaning |
 |---|---|
-| `ref` | `LIVRO.capítulo.versículo.palavra.segmento` |
-| `word_id` | Identificador da palavra no morphhb |
-| `kq` | vazio, `k` (ketiv, escrito) ou `q` (qere, lido) |
-| `lang` | `H` hebraico, `A` aramaico |
-| `text` | Segmento com vogais e acentos |
-| `lemma` | Chave do glossário |
-| `morph` | Código morfológico OSHM |
-| `translit_simple`, `translit_academic` | Apoio de leitura |
+| `ref` | `BOOK.chapter.verse.word.segment` |
+| `word_id` | Word identifier in morphhb |
+| `kq` | empty, `k` (ketiv, written) or `q` (qere, read) |
+| `lang` | `H` Hebrew, `A` Aramaic |
+| `text` | Segment with vowels and accents |
+| `lemma` | Glossary key |
+| `morph` | OSHM morphology code |
+| `translit_simple`, `translit_academic` | Reading aid |
 
 ### `translations/<t>/glossary.tsv`
 
-| Coluna | Quem preenche |
+| Column | Filled in by |
 |---|---|
-| `lemma` | programa |
-| `form` | programa (forma mais frequente, sem acentos) |
-| `translit` | programa |
-| `freq` | programa (total nos livros importados) |
-| `translation` | **você** |
+| `lemma` | program |
+| `form` | program (most frequent form, without accents) |
+| `translit` | program |
+| `freq` | program (total over the imported books) |
+| `translation` | **you** |
 
-As linhas seguem a ordem alfabética hebraica da coluna `form` (só as consoantes contam).
+Rows follow the Hebrew alphabetical order of the `form` column (only consonants count).
 
-`translation` vazio significa "ainda não traduzido". `-` significa "não aparece no texto"
-(por exemplo, `853`, o marcador de objeto direto).
+An empty `translation` means "not translated yet". `-` means "does not appear in the text"
+(for example `853`, the direct object marker).
 
-### `intermediate/2-glossed/<t>/<LIVRO>.tsv`
+### `intermediate/2-glossed/<t>/<BOOK>.tsv`
 
 `ref`, `kq`, `lemma`, `text`, `translation`.
 
-### `output/<t>/<LIVRO>.txt`
+### `output/<t>/<BOOK>.txt`
 
-Uma linha por versículo: `RUT 1:1<tab>texto`. Segmentos separados por espaço. Ketiv não aparece.
-Sem tradução, aparece a transliteração simples da palavra original. Segmentos seguidos sem tradução são
-reunidos em uma só palavra.
+One line per verse: `RUT 1:1<tab>text`. Segments are separated by spaces. The ketiv does not appear.
+Where there is no translation, the simple transliteration of the original word appears. Consecutive
+untranslated segments are joined into a single word.
 
-## Limites desta fase
+## Limits of this stage
 
-A saída é uma glosa palavra a palavra, não um texto legível: verbos no infinitivo, sem plural,
-artigo sem gênero e ordem do hebraico. Isso é trabalho da fase `rules`.
+The output is a word-for-word gloss, not readable text: verbs in the infinitive, no plurals, articles
+without gender and Hebrew word order. That is the job of the `rules` stage.
