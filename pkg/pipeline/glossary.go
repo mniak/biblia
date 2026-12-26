@@ -60,7 +60,11 @@ func UpdateGlossary(path string, tokens []Token) error {
 	}
 
 	slices.SortFunc(entries, func(a, b GlossaryEntry) int {
-		return cmp.Or(cmp.Compare(b.Freq, a.Freq), cmp.Compare(a.Lemma, b.Lemma))
+		return cmp.Or(
+			cmp.Compare(alphabeticalKey(a.Form), alphabeticalKey(b.Form)),
+			cmp.Compare(a.Form, b.Form),
+			cmp.Compare(a.Lemma, b.Lemma),
+		)
 	})
 
 	rows := make([][]string, len(entries))
@@ -96,6 +100,18 @@ func buildEntries(tokens []Token) []GlossaryEntry {
 		entries = append(entries, GlossaryEntry{Lemma: lemma, Form: best.text, Translit: best.translit, Freq: total})
 	}
 	return entries
+}
+
+var finalLetters = strings.NewReplacer("ך", "כ", "ם", "מ", "ן", "נ", "ף", "פ", "ץ", "צ")
+
+// alphabeticalKey keeps only the consonants, so that vowels do not affect the Hebrew alphabetical order.
+func alphabeticalKey(s string) string {
+	return finalLetters.Replace(strings.Map(func(r rune) rune {
+		if r >= 'א' && r <= 'ת' {
+			return r
+		}
+		return -1
+	}, s))
 }
 
 func stripCantillation(s string) string {

@@ -65,17 +65,20 @@ Todos os intermediários são TSV (UTF-8, com cabeçalho). Campos não podem con
 | `freq` | programa (total nos livros importados) |
 | `translation` | **você** |
 
+As linhas seguem a ordem alfabética hebraica da coluna `form` (só as consoantes contam).
+
 `translation` vazio significa "ainda não traduzido". `-` significa "não aparece no texto"
 (por exemplo, `853`, o marcador de objeto direto).
 
 ### `build/2-glossed/<t>/<LIVRO>.tsv`
 
-`ref`, `kq`, `lemma`, `translit`, `translation`.
+`ref`, `kq`, `lemma`, `text`, `translation`.
 
 ### `output/<t>/<LIVRO>.txt`
 
 Uma linha por versículo: `RUT 1:1<tab>texto`. Segmentos separados por espaço. Ketiv não aparece.
-Palavras sem tradução aparecem como `[translit]`.
+Sem tradução, aparece a transliteração simples da palavra original. Segmentos seguidos sem tradução são
+reunidos em uma só palavra.
 
 ## Limites desta fase
 

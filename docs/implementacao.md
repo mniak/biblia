@@ -16,12 +16,12 @@
 
 ```
 go run ./cmd import RUT
-go run ./cmd glossary -t pt-exemplo
-go run ./cmd gloss -t pt-exemplo RUT
-go run ./cmd render -t pt-exemplo RUT
+go run ./cmd glossary -t pt-literal
+go run ./cmd gloss -t pt-literal RUT
+go run ./cmd render -t pt-literal RUT
 ```
 
-Ou `make` (`make T=pt-literal`, `make glossary T=pt-literal`, `make test`).
+Ou `make` (`make T=<nome>`, `make glossary T=pt-literal`, `make test`).
 
 O `make` não atualiza o glossário sozinho: ele é um arquivo seu. Rode `make glossary` depois de
 importar um livro novo.
@@ -36,7 +36,7 @@ importar um livro novo.
 ## Como traduzir
 
 1. Abra `translations/<t>/glossary.tsv`.
-2. Preencha a coluna `translation`, começando pelo topo (mais frequentes).
+2. Preencha a coluna `translation`. A coluna `freq` mostra quais palavras são mais frequentes.
 3. Rode `make T=<t>`, que informa a cobertura.
 4. Confira `git diff output/`.
 

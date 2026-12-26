@@ -4,11 +4,11 @@ type Glossed struct {
 	Ref         string
 	KQ          string
 	Lemma       string
-	Translit    string
+	Text        string
 	Translation string
 }
 
-var glossedHeader = []string{"ref", "kq", "lemma", "translit", "translation"}
+var glossedHeader = []string{"ref", "kq", "lemma", "text", "translation"}
 
 func Gloss(tokens []Token, glossary []GlossaryEntry) []Glossed {
 	translations := map[string]string{}
@@ -17,7 +17,7 @@ func Gloss(tokens []Token, glossary []GlossaryEntry) []Glossed {
 	}
 	glossed := make([]Glossed, len(tokens))
 	for i, t := range tokens {
-		glossed[i] = Glossed{t.Ref, t.KQ, t.Lemma, t.TranslitSimple, translations[t.Lemma]}
+		glossed[i] = Glossed{t.Ref, t.KQ, t.Lemma, t.Text, translations[t.Lemma]}
 	}
 	return glossed
 }
@@ -25,7 +25,7 @@ func Gloss(tokens []Token, glossary []GlossaryEntry) []Glossed {
 func WriteGlossed(path string, glossed []Glossed) error {
 	rows := make([][]string, len(glossed))
 	for i, g := range glossed {
-		rows[i] = []string{g.Ref, g.KQ, g.Lemma, g.Translit, g.Translation}
+		rows[i] = []string{g.Ref, g.KQ, g.Lemma, g.Text, g.Translation}
 	}
 	return writeTSV(path, glossedHeader, rows)
 }

@@ -1,85 +1,85 @@
-RUT 1:1	[wa] [yᵉhi] [bi] [yme] [shᵉpot] [ha] [shopᵉtim] [wa] [yᵉhi] [raab] [ba] [arets] [wa] [yelekᵉ] [ish] [mi] [bet] [lechem] [yᵉhuda] [la] [gur] [bi] [sᵉde] [moab] [hu] [wᵉ] [ishᵉt] [o] [u] [shᵉne] [banay] [w]
-RUT 1:2	[wᵉ] [shem] [ha] [ish] [elimelekᵉ] [wᵉ] [shem] [ishᵉt] [o] [naomi] [wᵉ] [shem] [shᵉne] [banay] [w] [machᵉlon] [wᵉ] [khilᵉyon] [epᵉratim] [mi] [bet] [lechem] [yᵉhuda] [wa] [yabou] [sᵉde] [moab] [wa] [yihᵉyu] [sham]
-RUT 1:3	[wa] [yamat] [elimelekᵉ] [ish] [naomi] [wa] [tishaer] [hi] [u] [shᵉne] [bane] [ha]
-RUT 1:4	[wa] [yisᵉu] [la] [hem] [nashim] [moabiot] [shem] [ha] [achat] [arᵉpa] [wᵉ] [shem] [ha] [shenit] [rut] [wa] [yeshᵉbu] [sham] [khᵉ] [eser] [shanim]
-RUT 1:5	[wa] [yamutu] [gam] [shᵉne] [hem] [machᵉlon] [wᵉ] [khilᵉyon] [wa] [tishaer] [ha] [isha] [mi] [shᵉne] [yᵉlade] [ha] [u] [me] [isha] [h]
-RUT 1:6	[wa] [taqam] [hi] [wᵉ] [khalote] [ha] [wa] [tashab] [mi] [sᵉde] [moab] [khi] [shamᵉa] [bi] [sᵉdeh] [moab] [khi] [paqad] [yᵉhwa] [et] [am] [o] [la] [tet] [la] [hem] [lachem]
-RUT 1:7	[wa] [teʦe] [min] [ha] [maqom] [asher] [hayᵉta] [shama] [h] [u] [shᵉte] [khalote] [ha] [ima] [h] [wa] [telakhᵉna] [ba] [derekᵉ] [la] [shub] [el] [erets] [yᵉhuda]
-RUT 1:8	[wa] [tomer] [naomi] [li] [shᵉte] [khalote] [ha] [lekhᵉna] [shobᵉna] [isha] [lᵉ] [bet] [ima] [h] [yaas] [yᵉhwa] [ima] [khem] [chesed] [kha] [asher] [asitem] [im] [ha] [metim] [wᵉ] [imadi] [y]
-RUT 1:9	[yiten] [yᵉhwa] [la] [khem] [u] [mᵉʦena] [mᵉnucha] [isha] [bet] [isha] [h] [wa] [tishaq] [la] [hen] [wa] [tisena] [qola] [n] [wa] [tibᵉkhena]
-RUT 1:10	[wa] [tomarᵉna] [la] [h] [khi] [ita] [kᵉ] [nashub] [lᵉ] [ame] [kᵉ]
-RUT 1:11	[wa] [tomer] [naomi] [shobᵉna] [bᵉnota] [y] [la] [ma] [telakhᵉna] [imi] [y] [ha] [od] [li] [y] [banim] [bᵉ] [mea] [y] [wᵉ] [hayu] [la] [khem] [la] [anashim]
-RUT 1:12	[shobᵉna] [bᵉnota] [y] [lekhᵉna] [khi] [zaqanᵉti] [mi] [hᵉyot] [lᵉ] [ish] [khi] [amarᵉti] [yesh] [li] [y] [tiqᵉwa] [gam] [hayiti] [ha] [layᵉla] [lᵉ] [ish] [wᵉ] [gam] [yaladᵉti] [banim]
-RUT 1:13	[ha] [laen] [tᵉsaberᵉna] [ad] [asher] [yigᵉdalu] [ha] [laen] [teagena] [lᵉ] [bilᵉti] [heyot] [lᵉ] [ish] [al] [bᵉnota] [y] [khi] [mar] [li] [y] [mᵉod] [mi] [khem] [khi] [yaʦᵉa] [bi] [y] [yad] [yᵉhwa]
-RUT 1:14	[wa] [tisena] [qola] [n] [wa] [tibᵉkhena] [od] [wa] [tishaq] [arᵉpa] [la] [chamota] [h] [wᵉ] [rut] [dabᵉqa] [ba] [h]
-RUT 1:15	[wa] [tomer] [hineh] [shaba] [yᵉbimᵉte] [kᵉ] [el] [ama] [h] [wᵉ] [el] [elohe] [ha] [shubi] [achare] [yᵉbimᵉte] [kᵉ]
-RUT 1:16	[wa] [tomer] [rut] [al] [tipᵉgᵉi] [bi] [y] [lᵉ] [azᵉbe] [kᵉ] [la] [shub] [me] [acharayi] [kᵉ] [khiy] [el] [asher] [telᵉkhi] [elekᵉ] [u] [ba] [asher] [talini] [alin] [ame] [kᵉ] [ami] [y] [we] [lohayi] [kᵉ] [eloha] [y]
-RUT 1:17	[ba] [asher] [tamuti] [amut] [wᵉ] [sham] [eqaber] [khoh] [yaaseh] [yᵉhwa] [li] [y] [wᵉ] [khoh] [yosip] [khi] [ha] [mawet] [yapᵉrid] [beni] [y] [u] [bene] [kᵉ]
-RUT 1:18	[wa] [tere] [khi] [mitᵉameʦet] [hi] [la] [lekhet] [ita] [h] [wa] [techᵉdal] [lᵉ] [daber] [ele] [ha]
-RUT 1:19	[wa] [telakhᵉna] [shᵉte] [hem] [ad] [boa] [na] [bet] [lachem] [wa] [yᵉhi] [khᵉ] [boa] [na] [bet] [lechem] [wa] [tehom] [khal] [ha] [ir] [ale] [hen] [wa] [tomarᵉna] [ha] [zot] [naomi]
-RUT 1:20	[wa] [tomer] [ale] [hen] [al] [tiqᵉrena] [li] [y] [naomi] [qᵉrena] [li] [y] [mara] [khi] [hemar] [shaday] [li] [y] [mᵉod]
-RUT 1:21	[ani] [mᵉlea] [halakhᵉti] [wᵉ] [reqam] [heshiba] [ni] [yᵉhwa] [la] [ma] [tiqᵉrena] [li] [y] [naomi] [wa] [yhwa] [ana] [bi] [y] [wᵉ] [shaday] [hera] [li] [y]
-RUT 1:22	[wa] [tashab] [naomi] [wᵉ] [rut] [ha] [moabia] [khalata] [h] [ima] [h] [ha] [shaba] [mi] [sᵉde] [moab] [wᵉ] [hema] [bau] [bet] [lechem] [bi] [tᵉchilat] [qᵉʦir] [sᵉorim]
-RUT 2:1	[u] [lᵉ] [naomi] [moda] [lᵉ] [isha] [h] [ish] [gibor] [chayil] [mi] [mishᵉpachat] [elimelekᵉ] [u] [shᵉm] [o] [boaz]
-RUT 2:2	[wa] [tomer] [rut] [ha] [moabia] [el] [naomi] [elᵉkha] [na] [ha] [sadeh] [wa] [alaqota] [ba] [shibolim] [achar] [asher] [emᵉʦa] [chen] [bᵉ] [enay] [w] [wa] [tomer] [la] [h] [lᵉkhi] [biti] [y]
-RUT 2:3	[wa] [telekᵉ] [wa] [tabo] [wa] [tᵉlaqet] [ba] [sadeh] [achare] [ha] [qoʦᵉrim] [wa] [yiqer] [miqᵉre] [ha] [chelᵉqat] [ha] [sadeh] [lᵉ] [boaz] [asher] [mi] [mishᵉpachat] [elimelekᵉ]
-RUT 2:4	[wᵉ] [hineh] [boaz] [ba] [mi] [bet] [lechem] [wa] [yomer] [la] [qoʦᵉrim] [yᵉhwa] [ima] [khem] [wa] [yomᵉru] [l] [o] [yᵉbarekhᵉ] [ka] [yᵉhwa]
-RUT 2:5	[wa] [yomer] [boaz] [lᵉ] [naar] [o] [ha] [niʦab] [al] [ha] [qoʦᵉrim] [lᵉ] [mi] [ha] [naara] [ha] [zot]
-RUT 2:6	[wa] [yaan] [ha] [naar] [ha] [niʦab] [al] [ha] [qoʦᵉrim] [wa] [yomar] [naara] [moabia] [hi] [ha] [shaba] [im] [naomi] [mi] [sᵉdeh] [moab]
-RUT 2:7	[wa] [tomer] [alaqota] [na] [wᵉ] [asapᵉti] [ba] [omarim] [achare] [ha] [qoʦᵉrim] [wa] [tabo] [wa] [taamod] [me] [az] [ha] [boqer] [wᵉ] [ad] [ata] [zeh] [shibᵉta] [h] [ha] [bayit] [mᵉat]
-RUT 2:8	[wa] [yomer] [boaz] [el] [rut] [ha] [lo] [shamaatᵉ] [biti] [y] [al] [telᵉkhi] [li] [lᵉqot] [bᵉ] [sadeh] [acher] [wᵉ] [gam] [lo] [taaburi] [mi] [zeh] [wᵉ] [khoh] [tidᵉbaqi] [n] [im] [naarota] [y]
-RUT 2:9	[enayi] [kᵉ] [ba] [sadeh] [asher] [yiqᵉʦoru] [n] [wᵉ] [halakhᵉti] [achare] [hen] [ha] [lo] [ʦiuiti] [et] [ha] [nᵉarim] [lᵉ] [bilᵉti] [nagᵉe] [kᵉ] [wᵉ] [ʦamit] [wᵉ] [halakhᵉtᵉ] [el] [ha] [khelim] [wᵉ] [shatit] [me] [asher] [yishᵉabu] [n] [ha] [nᵉarim]
-RUT 2:10	[wa] [tipol] [al] [pane] [ha] [wa] [tishᵉtachu] [arᵉʦa] [h] [wa] [tomer] [elay] [w] [madua] [maʦati] [chen] [bᵉ] [ene] [ka] [lᵉ] [hakhire] [ni] [wᵉ] [anokhi] [nakhᵉria]
-RUT 2:11	[wa] [yaan] [boaz] [wa] [yomer] [la] [h] [huged] [hugad] [li] [y] [khol] [asher] [asit] [et] [chamote] [kᵉ] [achare] [mot] [ishe] [kᵉ] [wa] [taazᵉbi] [abi] [kᵉ] [wᵉ] [ime] [kᵉ] [wᵉ] [erets] [moladᵉte] [kᵉ] [wa] [telᵉkhi] [el] [am] [asher] [lo] [yadaatᵉ] [tᵉmol] [shilᵉshom]
-RUT 2:12	[yᵉshalem] [yᵉhwa] [paole] [kᵉ] [u] [tᵉhi] [masᵉkhurᵉte] [kᵉ] [shᵉlema] [me] [im] [yᵉhwa] [elohe] [yisᵉrael] [asher] [bat] [la] [chasot] [tachat] [khᵉnapay] [w]
-RUT 2:13	[wa] [tomer] [emᵉʦa] [chen] [bᵉ] [ene] [ka] [adoni] [y] [khi] [nichamᵉta] [ni] [wᵉ] [khi] [dibarᵉta] [al] [leb] [shipᵉchate] [ka] [wᵉ] [anokhi] [lo] [ehᵉyeh] [khᵉ] [achat] [shipᵉchote] [ka]
-RUT 2:14	[wa] [yomer] [la] [h] [boaz] [lᵉ] [et] [ha] [okhel] [goshi] [halom] [wᵉ] [akhalᵉtᵉ] [min] [ha] [lechem] [wᵉ] [tabalᵉtᵉ] [pite] [kᵉ] [ba] [chomets] [wa] [tesheb] [mi] [ʦad] [ha] [qoʦᵉrim] [wa] [yiʦᵉbat] [la] [h] [qali] [wa] [tokhal] [wa] [tisᵉba] [wa] [totar]
-RUT 2:15	[wa] [taqam] [lᵉ] [laqet] [wa] [yᵉʦaw] [boaz] [et] [nᵉaray] [w] [le] [mor] [gam] [ben] [ha] [omarim] [tᵉlaqet] [wᵉ] [lo] [takhᵉlimu] [ha]
-RUT 2:16	[wᵉ] [gam] [shol] [tasholu] [la] [h] [min] [ha] [ʦᵉbatim] [wa] [azabᵉtem] [wᵉ] [liqᵉta] [wᵉ] [lo] [tigᵉaru] [ba] [h]
-RUT 2:17	[wa] [tᵉlaqet] [ba] [sadeh] [ad] [ha] [areb] [wa] [tachᵉbot] [et] [asher] [liqeta] [wa] [yᵉhi] [khᵉ] [epa] [sᵉorim]
-RUT 2:18	[wa] [tisa] [wa] [tabo] [ha] [ir] [wa] [tere] [chamota] [h] [et] [asher] [liqeta] [wa] [toʦe] [wa] [titen] [la] [h] [et] [asher] [hotira] [mi] [sabᵉa] [h]
-RUT 2:19	[wa] [tomer] [la] [h] [chamota] [h] [epoh] [liqatᵉtᵉ] [ha] [yom] [wᵉ] [ana] [asit] [yᵉhi] [makhire] [kᵉ] [barukᵉ] [wa] [taged] [la] [chamota] [h] [et] [asher] [asᵉta] [im] [o] [wa] [tomer] [shem] [ha] [ish] [asher] [asiti] [im] [o] [ha] [yom] [boaz]
-RUT 2:20	[wa] [tomer] [naomi] [lᵉ] [khalata] [h] [barukᵉ] [hu] [la] [yhwa] [asher] [lo] [azab] [chasᵉd] [o] [et] [ha] [chayim] [wᵉ] [et] [ha] [metim] [wa] [tomer] [la] [h] [naomi] [qarob] [la] [nu] [ha] [ish] [mi] [goale] [nu] [hu]
-RUT 2:21	[wa] [tomer] [rut] [ha] [moabia] [gam] [khi] [amar] [ela] [y] [im] [ha] [nᵉarim] [asher] [li] [y] [tidᵉbaqi] [n] [ad] [im] [khilu] [et] [khal] [ha] [qaʦir] [asher] [li] [y]
-RUT 2:22	[wa] [tomer] [naomi] [el] [rut] [khalata] [h] [tob] [biti] [y] [khi] [teʦᵉi] [im] [naarotay] [w] [wᵉ] [lo] [yipᵉgᵉu] [ba] [kᵉ] [bᵉ] [sadeh] [acher]
-RUT 2:23	[wa] [tidᵉbaq] [bᵉ] [naarot] [boaz] [lᵉ] [laqet] [ad] [khᵉlot] [qᵉʦir] [ha] [sᵉorim] [u] [qᵉʦir] [ha] [chitim] [wa] [tesheb] [et] [chamota] [h]
-RUT 3:1	[wa] [tomer] [la] [h] [naomi] [chamota] [h] [biti] [y] [ha] [lo] [abaqesh] [la] [kᵉ] [manocha] [asher] [yitab] [la] [kᵉ]
-RUT 3:2	[wᵉ] [ata] [ha] [lo] [boaz] [modaᵉta] [nu] [asher] [hayit] [et] [naarotay] [w] [hineh] [hu] [zoreh] [et] [goren] [ha] [sᵉorim] [ha] [layᵉla]
-RUT 3:3	[wᵉ] [rachaʦᵉtᵉ] [wa] [sakhᵉtᵉ] [wᵉ] [samᵉtᵉ] [simᵉlotayi] [kᵉ] [alayi] [kᵉ] [wᵉ] [yaradᵉtᵉ] [ha] [goren] [al] [tiuadᵉi] [la] [ish] [ad] [khalot] [o] [le] [ekhol] [wᵉ] [li] [shᵉtot]
-RUT 3:4	[wi] [yhi] [bᵉ] [shakhᵉb] [o] [wᵉ] [yadaatᵉ] [et] [ha] [maqom] [asher] [yishᵉkhab] [sham] [u] [bat] [wᵉ] [gilit] [marᵉgᵉlotay] [w] [wᵉ] [shakhabᵉtᵉ] [wᵉ] [hu] [yagid] [la] [kᵉ] [et] [asher] [taasi] [n]
-RUT 3:5	[wa] [tomer] [ele] [ha] [khol] [asher] [tomᵉri] [ela] [y] [eeseh]
-RUT 3:6	[wa] [tered] [ha] [goren] [wa] [taas] [khᵉ] [khol] [asher] [ʦiuata] [h] [chamota] [h]
-RUT 3:7	[wa] [yokhal] [boaz] [wa] [yeshᵉtᵉ] [wa] [yitab] [lib] [o] [wa] [yabo] [li] [shᵉkhab] [bi] [qᵉʦeh] [ha] [arema] [wa] [tabo] [ba] [lat] [wa] [tᵉgal] [marᵉgᵉlotay] [w] [wa] [tishᵉkhab]
-RUT 3:8	[wa] [yᵉhi] [ba] [chaʦi] [ha] [layᵉla] [wa] [yecherad] [ha] [ish] [wa] [yilapet] [wᵉ] [hineh] [isha] [shokhebet] [marᵉgᵉlotay] [w]
-RUT 3:9	[wa] [yomer] [mi] [at] [wa] [tomer] [anokhi] [rut] [amate] [ka] [u] [parasᵉta] [khᵉnape] [ka] [al] [amatᵉ] [ka] [khi] [goel] [ata]
-RUT 3:10	[wa] [yomer] [bᵉrukha] [atᵉ] [la] [yhwa] [biti] [y] [hetabᵉtᵉ] [chasᵉde] [kᵉ] [ha] [acharon] [min] [ha] [rishon] [lᵉ] [bilᵉti] [lekhet] [achare] [ha] [bachurim] [im] [dal] [wᵉ] [im] [ashir]
-RUT 3:11	[wᵉ] [ata] [biti] [y] [al] [tirᵉi] [khol] [asher] [tomᵉri] [eeseh] [la] [kᵉ] [khi] [yodea] [khal] [shaar] [ami] [y] [khi] [eshet] [chayil] [atᵉ]
-RUT 3:12	[wᵉ] [ata] [khi] [amᵉnam] [khi] [goel] [anokhi] [wᵉ] [gam] [yesh] [goel] [qarob] [mime] [ni]
-RUT 3:13	[lini] [ha] [layᵉla] [wᵉ] [haya] [ba] [boqer] [im] [yigᵉale] [kᵉ] [tob] [yigᵉal] [wᵉ] [im] [lo] [yachᵉpots] [lᵉ] [gaole] [kᵉ] [u] [gᵉalᵉti] [kᵉ] [anokhi] [chay] [yᵉhwa] [shikhᵉbi] [ad] [ha] [boqer]
-RUT 3:14	[wa] [tishᵉkhab] [marᵉgᵉlotay] [o] [ad] [ha] [boqer] [wa] [taqam] [bᵉ] [terem] [yakhir] [ish] [et] [ree] [hu] [wa] [yomer] [al] [yiuada] [khi] [baa] [ha] [isha] [ha] [goren]
-RUT 3:15	[wa] [yomer] [habi] [ha] [mitᵉpachat] [asher] [alayi] [kᵉ] [wᵉ] [echozi] [ba] [h] [wa] [tochez] [ba] [h] [wa] [yamad] [shesh] [sᵉorim] [wa] [yashet] [ale] [ha] [wa] [yabo] [ha] [ir]
-RUT 3:16	[wa] [tabo] [el] [chamota] [h] [wa] [tomer] [mi] [atᵉ] [biti] [y] [wa] [taged] [la] [h] [et] [khal] [asher] [asa] [la] [h] [ha] [ish]
-RUT 3:17	[wa] [tomer] [shesh] [ha] [sᵉorim] [ha] [eleh] [natan] [li] [y] [khi] [amar] [ela] [y] [al] [taboi] [reqam] [el] [chamote] [kᵉ]
-RUT 3:18	[wa] [tomer] [shᵉbi] [biti] [y] [ad] [asher] [tedᵉi] [n] [ekᵉ] [yipol] [dabar] [khi] [lo] [yishᵉqot] [ha] [ish] [khi] [im] [khila] [ha] [dabar] [ha] [yom]
-RUT 4:1	[u] [boaz] [ala] [ha] [shaar] [wa] [yesheb] [sham] [wᵉ] [hineh] [ha] [goel] [ober] [asher] [diber] [boaz] [wa] [yomer] [sura] [h] [shᵉba] [h] [poh] [pᵉloni] [alᵉmoni] [wa] [yasar] [wa] [yesheb]
-RUT 4:2	[wa] [yiqach] [asara] [anashim] [mi] [ziqᵉne] [ha] [ir] [wa] [yomer] [shᵉbu] [poh] [wa] [yeshebu]
-RUT 4:3	[wa] [yomer] [la] [goel] [chelᵉqat] [ha] [sadeh] [asher] [lᵉ] [achi] [nu] [le] [elimelekᵉ] [makhᵉra] [naomi] [ha] [shaba] [mi] [sᵉdeh] [moab]
-RUT 4:4	[wa] [ani] [amarᵉti] [egᵉleh] [azᵉnᵉ] [ka] [le] [mor] [qᵉneh] [neged] [ha] [yoshᵉbim] [wᵉ] [neged] [ziqᵉne] [ami] [y] [im] [tigᵉal] [gᵉal] [wᵉ] [im] [lo] [yigᵉal] [hagida] [h] [li] [y] [wᵉ] [edᵉa] [khi] [en] [zulatᵉ] [ka] [li] [gᵉol] [wᵉ] [anokhi] [achare] [ka] [wa] [yomer] [anokhi] [egᵉal]
-RUT 4:5	[wa] [yomer] [boaz] [bᵉ] [yom] [qᵉnotᵉ] [ka] [ha] [sadeh] [mi] [yad] [naomi] [u] [me] [et] [rut] [ha] [moabia] [eshet] [ha] [met] [qanita] [lᵉ] [haqim] [shem] [ha] [met] [al] [nachalat] [o]
-RUT 4:6	[wa] [yomer] [ha] [goel] [lo] [ukhal] [li] [gᵉal] [li] [y] [pen] [ashᵉchit] [et] [nachalati] [y] [gᵉal] [lᵉ] [ka] [ata] [et] [gᵉulati] [y] [khi] [lo] [ukhal] [li] [gᵉol]
-RUT 4:7	[wᵉ] [zot] [lᵉ] [panim] [bᵉ] [yisᵉrael] [al] [ha] [gᵉula] [wᵉ] [al] [ha] [tᵉmura] [lᵉ] [qayem] [khal] [dabar] [shalap] [ish] [naal] [o] [wᵉ] [natan] [lᵉ] [ree] [hu] [wᵉ] [zot] [ha] [tᵉuda] [bᵉ] [yisᵉrael]
-RUT 4:8	[wa] [yomer] [ha] [goel] [lᵉ] [boaz] [qᵉneh] [la] [kᵉ] [wa] [yishᵉlop] [naal] [o]
-RUT 4:9	[wa] [yomer] [boaz] [la] [zᵉqenim] [wᵉ] [khal] [ha] [am] [edim] [atem] [ha] [yom] [khi] [qaniti] [et] [khal] [asher] [le] [elimelekᵉ] [wᵉ] [et] [khal] [asher] [lᵉ] [khilᵉyon] [u] [machᵉlon] [mi] [yad] [naomi]
-RUT 4:10	[wᵉ] [gam] [et] [rut] [ha] [moabia] [eshet] [machᵉlon] [qaniti] [li] [y] [lᵉ] [isha] [lᵉ] [haqim] [shem] [ha] [met] [al] [nachalat] [o] [wᵉ] [lo] [yikharet] [shem] [ha] [met] [me] [im] [echay] [w] [u] [mi] [shaar] [mᵉqom] [o] [edim] [atem] [ha] [yom]
-RUT 4:11	[wa] [yomᵉru] [khal] [ha] [am] [asher] [ba] [shaar] [wᵉ] [ha] [zᵉqenim] [edim] [yiten] [yᵉhwa] [et] [ha] [isha] [ha] [baa] [el] [bete] [ka] [khᵉ] [rachel] [u] [khᵉ] [lea] [asher] [banu] [shᵉte] [hem] [et] [bet] [yisᵉrael] [wa] [aseh] [chayil] [bᵉ] [epᵉrata] [u] [qᵉra] [shem] [bᵉ] [bet] [lachem]
-RUT 4:12	[wi] [yhi] [betᵉ] [ka] [khᵉ] [bet] [perets] [asher] [yalᵉda] [tamar] [li] [yhuda] [min] [ha] [zera] [asher] [yiten] [yᵉhwa] [lᵉ] [ka] [min] [ha] [naara] [ha] [zot]
-RUT 4:13	[wa] [yiqach] [boaz] [et] [rut] [wa] [tᵉhi] [l] [o] [lᵉ] [isha] [wa] [yabo] [ele] [ha] [wa] [yiten] [yᵉhwa] [la] [h] [herayon] [wa] [teled] [ben]
-RUT 4:14	[wa] [tomarᵉna] [ha] [nashim] [el] [naomi] [barukᵉ] [yᵉhwa] [asher] [lo] [hishᵉbit] [la] [kᵉ] [goel] [ha] [yom] [wᵉ] [yiqare] [shᵉm] [o] [bᵉ] [yisᵉrael]
-RUT 4:15	[wᵉ] [haya] [la] [kᵉ] [lᵉ] [meshib] [nepesh] [u] [lᵉ] [khalᵉkhel] [et] [sebate] [kᵉ] [khi] [khalate] [kᵉ] [asher] [ahebate] [kᵉ] [yᵉladat] [u] [asher] [hi] [toba] [la] [kᵉ] [mi] [shibᵉa] [banim]
-RUT 4:16	[wa] [tiqach] [naomi] [et] [ha] [yeled] [wa] [tᵉshite] [hu] [bᵉ] [cheqa] [h] [wa] [tᵉhi] [l] [o] [lᵉ] [omenet]
-RUT 4:17	[wa] [tiqᵉrena] [l] [o] [ha] [shᵉkhenot] [shem] [le] [mor] [yulad] [ben] [lᵉ] [naomi] [wa] [tiqᵉrena] [shᵉm] [o] [obed] [hu] [abi] [yishay] [abi] [dawid]
-RUT 4:18	[wᵉ] [eleh] [tolᵉdot] [parets] [perets] [holid] [et] [cheʦᵉron]
-RUT 4:19	[wᵉ] [cheʦᵉron] [holid] [et] [ram] [wᵉ] [ram] [holid] [et] [aminadab]
-RUT 4:20	[wᵉ] [aminadab] [holid] [et] [nachᵉshon] [wᵉ] [nachᵉshon] [holid] [et] [salᵉma]
-RUT 4:21	[wᵉ] [salᵉmon] [holid] [et] [boaz] [u] [boaz] [holid] [et] [obed]
-RUT 4:22	[wᵉ] [obed] [holid] [et] [yishay] [wᵉ] [yishay] [holid] [et] [dawid]
+RUT 1:1	wayᵉhi bime shᵉpot hashopᵉtim wayᵉhi raab baarets wayelekᵉ ish mibet lechem yᵉhuda lagur bisᵉde moab hu wᵉishᵉto ushᵉne banayw
+RUT 1:2	wᵉshem haish elimelekᵉ wᵉshem ishᵉto naomi wᵉshem shᵉne banayw machᵉlon wᵉkhilᵉyon epᵉratim mibet lechem yᵉhuda wayabou sᵉde moab wayihᵉyu sham
+RUT 1:3	wayamat elimelekᵉ ish naomi watishaer hi ushᵉne baneha
+RUT 1:4	wayisᵉu laem nashim moabiot shem haachat arᵉpa wᵉshem hashenit rut wayeshᵉbu sham khᵉeser shanim
+RUT 1:5	wayamutu gam shᵉnehem machᵉlon wᵉkhilᵉyon watishaer haisha mishᵉne yᵉladeha umeisha
+RUT 1:6	wataqam hi wᵉkhaloteha watashab misᵉde moab khi shamᵉa bisᵉdeh moab khi paqad yᵉhwa et amo latet laem lachem
+RUT 1:7	wateʦe min hamaqom asher hayᵉta shama ushᵉte khaloteha ima watelakhᵉna baderekᵉ lashub el erets yᵉhuda
+RUT 1:8	watomer naomi lishᵉte khaloteha lekhᵉna shobᵉna isha lᵉbet ima yaas yᵉhwa imakhem chesed khaasher asitem im hametim wᵉimadi
+RUT 1:9	yiten yᵉhwa lakhem umᵉʦena mᵉnucha isha bet isha watishaq laen watisena qolan watibᵉkhena
+RUT 1:10	watomarᵉna la khi itakᵉ nashub lᵉamekᵉ
+RUT 1:11	watomer naomi shobᵉna bᵉnotay lama telakhᵉna imi haod li banim bᵉmeay wᵉhayu lakhem laanashim
+RUT 1:12	shobᵉna bᵉnotay lekhᵉna khi zaqanᵉti mihᵉyot lᵉish khi amarᵉti yesh li tiqᵉwa gam hayiti halayᵉla lᵉish wᵉgam yaladᵉti banim
+RUT 1:13	halaen tᵉsaberᵉna ad asher yigᵉdalu halaen teagena lᵉbilᵉti heyot lᵉish al bᵉnotay khi mar li mᵉod mikhem khi yaʦᵉa bi yad yᵉhwa
+RUT 1:14	watisena qolan watibᵉkhena od watishaq arᵉpa lachamota wᵉrut dabᵉqa ba
+RUT 1:15	watomer hineh shaba yᵉbimᵉtekᵉ el ama wᵉel eloheha shubi achare yᵉbimᵉtekᵉ
+RUT 1:16	watomer rut al tipᵉgᵉi bi lᵉazᵉbekᵉ lashub meacharayikᵉ khi el asher telᵉkhi elekᵉ ubaasher talini alin amekᵉ ami welohayikᵉ elohay
+RUT 1:17	baasher tamuti amut wᵉsham eqaber khoh yaaseh yᵉhwa li wᵉkhoh yosip khi hamawet yapᵉrid beni ubenekᵉ
+RUT 1:18	watere khi mitᵉameʦet hi lalekhet ita watechᵉdal lᵉdaber eleha
+RUT 1:19	watelakhᵉna shᵉtehem ad boana bet lachem wayᵉhi khᵉboana bet lechem watehom khal hair alehen watomarᵉna hazot naomi
+RUT 1:20	watomer alehen al tiqᵉrena li naomi qᵉrena li mara khi hemar shaday li mᵉod
+RUT 1:21	ani mᵉlea halakhᵉti wᵉreqam heshibani yᵉhwa lama tiqᵉrena li naomi wayhwa ana bi wᵉshaday hera li
+RUT 1:22	watashab naomi wᵉrut hamoabia khalata ima hashaba misᵉde moab wᵉhema bau bet lechem bitᵉchilat qᵉʦir sᵉorim
+RUT 2:1	ulᵉnaomi moda lᵉisha ish gibor chayil mimishᵉpachat elimelekᵉ ushᵉmo boaz
+RUT 2:2	watomer rut hamoabia el naomi elᵉkha na hasadeh waalaqota bashibolim achar asher emᵉʦa chen bᵉenayw watomer la lᵉkhi biti
+RUT 2:3	watelekᵉ watabo watᵉlaqet basadeh achare haqoʦᵉrim wayiqer miqᵉreha chelᵉqat hasadeh lᵉboaz asher mimishᵉpachat elimelekᵉ
+RUT 2:4	wᵉhineh boaz ba mibet lechem wayomer laqoʦᵉrim yᵉhwa imakhem wayomᵉru lo yᵉbarekhᵉka yᵉhwa
+RUT 2:5	wayomer boaz lᵉnaaro haniʦab al haqoʦᵉrim lᵉmi hanaara hazot
+RUT 2:6	wayaan hanaar haniʦab al haqoʦᵉrim wayomar naara moabia hi hashaba im naomi misᵉdeh moab
+RUT 2:7	watomer alaqota na wᵉasapᵉti baomarim achare haqoʦᵉrim watabo wataamod meaz haboqer wᵉad ata zeh shibᵉta habayit mᵉat
+RUT 2:8	wayomer boaz el rut halo shamaatᵉ biti al telᵉkhi lilᵉqot bᵉsadeh acher wᵉgam lo taaburi mizeh wᵉkhoh tidᵉbaqin im naarotay
+RUT 2:9	enayikᵉ basadeh asher yiqᵉʦorun wᵉhalakhᵉti acharehen halo ʦiuiti et hanᵉarim lᵉbilᵉti nagᵉekᵉ wᵉʦamit wᵉhalakhᵉtᵉ el hakhelim wᵉshatit measher yishᵉabun hanᵉarim
+RUT 2:10	watipol al paneha watishᵉtachu arᵉʦa watomer elayw madua maʦati chen bᵉeneka lᵉhakhireni wᵉanokhi nakhᵉria
+RUT 2:11	wayaan boaz wayomer la huged hugad li khol asher asit et chamotekᵉ achare mot ishekᵉ wataazᵉbi abikᵉ wᵉimekᵉ wᵉerets moladᵉtekᵉ watelᵉkhi el am asher lo yadaatᵉ tᵉmol shilᵉshom
+RUT 2:12	yᵉshalem yᵉhwa paolekᵉ utᵉhi masᵉkhurᵉtekᵉ shᵉlema meim yᵉhwa elohe yisᵉrael asher bat lachasot tachat khᵉnapayw
+RUT 2:13	watomer emᵉʦa chen bᵉeneka adoni khi nichamᵉtani wᵉkhi dibarᵉta al leb shipᵉchateka wᵉanokhi lo ehᵉyeh khᵉachat shipᵉchoteka
+RUT 2:14	wayomer la boaz lᵉet haokhel goshi halom wᵉakhalᵉtᵉ min halechem wᵉtabalᵉtᵉ pitekᵉ bachomets watesheb miʦad haqoʦᵉrim wayiʦᵉbat la qali watokhal watisᵉba watotar
+RUT 2:15	wataqam lᵉlaqet wayᵉʦaw boaz et nᵉarayw lemor gam ben haomarim tᵉlaqet wᵉlo takhᵉlimuha
+RUT 2:16	wᵉgam shol tasholu la min haʦᵉbatim waazabᵉtem wᵉliqᵉta wᵉlo tigᵉaru ba
+RUT 2:17	watᵉlaqet basadeh ad haareb watachᵉbot et asher liqeta wayᵉhi khᵉepa sᵉorim
+RUT 2:18	watisa watabo hair watere chamota et asher liqeta watoʦe watiten la et asher hotira misabᵉa
+RUT 2:19	watomer la chamota epoh liqatᵉtᵉ hayom wᵉana asit yᵉhi makhirekᵉ barukᵉ wataged lachamota et asher asᵉta imo watomer shem haish asher asiti imo hayom boaz
+RUT 2:20	watomer naomi lᵉkhalata barukᵉ hu layhwa asher lo azab chasᵉdo et hachayim wᵉet hametim watomer la naomi qarob lanu haish migoalenu hu
+RUT 2:21	watomer rut hamoabia gam khi amar elay im hanᵉarim asher li tidᵉbaqin ad im khilu et khal haqaʦir asher li
+RUT 2:22	watomer naomi el rut khalata tob biti khi teʦᵉi im naarotayw wᵉlo yipᵉgᵉu bakᵉ bᵉsadeh acher
+RUT 2:23	watidᵉbaq bᵉnaarot boaz lᵉlaqet ad khᵉlot qᵉʦir hasᵉorim uqᵉʦir hachitim watesheb et chamota
+RUT 3:1	watomer la naomi chamota biti halo abaqesh lakᵉ manocha asher yitab lakᵉ
+RUT 3:2	wᵉata halo boaz modaᵉtanu asher hayit et naarotayw hineh hu zoreh et goren hasᵉorim halayᵉla
+RUT 3:3	wᵉrachaʦᵉtᵉ wasakhᵉtᵉ wᵉsamᵉtᵉ simᵉlotayikᵉ alayikᵉ wᵉyaradᵉtᵉ hagoren al tiuadᵉi laish ad khaloto leekhol wᵉlishᵉtot
+RUT 3:4	wihi bᵉshakhᵉbo wᵉyadaatᵉ et hamaqom asher yishᵉkhab sham ubat wᵉgilit marᵉgᵉlotayw wᵉshakhabᵉtᵉ wᵉhu yagid lakᵉ et asher taasin
+RUT 3:5	watomer eleha khol asher tomᵉri elay eeseh
+RUT 3:6	watered hagoren wataas khᵉkhol asher ʦiuata chamota
+RUT 3:7	wayokhal boaz wayeshᵉtᵉ wayitab libo wayabo lishᵉkhab biqᵉʦeh haarema watabo balat watᵉgal marᵉgᵉlotayw watishᵉkhab
+RUT 3:8	wayᵉhi bachaʦi halayᵉla wayecherad haish wayilapet wᵉhineh isha shokhebet marᵉgᵉlotayw
+RUT 3:9	wayomer mi at watomer anokhi rut amateka uparasᵉta khᵉnapeka al amatᵉka khi goel ata
+RUT 3:10	wayomer bᵉrukha atᵉ layhwa biti hetabᵉtᵉ chasᵉdekᵉ haacharon min harishon lᵉbilᵉti lekhet achare habachurim im dal wᵉim ashir
+RUT 3:11	wᵉata biti al tirᵉi khol asher tomᵉri eeseh lakᵉ khi yodea khal shaar ami khi eshet chayil atᵉ
+RUT 3:12	wᵉata khi amᵉnam khi goel anokhi wᵉgam yesh goel qarob mimeni
+RUT 3:13	lini halayᵉla wᵉhaya baboqer im yigᵉalekᵉ tob yigᵉal wᵉim lo yachᵉpots lᵉgaolekᵉ ugᵉalᵉtikᵉ anokhi chay yᵉhwa shikhᵉbi ad haboqer
+RUT 3:14	watishᵉkhab marᵉgᵉlotayo ad haboqer wataqam bᵉterem yakhir ish et reehu wayomer al yiuada khi baa haisha hagoren
+RUT 3:15	wayomer habi hamitᵉpachat asher alayikᵉ wᵉechozi ba watochez ba wayamad shesh sᵉorim wayashet aleha wayabo hair
+RUT 3:16	watabo el chamota watomer mi atᵉ biti wataged la et khal asher asa la haish
+RUT 3:17	watomer shesh hasᵉorim haeleh natan li khi amar elay al taboi reqam el chamotekᵉ
+RUT 3:18	watomer shᵉbi biti ad asher tedᵉin ekᵉ yipol dabar khi lo yishᵉqot haish khi im khila hadabar hayom
+RUT 4:1	uboaz ala hashaar wayesheb sham wᵉhineh hagoel ober asher diber boaz wayomer sura shᵉba poh pᵉloni alᵉmoni wayasar wayesheb
+RUT 4:2	wayiqach asara anashim miziqᵉne hair wayomer shᵉbu poh wayeshebu
+RUT 4:3	wayomer lagoel chelᵉqat hasadeh asher lᵉachinu leelimelekᵉ makhᵉra naomi hashaba misᵉdeh moab
+RUT 4:4	waani amarᵉti egᵉleh azᵉnᵉka lemor qᵉneh neged hayoshᵉbim wᵉneged ziqᵉne ami im tigᵉal gᵉal wᵉim lo yigᵉal hagida li wᵉedᵉa khi en zulatᵉka ligᵉol wᵉanokhi achareka wayomer anokhi egᵉal
+RUT 4:5	wayomer boaz bᵉyom qᵉnotᵉka hasadeh miad naomi umeet rut hamoabia eshet hamet qanita lᵉhaqim shem hamet al nachalato
+RUT 4:6	wayomer hagoel lo ukhal ligᵉal li pen ashᵉchit et nachalati gᵉal lᵉka ata et gᵉulati khi lo ukhal ligᵉol
+RUT 4:7	wᵉzot lᵉpanim bᵉyisᵉrael al hagᵉula wᵉal hatᵉmura lᵉqayem khal dabar shalap ish naalo wᵉnatan lᵉreehu wᵉzot hatᵉuda bᵉyisᵉrael
+RUT 4:8	wayomer hagoel lᵉboaz qᵉneh lakᵉ wayishᵉlop naalo
+RUT 4:9	wayomer boaz lazᵉqenim wᵉkhal haam edim atem hayom khi qaniti et khal asher leelimelekᵉ wᵉet khal asher lᵉkhilᵉyon umachᵉlon miad naomi
+RUT 4:10	wᵉgam et rut hamoabia eshet machᵉlon qaniti li lᵉisha lᵉhaqim shem hamet al nachalato wᵉlo yikharet shem hamet meim echayw umishaar mᵉqomo edim atem hayom
+RUT 4:11	wayomᵉru khal haam asher bashaar wᵉhazᵉqenim edim yiten yᵉhwa et haisha habaa el beteka khᵉrachel ukhᵉlea asher banu shᵉtehem et bet yisᵉrael waaseh chayil bᵉepᵉrata uqᵉra shem bᵉbet lachem
+RUT 4:12	wihi betᵉka khᵉbet perets asher yalᵉda tamar lihuda min hazera asher yiten yᵉhwa lᵉka min hanaara hazot
+RUT 4:13	wayiqach boaz et rut watᵉhi lo lᵉisha wayabo eleha wayiten yᵉhwa la herayon wateled ben
+RUT 4:14	watomarᵉna hanashim el naomi barukᵉ yᵉhwa asher lo hishᵉbit lakᵉ goel hayom wᵉyiqare shᵉmo bᵉyisᵉrael
+RUT 4:15	wᵉhaya lakᵉ lᵉmeshib nepesh ulᵉkhalᵉkhel et sebatekᵉ khi khalatekᵉ asher ahebatekᵉ yᵉladatu asher hi toba lakᵉ mishibᵉa banim
+RUT 4:16	watiqach naomi et hayeled watᵉshitehu bᵉcheqa watᵉhi lo lᵉomenet
+RUT 4:17	watiqᵉrena lo hashᵉkhenot shem lemor yulad ben lᵉnaomi watiqᵉrena shᵉmo obed hu abi yishay abi dawid
+RUT 4:18	wᵉeleh tolᵉdot parets perets holid et cheʦᵉron
+RUT 4:19	wᵉcheʦᵉron holid et ram wᵉram holid et aminadab
+RUT 4:20	wᵉaminadab holid et nachᵉshon wᵉnachᵉshon holid et salᵉma
+RUT 4:21	wᵉsalᵉmon holid et boaz uboaz holid et obed
+RUT 4:22	wᵉobed holid et yishay wᵉyishay holid et dawid

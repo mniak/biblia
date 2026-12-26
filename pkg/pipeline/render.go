@@ -4,6 +4,8 @@ import (
 	"cmp"
 	"fmt"
 	"strings"
+
+	"github.com/mniak/biblia/pkg/hebrew"
 )
 
 const Omit = "-"
@@ -20,15 +22,27 @@ func (c Coverage) Percent() float64 {
 	return 100 * float64(c.Translated) / float64(c.Total)
 }
 
+// Render writes the simple transliteration wherever a translation is missing.
 func Render(glossed []Glossed) (string, Coverage, error) {
 	var b strings.Builder
 	var coverage Coverage
-	var current string
+	var verse, word string
 	var words []string
+	var untranslated string
+
+	transliterator := hebrew.SimpleTransliterator()
+
+	flushUntranslated := func() {
+		if untranslated != "" {
+			words = append(words, cmp.Or(transliterator.TransliterateWord(untranslated), untranslated))
+			untranslated = ""
+		}
+	}
 
 	flush := func() {
-		if current != "" {
-			fmt.Fprintf(&b, "%s\t%s\n", current, strings.Join(words, " "))
+		flushUntranslated()
+		if verse != "" {
+			fmt.Fprintf(&b, "%s\t%s\n", verse, strings.Join(words, " "))
 		}
 		words = nil
 	}
@@ -38,24 +52,29 @@ func Render(glossed []Glossed) (string, Coverage, error) {
 		if len(parts) != 5 {
 			return "", coverage, fmt.Errorf("invalid ref: %q", g.Ref)
 		}
-		if verse := fmt.Sprintf("%s %s:%s", parts[0], parts[1], parts[2]); verse != current {
+		if v := fmt.Sprintf("%s %s:%s", parts[0], parts[1], parts[2]); v != verse {
 			flush()
-			current = verse
+			verse = v
 		}
 		if g.KQ == Ketiv {
 			continue
 		}
+		if w := strings.Join(parts[:4], "."); w != word {
+			flushUntranslated()
+			word = w
+		}
 
 		coverage.Total++
-		switch g.Translation {
-		case "":
-			words = append(words, "["+cmp.Or(g.Translit, g.Lemma)+"]")
-		case Omit:
-			coverage.Translated++
-		default:
-			coverage.Translated++
+		if g.Translation == "" {
+			// consecutive untranslated segments are transliterated as a single word
+			untranslated += stripCantillation(g.Text)
+			continue
+		}
+		flushUntranslated()
+		if g.Translation != Omit {
 			words = append(words, g.Translation)
 		}
+		coverage.Translated++
 	}
 	flush()
 	return b.String(), coverage, nil

@@ -1,4 +1,4 @@
-T ?= pt-exemplo
+T ?= pt-literal
 BOOK ?= RUT
 SOURCE ?= Ruth.xml
 

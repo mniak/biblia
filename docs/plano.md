@@ -16,7 +16,7 @@ originais, versionado, comparável por `git diff` e publicado como texto estrutu
 
 | # | Entrega | Situação |
 |---|---|---|
-| 1 | Rute: `import`, `glossary`, `gloss`, `render` e glossário de exemplo | Feita |
+| 1 | Rute: `import`, `glossary`, `gloss`, `render` | Feita |
 | 2 | Fase `rules` (artigo, contrações, ordem das palavras) e exceções por versículo | Próxima |
 | 3 | Regras de morfologia (plural, gênero, conjugação) | Futura |
 | 4 | Outros livros do AT (incluindo aramaico) | Futura |
