@@ -31,11 +31,13 @@ Os submódulos que faltarem são baixados automaticamente. O resultado:
 | `gen/output/usfm/RUT.usfm` | [USFM](https://docs.usfm.bible/) |
 | `gen/output/site/` | site estático |
 
-Para ver o site enquanto trabalha, deixe um servidor rodando e gere de novo quando quiser:
+Para ver o site enquanto trabalha:
 
 ```
-npx live-server gen/output/site
+biblia serve
 ```
+
+Abra <http://localhost:8080>. Ao salvar uma tabela, o programa gera tudo de novo e o navegador recarrega.
 
 ## Traduzindo
 

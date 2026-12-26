@@ -6,6 +6,7 @@
 |---|---|
 | `translate` | Comandos `build`, `import`, `glossary`, `gloss`, `render`, `site` |
 | `site` | Gerador do site estático (modelos embutidos) |
+| `serve` | Servidor local com recarga automática |
 | `verb` | Comandos `verb new hebrew` e `verb check` |
 | `morphhb` | Lê o XML OSIS: tokens e troncos de cada verbo |
 | `pipeline` | Tokens, glossário, glosa, texto e USFM |
@@ -32,7 +33,9 @@ Os submódulos que faltarem são baixados por `build` e `verb new`. O `build` n�
 
 ## Site e publicação
 
-Para ver o site: `npx live-server gen/output/site` em um terminal e `biblia build` em outro.
+Para ver o site, rode `biblia serve` e abra <http://localhost:8080> (`--address` muda o endereço). Ele observa
+`tables/`, gera de novo a cada mudança e recarrega o navegador. Mudanças no código ou nos modelos do site exigem
+reiniciar o comando.
 
 Na Vercel, o `vercel.json` roda `tools/vercel-build.sh`, que instala o Go se preciso e executa o `build`, e publica
 `gen/output/site`. Os submódulos precisam ser públicos.

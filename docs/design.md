@@ -67,8 +67,8 @@ A ordem é validada pelo programa: chave faltando, sobrando ou fora de lugar é 
 
 ### `tables/booknames.tsv` e `tables/constants.tsv`
 
-`code` e `name`; `key` e `value`. As chaves usadas são `language`, `site_title`, `chapter`, `contents`, `previous`,
-`next` e `credits`.
+`code` e `name`; `key` e `value`. As chaves usadas são `language`, `site_title`, `chapter`, `contents`, `previous` e
+`next`.
 
 ### `gen/output/plaintext/<LIVRO>.txt`
 

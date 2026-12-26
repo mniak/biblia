@@ -21,7 +21,7 @@ const (
 )
 
 func Commands() []*cobra.Command {
-	return []*cobra.Command{buildCmd(), importCmd(), glossaryCmd(), glossCmd(), renderCmd(), siteCmd()}
+	return []*cobra.Command{buildCmd(), importCmd(), glossaryCmd(), glossCmd(), renderCmd(), siteCmd(), serveCmd()}
 }
 
 func buildCmd() *cobra.Command {
@@ -33,25 +33,29 @@ func buildCmd() *cobra.Command {
 			if err := SetupSubmodules(cmd); err != nil {
 				return err
 			}
-			books, err := pipeline.ReadBookNames(booknamesPath)
-			if err != nil {
-				return err
-			}
-			for _, b := range books {
-				book := bookCode(b.Code)
-				if err := importBook(book); err != nil {
-					return err
-				}
-				if err := glossBook(book); err != nil {
-					return err
-				}
-				if err := renderBook(cmd, book); err != nil {
-					return err
-				}
-			}
-			return buildSite(cmd)
+			return build(cmd)
 		},
 	}
+}
+
+func build(cmd *cobra.Command) error {
+	books, err := pipeline.ReadBookNames(booknamesPath)
+	if err != nil {
+		return err
+	}
+	for _, b := range books {
+		book := bookCode(b.Code)
+		if err := importBook(book); err != nil {
+			return err
+		}
+		if err := glossBook(book); err != nil {
+			return err
+		}
+		if err := renderBook(cmd, book); err != nil {
+			return err
+		}
+	}
+	return buildSite(cmd)
 }
 
 func importCmd() *cobra.Command {
