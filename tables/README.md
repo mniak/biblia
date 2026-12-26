@@ -3,10 +3,27 @@
 Tudo nesta pasta é **para editar**. O programa cria os arquivos e acrescenta linhas, mas nunca apaga o que
 você escreveu. O que está em `gen/` é o contrário: gerado, e não deve ser editado.
 
+## O que o programa escreve aqui
+
+| Arquivo | O programa |
+|---|---|
+| `booknames.tsv`, `constants.tsv` | só lê |
+| `hebrew/*.yaml` | cria; se já existir, recusa |
+| `glossary.tsv` | só o comando `glossary` escreve: preserva `translation`, acrescenta lemas e **recalcula** `form`, `translit`, `freq` e a ordem |
+
 ## `glossary.tsv`
 
 Uma linha por lema, da mais frequente para a menos frequente. Preencha só a coluna `translation`. Use `-` para
 omitir a palavra. Sem tradução, o texto mostra a transliteração.
+
+## `booknames.tsv`
+
+`code` é o código USFM do livro e `name`, o nome que aparece no texto e no site. **Só os livros listados são
+gerados**, na ordem das linhas. Sem nome, aparece o código.
+
+## `constants.tsv`
+
+Textos da tradução que não vêm do original, como o rótulo "Capítulo" e os textos do site.
 
 ## `hebrew/<verbo>-<lema>.yaml`
 

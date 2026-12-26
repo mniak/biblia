@@ -13,7 +13,9 @@ var glossedHeader = []string{"ref", "kq", "lemma", "text", "translation"}
 func Gloss(tokens []Token, glossary []GlossaryEntry) []Glossed {
 	translations := map[string]string{}
 	for _, e := range glossary {
-		translations[e.Lemma] = e.Translation
+		if e.Translation != "" {
+			translations[e.Lemma] = e.Translation
+		}
 	}
 	glossed := make([]Glossed, len(tokens))
 	for i, t := range tokens {

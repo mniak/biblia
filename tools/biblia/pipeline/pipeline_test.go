@@ -46,7 +46,13 @@ func TestUpdateGlossary_FrequencyThenHebrewAlphabeticalOrder(t *testing.T) {
 	assert.Equal(t, []string{"5", "4", "2", "3", "1"}, lemmas)
 }
 
-func TestGlossAndRender(t *testing.T) {
+func assemble(t *testing.T, glossed []Glossed) (Book, Coverage) {
+	book, coverage, err := Assemble(glossed)
+	require.NoError(t, err)
+	return book, coverage
+}
+
+func TestGlossAndAssemble(t *testing.T) {
 	tokens := []Token{
 		{Ref: "RUT.1.1.1.1", Lemma: "c"},
 		{Ref: "RUT.1.1.2.1", Lemma: "853"},
@@ -56,25 +62,26 @@ func TestGlossAndRender(t *testing.T) {
 	}
 	glossary := []GlossaryEntry{{Lemma: "c", Translation: "e"}, {Lemma: "853", Translation: Omit}}
 
-	text, coverage, err := Render(Gloss(tokens, glossary))
+	book, coverage := assemble(t, Gloss(tokens, glossary))
 
-	require.NoError(t, err)
-	assert.Equal(t, "\\id RUT\n\\usfm 3.0\n\\c 1\n\\p\n\\v 1 e raab\n\\v 2 e\n", text)
+	assert.Equal(t, []Chapter{{Number: 1, Verses: []Verse{{1, "e raab"}, {2, "e"}}}}, book.Chapters)
 	assert.Equal(t, Coverage{Translated: 3, Total: 4}, coverage)
 }
 
-func TestRender_Chapters(t *testing.T) {
-	text, _, err := Render([]Glossed{
+func TestAssemble_Chapters(t *testing.T) {
+	book, _ := assemble(t, []Glossed{
 		{Ref: "RUT.1.1.1.1", Translation: "a"},
 		{Ref: "RUT.2.1.1.1", Translation: "b"},
 	})
 
-	require.NoError(t, err)
-	assert.Equal(t, "\\id RUT\n\\usfm 3.0\n\\c 1\n\\p\n\\v 1 a\n\\c 2\n\\p\n\\v 1 b\n", text)
+	assert.Equal(t, []Chapter{
+		{Number: 1, Verses: []Verse{{1, "a"}}},
+		{Number: 2, Verses: []Verse{{1, "b"}}},
+	}, book.Chapters)
 }
 
-func TestRender_UntranslatedSegmentsRebuildTheWord(t *testing.T) {
-	text, _, err := Render([]Glossed{
+func TestAssemble_UntranslatedSegmentsRebuildTheWord(t *testing.T) {
+	book, _ := assemble(t, []Glossed{
 		{Ref: "RUT.1.1.1.1", Text: "וַ"},
 		{Ref: "RUT.1.1.1.2", Text: "יְהִ֗י"},
 		{Ref: "RUT.1.1.2.1", Text: "בִּ", Translation: "em"},
@@ -82,6 +89,31 @@ func TestRender_UntranslatedSegmentsRebuildTheWord(t *testing.T) {
 		{Ref: "RUT.1.1.3.1", Text: "\u05e9\u05c1\u05b0\u05e4\u05b9\u05a3\u05d8"},
 	})
 
+	assert.Equal(t, "wayᵉhi em yme shᵉpot", book.Chapters[0].Verses[0].Text)
+}
+
+func TestFormats(t *testing.T) {
+	book := Book{Code: "RUT", Name: "Rute", Chapters: []Chapter{{Number: 2, Verses: []Verse{{1, "a"}, {2, "b"}}}}}
+
+	assert.Equal(t, "\\id RUT\n\\usfm 3.0\n\\h Rute\n\\mt1 Rute\n\\c 2\n\\p\n\\v 1 a\n\\v 2 b\n", USFM(book))
+	assert.Equal(t, "Rute\n\nCapítulo 2\n\n1. a\n2. b\n", PlainText(book, "Capítulo"))
+}
+
+func TestUpdateGlossary_DuplicatedLemmasNeverLoseTranslations(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "glossary.tsv")
+	header := "lemma\tform\ttranslit\tfreq\ttranslation\n"
+	require.NoError(t, os.WriteFile(path, []byte(header+"c\t\t\t1\te\nc\t\t\t1\t\n9\t\t\t1\tnove\n9\t\t\t1\t\n"), 0o644))
+
+	require.NoError(t, UpdateGlossary(path, []Token{{Lemma: "c"}}))
+
+	entries, err := ReadGlossary(path)
 	require.NoError(t, err)
-	assert.Equal(t, "\\id RUT\n\\usfm 3.0\n\\c 1\n\\p\n\\v 1 wayᵉhi em yme shᵉpot\n", text)
+	assert.Equal(t, []GlossaryEntry{{Lemma: "c", Freq: 1, Translation: "e"}, {Lemma: "9", Translation: "nove"}}, entries)
+
+	conflicting := []byte(header + "c\t\t\t1\te\nc\t\t\t1\tmas\n")
+	require.NoError(t, os.WriteFile(path, conflicting, 0o644))
+	assert.Error(t, UpdateGlossary(path, []Token{{Lemma: "c"}}))
+	data, err := os.ReadFile(path)
+	require.NoError(t, err)
+	assert.Equal(t, conflicting, data)
 }

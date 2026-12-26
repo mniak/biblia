@@ -4,10 +4,11 @@
 
 | Pacote | Responsabilidade |
 |---|---|
-| `translate` | Comandos `build`, `import`, `glossary`, `gloss`, `render` |
+| `translate` | Comandos `build`, `import`, `glossary`, `gloss`, `render`, `site` |
+| `site` | Gerador do site estático (modelos embutidos) |
 | `verb` | Comandos `verb new hebrew` e `verb check` |
 | `morphhb` | Lê o XML OSIS: tokens e troncos de cada verbo |
-| `pipeline` | Tokens, glossário, glosa e USFM |
+| `pipeline` | Tokens, glossário, glosa, texto e USFM |
 | `verbtable` | Estrutura, leitura e escrita das tabelas de verbos |
 | `hebrewlexicon` | Forma de dicionário de cada lema |
 | `portuguese` | Tudo o que depende do português: conjugação regular e troca de radical |
@@ -18,8 +19,7 @@ Tudo roda a partir da raiz do repositório. Com [direnv](https://direnv.net), ro
 `.envrc` coloca o atalho `biblia` (um `go run`) no `PATH`. Sem direnv, use `go run ./tools/biblia`.
 
 ```
-biblia build            # importa, glosa e gera Rute
-biblia build RUT        # o mesmo, explícito
+biblia build            # gera texto, USFM e site dos livros de booknames.tsv
 biblia glossary         # acrescenta lemas novos ao glossário
 biblia verb new hebrew 559 --base dizer
 biblia verb check
@@ -29,6 +29,13 @@ go test ./tools/biblia/{morphhb,pipeline,verbtable,portuguese}/
 Os submódulos que faltarem são baixados por `build` e `verb new`. O `build` não atualiza o glossário: rode
 `glossary` depois de gerar um livro novo pela primeira vez. O uso das tabelas está em
 [`tables/README.md`](../tables/README.md).
+
+## Site e publicação
+
+Para ver o site: `npx live-server gen/output/site` em um terminal e `biblia build` em outro.
+
+Na Vercel, o `vercel.json` roda `tools/vercel-build.sh`, que instala o Go se preciso e executa o `build`, e publica
+`gen/output/site`. Os submódulos precisam ser públicos.
 
 ## Regras de importação
 

@@ -3,7 +3,6 @@ package translate
 import (
 	"os"
 	"os/exec"
-	"path/filepath"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -20,7 +19,8 @@ func SetupSubmodules(cmd *cobra.Command) error {
 		if key != "path" {
 			continue
 		}
-		if _, err := os.Stat(filepath.Join(path, ".git")); err == nil {
+		// some build servers check out submodules without any git metadata
+		if files, err := os.ReadDir(path); err == nil && len(files) > 0 {
 			continue
 		}
 		git := exec.Command("git", "submodule", "update", "--init", "--depth", "1", path)

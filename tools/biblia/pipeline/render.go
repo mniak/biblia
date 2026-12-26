@@ -3,12 +3,29 @@ package pipeline
 import (
 	"cmp"
 	"fmt"
+	"strconv"
 	"strings"
 
 	"github.com/mniak/biblia/tools/biblia/hebrew"
 )
 
 const Omit = "-"
+
+type Book struct {
+	Code     string
+	Name     string
+	Chapters []Chapter
+}
+
+type Chapter struct {
+	Number int
+	Verses []Verse
+}
+
+type Verse struct {
+	Number int
+	Text   string
+}
 
 type Coverage struct {
 	Translated int
@@ -22,27 +39,25 @@ func (c Coverage) Percent() float64 {
 	return 100 * float64(c.Translated) / float64(c.Total)
 }
 
-// Render produces USFM, writing the simple transliteration wherever a translation is missing.
-func Render(glossed []Glossed) (string, Coverage, error) {
-	var b strings.Builder
+// Assemble builds the verses, writing the simple transliteration wherever a translation is missing.
+func Assemble(glossed []Glossed) (Book, Coverage, error) {
+	var book Book
 	var coverage Coverage
-	var verse, chapter, word string
+	var word, untranslated string
 	var words []string
-	var untranslated string
 
 	transliterator := hebrew.SimpleTransliterator()
-
 	flushUntranslated := func() {
 		if untranslated != "" {
 			words = append(words, cmp.Or(transliterator.TransliterateWord(untranslated), untranslated))
 			untranslated = ""
 		}
 	}
-
-	flush := func() {
+	flushVerse := func() {
 		flushUntranslated()
-		if verse != "" {
-			fmt.Fprintf(&b, "\\v %s %s\n", verse, strings.Join(words, " "))
+		if len(book.Chapters) > 0 {
+			verses := book.Chapters[len(book.Chapters)-1].Verses
+			verses[len(verses)-1].Text = strings.Join(words, " ")
 		}
 		words = nil
 	}
@@ -50,17 +65,27 @@ func Render(glossed []Glossed) (string, Coverage, error) {
 	for _, g := range glossed {
 		parts := strings.Split(g.Ref, ".")
 		if len(parts) != 5 {
-			return "", coverage, fmt.Errorf("invalid ref: %q", g.Ref)
+			return book, coverage, fmt.Errorf("invalid ref: %q", g.Ref)
 		}
-		if parts[1] != chapter || parts[2] != verse {
-			flush()
-			if chapter == "" {
-				fmt.Fprintf(&b, "\\id %s\n\\usfm 3.0\n", parts[0])
+		chapter, err := strconv.Atoi(parts[1])
+		if err != nil {
+			return book, coverage, fmt.Errorf("invalid ref: %q", g.Ref)
+		}
+		verse, err := strconv.Atoi(parts[2])
+		if err != nil {
+			return book, coverage, fmt.Errorf("invalid ref: %q", g.Ref)
+		}
+
+		n := len(book.Chapters)
+		newChapter := n == 0 || book.Chapters[n-1].Number != chapter
+		if newChapter || book.Chapters[n-1].Verses[len(book.Chapters[n-1].Verses)-1].Number != verse {
+			flushVerse()
+			if newChapter {
+				book.Code = parts[0]
+				book.Chapters = append(book.Chapters, Chapter{Number: chapter})
+				n++
 			}
-			if parts[1] != chapter {
-				fmt.Fprintf(&b, "\\c %s\n\\p\n", parts[1])
-			}
-			chapter, verse = parts[1], parts[2]
+			book.Chapters[n-1].Verses = append(book.Chapters[n-1].Verses, Verse{Number: verse})
 		}
 		if g.KQ == Ketiv {
 			continue
@@ -82,8 +107,9 @@ func Render(glossed []Glossed) (string, Coverage, error) {
 		}
 		coverage.Translated++
 	}
-	flush()
-	return b.String(), coverage, nil
+	flushVerse()
+	book.Name = book.Code
+	return book, coverage, nil
 }
 
 func WriteText(path, text string) error {

@@ -8,11 +8,14 @@ assets/morphhb ─ import ─▶ gen/intermediate/1-tokens ─┬─ glossary �
                                                       └────── gloss ◀──────┘
                                                                ▼
                                                   gen/intermediate/2-glossed
-                                                               ▼ render
-                                                        gen/output/usfm
+                                                       │               │
+                                                     render           site
+                                                       ▼               ▼
+                                          gen/output/{plaintext,usfm}  gen/output/site
 ```
 
-`biblia verb new` cria as tabelas em `tables/hebrew/`, que ainda não entram no fluxo.
+`tables/booknames.tsv` define os livros gerados. `biblia verb new` cria as tabelas em `tables/hebrew/`, que ainda
+não entram no fluxo.
 
 ## Pastas
 
@@ -21,7 +24,7 @@ assets/morphhb ─ import ─▶ gen/intermediate/1-tokens ─┬─ glossary �
 | `assets/` | Entrada: fontes de terceiros | Não | Sim |
 | `tables/` | Seu trabalho | **Sim** | Sim |
 | `gen/intermediate/` | Intermediários, recriáveis | Não | Não |
-| `gen/output/` | Resultado final | Não | Sim |
+| `gen/output/` | Resultado final: texto, USFM e site | Não | Não |
 | `tools/<ferramenta>/` | Código, um módulo Go por ferramenta, ligados pelo `go.work` | | Sim |
 | `tools/bin/` | Scripts de atalho, incluídos no `PATH` pelo `.envrc` | | Sim |
 | `docs/` | Documentação | | Sim |
@@ -62,11 +65,26 @@ A ordem é validada pelo programa: chave faltando, sobrando ou fora de lugar é 
 
 `ref`, `kq`, `lemma`, `text`, `translation`.
 
+### `tables/booknames.tsv` e `tables/constants.tsv`
+
+`code` e `name`; `key` e `value`. As chaves usadas são `language`, `site_title`, `chapter`, `contents`, `previous`,
+`next` e `credits`.
+
+### `gen/output/plaintext/<LIVRO>.txt`
+
+Nome do livro; para cada capítulo, o rótulo com o número e uma linha `<versículo>. <texto>` por versículo.
+
 ### `gen/output/usfm/<LIVRO>.usfm`
 
-[USFM](https://docs.usfm.bible/) com os marcadores `\id`, `\usfm`, `\c`, `\p` e `\v`: uma linha por versículo e, por
-enquanto, um parágrafo por capítulo. O ketiv não aparece. Sem tradução, sai a transliteração simples da palavra
-original; segmentos seguidos sem tradução são reunidos em uma só palavra.
+Um arquivo por livro em [USFM](https://docs.usfm.bible/), com `\id`, `\usfm`, `\h`, `\mt1`, `\c`, `\p` e `\v`. Por
+enquanto há um parágrafo por capítulo.
+
+Nos dois formatos o ketiv não aparece. Sem tradução, sai a transliteração simples da palavra original; segmentos
+seguidos sem tradução são reunidos em uma só palavra.
+
+### `gen/output/site/`
+
+`index.html` com os livros, uma página por capítulo (`RUT/1.html`) e `style.css`. Os links são relativos.
 
 ## Limites atuais
 

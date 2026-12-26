@@ -1,0 +1,11 @@
+{{template "head" .}}<title>{{.Constants.site_title}}</title>
+</head>
+<body>
+<main>
+<h1>{{.Constants.site_title}}</h1>
+{{range $book := .Books}}<h2>{{$book.Name}}</h2>
+<ul class="chapters">
+{{range $book.Chapters}}<li><a href="{{$book.Code}}/{{.Number}}.html">{{.Number}}</a></li>
+{{end}}</ul>
+{{end}}</main>
+{{template "foot" .}}

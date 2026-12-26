@@ -1,5 +1,7 @@
 Este repositório inclui dados de terceiros, mantidos em assets/, cada um sob a sua própria licença.
-Veja a lista em assets/README.md.
+Veja a lista em assets/README.md. O restante está sob a licença MIT (veja LICENSE.md).
+
+A atribuição abaixo é exigida neste texto, em inglês:
 
 Original work of the Open Scriptures Hebrew Bible available at
 https://github.com/openscriptures/morphhb (CC BY 4.0).

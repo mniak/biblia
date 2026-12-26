@@ -3,6 +3,7 @@ package pipeline
 import (
 	"cmp"
 	"errors"
+	"fmt"
 	"io/fs"
 	"slices"
 	"strconv"
@@ -26,7 +27,14 @@ func ReadGlossary(path string) ([]GlossaryEntry, error) {
 		return nil, err
 	}
 	entries := make([]GlossaryEntry, len(rows))
+	filled := map[string]string{}
 	for i, r := range rows {
+		if lemma, translation := r[0], r[4]; translation != "" {
+			if previous := filled[lemma]; previous != "" && previous != translation {
+				return nil, fmt.Errorf("%s: lemma %q has two translations: %q and %q", path, lemma, previous, translation)
+			}
+			filled[lemma] = translation
+		}
 		freq, err := strconv.Atoi(r[3])
 		if err != nil {
 			return nil, err
@@ -44,7 +52,9 @@ func UpdateGlossary(path string, tokens []Token) error {
 	}
 	translations := map[string]string{}
 	for _, e := range existing {
-		translations[e.Lemma] = e.Translation
+		if e.Translation != "" {
+			translations[e.Lemma] = e.Translation
+		}
 	}
 
 	entries := buildEntries(tokens)
@@ -53,9 +63,10 @@ func UpdateGlossary(path string, tokens []Token) error {
 		delete(translations, entries[i].Lemma)
 	}
 	for _, e := range existing {
-		if translations[e.Lemma] != "" {
-			e.Freq = 0
+		if translation, ok := translations[e.Lemma]; ok {
+			e.Freq, e.Translation = 0, translation
 			entries = append(entries, e)
+			delete(translations, e.Lemma)
 		}
 	}
 
