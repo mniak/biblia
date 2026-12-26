@@ -5,13 +5,22 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "Build Ruth",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "cwd": "${workspaceFolder}",
+            "program": "${workspaceFolder}/tools/biblia",
+            "args": ["build", "RUT", "-t", "pt-literal"],
+            "console": "integratedTerminal"
+        },
+        {
             "name": "Transliterate Hebrew OT",
             "type": "go",
             "request": "launch",
             "mode": "auto",
             "cwd": "${workspaceFolder}",
-            "program": "${workspaceFolder}/tools/cmd",
-            "dlvCwd": "${workspaceFolder}/tools",
+            "program": "${workspaceFolder}/tools/biblia",
             "args": [
                 "transliterate", "old-testament",
                 "--source", "wlc",
@@ -25,8 +34,7 @@
             "request": "launch",
             "mode": "auto",
             "cwd": "${workspaceFolder}",
-            "program": "${workspaceFolder}/tools/cmd",
-            "dlvCwd": "${workspaceFolder}/tools",
+            "program": "${workspaceFolder}/tools/biblia",
             "args": [
                 "transliterate", "new-testament",
                 "--source", "byzantine",

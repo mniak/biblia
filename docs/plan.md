@@ -21,7 +21,7 @@ originals, versioned, comparable with `git diff` and published as structured tex
 | 3 | Morphology rules (plural, gender, conjugation) | Future |
 | 4 | Other Old Testament books (including Aramaic) | Future |
 | 5 | New Testament, starting with 1 John (Byzantine text with Strong's numbers and morphology) | Future |
-| 6 | USFM/OSIS export and published releases | Future |
+| 6 | Editorial layout (`layout.tsv`), PDF with PTXprint, OSIS export and published releases | Future |
 
 ## Acceptance criteria for delivery 1
 
@@ -30,12 +30,12 @@ originals, versioned, comparable with `git diff` and published as structured tex
 - Prefixes and suffixes are split, each one translatable.
 - Updating the glossary never erases a filled-in translation.
 - Several translations coexist, each with its own glossary.
-- `make` rebuilds only what changed.
+- Each stage can be run on its own from its intermediate file.
 
 ## Pending items and open decisions
 
 - License of the translation (CC0 or CC BY), before the first publication.
 - The simple Greek transliterator has a known bug and its test fails. It will be fixed in delivery 5.
-- `TestPredefinedRanges` (`pkg/bible`) was already failing before delivery 1 and needs investigation.
+- `TestPredefinedRanges` (`bible` package) was already failing before delivery 1 and needs investigation.
 - The old WLC (tanach.us) reader ignores the qere. The Old Testament now comes from morphhb, so this
   pipeline does not use it.

@@ -16,5 +16,6 @@
 
 *.exe
 
-intermediate/
-/tools/biblia
+/gen/intermediate/
+/tools/biblia/biblia
+/biblia

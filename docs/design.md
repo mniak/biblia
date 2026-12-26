@@ -3,16 +3,16 @@
 ## Flow
 
 ```
-assets/morphhb ─ import ─▶ intermediate/1-tokens ─┬─ glossary ─▶ translations/<t>/glossary.tsv
-                                                  │                        │
-                                                  └──────── gloss ◀────────┘
-                                                              ▼
-                                                    intermediate/2-glossed/<t>
-                                                              ▼ render
-                                                        output/<t>
+assets/morphhb ─ import ─▶ gen/intermediate/1-tokens ─┬─ glossary ─▶ translations/<t>/glossary.tsv
+                                                      │                        │
+                                                      └──────── gloss ◀────────┘
+                                                                  ▼
+                                                    gen/intermediate/2-glossed/<t>
+                                                                  ▼ render
+                                                           gen/output/<t>
 ```
 
-The `rules` stage (delivery 2) will go between `gloss` and `render`, writing to `intermediate/3-ruled/<t>`.
+The `rules` stage (delivery 2) will go between `gloss` and `render`, writing to `gen/intermediate/3-ruled/<t>`.
 
 ## Directories
 
@@ -20,9 +20,10 @@ The `rules` stage (delivery 2) will go between `gloss` and `render`, writing to 
 |---|---|---|---|
 | `assets/` | Input: third-party sources (texts and fonts) | No | Yes |
 | `translations/<t>/` | To be edited: your work | **Yes** | Yes |
-| `intermediate/` | Intermediate files, reproducible | No | No |
-| `output/<t>/` | Final result | No | Yes |
-| `tools/` | Code (Go module); the `tools/biblia` binary stays out of git | | Yes |
+| `gen/intermediate/` | Intermediate files, reproducible | No | No |
+| `gen/output/<t>/` | Final result | No | Yes |
+| `tools/<tool>/` | Code, one Go module per tool, tied together by `go.work` | | Yes |
+| `tools/bin/` | Shortcut scripts, added to the `PATH` by `.envrc` | | Yes |
 | `docs/` | Documentation | | Yes |
 
 ## Old Testament source
@@ -44,7 +45,7 @@ part of a compound name (Bethlehem).
 
 All intermediate files are TSV (UTF-8, with a header). Fields cannot contain tabs or line breaks.
 
-### `intermediate/1-tokens/<BOOK>.tsv`
+### `gen/intermediate/1-tokens/<BOOK>.tsv`
 
 | Column | Meaning |
 |---|---|
@@ -67,18 +68,20 @@ All intermediate files are TSV (UTF-8, with a header). Fields cannot contain tab
 | `freq` | program (total over the imported books) |
 | `translation` | **you** |
 
-Rows follow the Hebrew alphabetical order of the `form` column (only consonants count).
+Rows are sorted by `freq`, most frequent first. Ties follow the Hebrew alphabetical order of the `form`
+column (only consonants count).
 
 An empty `translation` means "not translated yet". `-` means "does not appear in the text"
 (for example `853`, the direct object marker).
 
-### `intermediate/2-glossed/<t>/<BOOK>.tsv`
+### `gen/intermediate/2-glossed/<t>/<BOOK>.tsv`
 
 `ref`, `kq`, `lemma`, `text`, `translation`.
 
-### `output/<t>/<BOOK>.txt`
+### `gen/output/<t>/usfm/<BOOK>.usfm`
 
-One line per verse: `RUT 1:1<tab>text`. Segments are separated by spaces. The ketiv does not appear.
+[USFM](https://docs.usfm.bible/) with `\id`, `\usfm`, `\c`, `\p` and `\v` markers: one line per verse and, for
+now, one paragraph per chapter. Segments are separated by spaces. The ketiv does not appear.
 Where there is no translation, the simple transliteration of the original word appears. Consecutive
 untranslated segments are joined into a single word.
 
