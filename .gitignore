@@ -18,3 +18,5 @@
 temp/
 .biblia
 .biblia.yaml
+
+build/

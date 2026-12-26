@@ -1,0 +1,7 @@
+This repository includes third-party data, kept in third_party/ under its own license.
+
+Original work of the Open Scriptures Hebrew Bible available at
+https://github.com/openscriptures/morphhb (CC BY 4.0).
+
+Lemma identifiers and morphology from that work are processed into the files
+generated in build/ and into the lemma column of translations/*/glossary.tsv.
