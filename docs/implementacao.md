@@ -16,6 +16,10 @@
 
 O programa é executado a partir da raiz do repositório.
 
+O morphhb e o texto bizantino são submódulos. Depois de clonar, rode
+`git submodule update --init --depth 1` (o `make` baixa sozinho o morphhb quando o arquivo está faltando;
+o bizantino, usado por `transliterate nt`, precisa desse comando).
+
 ```
 go -C tools build -o biblia ./cmd
 tools/biblia import RUT
@@ -52,5 +56,5 @@ omissão com `-` e palavras faltantes.
 
 ## Adicionar um livro do AT
 
-Copie o XML do mesmo commit do morphhb para `assets/morphhb/` e rode
-`make BOOK=<CÓDIGO> SOURCE=<Arquivo>.xml`, depois `make glossary`.
+Todos os livros já vêm no submódulo `assets/morphhb/`. Rode
+`make BOOK=<CÓDIGO> SOURCE=<Arquivo>.xml`, depois `make glossary BOOK=<CÓDIGO> SOURCE=<Arquivo>.xml`.

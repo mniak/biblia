@@ -13,7 +13,7 @@ import (
 )
 
 const (
-	sourceDir = "assets/morphhb"
+	sourceDir = "assets/morphhb/wlc"
 	tokensDir = "intermediate/1-tokens"
 )
 

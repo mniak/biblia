@@ -37,7 +37,7 @@ func TestParse_KetivQereAndSuffixes(t *testing.T) {
 }
 
 func TestParse_Ruth(t *testing.T) {
-	file, err := os.Open("../../../assets/morphhb/Ruth.xml")
+	file, err := os.Open("../../../assets/morphhb/wlc/Ruth.xml")
 	require.NoError(t, err)
 	defer file.Close()
 

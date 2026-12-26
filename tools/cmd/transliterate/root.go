@@ -82,7 +82,7 @@ func Command() *cobra.Command {
 		PreRunE: func(cmd *cobra.Command, args []string) error {
 			switch flags.sourceFlag {
 			case "byzantine":
-				loader = byzantine.Loader("assets/byzantine-rp-b844fff/csv-unicode/ccat/no-variants")
+				loader = byzantine.Loader("assets/byzantine-majority-text/csv-unicode/ccat/no-variants")
 			default:
 				return fmt.Errorf("invalid source: %s", flags.sourceFlag)
 			}
