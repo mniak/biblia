@@ -12,7 +12,6 @@ func main() {
 	}
 	cmd.AddCommand(
 		transliterate.Command(),
-		BibleHub(),
 	)
 	cmd.AddCommand(translate.Commands()...)
 	cmd.Execute()
