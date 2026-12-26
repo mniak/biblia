@@ -30,6 +30,10 @@ func (t simpleTransliterator) TransliterateWord(word string) string {
 	var b strings.Builder
 	for i := 0; i < len(letters); i++ {
 		current := letters[i]
+		if str, ok := punctuationTable[current.base]; ok {
+			b.WriteString(str)
+			continue
+		}
 		str := simpleTable[current.base]
 		rough := current.rough
 
@@ -58,11 +62,13 @@ func (t simpleTransliterator) TransliterateWord(word string) string {
 	return b.String()
 }
 
-// splitLetters drops punctuation and any other rune missing from simpleTable
+// splitLetters drops any rune missing from both punctuationTable and simpleTable
 func splitLetters(word string) []letter {
 	var letters []letter
 	for _, r := range norm.NFD.String(word) {
-		if _, ok := simpleTable[r]; ok {
+		_, isLetter := simpleTable[r]
+		_, isPunctuation := punctuationTable[r]
+		if isLetter || isPunctuation {
 			letters = append(letters, letter{base: r})
 			continue
 		}
@@ -91,6 +97,15 @@ func isDiphthong(first, second letter) bool {
 		return strings.ContainsRune("αεοη", a) && !first.rough
 	}
 	return false
+}
+
+// NFD turns the Greek ano teleia and question mark into '·' and ';'
+var punctuationTable = map[rune]string{
+	',': ",",
+	'.': ".",
+	';': "?",
+	'·': ";",
+	'’': "’",
 }
 
 var simpleTable = map[rune]string{
