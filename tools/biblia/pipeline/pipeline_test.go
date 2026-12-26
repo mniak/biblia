@@ -56,25 +56,25 @@ func TestGlossAndRender(t *testing.T) {
 	}
 	glossary := []GlossaryEntry{{Lemma: "c", Translation: "e"}, {Lemma: "853", Translation: Omit}}
 
-	text, coverage, err := Render("test", Gloss(tokens, glossary))
+	text, coverage, err := Render(Gloss(tokens, glossary))
 
 	require.NoError(t, err)
-	assert.Equal(t, "\\id RUT test\n\\usfm 3.0\n\\c 1\n\\p\n\\v 1 e raab\n\\v 2 e\n", text)
+	assert.Equal(t, "\\id RUT\n\\usfm 3.0\n\\c 1\n\\p\n\\v 1 e raab\n\\v 2 e\n", text)
 	assert.Equal(t, Coverage{Translated: 3, Total: 4}, coverage)
 }
 
 func TestRender_Chapters(t *testing.T) {
-	text, _, err := Render("test", []Glossed{
+	text, _, err := Render([]Glossed{
 		{Ref: "RUT.1.1.1.1", Translation: "a"},
 		{Ref: "RUT.2.1.1.1", Translation: "b"},
 	})
 
 	require.NoError(t, err)
-	assert.Equal(t, "\\id RUT test\n\\usfm 3.0\n\\c 1\n\\p\n\\v 1 a\n\\c 2\n\\p\n\\v 1 b\n", text)
+	assert.Equal(t, "\\id RUT\n\\usfm 3.0\n\\c 1\n\\p\n\\v 1 a\n\\c 2\n\\p\n\\v 1 b\n", text)
 }
 
 func TestRender_UntranslatedSegmentsRebuildTheWord(t *testing.T) {
-	text, _, err := Render("test", []Glossed{
+	text, _, err := Render([]Glossed{
 		{Ref: "RUT.1.1.1.1", Text: "וַ"},
 		{Ref: "RUT.1.1.1.2", Text: "יְהִ֗י"},
 		{Ref: "RUT.1.1.2.1", Text: "בִּ", Translation: "em"},
@@ -83,5 +83,5 @@ func TestRender_UntranslatedSegmentsRebuildTheWord(t *testing.T) {
 	})
 
 	require.NoError(t, err)
-	assert.Equal(t, "\\id RUT test\n\\usfm 3.0\n\\c 1\n\\p\n\\v 1 wayᵉhi em yme shᵉpot\n", text)
+	assert.Equal(t, "\\id RUT\n\\usfm 3.0\n\\c 1\n\\p\n\\v 1 wayᵉhi em yme shᵉpot\n", text)
 }

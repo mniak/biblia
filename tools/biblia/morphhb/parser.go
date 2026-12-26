@@ -109,7 +109,11 @@ func split(w word, ref, kq string) ([]pipeline.Token, error) {
 	texts := strings.Split(text, "/")
 	lemmas := strings.Split(w.Lemma, "/")
 	morphs := strings.Split(w.Morph[1:], "/")
-	if len(texts) != len(morphs) || len(lemmas) > len(texts) {
+	// Amos 6:14 has a proper name whose lemma is split while its text is not
+	if n := len(texts); len(lemmas) > n {
+		lemmas = append(lemmas[:n-1], strings.Join(lemmas[n-1:], "/"))
+	}
+	if len(texts) != len(morphs) {
 		return nil, fmt.Errorf("%s: segments do not match: %q %q %q", ref, text, w.Lemma, w.Morph)
 	}
 
@@ -117,14 +121,10 @@ func split(w word, ref, kq string) ([]pipeline.Token, error) {
 	academic := hebrew.AcademicTransliterator()
 	tokens := make([]pipeline.Token, len(texts))
 	for i := range texts {
-		var lemma string
-		switch {
-		case i < len(lemmas):
+		// suffixes, including the Aramaic article, have no lemma and are identified by their morphology
+		lemma := "+" + morphs[i]
+		if i < len(lemmas) {
 			lemma = lemmas[i]
-		case strings.HasPrefix(morphs[i], "S"):
-			lemma = "+" + morphs[i]
-		default:
-			return nil, fmt.Errorf("%s: segment without lemma is not a suffix: %q", ref, w.Morph)
 		}
 		tokens[i] = pipeline.Token{
 			Ref:              fmt.Sprintf("%s.%d", ref, i+1),

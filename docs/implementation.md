@@ -1,61 +1,42 @@
-# Implementation (delivery 1)
+# Implementação
 
-## Components
+## Componentes (`tools/biblia/`)
 
-| Path | Responsibility |
+| Pacote | Responsabilidade |
 |---|---|
-| `tools/biblia/morphhb` | Reads the OSIS XML and returns the tokens |
-| `tools/biblia/pipeline/tsv.go` | TSV reading and writing |
-| `tools/biblia/pipeline/token.go` | Token and token file |
-| `tools/biblia/pipeline/glossary.go` | Glossary update |
-| `tools/biblia/pipeline/gloss.go` | Applying the glossary |
-| `tools/biblia/pipeline/render.go` | Final text |
-| `tools/biblia/translate` | `import`, `glossary`, `gloss`, `render` commands |
+| `translate` | Comandos `build`, `import`, `glossary`, `gloss`, `render` |
+| `verb` | Comandos `verb new hebrew` e `verb check` |
+| `morphhb` | Lê o XML OSIS: tokens e troncos de cada verbo |
+| `pipeline` | Tokens, glossário, glosa e USFM |
+| `verbtable` | Estrutura, leitura e escrita das tabelas de verbos |
+| `hebrewlexicon` | Forma de dicionário de cada lema |
+| `portuguese` | Tudo o que depende do português: conjugação regular e troca de radical |
 
-## Commands
+## Uso
 
-Everything runs from the repository root. With [direnv](https://direnv.net), run `direnv allow` once and
-`.envrc` puts the `biblia` script (`tools/bin/biblia`, a wrapper around `go run`) in your `PATH`.
+Tudo roda a partir da raiz do repositório. Com [direnv](https://direnv.net), rode `direnv allow` uma vez, e o
+`.envrc` coloca o atalho `biblia` (um `go run`) no `PATH`. Sem direnv, use `go run ./tools/biblia`.
 
 ```
-biblia build                        # import, gloss and render Ruth in pt-literal
-biblia build RUT -t pt-literal      # the same, explicitly
-biblia glossary -t pt-literal       # update the glossary
-go test ./tools/biblia/morphhb/ ./tools/biblia/pipeline/
+biblia build            # importa, glosa e gera Rute
+biblia build RUT        # o mesmo, explícito
+biblia glossary         # acrescenta lemas novos ao glossário
+biblia verb new hebrew 559 --base dizer
+biblia verb check
+go test ./tools/biblia/{morphhb,pipeline,verbtable,portuguese}/
 ```
 
-Without direnv, use `go run ./tools/biblia` instead of `biblia`. The single stages (`import`, `gloss`,
-`render`) are also available.
+Os submódulos que faltarem são baixados por `build` e `verb new`. O `build` não atualiza o glossário: rode
+`glossary` depois de gerar um livro novo pela primeira vez. O uso das tabelas está em
+[`tables/README.md`](../tables/README.md).
 
-`go.work` at the root lets Go and VS Code find the module in `tools/biblia`.
+## Regras de importação
 
-morphhb and the Byzantine text are submodules; `biblia build` downloads the missing ones.
+- `<w type="x-ketiv">` vira `kq=k`; `<w>` dentro de `<rdg type="x-qere">` vira `kq=q`. Outras notas são ignoradas.
+- Texto, lema e morfologia são divididos em `/`. Um segmento sem lema é identificado pela morfologia.
+- Em Amós 6:14 há um lema a mais que os segmentos; os excedentes são unidos no último.
 
-`build` does not update the glossary: it is your file. Run `glossary` after building a new book for the
-first time.
+## Testes
 
-## Import rules
-
-- `<w type="x-ketiv">` becomes `kq=k`; `<w>` inside `<rdg type="x-qere">` becomes `kq=q`.
-- Other notes are ignored.
-- Text, lemma and morphology are split on `/`. A segment left without a lemma must be a suffix
-  (`S...`); otherwise the import fails.
-
-## How to translate
-
-1. Open `translations/<t>/glossary.tsv`.
-2. Fill in the `translation` column. The `freq` column shows which words are the most frequent.
-3. Run `biblia build -t <t>`, which reports the coverage.
-4. Check `git diff gen/output/`.
-
-To create a new translation: `biblia glossary -t <name>`.
-
-## Tests
-
-The `go test` command above covers qere/ketiv, suffixes, glossary preservation, omission with `-` and missing
-words.
-
-## Adding an Old Testament book
-
-All books are already in the `assets/morphhb/` submodule. Run `biblia build <CODE>`, then
-`biblia glossary -t <t>`.
+Cobrem qere/ketiv, sufixos, a leitura de todo o AT, preservação do glossário, ordem das chaves nas tabelas de
+verbos, conjugação regular e troca de radical.

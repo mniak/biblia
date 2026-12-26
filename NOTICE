@@ -1,8 +1,11 @@
-This repository includes third-party data, kept in assets/ under its own license.
-See assets/README.md for the list.
+Este repositório inclui dados de terceiros, mantidos em assets/, cada um sob a sua própria licença.
+Veja a lista em assets/README.md.
 
 Original work of the Open Scriptures Hebrew Bible available at
 https://github.com/openscriptures/morphhb (CC BY 4.0).
 
-Lemma identifiers and morphology from that work are processed into the files
-generated in gen/ and into the lemma column of translations/*/glossary.tsv.
+Os identificadores de lema e a morfologia dessa obra são processados nos arquivos gerados em gen/ e na
+coluna lemma de tables/glossary.tsv.
+
+Os verbetes do cabeçalho das tabelas de verbos vêm do Open Scriptures HebrewLexicon
+(https://github.com/openscriptures/HebrewLexicon, CC BY 4.0), do Open Scriptures Hebrew Bible Project.

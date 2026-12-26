@@ -1,91 +1,74 @@
 # Design
 
-## Flow
+## Fluxo
 
 ```
-assets/morphhb ─ import ─▶ gen/intermediate/1-tokens ─┬─ glossary ─▶ translations/<t>/glossary.tsv
-                                                      │                        │
-                                                      └──────── gloss ◀────────┘
-                                                                  ▼
-                                                    gen/intermediate/2-glossed/<t>
-                                                                  ▼ render
-                                                           gen/output/<t>
+assets/morphhb ─ import ─▶ gen/intermediate/1-tokens ─┬─ glossary ─▶ tables/glossary.tsv
+                                                      │                    │
+                                                      └────── gloss ◀──────┘
+                                                               ▼
+                                                  gen/intermediate/2-glossed
+                                                               ▼ render
+                                                        gen/output/usfm
 ```
 
-The `rules` stage (delivery 2) will go between `gloss` and `render`, writing to `gen/intermediate/3-ruled/<t>`.
+`biblia verb new` cria as tabelas em `tables/hebrew/`, que ainda não entram no fluxo.
 
-## Directories
+## Pastas
 
-| Directory | Content | Do you edit it? | In git? |
+| Pasta | Conteúdo | Você edita? | No git? |
 |---|---|---|---|
-| `assets/` | Input: third-party sources (texts and fonts) | No | Yes |
-| `translations/<t>/` | To be edited: your work | **Yes** | Yes |
-| `gen/intermediate/` | Intermediate files, reproducible | No | No |
-| `gen/output/<t>/` | Final result | No | Yes |
-| `tools/<tool>/` | Code, one Go module per tool, tied together by `go.work` | | Yes |
-| `tools/bin/` | Shortcut scripts, added to the `PATH` by `.envrc` | | Yes |
-| `docs/` | Documentation | | Yes |
+| `assets/` | Entrada: fontes de terceiros | Não | Sim |
+| `tables/` | Seu trabalho | **Sim** | Sim |
+| `gen/intermediate/` | Intermediários, recriáveis | Não | Não |
+| `gen/output/` | Resultado final | Não | Sim |
+| `tools/<ferramenta>/` | Código, um módulo Go por ferramenta, ligados pelo `go.work` | | Sim |
+| `tools/bin/` | Scripts de atalho, incluídos no `PATH` pelo `.envrc` | | Sim |
+| `docs/` | Documentação | | Sim |
 
-## Old Testament source
+## Unidade de tradução: o segmento
 
-morphhb (Open Scriptures Hebrew Bible): WLC text, lemma (Strong's number) and morphology for each part
-of a word. Lemmas and morphology are CC BY 4.0; the text is public domain.
+`וַ/יְהִ֗י` são dois segmentos: `c` (e) e `1961` (ser). Cada um é uma linha.
 
-## Translation unit: the segment
+Sufixos não têm lema no morphhb. A chave deles é `+` seguido do código morfológico, por exemplo `+Sp3ms` (dele)
+ou `+Td` (artigo aramaico). Letras depois do número distinguem homônimos (`1350 a`). O `+` no fim (`1035+`) marca
+a primeira parte de um nome composto (Belém).
 
-`וַ/יְהִ֗י` is two segments: `c` (and) and `1961` (to be). Each one is a row.
+## Formatos
 
-Pronominal suffixes have no lemma in morphhb. Their key is `+` followed by the morphology code,
-for example `+Sp3ms` (his).
+Os arquivos TSV são UTF-8, com cabeçalho. Campos não podem conter tab nem quebra de linha.
 
-Letters after the number tell homonyms apart (`1350 a`). A trailing `+` (`1035+`) marks the first
-part of a compound name (Bethlehem).
+### `gen/intermediate/1-tokens/<LIVRO>.tsv`
 
-## Formats
+`ref` (`LIVRO.capítulo.versículo.palavra.segmento`), `word_id`, `kq` (vazio, `k` ketiv ou `q` qere), `lang`
+(`H` hebraico, `A` aramaico), `text`, `lemma`, `morph`, `translit_simple`, `translit_academic`.
 
-All intermediate files are TSV (UTF-8, with a header). Fields cannot contain tabs or line breaks.
+### `tables/glossary.tsv`
 
-### `gen/intermediate/1-tokens/<BOOK>.tsv`
+`lemma`, `form` (forma mais frequente, sem acentos), `translit`, `freq` (total nos livros importados) e
+`translation`, a única que você preenche. Ordenado por `freq` e, no empate, pelo alfabeto hebraico.
 
-| Column | Meaning |
-|---|---|
-| `ref` | `BOOK.chapter.verse.word.segment` |
-| `word_id` | Word identifier in morphhb |
-| `kq` | empty, `k` (ketiv, written) or `q` (qere, read) |
-| `lang` | `H` Hebrew, `A` Aramaic |
-| `text` | Segment with vowels and accents |
-| `lemma` | Glossary key |
-| `morph` | OSHM morphology code |
-| `translit_simple`, `translit_academic` | Reading aid |
+### `tables/hebrew/<verbo>-<lema>.yaml`
 
-### `translations/<t>/glossary.tsv`
+`lemma`, `headword` (forma de dicionário) e um bloco por tronco em que o verbo ocorre no AT. Cada bloco tem `base`
+(o infinitivo na língua da tradução) e, nesta ordem: `perfect`, `weqatal`, `imperfect`, `wayyiqtol`,
+`cohortative`, `jussive`, `imperative`, `participle_active`, `participle_passive`, `infinitive_construct`,
+`infinitive_absolute`. As pessoas seguem a ordem eu, tu, ele, nós, vós, eles.
 
-| Column | Filled in by |
-|---|---|
-| `lemma` | program |
-| `form` | program (most frequent form, without accents) |
-| `translit` | program |
-| `freq` | program (total over the imported books) |
-| `translation` | **you** |
+A ordem é validada pelo programa: chave faltando, sobrando ou fora de lugar é erro. O `e` de *wayyiqtol* e
+*weqatal* é um segmento à parte (`c`), então não entra na tabela.
 
-Rows are sorted by `freq`, most frequent first. Ties follow the Hebrew alphabetical order of the `form`
-column (only consonants count).
-
-An empty `translation` means "not translated yet". `-` means "does not appear in the text"
-(for example `853`, the direct object marker).
-
-### `gen/intermediate/2-glossed/<t>/<BOOK>.tsv`
+### `gen/intermediate/2-glossed/<LIVRO>.tsv`
 
 `ref`, `kq`, `lemma`, `text`, `translation`.
 
-### `gen/output/<t>/usfm/<BOOK>.usfm`
+### `gen/output/usfm/<LIVRO>.usfm`
 
-[USFM](https://docs.usfm.bible/) with `\id`, `\usfm`, `\c`, `\p` and `\v` markers: one line per verse and, for
-now, one paragraph per chapter. Segments are separated by spaces. The ketiv does not appear.
-Where there is no translation, the simple transliteration of the original word appears. Consecutive
-untranslated segments are joined into a single word.
+[USFM](https://docs.usfm.bible/) com os marcadores `\id`, `\usfm`, `\c`, `\p` e `\v`: uma linha por versículo e, por
+enquanto, um parágrafo por capítulo. O ketiv não aparece. Sem tradução, sai a transliteração simples da palavra
+original; segmentos seguidos sem tradução são reunidos em uma só palavra.
 
-## Limits of this stage
+## Limites atuais
 
-The output is a word-for-word gloss, not readable text: verbs in the infinitive, no plurals, articles
-without gender and Hebrew word order. That is the job of the `rules` stage.
+A saída é uma glosa palavra a palavra: não usa as tabelas de verbos, não faz plural nem concordância e mantém a
+ordem do hebraico.

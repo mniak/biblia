@@ -60,3 +60,16 @@ func TestParse_Ruth(t *testing.T) {
 	assert.Equal(t, 11, count[pipeline.Ketiv])
 	assert.Equal(t, 1295, count[""]+count[pipeline.Qere])
 }
+
+func TestParse_WholeOldTestament(t *testing.T) {
+	for book, filename := range FileNames {
+		file, err := os.Open("../../../assets/morphhb/wlc/" + filename)
+		require.NoError(t, err)
+
+		tokens, err := Parse(file, book)
+		file.Close()
+
+		assert.NoError(t, err, book)
+		assert.NotEmpty(t, tokens, book)
+	}
+}

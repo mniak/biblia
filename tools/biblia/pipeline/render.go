@@ -23,7 +23,7 @@ func (c Coverage) Percent() float64 {
 }
 
 // Render produces USFM, writing the simple transliteration wherever a translation is missing.
-func Render(translation string, glossed []Glossed) (string, Coverage, error) {
+func Render(glossed []Glossed) (string, Coverage, error) {
 	var b strings.Builder
 	var coverage Coverage
 	var verse, chapter, word string
@@ -55,7 +55,7 @@ func Render(translation string, glossed []Glossed) (string, Coverage, error) {
 		if parts[1] != chapter || parts[2] != verse {
 			flush()
 			if chapter == "" {
-				fmt.Fprintf(&b, "\\id %s %s\n\\usfm 3.0\n", parts[0], translation)
+				fmt.Fprintf(&b, "\\id %s\n\\usfm 3.0\n", parts[0])
 			}
 			if parts[1] != chapter {
 				fmt.Fprintf(&b, "\\c %s\n\\p\n", parts[1])

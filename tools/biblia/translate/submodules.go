@@ -9,8 +9,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// setupSubmodules only downloads what is missing, so it never moves a submodule that is already checked out.
-func setupSubmodules(cmd *cobra.Command) error {
+// SetupSubmodules only downloads what is missing, so it never moves a submodule that is already checked out.
+func SetupSubmodules(cmd *cobra.Command) error {
 	config, err := os.ReadFile(".gitmodules")
 	if err != nil {
 		return err

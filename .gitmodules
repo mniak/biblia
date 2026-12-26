@@ -6,3 +6,7 @@
 	path = assets/byzantine-majority-text
 	url = https://github.com/byztxt/byzantine-majority-text.git
 	shallow = true
+[submodule "assets/hebrew-lexicon"]
+	path = assets/hebrew-lexicon
+	url = https://github.com/openscriptures/HebrewLexicon.git
+	shallow = true
