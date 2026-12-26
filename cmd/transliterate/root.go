@@ -48,7 +48,7 @@ func Command() *cobra.Command {
 		PreRunE: func(cmd *cobra.Command, args []string) error {
 			switch flags.sourceFlag {
 			case "wlc":
-				loader = wlc.Loader("sources/UnicodeXML_Westminster_Leningrad_Codex/Tanach")
+				loader = wlc.Loader("third_party/wlc-uxlc/Tanach")
 			default:
 				return fmt.Errorf("invalid source: %s", flags.sourceFlag)
 			}
@@ -82,7 +82,7 @@ func Command() *cobra.Command {
 		PreRunE: func(cmd *cobra.Command, args []string) error {
 			switch flags.sourceFlag {
 			case "byzantine":
-				loader = byzantine.Loader("sources/robinson_byzantine-majority-text_b844fff/csv-unicode/ccat/no-variants")
+				loader = byzantine.Loader("third_party/byzantine-rp-b844fff/csv-unicode/ccat/no-variants")
 			default:
 				return fmt.Errorf("invalid source: %s", flags.sourceFlag)
 			}

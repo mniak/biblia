@@ -1,4 +1,5 @@
 This repository includes third-party data, kept in third_party/ under its own license.
+See third_party/README.md for the list.
 
 Original work of the Open Scriptures Hebrew Bible available at
 https://github.com/openscriptures/morphhb (CC BY 4.0).
