@@ -9,7 +9,7 @@ você escreveu. O que está em `gen/` é o contrário: gerado, e não deve ser e
 |---|---|
 | `booknames.tsv`, `constants.tsv` | só lê |
 | `verb-exceptions.tsv` | só lê |
-| `glossary.tsv` | `glossary` preserva `translated`, acrescenta lemas e **recalcula** as outras colunas e a ordem; `fill` preenche só os `translated` vazios |
+| `glossary.tsv` | `glossary` preserva `translated`, acrescenta lemas e **recalcula** as outras colunas e a ordem; `glossary fill` preenche só os `translated` vazios |
 
 ## `glossary.tsv`
 
@@ -21,7 +21,7 @@ consulta e não entram no texto. Prefixos e sufixos não têm definição de Str
 
 ### Preenchimento automático
 
-`go run ./tools/biblia fill` escreve em `translated`, **só onde está vazio**, uma palavra do OpenWordnet-PT escolhida
+`go run ./tools/biblia glossary fill` escreve em `translated`, **só onde está vazio**, uma palavra do OpenWordnet-PT escolhida
 pelas glosas da coluna `english`. Com `--dry-run`, apenas mostra o que escreveria.
 
 Preenche substantivos, adjetivos e verbos. Ficam em branco os nomes próprios, as partículas e os troncos passivos.

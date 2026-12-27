@@ -1,7 +1,7 @@
-Este repositório inclui dados de terceiros, mantidos em assets/, cada um sob a sua própria licença.
-Veja a lista em assets/README.md. O restante está sob a licença MIT (veja LICENSE.md).
+This repository includes third-party data, kept in assets/, each under its own license. See the list in
+assets/README.md. Everything else is under the MIT license (see LICENSE.md).
 
-As atribuições abaixo são exigidas, em inglês:
+The following attributions are required:
 
 MACULA Hebrew Linguistic Datasets, available at https://github.com/Clear-Bible/macula-hebrew/ (CC BY 4.0).
 
@@ -19,12 +19,47 @@ contributors.
 WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved. Used under the WordNet license
 (https://wordnet.princeton.edu/license-and-commercial-use).
 
+Where this data appears:
+
+- the lemma numbering, in the lemma column of tables/glossary.tsv, and the morphology, in the files generated in gen/;
+- the Cherith glosses, in the english column of tables/glossary.tsv;
+- Strong's dictionary, in the strong column of the same table;
+- words from OpenWordnet-PT, chosen with WordNet, in the translated column, when filled by the glossary fill command.
+
+The english and strong columns are for reference only: nothing in them is copied into the text of the translation.
+Data whose license requires sharing alike, such as the UBS dictionary included in MACULA, is not read by the program.
+
+--------------------------
+
+Este repositório inclui dados de terceiros, mantidos em assets/, cada um sob a sua própria licença. Veja a lista em
+assets/README.md. O restante está sob a licença MIT (veja LICENSE.md).
+
+As seguintes atribuições são exigidas:
+
+Conjuntos de dados linguísticos do hebraico MACULA, disponíveis em https://github.com/Clear-Bible/macula-hebrew/
+(CC BY 4.0).
+
+Glosas Cherith para o Antigo Testamento hebraico, de Andi Wu, Copyright (C) 2022 da Cherith Analytics (CC BY 4.0).
+
+Obra original da Bíblia Hebraica da Open Scriptures, disponível em
+https://github.com/openscriptures/morphhb (CC BY 4.0).
+
+Léxico hebraico da Open Scriptures (https://github.com/openscriptures/HebrewLexicon, CC BY 4.0), do projeto de Bíblia
+Hebraica da Open Scriptures. O dicionário hebraico de Strong (1894) está em domínio público.
+
+OpenWordnet-PT (https://github.com/own-pt/openWordnet-PT, CC BY 4.0), de Alexandre Rademaker, Valeria de Paiva e
+colaboradores.
+
+WordNet 3.0, Copyright 2006 da Universidade de Princeton. Todos os direitos reservados. Usado sob a licença do WordNet
+(https://wordnet.princeton.edu/license-and-commercial-use).
+
 Onde esses dados aparecem:
 
 - a numeração dos lemas, na coluna lemma de tables/glossary.tsv, e a morfologia, nos arquivos gerados em gen/;
 - as glosas Cherith, na coluna english de tables/glossary.tsv;
 - o dicionário de Strong, na coluna strong da mesma tabela;
-- palavras do OpenWordnet-PT, escolhidas com o WordNet, na coluna translated, quando preenchida pelo comando fill.
+- palavras do OpenWordnet-PT, escolhidas com o WordNet, na coluna translated, quando preenchida pelo comando
+  glossary fill.
 
-As colunas english e strong são só para consulta: nada delas é copiado para o texto da tradução. Dados com licença que exige
-compartilhar pela mesma licença, como o dicionário da UBS incluído no MACULA, não são lidos pelo programa.
+As colunas english e strong são só para consulta: nada delas é copiado para o texto da tradução. Dados cuja licença
+exige compartilhar pela mesma licença, como o dicionário da UBS incluído no MACULA, não são lidos pelo programa.

@@ -26,7 +26,7 @@ const (
 )
 
 func Commands() []*cobra.Command {
-	return []*cobra.Command{buildCmd(), importCmd(), glossaryCmd(), fillCmd(), glossCmd(), renderCmd(), siteCmd(), serveCmd()}
+	return []*cobra.Command{buildCmd(), importCmd(), glossaryCmd(), glossCmd(), renderCmd(), siteCmd(), serveCmd()}
 }
 
 func buildCmd() *cobra.Command {
@@ -78,7 +78,7 @@ func importCmd() *cobra.Command {
 }
 
 func glossaryCmd() *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:   "glossary",
 		Short: "Add the new lemmas of the imported books to the glossary",
 		Args:  cobra.NoArgs,
@@ -105,6 +105,8 @@ func glossaryCmd() *cobra.Command {
 			return pipeline.UpdateGlossary(glossaryPath, all, dictionary.Define)
 		},
 	}
+	cmd.AddCommand(fillCmd())
+	return cmd
 }
 
 func glossCmd() *cobra.Command {
