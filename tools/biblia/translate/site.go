@@ -21,8 +21,7 @@ func siteCmd() *cobra.Command {
 }
 
 func buildSite(cmd *cobra.Command) error {
-	constants, err := pipeline.ReadConstants(constantsPath, "language", "site_title", "chapter", "contents", "previous", "next",
-		"branch", "commit", "tag")
+	constants, err := pipeline.ReadConstants(constantsPath, "language", "site_title", "chapter", "contents", "previous", "next")
 	if err != nil {
 		return err
 	}

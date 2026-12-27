@@ -17,4 +17,12 @@ if ! command -v go >/dev/null 2>&1; then
 	PATH="$install_dir/go/bin:$PATH"
 fi
 
+# Vercel makes a shallow clone without tags
+if [ -n "${VERCEL_GIT_REPO_SLUG:-}" ]; then
+	depth=
+	if [ "$(git rev-parse --is-shallow-repository)" = true ]; then depth=--unshallow; fi
+	git fetch --quiet --tags $depth "https://github.com/$VERCEL_GIT_REPO_OWNER/$VERCEL_GIT_REPO_SLUG.git" ||
+		echo "warning: could not fetch the tags" >&2
+fi
+
 go run ./tools/biblia build

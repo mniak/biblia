@@ -7,9 +7,9 @@
 {{end}}
 
 {{define "foot"}}<footer>
-{{with .Git.Branch}}<span>{{$.Constants.branch}}: {{.}}</span>
-{{end}}{{with .Git.Commit}}<span>{{$.Constants.commit}}: {{.}}</span>
-{{end}}{{with .Git.Tag}}<span>{{$.Constants.tag}}: {{.}}</span>
+{{with .Git.Branch}}<span>Branch: {{.}}</span>
+{{end}}{{with .Git.Commit}}<span>Commit: {{.}}</span>
+{{end}}{{with .Git.Tag}}<span>Tag: {{.}}</span>
 {{end}}</footer>
 </body>
 </html>
