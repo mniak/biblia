@@ -146,7 +146,7 @@ func TestAssemble_ProperNamesAreCapitalized(t *testing.T) {
 	}, portuguese.PhoneticTransliterator())
 
 	require.NoError(t, err)
-	assert.Equal(t, "ve-Noomí Ṙut e Ṙut Noemi sadé", book.Chapters[0].Verses[0].Text)
+	assert.Equal(t, "ve-Noomí Ṙut e Ṙut Noemi sadê", book.Chapters[0].Verses[0].Text)
 }
 
 func TestUpdateGlossary_OneRowPerClassAndStem(t *testing.T) {

@@ -23,17 +23,20 @@ A referência de leitura é o português do interior paulista, em que o *r* bran
 | Som | Grafia | Exemplo |
 |---|---|---|
 | ה | h | *haárets*, *ahavá* |
-| aspirado, como em *rato* (ח, כ sem daguesh), no início | r | *rachamáim* |
-| o mesmo, no meio ou no fim | rr | *mélerr* |
+| aspirado, como em *rato* (ח, כ sem daguesh), no início ou no meio | h | *héssed*, *mahlon* |
+| o mesmo, quando é o último som da palavra | rr | *mêlerr* |
 | *r* brando, como em *arara* (ר), onde o português já o lê assim | r | *berechít* |
-| *r* brando no início ou depois de *n*, *l*, *s*, *z*, *ch* | ṙ | *ṙut*, *isṙaél* |
-| ש com som de *x* | ch | *chefôt* |
-| ה depois de *n* ou *l*, para não formar *nh* e *lh* | -h | |
-| *s* entre vogais | ss | *réssed* |
+| *r* brando no início ou depois de *n*, *l*, *s*, *z*, *ch*, *h* | ṙ | *ṙut*, *yisṙaêl* |
+| י com som de consoante ou semivogal | y | *yehudá*, *máyim* |
+| ש com som de *x* | ch | *chefot* |
+| ה ou aspirado depois de *n* ou *l*, para não formar *nh* e *lh* | -h | *min-hág* |
+| *s* entre vogais | ss | *yossêf* |
 | *g* antes de *e* ou *i* | gu | |
-| sílaba tônica | acento | *elorrím* |
+| E tônico, sempre fechado | ê | *bêt* |
+| O tônico, só quando o português leria a tônica em outra sílaba | ô | *amô*, mas *chefot* |
+| outras vogais tônicas | acento agudo | *elohím* |
 | sheva sonoro | e | *berechít* |
-| sheva mudo | não se escreve | *marrlôn* |
+| sheva mudo | não se escreve | *mahlon* |
 
 As consoantes seguem o som do hebraico moderno (ו como *v*, ת como *t*), e o sheva segue a gramática tradicional
 (*chofetím*, e não *choftím*).
@@ -49,7 +52,7 @@ A tônica vem dos acentos do texto massorético. Palavras sem acento, ligadas à
 sair sem marca ou com a tônica secundária.
 
 Quando só parte de uma palavra está traduzida, o resto aparece separado e pode soar incompleto: um sufixo sem vogal
-própria, como o ךְ de לָךְ, sai como um *r* solto.
+própria, como o ךְ de לָךְ, sai como um *rr* solto.
 
 ## Outras transliterações
 
