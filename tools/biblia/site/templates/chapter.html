@@ -1,0 +1,14 @@
+{{template "head" .}}<title>{{.Book.Name}} {{.Chapter.Number}} – {{.Constants.site_title}}</title>
+</head>
+<body>
+<nav><a href="../index.html">{{.Constants.contents}}</a></nav>
+<main>
+<h1>{{.Book.Name}}</h1>
+<h2>{{.Constants.chapter}} {{.Chapter.Number}}</h2>
+{{range .Chapter.Verses}}<p id="v{{.Number}}"><a class="verse" href="#v{{.Number}}">{{.Number}}</a> {{.Text}}</p>
+{{end}}</main>
+<nav class="pages">
+<span>{{with .Previous}}<a rel="prev" href="../{{.Path}}">← {{$.Constants.previous}}: {{.Label}}</a>{{end}}</span>
+<span>{{with .Next}}<a rel="next" href="../{{.Path}}">{{$.Constants.next}}: {{.Label}} →</a>{{end}}</span>
+</nav>
+{{template "foot" .}}

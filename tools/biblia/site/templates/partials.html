@@ -1,0 +1,16 @@
+{{define "head"}}<!doctype html>
+<html lang="{{.Constants.language}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{.Root}}style.css">
+{{end}}
+
+{{define "foot"}}<footer>
+{{with .Git.Branch}}<span>Branch: {{.}}</span>
+{{end}}{{with .Git.Commit}}<span>Commit: {{.}}</span>
+{{end}}{{with .Git.Tag}}<span>Tag: {{.}}</span>
+{{end}}</footer>
+</body>
+</html>
+{{end}}

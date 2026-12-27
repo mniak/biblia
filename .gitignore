@@ -15,6 +15,7 @@
 # vendor/
 
 *.exe
-temp/
-.biblia
-.biblia.yaml
+
+/gen/
+/tools/biblia/biblia
+/biblia

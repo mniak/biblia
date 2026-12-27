@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+.verse {
+  font-size: 0.7em;
+  vertical-align: super;
+  text-decoration: none;
+  opacity: 0.6;
+}
+
+p:target {
+  background: rgb(255 200 0 / 0.2);
+}
+
+.chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.chapters a {
+  display: block;
+  min-width: 2.5rem;
+  border: 1px solid;
+  border-radius: 0.4rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.pages {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+  font-size: 0.75em;
+  opacity: 0.6;
+}

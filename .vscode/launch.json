@@ -5,12 +5,22 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "Build",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "cwd": "${workspaceFolder}",
+            "program": "${workspaceFolder}/tools/biblia",
+            "args": ["build"],
+            "console": "integratedTerminal"
+        },
+        {
             "name": "Transliterate Hebrew OT",
             "type": "go",
             "request": "launch",
             "mode": "auto",
             "cwd": "${workspaceFolder}",
-            "program": "${workspaceFolder}/cmd",
+            "program": "${workspaceFolder}/tools/biblia",
             "args": [
                 "transliterate", "old-testament",
                 "--source", "wlc",
@@ -24,25 +34,13 @@
             "request": "launch",
             "mode": "auto",
             "cwd": "${workspaceFolder}",
-            "program": "${workspaceFolder}/cmd",
+            "program": "${workspaceFolder}/tools/biblia",
             "args": [
                 "transliterate", "new-testament",
                 "--source", "byzantine",
                 "--transliterator", "simple",
             ],
             "console": "integratedTerminal"
-        },
-        {
-            "name": "BibleHub: download interlinear",
-            "type": "go",
-            "request": "launch",
-            "mode": "auto",
-            "cwd": "${workspaceFolder}",
-            "program": "${workspaceFolder}/cmd",
-            "args": [
-                "biblehub", "download-interlinear",
-                "-o", "temp/scraping/biblehub",
-            ]
         }
     ]
 }
