@@ -22,11 +22,13 @@ A referência de leitura é o português do interior paulista, em que o *r* bran
 
 | Som | Grafia | Exemplo |
 |---|---|---|
-| aspirado, como em *rato* (ה, ח, כ sem daguesh), no início | r | *rachamáim* |
-| o mesmo, no meio ou no fim | rr | *arravá*, *mélerr* |
+| ה | h | *haárets*, *ahavá* |
+| aspirado, como em *rato* (ח, כ sem daguesh), no início | r | *rachamáim* |
+| o mesmo, no meio ou no fim | rr | *mélerr* |
 | *r* brando, como em *arara* (ר), onde o português já o lê assim | r | *berechít* |
 | *r* brando no início ou depois de *n*, *l*, *s*, *z*, *ch* | ṙ | *ṙut*, *isṙaél* |
 | ש com som de *x* | ch | *chefôt* |
+| ה depois de *n* ou *l*, para não formar *nh* e *lh* | -h | |
 | *s* entre vogais | ss | *réssed* |
 | *g* antes de *e* ou *i* | gu | |
 | sílaba tônica | acento | *elorrím* |

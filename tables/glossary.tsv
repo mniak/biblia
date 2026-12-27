@@ -1,9 +1,9 @@
 lemma	class	stem	freq	hebrew	academic	simple	phonetic	translated
 c	particle		252	וַ	wa	va	va	e
 l	particle		115	לְ	lə	le	le	para
-d	particle		104	הַ	ha	ha	ra	
+d	particle		104	הַ	ha	ha	ha	
 559	verb	qal	54	תֹּאמֶר	tōʾmer	tomer	tômer	
-+Sp3fs	particle		53	הּ	h	h	r	
++Sp3fs	particle		53	הּ	h	h	h	
 +Sp1cs	particle		49	י				
 b	particle		43	בְּ	bə	be	be	
 +Sp2fs	particle		40	ךְ	ḵ	kh	r	
@@ -15,10 +15,10 @@ m	particle		28	מִ	mi	mi	mi
 376	noun		21	אִישׁ	ʾîš	ish	ich	
 413	particle		21	אֶל	ʾel	el	el	
 1350 a	verb	qal	21	גֹּאֵל	gōʾēl	goel	goél	
-1961	verb	qal	21	יְהִי	yhî	yehi	ierrí	
+1961	verb	qal	21	יְהִי	yhî	yehi	iehí	
 5281	name		21	נָעֳמִי	noʿŏmî	noomi	noomí	
 1162	name		20	בֹּעַז	bōʿaz	boaz	bôaz	
-3068	name		18	יְהוָה	yəhwâ	yehva	ierrvá	
+3068	name		18	יְהוָה	yəhwâ	yehva	iehvá	
 3808	particle		18	לֹא	lōʾ	lo	lô	
 935	verb	qal	18	תָּבוֹא	tāḇôʾ	tavo	tavô	
 +Sp2ms	particle		16	ךָ	ḵā	kha	ra	
@@ -33,7 +33,7 @@ m	particle		28	מִ	mi	mi	mi
 7725	verb	qal	13	שָּׁבָה	šāḇâ	shava	cháva	
 7327	name		12	רוּת	rûṯ	rut	ṙut	
 1323	noun		11	בִּתִּ	bitti	biti	bití	
-1931	particle		11	הוּא	hûʾ	hu	ru	
+1931	particle		11	הוּא	hûʾ	hu	hu	
 3950	verb	piel	11	תְּלַקֵּט	təlaqqēṭ	telaqet	telakét	
 3427	verb	qal	11	תֵּשֶׁב	tēšeḇ	teshev	téchev	
 2545	noun		10	חֲמוֹתָ	ḥămôṯā	chamota	ramotá	
@@ -42,13 +42,13 @@ m	particle		28	מִ	mi	mi	mi
 5971 a	noun		10	עַמִּ	ʿammi	ami	amí	
 310 a	particle		9	אַחֲרֵי	ʾaḥărê	achare	arraré	
 1571	particle		9	גַם	ḡam	gam	gam	
-3205	verb	hiphil	9	הוֹלִיד	hôlîḏ	holid	rolíd	
+3205	verb	hiphil	9	הוֹלִיד	hôlîḏ	holid	holíd	
 k	particle		9	כְּ	kə	ke	ke	
 8147	adjective		9	שְׁנֵי	šnê	shene	chené	
 408	particle		8	אַל	ʾal	al	al	
 1121 a	noun		8	בָנִים	ḇānîm	vanim	vaním	
-i	particle		8	הֲ	hă	ha	ra	
-+Sp3fp	particle		8	הֶן	hen	hen	rén	
+i	particle		8	הֲ	hă	ha	ha	
++Sp3fp	particle		8	הֶן	hen	hen	hén	
 3117	noun		8	יּוֹם	yôm	yom	iôm	
 7901	verb	qal	8	יִשְׁכַּב	yiškaḇ	yishkav	ichkav	
 5414	verb	qal	8	יִתֵּן	yittēn	yiten	itén	
@@ -71,13 +71,13 @@ i	particle		8	הֲ	hă	ha	ra
 8033	particle		6	שָׁם	šām	sham	cham	
 8184	noun		6	שְׂעֹרִים	śəʿōrîm	seorim	seorím	
 7121	verb	qal	6	תִּקְרֶאנָה	tiqreʾnâ	tiqrena	tikréna	
-+Sp3mp	particle		5	הֶם	hem	hem	rém	
-2009	particle		5	הִנֵּה	hinnê	hine	riné	
++Sp3mp	particle		5	הֶם	hem	hem	hém	
+2009	particle		5	הִנֵּה	hinnê	hine	hiné	
 2063	particle		5	זֹאת	zōʾṯ	zot	zôt	
 3045	verb	qal	5	יָדַעַתְּ	yāḏaʿatt	yadaat	iadáat	
 3478	name		5	יִשְׂרָאֵל	yiśrāʾēl	yisrael	isṙaél	
 398	verb	qal	4	אֱכֹל	ʾĕḵōl	ekhol	errôl	
-430	noun		4	אֱלֹהֵי	ʾĕlōhê	elohe	elorré	
+430	noun		4	אֱלֹהֵי	ʾĕlōhê	elohe	elohé	
 4672	verb	qal	4	אֶמְצָא	ʾemṣāʾ	emtsa	emtsa	
 776	noun		4	אֶרֶץ	ʾereṣ	erets	érets	
 859 c	particle		4	אַתְּ	ʾatt	at	at	
@@ -85,9 +85,9 @@ i	particle		8	הֲ	hă	ha	ra
 1288	verb	qal	4	בָּרוּךְ	bārûḵ	barukh	barúrr	
 1637	noun		4	גֹּרֶן	gōren	goren	gôren	
 1692	verb	qal	4	דָּבְקָה	dāḇqâ	davqa	dávka	
-5046	verb	hiphil	4	הַגִּידָ	haggîḏā	hagida	raguída	
+5046	verb	hiphil	4	הַגִּידָ	haggîḏā	hagida	haguída	
 2205	adjective		4	זְּקֵנִים	zəqēnîm	zeqenim	zekením	
-3063	name		4	יְהוּדָה	yəhûḏâ	yehuda	ierrudá	
+3063	name		4	יְהוּדָה	yəhûḏâ	yehuda	iehudá	
 3205	verb	qal	4	יְלָדַתּ	yəlāḏatt	yeladat	ieladát	
 5375	verb	qal	4	יִּשְׂאוּ	yiśʾû	yisu	isú	
 +Sp2mp	particle		4	כֶם	ḵem	khem	rém	
@@ -108,8 +108,8 @@ i	particle		8	הֲ	hă	ha	ra
 1697	noun		3	דָּבָר	dāḇār	davar	davár	
 1696	verb	piel	3	דִבַּרְתָּ	ḏibbartā	dibarta	dibárta	
 +Sh	particle		3	ה				
-5234 a	verb	hiphil	3	הַכִּירֵ	hakkîrē	hakire	rakiré	
-1980	verb	qal	3	הָלַכְתְּ	hālaḵt	halakht	ralárrt	
+5234 a	verb	hiphil	3	הַכִּירֵ	hakkîrē	hakire	hakiré	
+1980	verb	qal	3	הָלַכְתְּ	hālaḵt	halakht	halárrt	
 2428	noun		3	חַיִל	ḥayil	chayil	ráil	
 2580	noun		3	חֵן	ḥēn	chen	rén	
 2617 a	noun		3	חֶסֶד	ḥeseḏ	chessed	réssed	
@@ -147,10 +147,10 @@ i	particle		8	הֲ	hă	ha	ra
 1540	verb	piel	2	גִלִּית	ḡillîṯ	gilit	guilít	
 1732	name		2	דָוִד	ḏāwiḏ	david	davíd	
 +Sd	particle		2	ה				
-5046	verb	hophal	2	הֻגֵּד	huggēḏ	huged	ruguéd	
-3498	verb	hiphil	2	הוֹתִרָה	hôṯirâ	hotira	rotíra	
-6965 b	verb	hiphil	2	הָקִים	hāqîm	haqim	rakím	
-7725	verb	hiphil	2	הֱשִׁיבַ	hĕšîḇa	heshiva	rechivá	
+5046	verb	hophal	2	הֻגֵּד	huggēḏ	huged	huguéd	
+3498	verb	hiphil	2	הוֹתִרָה	hôṯirâ	hotira	hotíra	
+6965 b	verb	hiphil	2	הָקִים	hāqîm	haqim	hakím	
+7725	verb	hiphil	2	הֱשִׁיבַ	hĕšîḇa	heshiva	hechivá	
 2088	particle		2	זֶה	zê	ze	zé	
 2513 a	noun		2	חֶלְקַת	ḥelqaṯ	chelqat	relkát	
 2696	name		2	חֶצְרוֹן	ḥeṣrôn	chetsron	retsṙôn	
@@ -167,7 +167,7 @@ i	particle		8	הֲ	hă	ha	ra
 7896	verb	qal	2	יָּשֶׁת	yāšeṯ	yashet	iáchet	
 3671	noun		2	כְנָפֶ	ḵənāp̄e	khenafe	renafé	
 3820 a	noun		2	לִבּ	libb	lib	lib	
-3860	particle		2	לָהֵן	lāhēn	lahen	larrén	
+3860	particle		2	לָהֵן	lāhēn	lahen	lahén	
 3899	noun		2	לָחֶם	lāḥem	lachem	lárrem	
 3966	particle		2	מְאֹד	məʾōḏ	meod	meôd	
 4100	particle		2	מָּה	mâ	ma	ma	
@@ -205,7 +205,7 @@ i	particle		8	הֲ	hă	ha	ra
 1245	verb	piel	1	אֲבַקֶּשׁ	ʾăḇaqqeš	avaqesh	avakech	
 1540	verb	qal	1	אֶגְלֶה	ʾeḡlê	egle	eglé	
 113	noun		1	אֲדֹנִ	ʾăḏōni	adoni	adoní	
-157	verb	qal	1	אֲהֵבַתֶ	ʾăhēḇaṯe	ahevate	arreváte	
+157	verb	qal	1	אֲהֵבַתֶ	ʾăhēḇaṯe	ahevate	aheváte	
 227 b	particle		1	אָז	ʾāz	az	az	
 241	noun		1	אָזְנְ	ʾoznə	ozne	ozne	
 314	adjective		1	אַחֲרוֹן	ʾaḥărôn	acharon	arrarôn	
@@ -233,14 +233,14 @@ i	particle		8	הֲ	hă	ha	ra
 5066	verb	qal	1	גֹּשִׁי	gōšî	goshi	gôchi	
 1800	adjective		1	דַּל	dal	dal	dal	
 1870	noun		1	דֶּרֶךְ	dereḵ	derekh	dérerr	
-3051	verb	qal	1	הָבִי	hāḇî	havi	raví	
-3190	verb	hiphil	1	הֵיטַבְתְּ	hêṭaḇt	hetavt	retávt	
-1988	particle		1	הֲלֹם	hălōm	halom	ralôm	
-1992	particle		1	הֵמָּה	hēmmâ	hema	réma	
-4843	verb	hiphil	1	הֵמַר	hēmar	hemar	remár	
-2032	noun		1	הֵרָיוֹן	hērāyôn	herayon	reraiôn	
-7489 a	verb	hiphil	1	הֵרַע	hēraʿ	hera	réra	
-7673 a	verb	hiphil	1	הִשְׁבִּית	hišbîṯ	hishbit	richbít	
+3051	verb	qal	1	הָבִי	hāḇî	havi	haví	
+3190	verb	hiphil	1	הֵיטַבְתְּ	hêṭaḇt	hetavt	hetávt	
+1988	particle		1	הֲלֹם	hălōm	halom	halôm	
+1992	particle		1	הֵמָּה	hēmmâ	hema	héma	
+4843	verb	hiphil	1	הֵמַר	hēmar	hemar	hemár	
+2032	noun		1	הֵרָיוֹן	hērāyôn	herayon	heraiôn	
+7489 a	verb	hiphil	1	הֵרַע	hēraʿ	hera	héra	
+7673 a	verb	hiphil	1	הִשְׁבִּית	hišbîṯ	hishbit	hichbít	
 2108	particle		1	זוּלָתְ	zûlāṯə	zulate	zulate	
 2204	verb	qal	1	זָקַנְתִּי	zāqantî	zaqanti	zakánti	
 2219	verb	qal	1	זֹרֶה	zōrê	zore	zoré	
@@ -333,7 +333,7 @@ i	particle		8	הֲ	hă	ha	ra
 8141	noun		1	שָׁנִים	šānîm	shanim	chaním	
 8145	adjective		1	שֵּׁנִית	šēnîṯ	shenit	chenít	
 1605	verb	qal	1	תִגְעֲרוּ	ṯiḡʿărû	tigaru	tigaru	
-1949	verb	niphal	1	תֵּהֹם	tēhōm	tehom	terrôm	
+1949	verb	niphal	1	תֵּהֹם	tēhōm	tehom	tehôm	
 8435	noun		1	תּוֹלְדוֹת	tôləḏôṯ	toledot	toledôt	
 3318	verb	hiphil	1	תּוֹצֵא	tôṣēʾ	totse	totsé	
 2251	verb	qal	1	תַּחְבֹּט	taḥbōṭ	tachbot	tarrbôt	

@@ -27,7 +27,7 @@ func (t *phoneticTransliterator) TransliterateChunk(segments []string, from, to 
 const lightR = "ṙ"
 
 var phoneticConsonants = map[rune]string{
-	'א': "", 'ב': "v", 'ג': "g", 'ד': "d", 'ו': "v", 'ז': "z", 'ט': "t", 'י': "i", 'ל': "l", 'מ': "m",
+	'א': "", 'ב': "v", 'ג': "g", 'ד': "d", 'ה': "h", 'ו': "v", 'ז': "z", 'ט': "t", 'י': "i", 'ל': "l", 'מ': "m",
 	'ם': "m", 'נ': "n", 'ן': "n", 'ס': "s", 'ע': "", 'פ': "f", 'ף': "f", 'צ': "ts", 'ץ': "ts", 'ק': "k",
 	'ר': "r", 'ש': "ch", 'ת': "t",
 }
@@ -69,7 +69,7 @@ func spellPhonetic(word []hebrew.Letter) string {
 		s := sound{consonant: phoneticConsonants[l.Consonant], stressed: l.Stressed}
 		if hard, ok := phoneticHard[l.Consonant]; ok && l.Dagesh {
 			s.consonant = hard
-		} else if l.Consonant == 'ח' || l.Consonant == 'כ' || l.Consonant == 'ך' || l.Consonant == 'ה' {
+		} else if l.Consonant == 'ח' || l.Consonant == 'כ' || l.Consonant == 'ך' {
 			// the aspirated sound is spelled according to its position, below
 			s.consonant = "rr"
 		}
@@ -123,6 +123,11 @@ func spellPhonetic(word []hebrew.Letter) string {
 		case "s":
 			if afterVowel && s.vowel != "" {
 				s.consonant = "ss"
+			}
+		case "h":
+			// "nh" and "lh" are single sounds in Portuguese
+			if previous == 'n' || previous == 'l' {
+				s.consonant = "-h"
 			}
 		case "g":
 			if strings.HasPrefix(s.vowel, "e") || strings.HasPrefix(s.vowel, "i") {
