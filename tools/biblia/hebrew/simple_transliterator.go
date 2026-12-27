@@ -30,6 +30,10 @@ var simpleVowels = map[rune]string{
 	QAMATS: "a", HOLAM: "o", QUBUTS: "u", QAMATS_QATAN: "o",
 }
 
+func endsInVowel(s string) bool {
+	return s != "" && strings.ContainsRune("aeiou", rune(s[len(s)-1]))
+}
+
 func spellSimple(word []Letter) string {
 	var b strings.Builder
 	for i, l := range word {
@@ -49,6 +53,10 @@ func spellSimple(word []Letter) string {
 		}
 		if l.Consonant == 'ש' && l.Sin {
 			consonant = "s"
+		}
+		// a single "s" between vowels would be read as "z" in Portuguese
+		if consonant == "s" && len(l.Vowels) > 0 && (!l.has(SHEVA) || l.VocalSheva) && endsInVowel(b.String()) {
+			consonant = "ss"
 		}
 		if l.Furtive {
 			b.WriteString("a" + consonant)

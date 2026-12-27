@@ -63,7 +63,7 @@ A ordem é validada pelo programa: chave faltando, sobrando ou fora de lugar é 
 
 ### `gen/intermediate/2-glossed/<LIVRO>.tsv`
 
-`ref`, `kq`, `lemma`, `text`, `translation`.
+`ref`, `kq`, `lemma`, `morph`, `text`, `translation`.
 
 ### `tables/booknames.tsv` e `tables/constants.tsv`
 
@@ -84,6 +84,8 @@ enquanto há um parágrafo por capítulo.
 
 Nos dois formatos o ketiv não aparece. Sem tradução, sai a [transliteração fonética](transliteration.md) da palavra original; segmentos
 seguidos sem tradução são reunidos em uma só palavra.
+
+Nomes próprios (morfologia `Np`) começam com maiúscula; um prefixo sem tradução se liga a eles com hífen.
 
 ### `gen/output/site/`
 

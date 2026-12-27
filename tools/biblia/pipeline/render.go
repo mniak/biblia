@@ -54,10 +54,25 @@ func Assemble(glossed []Glossed, transliterator bible.ChunkTransliterator) (Book
 		start := 0
 		// consecutive untranslated segments are transliterated as a single word
 		transliterate := func(end int) {
-			if start < end {
-				if s := transliterator.TransliterateChunk(texts, start, end); s != "" {
-					words = append(words, s)
+			if start >= end {
+				return
+			}
+			// untranslated prefixes are hyphenated to a proper name, which starts with a capital
+			name := start
+			for name < end && !segments[name].properName() {
+				name++
+			}
+			var parts []string
+			if s := transliterator.TransliterateChunk(texts, start, name); name > start && s != "" {
+				parts = append(parts, s)
+			}
+			if name < end {
+				if s := transliterator.TransliterateChunk(texts, name, end); s != "" {
+					parts = append(parts, capitalize(s))
 				}
+			}
+			if len(parts) > 0 {
+				words = append(words, strings.Join(parts, "-"))
 			}
 		}
 		for i, g := range segments {
@@ -67,7 +82,11 @@ func Assemble(glossed []Glossed, transliterator bible.ChunkTransliterator) (Book
 			transliterate(i)
 			start = i + 1
 			if g.Translation != Omit {
-				words = append(words, g.Translation)
+				translation := g.Translation
+				if g.properName() {
+					translation = capitalize(translation)
+				}
+				words = append(words, translation)
 			}
 			coverage.Translated++
 		}

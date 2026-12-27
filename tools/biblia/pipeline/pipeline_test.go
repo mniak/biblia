@@ -133,3 +133,18 @@ func TestUpdateGlossary_Columns(t *testing.T) {
 	assert.Equal(t, "lemma\tfreq\thebrew\tacademic\tsimple\tphonetic\ttranslated\n"+
 		"b\t1\tבִּ\tbi\tbi\tbi\t\n3117\t1\tימֵי\tmê\tme\tiemé\t\n", string(data))
 }
+
+func TestAssemble_ProperNamesAreCapitalized(t *testing.T) {
+	book, _, err := Assemble([]Glossed{
+		{Ref: "RUT.1.1.1.1", Morph: "C", Text: "וְ"},
+		{Ref: "RUT.1.1.1.2", Morph: "Np", Text: "נָעֳמִ֑י"},
+		{Ref: "RUT.1.1.2.1", Morph: "Np", Text: "ר֑וּת"},
+		{Ref: "RUT.1.1.3.1", Morph: "C", Text: "וְ", Translation: "e"},
+		{Ref: "RUT.1.1.3.2", Morph: "Np", Text: "ר֑וּת"},
+		{Ref: "RUT.1.1.4.1", Morph: "Np", Text: "נָעֳמִ֑י", Translation: "noemi"},
+		{Ref: "RUT.1.1.5.1", Morph: "Ncfsa", Text: "שָׂדֶ֑ה"},
+	}, portuguese.PhoneticTransliterator())
+
+	require.NoError(t, err)
+	assert.Equal(t, "ve-Noomí Ṙut e Ṙut Noemi sadé", book.Chapters[0].Verses[0].Text)
+}

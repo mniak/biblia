@@ -65,7 +65,7 @@ var examples = map[string][]example{
 	},
 	"aspirated sounds": {
 		{"אַהֲבָ֑ה", "ʾahăḇâ", "ahava", "arravá"},
-		{"חֶ֗סֶד", "ḥeseḏ", "chesed", "réssed"},
+		{"חֶ֗סֶד", "ḥeseḏ", "chessed", "réssed"},
 		{"לֶ֣חֶם", "leḥem", "lechem", "lérrem"},
 		{"הַיּ֔וֹם", "hayyôm", "hayom", "raiôm"},
 		{"לָ֔הּ", "lāh", "lah", "larr"},
@@ -118,6 +118,15 @@ var examples = map[string][]example{
 		{"עַמּ֔וֹ", "ʿammô", "amo", "amô"},
 		{"לָֽחֶם", "lāḥem", "lachem", "lárrem"},
 		{"וַתֵּצֵ֗א", "wattēṣēʾ", "vatetse", "vatetsé"},
+	},
+	"single s between vowels": {
+		{"חֶ֗סֶד", "ḥeseḏ", "chessed", "réssed"},
+		{"יוֹסֵ֥ף", "yôsēp̄", "yossef", "iosséf"},
+		{"עָשִׂ֖יתִי", "ʿāśîṯî", "assiti", "assíti"},
+		{"כִּסֵּ֖א", "kissēʾ", "kisse", "kissé"},
+		{"סוּס֙", "sûs", "sus", "sus"},
+		{"יִסְעוּ֙", "yisʿû", "yisu", "isú"},
+		{"אֶ֫רֶץ", "ʾereṣ", "erets", "érets"},
 	},
 	"other words": {
 		{"אֱלֹהִ֑ים", "ʾĕlōhîm", "elohim", "elorrím"},
