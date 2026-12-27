@@ -48,7 +48,7 @@ Os arquivos TSV são UTF-8, com cabeçalho. Campos não podem conter tab nem que
 
 ### `tables/glossary.tsv`
 
-`lemma`, `freq` (total nos livros importados), `hebrew` (forma mais frequente, sem acentos), `academic`, `simple`,
+`lemma`, `class` (`noun`, `name`, `adjective`, `verb` ou `particle`), `stem` (o tronco, nos verbos hebraicos), `freq` (total nos livros importados), `hebrew` (forma mais frequente, sem acentos), `academic`, `simple`,
 `phonetic` e `translated`, a única que você preenche. Ordenado por `freq` e, no empate, pelo alfabeto hebraico.
 
 ### `tables/hebrew/<verbo>-<lema>.yaml`

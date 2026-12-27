@@ -15,6 +15,8 @@ import (
 
 type GlossaryEntry struct {
 	Lemma       string
+	Class       string
+	Stem        string
 	Freq        int
 	Form        string
 	Academic    string
@@ -23,7 +25,7 @@ type GlossaryEntry struct {
 	Translation string
 }
 
-var glossaryHeader = []string{"lemma", "freq", "hebrew", "academic", "simple", "phonetic", "translated"}
+var glossaryHeader = []string{"lemma", "class", "stem", "freq", "hebrew", "academic", "simple", "phonetic", "translated"}
 
 func ReadGlossary(path string) ([]GlossaryEntry, error) {
 	rows, err := readTSV(path, glossaryHeader)
@@ -31,46 +33,46 @@ func ReadGlossary(path string) ([]GlossaryEntry, error) {
 		return nil, err
 	}
 	entries := make([]GlossaryEntry, len(rows))
-	filled := map[string]string{}
+	filled := map[glossaryKey]string{}
 	for i, r := range rows {
-		if lemma, translation := r[0], r[6]; translation != "" {
-			if previous := filled[lemma]; previous != "" && previous != translation {
-				return nil, fmt.Errorf("%s: lemma %q has two translations: %q and %q", path, lemma, previous, translation)
-			}
-			filled[lemma] = translation
-		}
-		freq, err := strconv.Atoi(r[1])
+		freq, err := strconv.Atoi(r[3])
 		if err != nil {
 			return nil, err
 		}
-		entries[i] = GlossaryEntry{Lemma: r[0], Freq: freq, Form: r[2], Academic: r[3], Simple: r[4], Phonetic: r[5], Translation: r[6]}
+		e := GlossaryEntry{
+			Lemma: r[0], Class: r[1], Stem: r[2], Freq: freq,
+			Form: r[4], Academic: r[5], Simple: r[6], Phonetic: r[7], Translation: r[8],
+		}
+		if e.Translation != "" {
+			if previous := filled[e.key()]; previous != "" && previous != e.Translation {
+				return nil, fmt.Errorf("%s: %q has two translations: %q and %q",
+					path, strings.TrimSpace(e.Lemma+" "+e.Class+" "+e.Stem), previous, e.Translation)
+			}
+			filled[e.key()] = e.Translation
+		}
+		entries[i] = e
 	}
 	return entries, nil
 }
 
-// UpdateGlossary adds new lemmas and refreshes the computed columns, never discarding translations.
+// UpdateGlossary adds new words and refreshes the computed columns, never discarding translations.
 func UpdateGlossary(path string, tokens []Token, phonetic bible.ChunkTransliterator) error {
 	existing, err := ReadGlossary(path)
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return err
 	}
-	translations := map[string]string{}
-	for _, e := range existing {
-		if e.Translation != "" {
-			translations[e.Lemma] = e.Translation
-		}
-	}
+	translations := translationsByKey(existing)
 
 	entries := buildEntries(tokens, phonetic)
 	for i := range entries {
-		entries[i].Translation = translations[entries[i].Lemma]
-		delete(translations, entries[i].Lemma)
+		entries[i].Translation = translations[entries[i].key()]
+		delete(translations, entries[i].key())
 	}
 	for _, e := range existing {
-		if translation, ok := translations[e.Lemma]; ok {
+		if translation, ok := translations[e.key()]; ok {
 			e.Freq, e.Translation = 0, translation
 			entries = append(entries, e)
-			delete(translations, e.Lemma)
+			delete(translations, e.key())
 		}
 	}
 
@@ -80,14 +82,29 @@ func UpdateGlossary(path string, tokens []Token, phonetic bible.ChunkTranslitera
 			cmp.Compare(alphabeticalKey(a.Form), alphabeticalKey(b.Form)),
 			cmp.Compare(a.Form, b.Form),
 			cmp.Compare(a.Lemma, b.Lemma),
+			cmp.Compare(a.Class, b.Class),
+			cmp.Compare(a.Stem, b.Stem),
 		)
 	})
 
 	rows := make([][]string, len(entries))
 	for i, e := range entries {
-		rows[i] = []string{e.Lemma, strconv.Itoa(e.Freq), e.Form, e.Academic, e.Simple, e.Phonetic, e.Translation}
+		rows[i] = []string{
+			e.Lemma, e.Class, e.Stem, strconv.Itoa(e.Freq),
+			e.Form, e.Academic, e.Simple, e.Phonetic, e.Translation,
+		}
 	}
 	return writeTSV(path, glossaryHeader, rows)
+}
+
+func translationsByKey(entries []GlossaryEntry) map[glossaryKey]string {
+	translations := map[glossaryKey]string{}
+	for _, e := range entries {
+		if e.Translation != "" {
+			translations[e.key()] = e.Translation
+		}
+	}
+	return translations
 }
 
 func buildEntries(tokens []Token, phonetic bible.ChunkTransliterator) []GlossaryEntry {
@@ -100,7 +117,7 @@ func buildEntries(tokens []Token, phonetic bible.ChunkTransliterator) []Glossary
 			cmp.Compare(a.academic, b.academic),
 		)
 	}
-	forms := map[string]map[form]int{}
+	forms := map[glossaryKey]map[form]int{}
 	for start, end := 0, 0; start < len(tokens); start = end {
 		var word []string
 		for end = start; end < len(tokens) && wordRef(tokens[end].Ref) == wordRef(tokens[start].Ref); end++ {
@@ -110,16 +127,16 @@ func buildEntries(tokens []Token, phonetic bible.ChunkTransliterator) []Glossary
 			if t.KQ == Ketiv {
 				continue
 			}
-			if forms[t.Lemma] == nil {
-				forms[t.Lemma] = map[form]int{}
+			if forms[t.key()] == nil {
+				forms[t.key()] = map[form]int{}
 			}
 			sound := phonetic.TransliterateChunk(word, i, i+1)
-			forms[t.Lemma][form{stripCantillation(t.Text), sound, t.TranslitSimple, t.TranslitAcademic}]++
+			forms[t.key()][form{stripCantillation(t.Text), sound, t.TranslitSimple, t.TranslitAcademic}]++
 		}
 	}
 
 	var entries []GlossaryEntry
-	for lemma, counts := range forms {
+	for key, counts := range forms {
 		var best form
 		var total int
 		for f, n := range counts {
@@ -129,7 +146,7 @@ func buildEntries(tokens []Token, phonetic bible.ChunkTransliterator) []Glossary
 			}
 		}
 		entries = append(entries, GlossaryEntry{
-			Lemma: lemma, Freq: total,
+			Lemma: key.lemma, Class: key.class, Stem: key.stem, Freq: total,
 			Form: best.text, Phonetic: best.phonetic, Simple: best.simple, Academic: best.academic,
 		})
 	}

@@ -13,7 +13,7 @@ você escreveu. O que está em `gen/` é o contrário: gerado, e não deve ser e
 
 ## `glossary.tsv`
 
-Uma linha por lema, da mais frequente para a menos frequente. Preencha só a coluna `translated`, a última. Use `-` para
+Uma linha por lema e classe e, nos verbos hebraicos, por tronco, da mais frequente para a menos frequente. Preencha só a coluna `translated`, a última. Use `-` para
 omitir a palavra. Sem tradução, o texto mostra a transliteração.
 
 ## `booknames.tsv`

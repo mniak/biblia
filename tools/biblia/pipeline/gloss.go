@@ -18,15 +18,10 @@ type Glossed struct {
 var glossedHeader = []string{"ref", "kq", "lemma", "morph", "text", "translation"}
 
 func Gloss(tokens []Token, glossary []GlossaryEntry) []Glossed {
-	translations := map[string]string{}
-	for _, e := range glossary {
-		if e.Translation != "" {
-			translations[e.Lemma] = e.Translation
-		}
-	}
+	translations := translationsByKey(glossary)
 	glossed := make([]Glossed, len(tokens))
 	for i, t := range tokens {
-		glossed[i] = Glossed{Ref: t.Ref, KQ: t.KQ, Lemma: t.Lemma, Morph: t.Morph, Text: t.Text, Translation: translations[t.Lemma]}
+		glossed[i] = Glossed{Ref: t.Ref, KQ: t.KQ, Lemma: t.Lemma, Morph: t.Morph, Text: t.Text, Translation: translations[t.key()]}
 	}
 	return glossed
 }
