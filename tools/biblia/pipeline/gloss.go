@@ -6,6 +6,11 @@ import (
 	"unicode/utf8"
 )
 
+// Conjugator inflects a verb of the translation as asked by the morphology of the original one.
+type Conjugator interface {
+	Conjugate(base, morph string) (string, bool)
+}
+
 type Glossed struct {
 	Ref         string
 	KQ          string
@@ -17,11 +22,19 @@ type Glossed struct {
 
 var glossedHeader = []string{"ref", "kq", "lemma", "morph", "text", "translation"}
 
-func Gloss(tokens []Token, glossary []GlossaryEntry) []Glossed {
+func Gloss(tokens []Token, glossary []GlossaryEntry, conjugator Conjugator) []Glossed {
 	translations := translationsByKey(glossary)
 	glossed := make([]Glossed, len(tokens))
 	for i, t := range tokens {
-		glossed[i] = Glossed{Ref: t.Ref, KQ: t.KQ, Lemma: t.Lemma, Morph: t.Morph, Text: t.Text, Translation: translations[t.key()]}
+		key := t.key()
+		translation := translations[key]
+		if key.class == ClassVerb && translation != "" && translation != Omit {
+			// what is not an infinitive is written as it was filled
+			if conjugated, ok := conjugator.Conjugate(translation, t.Morph); ok {
+				translation = conjugated
+			}
+		}
+		glossed[i] = Glossed{Ref: t.Ref, KQ: t.KQ, Lemma: t.Lemma, Morph: t.Morph, Text: t.Text, Translation: translation}
 	}
 	return glossed
 }

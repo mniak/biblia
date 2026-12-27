@@ -12,7 +12,7 @@
 | `pipeline` | Tokens, glossário, glosa, texto e USFM |
 | `verbtable` | Estrutura, leitura e escrita das tabelas de verbos |
 | `hebrewlexicon` | Forma de dicionário de cada lema |
-| `portuguese` | Tudo o que depende do português: conjugação regular, troca de radical e transliteração fonética |
+| `portuguese` | Tudo o que depende do português: conjugação por regra, troca de radical e transliteração fonética |
 
 ## Uso
 

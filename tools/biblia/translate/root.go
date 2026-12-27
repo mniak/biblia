@@ -145,7 +145,7 @@ func glossBook(book bible.BookCode) error {
 	if err != nil {
 		return err
 	}
-	return pipeline.WriteGlossed(glossedPath(book), pipeline.Gloss(tokens, glossary))
+	return pipeline.WriteGlossed(glossedPath(book), pipeline.Gloss(tokens, glossary, portuguese.Conjugator()))
 }
 
 func renderBook(cmd *cobra.Command, code bible.BookCode) error {

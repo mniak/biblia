@@ -65,7 +65,7 @@ func TestGlossAndAssemble(t *testing.T) {
 	}
 	glossary := []GlossaryEntry{{Lemma: "c", Class: ClassParticle, Translation: "e"}, {Lemma: "853", Class: ClassParticle, Translation: Omit}}
 
-	book, coverage := assemble(t, Gloss(tokens, glossary))
+	book, coverage := assemble(t, Gloss(tokens, glossary, portuguese.Conjugator()))
 
 	assert.Equal(t, []Chapter{{Number: 1, Verses: []Verse{{1, "e raav"}, {2, "e"}}}}, book.Chapters)
 	assert.Equal(t, Coverage{Translated: 3, Total: 4}, coverage)
@@ -176,4 +176,25 @@ func TestUpdateGlossary_OneRowPerClassAndStem(t *testing.T) {
 		"7200|verb|qal|2", "7200|verb|niphal|1", "2896 a|adjective||1", "2896 a|verb|qal|1", "5|verb||1",
 		"7|name||1", "8|noun||1", "+Sp3ms|particle||1",
 	}, keys)
+}
+
+func TestGloss_Verbs(t *testing.T) {
+	tokens := []Token{
+		{Lemma: "8104", Lang: "H", Morph: "Vqw3ms"},
+		{Lemma: "8104", Lang: "H", Morph: "VNp3ms"},
+		{Lemma: "1", Lang: "H", Morph: "Vqp3ms"},
+		{Lemma: "2", Lang: "H", Morph: "Ncmsa"},
+	}
+	glossary := []GlossaryEntry{
+		{Lemma: "8104", Class: ClassVerb, Stem: "qal", Translation: "guardar"},
+		{Lemma: "1", Class: ClassVerb, Stem: "qal", Translation: "haja"},
+		{Lemma: "2", Class: ClassNoun, Translation: "lar"},
+	}
+
+	var got []string
+	for _, g := range Gloss(tokens, glossary, portuguese.Conjugator()) {
+		got = append(got, g.Translation)
+	}
+
+	assert.Equal(t, []string{"guardou", "", "haja", "lar"}, got)
 }

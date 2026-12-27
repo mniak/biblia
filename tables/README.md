@@ -16,6 +16,23 @@ você escreveu. O que está em `gen/` é o contrário: gerado, e não deve ser e
 Uma linha por lema e classe e, nos verbos hebraicos, por tronco, da mais frequente para a menos frequente. Preencha só a coluna `translated`, a última. Use `-` para
 omitir a palavra. Sem tradução, o texto mostra a transliteração.
 
+### Verbos
+
+Nas linhas de verbo, escreva o **infinitivo** (*guardar*, *levantar-se*, *dar à luz*). O programa conjuga por regra
+regular, conforme a morfologia de cada ocorrência:
+
+| Hebraico | Português |
+|---|---|
+| perfeito, wayyiqtol | pretérito (*guardou*) |
+| imperfeito, weqatal | futuro (*guardará*) |
+| coortativo, jussivo | *que* + subjuntivo (*que guarde*) |
+| imperativo | imperativo (*guarda*) |
+| particípio ativo e passivo | gerúndio (*guardando*) e particípio (*guardado*) |
+| infinitivos | infinitivo (*guardar*) |
+
+As regras mantêm a grafia (*fiquei*, *comecei*, *vença*), mas não conhecem nenhum verbo irregular. O que não for
+infinitivo aparece exatamente como foi escrito.
+
 ## `booknames.tsv`
 
 `code` é o código USFM do livro e `translated`, o nome que aparece no texto e no site. **Só os livros listados são
