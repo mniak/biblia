@@ -90,6 +90,10 @@ func UpdateGlossary(path string, tokens []Token, define Definer) error {
 		)
 	})
 
+	return writeGlossary(path, entries)
+}
+
+func writeGlossary(path string, entries []GlossaryEntry) error {
 	rows := make([][]string, len(entries))
 	for i, e := range entries {
 		rows[i] = []string{
@@ -99,6 +103,31 @@ func UpdateGlossary(path string, tokens []Token, define Definer) error {
 	}
 	return writeTSV(path, glossaryHeader, rows)
 }
+
+// FillGlossary writes a suggestion in the translations that are blank, leaving the filled ones untouched. It
+// returns the rows that it filled.
+func FillGlossary(path string, suggest func(GlossaryEntry) string) ([]GlossaryEntry, error) {
+	entries, err := ReadGlossary(path)
+	if err != nil {
+		return nil, err
+	}
+	var filled []GlossaryEntry
+	for i := range entries {
+		if entries[i].Translation != "" {
+			continue
+		}
+		if entries[i].Translation = suggest(entries[i]); entries[i].Translation != "" {
+			filled = append(filled, entries[i])
+		}
+	}
+	if len(filled) == 0 {
+		return nil, nil
+	}
+	return filled, writeGlossary(path, entries)
+}
+
+// Passive reports whether a blank translation of the stem is already built from the qal.
+func Passive(stem string) bool { return passiveStems[stem] }
 
 func translationsByKey(entries []GlossaryEntry) map[glossaryKey]string {
 	translations := map[glossaryKey]string{}

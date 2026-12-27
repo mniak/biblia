@@ -9,6 +9,8 @@
 | `serve` | Servidor local com recarga automática |
 | `macula` | Baixa a tabela do MACULA e a divide em tokens |
 | `strong` | Lê o dicionário de Strong |
+| `wordnet` | Sugere palavras para as glosas, cruzando dois wordnets |
+| `download` | Baixa dados de terceiros em versão fixa |
 | `pipeline` | Tokens, glossário, glosa, texto e USFM |
 | `portuguese` | Tudo o que depende do português: conjugação por regra e transliteração fonética |
 
@@ -20,7 +22,7 @@ Tudo roda a partir da raiz do repositório. Com [direnv](https://direnv.net), ro
 ```
 biblia build            # gera texto, USFM e site dos livros de booknames.tsv
 biblia glossary         # acrescenta lemas novos ao glossário
-go test ./tools/biblia/{macula,strong,pipeline,portuguese,hebrew,serve}/
+go test ./tools/biblia/{download,wordnet,macula,strong,pipeline,portuguese,hebrew,serve}/
 ```
 
 Os submódulos e a tabela do MACULA (84 MB) que faltarem são baixados pelo `build`. O `build` não atualiza o glossário: rode

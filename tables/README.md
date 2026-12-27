@@ -9,7 +9,7 @@ você escreveu. O que está em `gen/` é o contrário: gerado, e não deve ser e
 |---|---|
 | `booknames.tsv`, `constants.tsv` | só lê |
 | `verb-exceptions.tsv` | só lê |
-| `glossary.tsv` | só o comando `glossary` escreve: preserva `translated`, acrescenta lemas e **recalcula** as outras colunas e a ordem |
+| `glossary.tsv` | `glossary` preserva `translated`, acrescenta lemas e **recalcula** as outras colunas e a ordem; `fill` preenche só os `translated` vazios |
 
 ## `glossary.tsv`
 
@@ -18,6 +18,15 @@ omitir a palavra. Sem tradução, o texto mostra a transliteração.
 
 As colunas `english` (glosas mais comuns nos livros importados) e `strong` (dicionário de Strong, de 1894) são só para
 consulta e não entram no texto. Prefixos e sufixos não têm definição de Strong.
+
+### Preenchimento automático
+
+`go run ./tools/biblia fill` escreve em `translated`, **só onde está vazio**, uma palavra do OpenWordnet-PT escolhida
+pelas glosas da coluna `english`. Com `--dry-run`, apenas mostra o que escreveria.
+
+Preenche substantivos, adjetivos e verbos. Ficam em branco os nomes próprios, as partículas e os troncos passivos.
+As palavras são **rascunho e precisam de revisão**. Depois de gravadas, não se distinguem das suas: use o `git diff`.
+Verbos irregulares precisam ter as formas em `verb-exceptions.tsv`.
 
 ### Verbos
 

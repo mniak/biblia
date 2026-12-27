@@ -13,11 +13,18 @@ https://github.com/openscriptures/morphhb (CC BY 4.0).
 Open Scriptures HebrewLexicon (https://github.com/openscriptures/HebrewLexicon, CC BY 4.0), from the Open Scriptures
 Hebrew Bible Project. Strong's Hebrew Dictionary (1894) is in the public domain.
 
+OpenWordnet-PT (https://github.com/own-pt/openWordnet-PT, CC BY 4.0), by Alexandre Rademaker, Valeria de Paiva and
+contributors.
+
+WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved. Used under the WordNet license
+(https://wordnet.princeton.edu/license-and-commercial-use).
+
 Onde esses dados aparecem:
 
 - a numeração dos lemas, na coluna lemma de tables/glossary.tsv, e a morfologia, nos arquivos gerados em gen/;
 - as glosas Cherith, na coluna english de tables/glossary.tsv;
-- o dicionário de Strong, na coluna strong da mesma tabela.
+- o dicionário de Strong, na coluna strong da mesma tabela;
+- palavras do OpenWordnet-PT, escolhidas com o WordNet, na coluna translated, quando preenchida pelo comando fill.
 
-As colunas english e strong são só para consulta: nada delas entra no texto da tradução. Dados com licença que exige
+As colunas english e strong são só para consulta: nada delas é copiado para o texto da tradução. Dados com licença que exige
 compartilhar pela mesma licença, como o dicionário da UBS incluído no MACULA, não são lidos pelo programa.

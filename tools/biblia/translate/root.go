@@ -26,7 +26,7 @@ const (
 )
 
 func Commands() []*cobra.Command {
-	return []*cobra.Command{buildCmd(), importCmd(), glossaryCmd(), glossCmd(), renderCmd(), siteCmd(), serveCmd()}
+	return []*cobra.Command{buildCmd(), importCmd(), glossaryCmd(), fillCmd(), glossCmd(), renderCmd(), siteCmd(), serveCmd()}
 }
 
 func buildCmd() *cobra.Command {
