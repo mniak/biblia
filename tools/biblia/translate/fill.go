@@ -4,6 +4,8 @@ import (
 	"io"
 	"os"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/mniak/biblia/tools/biblia/download"
 	"github.com/mniak/biblia/tools/biblia/pipeline"
@@ -22,20 +24,21 @@ const (
 var partsOfSpeech = map[string]string{pipeline.ClassNoun: "n", pipeline.ClassVerb: "v", pipeline.ClassAdjective: "a"}
 
 func fillCmd() *cobra.Command {
-	var dryRun bool
+	var dryRun, names bool
 	cmd := &cobra.Command{
 		Use:   "fill",
 		Short: "Fill the blank translations of the glossary with words of a dictionary",
 		Args:  cobra.NoArgs,
-		RunE: func(cmd *cobra.Command, args []string) error {
-			return fill(cmd, dryRun)
+		Run: func(cmd *cobra.Command, args []string) {
+			cobra.CheckErr(fill(cmd, dryRun, names))
 		},
 	}
 	cmd.Flags().BoolVar(&dryRun, "dry-run", false, "show the words without writing them")
+	cmd.Flags().BoolVar(&names, "names", false, "fill only the proper names, which are otherwise left blank")
 	return cmd
 }
 
-func fill(cmd *cobra.Command, dryRun bool) error {
+func fill(cmd *cobra.Command, dryRun, names bool) error {
 	english, err := readWordNet(englishWordNetPath, englishWordNetURL, englishWordNetSum, cmd.ErrOrStderr())
 	if err != nil {
 		return err
@@ -44,13 +47,7 @@ func fill(cmd *cobra.Command, dryRun bool) error {
 	if err != nil {
 		return err
 	}
-	suggest := func(e pipeline.GlossaryEntry) string {
-		pos, ok := partsOfSpeech[e.Class]
-		if !ok || pipeline.Passive(e.Stem) {
-			return ""
-		}
-		return wordnet.Suggest(english, target, strings.Split(e.English, "; "), pos, portuguese.DictionaryForm)
-	}
+	suggest := suggester(english, target, names)
 
 	path := glossaryPath
 	if dryRun {
@@ -68,6 +65,27 @@ func fill(cmd *cobra.Command, dryRun bool) error {
 	}
 	cmd.Printf("%d translations filled\n", len(filled))
 	return nil
+}
+
+// suggester fills either the proper names or the other words, never both.
+func suggester(english, target wordnet.Lexicon, names bool) func(pipeline.GlossaryEntry) string {
+	return func(e pipeline.GlossaryEntry) string {
+		pos, ok := partsOfSpeech[e.Class]
+		accept := portuguese.DictionaryForm
+		if names {
+			// wordnets list names among the nouns; the capital tells "Ruth" from "ruth", the compassion
+			pos, ok = "n", e.Class == pipeline.ClassName
+			accept = func(word, pos string) bool {
+				first, _ := utf8.DecodeRuneInString(word)
+				// compound entries are usually somebody else, such as "Babe Ruth"
+				return unicode.IsUpper(first) && !strings.Contains(word, " ") && portuguese.DictionaryForm(word, pos)
+			}
+		}
+		if !ok || pipeline.Passive(e.Stem) {
+			return ""
+		}
+		return wordnet.Suggest(english, target, strings.Split(e.English, "; "), pos, accept)
+	}
 }
 
 func readWordNet(path, url, checksum string, progress io.Writer) (wordnet.Lexicon, error) {

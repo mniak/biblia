@@ -6,6 +6,11 @@
 <link rel="stylesheet" href="{{.Root}}style.css">
 {{end}}
 
-{{define "foot"}}</body>
+{{define "foot"}}<footer>
+{{with .Git.Branch}}<span>{{$.Constants.branch}}: {{.}}</span>
+{{end}}{{with .Git.Commit}}<span>{{$.Constants.commit}}: {{.}}</span>
+{{end}}{{with .Git.Tag}}<span>{{$.Constants.tag}}: {{.}}</span>
+{{end}}</footer>
+</body>
 </html>
 {{end}}

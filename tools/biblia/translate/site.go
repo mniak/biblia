@@ -1,6 +1,7 @@
 package translate
 
 import (
+	"github.com/mniak/biblia/tools/biblia/gitinfo"
 	"github.com/mniak/biblia/tools/biblia/pipeline"
 	"github.com/mniak/biblia/tools/biblia/site"
 	"github.com/spf13/cobra"
@@ -13,14 +14,15 @@ func siteCmd() *cobra.Command {
 		Use:   "site",
 		Short: "Generate the static site from the glossed books",
 		Args:  cobra.NoArgs,
-		RunE: func(cmd *cobra.Command, args []string) error {
-			return buildSite(cmd)
+		Run: func(cmd *cobra.Command, args []string) {
+			cobra.CheckErr(buildSite(cmd))
 		},
 	}
 }
 
 func buildSite(cmd *cobra.Command) error {
-	constants, err := pipeline.ReadConstants(constantsPath, "language", "site_title", "chapter", "contents", "previous", "next")
+	constants, err := pipeline.ReadConstants(constantsPath, "language", "site_title", "chapter", "contents", "previous", "next",
+		"branch", "commit", "tag")
 	if err != nil {
 		return err
 	}
@@ -36,7 +38,7 @@ func buildSite(cmd *cobra.Command) error {
 		}
 		books = append(books, book)
 	}
-	if err := site.Generate(siteDir, books, constants); err != nil {
+	if err := site.Generate(siteDir, books, constants, gitinfo.Read(".")); err != nil {
 		return err
 	}
 	cmd.Printf("%s: %d books\n", siteDir, len(books))

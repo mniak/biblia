@@ -24,7 +24,8 @@ consulta e não entram no texto. Prefixos e sufixos não têm definição de Str
 `go run ./tools/biblia glossary fill` escreve em `translated`, **só onde está vazio**, uma palavra do OpenWordnet-PT escolhida
 pelas glosas da coluna `english`. Com `--dry-run`, apenas mostra o que escreveria.
 
-Preenche substantivos, adjetivos e verbos. Ficam em branco os nomes próprios, as partículas e os troncos passivos.
+Preenche substantivos, adjetivos e verbos. Ficam em branco as partículas, os troncos passivos e os nomes próprios.
+Com `--names`, preenche **somente** os nomes próprios que o dicionário conhece.
 As palavras são **rascunho e precisam de revisão**. Depois de gravadas, não se distinguem das suas: use o `git diff`.
 Verbos irregulares precisam ter as formas em `verb-exceptions.tsv`.
 

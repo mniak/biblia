@@ -34,11 +34,9 @@ func buildCmd() *cobra.Command {
 		Use:   "build",
 		Short: "Generate the text files and the site of every book in tables/booknames.tsv",
 		Args:  cobra.NoArgs,
-		RunE: func(cmd *cobra.Command, args []string) error {
-			if err := SetupSources(cmd); err != nil {
-				return err
-			}
-			return build(cmd)
+		Run: func(cmd *cobra.Command, args []string) {
+			cobra.CheckErr(SetupSources(cmd))
+			cobra.CheckErr(build(cmd))
 		},
 	}
 }
@@ -67,12 +65,10 @@ func importCmd() *cobra.Command {
 	return &cobra.Command{
 		Use:   "import BOOK",
 		Short: "Split the source text of a book into tokens",
-		Args:  cobra.ExactArgs(1),
-		RunE: func(cmd *cobra.Command, args []string) error {
-			if err := SetupSources(cmd); err != nil {
-				return err
-			}
-			return importBook(bookCode(args[0]))
+		Args:  cobra.MatchAll(cobra.ExactArgs(1), supportedBook),
+		Run: func(cmd *cobra.Command, args []string) {
+			cobra.CheckErr(SetupSources(cmd))
+			cobra.CheckErr(importBook(bookCode(args[0])))
 		},
 	}
 }
@@ -82,31 +78,35 @@ func glossaryCmd() *cobra.Command {
 		Use:   "glossary",
 		Short: "Add the new lemmas of the imported books to the glossary",
 		Args:  cobra.NoArgs,
-		RunE: func(cmd *cobra.Command, args []string) error {
-			dictionary, err := readDictionary(cmd)
-			if err != nil {
-				return err
-			}
-			paths, err := filepath.Glob(filepath.Join(tokensDir, "*.tsv"))
-			if err != nil {
-				return err
-			}
-			if len(paths) == 0 {
-				return fmt.Errorf("no books imported in %s", tokensDir)
-			}
-			var all []pipeline.Token
-			for _, path := range paths {
-				tokens, err := pipeline.ReadTokens(path)
-				if err != nil {
-					return err
-				}
-				all = append(all, tokens...)
-			}
-			return pipeline.UpdateGlossary(glossaryPath, all, dictionary.Define)
+		Run: func(cmd *cobra.Command, args []string) {
+			cobra.CheckErr(updateGlossary(cmd))
 		},
 	}
 	cmd.AddCommand(fillCmd())
 	return cmd
+}
+
+func updateGlossary(cmd *cobra.Command) error {
+	dictionary, err := readDictionary(cmd)
+	if err != nil {
+		return err
+	}
+	paths, err := filepath.Glob(filepath.Join(tokensDir, "*.tsv"))
+	if err != nil {
+		return err
+	}
+	if len(paths) == 0 {
+		return fmt.Errorf("no books imported in %s", tokensDir)
+	}
+	var all []pipeline.Token
+	for _, path := range paths {
+		tokens, err := pipeline.ReadTokens(path)
+		if err != nil {
+			return err
+		}
+		all = append(all, tokens...)
+	}
+	return pipeline.UpdateGlossary(glossaryPath, all, dictionary.Define)
 }
 
 func glossCmd() *cobra.Command {
@@ -114,8 +114,8 @@ func glossCmd() *cobra.Command {
 		Use:   "gloss BOOK",
 		Short: "Apply the glossary to an imported book",
 		Args:  cobra.ExactArgs(1),
-		RunE: func(cmd *cobra.Command, args []string) error {
-			return glossBook(bookCode(args[0]))
+		Run: func(cmd *cobra.Command, args []string) {
+			cobra.CheckErr(glossBook(bookCode(args[0])))
 		},
 	}
 }
@@ -125,16 +125,20 @@ func renderCmd() *cobra.Command {
 		Use:   "render BOOK",
 		Short: "Generate the text files of a glossed book",
 		Args:  cobra.ExactArgs(1),
-		RunE: func(cmd *cobra.Command, args []string) error {
-			return renderBook(cmd, bookCode(args[0]))
+		Run: func(cmd *cobra.Command, args []string) {
+			cobra.CheckErr(renderBook(cmd, bookCode(args[0])))
 		},
 	}
 }
 
-func importBook(book bible.BookCode) error {
-	if !slices.Contains(macula.Books, book) {
+func supportedBook(_ *cobra.Command, args []string) error {
+	if book := bookCode(args[0]); !slices.Contains(macula.Books, book) {
 		return fmt.Errorf("unsupported book: %s", book)
 	}
+	return nil
+}
+
+func importBook(book bible.BookCode) error {
 	file, err := os.Open(maculaPath)
 	if err != nil {
 		return err

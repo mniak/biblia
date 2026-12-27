@@ -49,3 +49,12 @@ p:target {
   gap: 1rem;
   margin-top: 2rem;
 }
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+  font-size: 0.75em;
+  opacity: 0.6;
+}

@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"strconv"
 
+	"github.com/mniak/biblia/tools/biblia/gitinfo"
 	"github.com/mniak/biblia/tools/biblia/pipeline"
 )
 
@@ -20,6 +21,7 @@ var layout = template.Must(template.ParseFS(templates, "templates/*.html"))
 
 type page struct {
 	Constants map[string]string
+	Git       gitinfo.Info
 	// Root is the relative path to the site root, so that the site works under any URL.
 	Root     string
 	Books    []pipeline.Book
@@ -35,9 +37,10 @@ type link struct {
 
 // Generate replaces the content of dir. It only removes stale files at the end, so that a live server
 // watching dir never sees it empty.
-func Generate(dir string, books []pipeline.Book, constants map[string]string) error {
+func Generate(dir string, books []pipeline.Book, constants map[string]string, git gitinfo.Info) error {
 	files := map[string][]byte{}
 	render := func(path, name string, data page) error {
+		data.Constants, data.Git = constants, git
 		var buffer bytes.Buffer
 		if err := layout.ExecuteTemplate(&buffer, name, data); err != nil {
 			return err
@@ -52,7 +55,7 @@ func Generate(dir string, books []pipeline.Book, constants map[string]string) er
 	}
 	files["style.css"] = style
 
-	if err := render("index.html", "index.html", page{Constants: constants, Books: books}); err != nil {
+	if err := render("index.html", "index.html", page{Books: books}); err != nil {
 		return err
 	}
 
@@ -66,7 +69,7 @@ func Generate(dir string, books []pipeline.Book, constants map[string]string) er
 	i := 0
 	for _, book := range books {
 		for _, chapter := range book.Chapters {
-			data := page{Constants: constants, Root: "../", Book: book, Chapter: chapter}
+			data := page{Root: "../", Book: book, Chapter: chapter}
 			if i > 0 {
 				data.Previous = &chapters[i-1]
 			}
