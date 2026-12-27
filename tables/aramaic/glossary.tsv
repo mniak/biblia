@@ -1,40 +1,40 @@
 lemma	class	stem	freq	original	academic	english	strong	translated
-1b	particle		861	א	ʾ	the; that; a		
-2050d	particle		731	וְ	wə	and; but; or		
-3807b	particle		378	לְ	lə	to; for; into		
-1768	particle		344	דִּי	dî	that; of; who	that, used as relative conjunction, and especially (with a preposition) in adverbial phrases; also as preposition of	
-871b	particle		226	בְּ	bə	in; at; with		
+1b	particle		861	א	ʾ	the; that; a		o
+2050d	particle		731	וְ	wə	and; but; or		e
+3807b	particle		378	לְ	lə	to; for; into		para
+1768	particle		344	דִּי	dî	that; of; who	that, used as relative conjunction, and especially (with a preposition) in adverbial phrases; also as preposition of	que
+871b	particle		226	בְּ	bə	in; at; with		em
 4430	noun		180	מַלְכָּ	malkā	king; kings; king’s	a king	rei
-1886h	particle		161	הּ	h	his; him; its		
-4481	particle		118	מִן	min	from; of; by	according, after, because, before, by, for, from, × him, × more than, (out) of, part, since, × these, to, upon, when.	
-5922	particle		104	עַל	ʿal	to; over; on	about, against, concerning, for, (there-) fore, from, in, × more, of, (there-, up-) on, (in-) to, why with.	
-3509e	particle		99	ךְ	ḵ	your; you; yours		
+1886h	particle		161	הּ	h	his; him; its		dele
+4481	particle		118	מִן	min	from; of; by	according, after, because, before, by, for, from, × him, × more than, (out) of, part, since, × these, to, upon, when.	de
+5922	particle		104	עַל	ʿal	to; over; on	about, against, concerning, for, (there-) fore, from, in, × more, of, (there-, up-) on, (in-) to, why with.	para
+3509e	particle		99	ךְ	ḵ	your; you; yours		seu
 426	noun		95	אֱלָהָ	ʾĕlāhā	god; gods	God	Deus
-3809	particle		82	לָא	lāʾ	not; no; cannot	or even, neither, no(-ne, -r), (can-) not, as nothing, without.	
+3809	particle		82	לָא	lāʾ	not; no; cannot	or even, neither, no(-ne, -r), (can-) not, as nothing, without.	não
 3606	noun		81	כָּל	kol	all; any; whole	all, any, (forasmuch) as, be-(for this) cause, every, no (manner, -ne), there (where) -fore, though, what (where, who) -soever, (the) whole.	totalidade
-1958b	particle		76	הִי	hî	his; him; its		
+1958b	particle		76	הִי	hî	his; him; its		dele
 560	verb		71	אָמַר	ʾāmar	said; tell; commanded	command, declare, say, speak, tell.	contar
 1934	verb		71	לֶהֱוֵא	lehĕwēʾ	be; was; he was		estar
-2967b	particle		70	י		my; me; I		
-1952a	particle		63	הוֹן	hôn	them; their; they		
-3509d	particle		63	כָּ	ko	all of; like; as		
-1836	particle		58	דְּנָה	dənâ	this; another; it		
-116	particle		57	אדַיִן	ʾḏayin	then; so; also	then (of time)	
+2967b	particle		70	י		my; me; I		meu
+1952a	particle		63	הוֹן	hôn	them; their; they		eles
+3509d	particle		63	כָּ	ko	all of; like; as		todo
+1836	particle		58	דְּנָה	dənâ	this; another; it		este
+116	particle		57	אדַיִן	ʾḏayin	then; so; also	then (of time)	então
 4437	noun		57	מַלְכוּתָ	malḵûṯā	kingdom; reign; kingdoms	dominion (abstractly or concretely)	domínio
 1841	name		52	דָנִיֵּאל	ḏāniyyēʾl	Daniel	Danijel, the Hebrew prophet	
 3046	verb		47	הוֹדַע	hôḏaʿ	know; made known; make known	certify, know, make known, teach.	saber
 1005	noun		44	בֵּית	bêṯ	house; temple; houses	house.	casa
-1886i	particle		44	הּ	h	it; its; her		
-6925	particle		41	קֳדָם	qŏḏām	before; to; of	before	
+1886i	particle		44	הּ	h	it; its; her		ele
+6925	particle		41	קֳדָם	qŏḏām	before; to; of	before	antes
 8065	noun		38	שְׁמַיָּ	šəmayyā	heaven; air; heavens	heaven.	céu
 6966	verb		35	הֲקֵים	hăqêm	set up; arise; appoint	appoint, establish, make, raise up self, (a-) rise (up), (make to) stand, set (up).	lançar
-5705	particle		35	עַד	ʿaḏ	until; for; to	× and, at, for, (hither-) to, on till, (un-) to, until, within.	
+5705	particle		35	עַד	ʿaḏ	until; for; to	× and, at, for, (hither-) to, on till, (un-) to, until, within.	até
 5020	name		31	נְבוּכַדְנֶצַּר	nəḇûḵaḏneṣṣar	Nebuchadnezzar	Nebuchadnezzar.	
 6591	noun		31	פִשְׁרֵ	p̄išrē	interpretation; interpretations	an interpretation	interpretação
 2370	verb		30	חָזֵה	ḥāzê	saw; watching; looking		ver
 2942	noun		30	טְעֵם	ṭəʿēm	decree; commanding; account	properly, flavor; figuratively, judgment (both subjective and objective); hence, account (both subjectively and objectively)	acta
 6032	verb		30	עָנֵה	ʿānê	answered; said; asked	answer, speak.	responder
-6903	particle		29	קֳבֵל	qŏḇēl	for; because; because of	(adverbially) in front of; usually (with other particles) on account of, so as, since, hence	
+6903	particle		29	קֳבֵל	qŏḇēl	for; because; because of	(adverbially) in front of; usually (with other particles) on account of, so as, since, hence	porque
 3052	verb		28	יְהַב	yəhaḇ	given; gave; paid	deliver, give, lay, prolong, pay, yield.	dar
 5665	name		28	עֲבֵד	ʿăḇēḏ			
 5648	verb		28	עָבֵד	ʿāḇēḏ	done; made; do	to do, make, prepare, keep, etc.	fazer
@@ -47,7 +47,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 7229	adjective		23	רַב	raḇ	great; chief; arrogantly	captain, chief, great, lord, master, stout.	amplo
 1124	verb		22	בָּנַיִן	bānayin	rebuild; rebuilt; built		reconstruir
 2493	noun		22	חֶלְמָ	ḥelmā	dream; dreams	a dream	sonho
-5974	particle		22	עִם	ʿim	with; for; from	by, from, like, to(-ward), with.	
+5974	particle		22	עִם	ʿim	with; for; from	by, from, like, to(-ward), with.	com
 772	noun		21	אַרְעָ	ʾarʿā	earth; ground; inferior	the earth; by implication (figuratively) low	Terra
 1400	noun		21	גֻּבְרַיָּ	guḇrayyā	men; certain; man	certain, man.	homem
 8133	verb		21	הַשְׁנָיָה	hašnāyâ	changed; different; change		mudar
@@ -55,25 +55,25 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 5957	noun		20	עָלְמִין	ʿolmîn	forevers; forever; everlasting	remote time, i.e. the future or past indefinitely; often adverb, forever	
 6523	noun		20	פַרְזְלָ	p̄arzəlā	iron	iron	ferro
 7912	verb		18	הִשְׁתְּכַחַת	hištəḵaḥaṯ	found; find; discover	to discover (literally or figuratively)	achar
-5204b	particle		18	נִי	nî	me		
-383	particle		17	אִיתַי	ʾîṯay	there is; are; is	properly, entity; used only as a particle of affirmation, there is	
+5204b	particle		18	נִי	nî	me		me
+383	particle		17	אִיתַי	ʾîṯay	there is; are; is	properly, entity; used only as a particle of affirmation, there is	há
 3028	noun		17	יְדָ	yəḏā	hand; hands; power	hand, power.	pata
 5135	noun		17	נוּרָ	nûrā	fire	fire	fogo
 6755	noun		17	צַלְמָ	ṣalmā	statue; expression	an idolatrous figure	Estátua
-576	particle		16	אֲנָה	ʾănâ	I; me		
+576	particle		16	אֲנָה	ʾănâ	I; me		eu
 858	verb		16	הַיְתִיו	hayṯîw	brought; came; bring	(be-) come, bring.	levar
-2006	particle		16	הֵן	hēn	if; or; even if	lo! also there(-fore), (un-) less, whether, but, if	
-607	particle		15	אַנְתְּ	ʾant	you; your	thou	
+2006	particle		16	הֵן	hēn	if; or; even if	lo! also there(-fore), (un-) less, whether, but, if	se
+607	particle		15	אַנְתְּ	ʾant	you; your	thou	você
 1868	name		15	דָּרְיָוֶשׁ	doryāweš	Darius	Darius.	
-1932	particle		15	הוּא	hûʾ	he; it; that	× are, it, this.	
+1932	particle		15	הוּא	hûʾ	he; it; that	× are, it, this.	ele
 2324	verb		15	הַחֲוָיָה	haḥăwāyâ	give; tell; reveal		dar
-3561a	particle		15	כוֹן	ḵôn	you; your		
+3561a	particle		15	כוֹן	ḵôn	you; your		seu
 5972	noun		15	עַמְמַיָּ	ʿaməmayyā	people; peoples	people.	povo
-479	particle		14	אִלֵּךְ	ʾillēḵ	these; those	these	
+479	particle		14	אִלֵּךְ	ʾillēḵ	these; those	these	estes
 1882	noun		14	דָת	ḏāṯ	law; decree; laws	decree, law.	lei
 2445	noun		14	חַכִּימֵי	ḥakkîmê	wise men; wise	wise, i.e. a Magian	maneira
 3118	noun		14	יוֹמִין	yômîn	days; day; times	a day	dia
-4101	particle		14	מָה	mâ	what; how!; whatever	how great (mighty), that which, what(-soever), why.	
+4101	particle		14	מָה	mâ	what; how!; whatever	how great (mighty), that which, what(-soever), why.	o que
 4336	name		14	מֵישַׁךְ	mêšaḵ	Meshach	Meshak, the Babylonian	
 5103	name		14	נַהֲרָ	nahărā	river	a river, especially the Euphrates	
 5675	name		14	עֲבַר	ʿăḇar	province beyond	beyond, this side.	
@@ -84,15 +84,15 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 7972	verb		14	שְׁלַח	šəlaḥ	sent; send; put forth	put, send.	enviar
 7985	noun		14	שָׁלְטָן	šolṭān	dominion; dominions	empire (abstractly or concretely)	domínio
 1459	noun		13	גוֹא	ḡôʾ	midst; within; inside of		interior
-1791	particle		13	דָךְ	ḏāḵ	this	this	
+1791	particle		13	דָךְ	ḏāḵ	this	this	este
 1965	noun		13	הֵיכְלָ	hêḵəlā	temple; palace	palace, temple.	templo
 2298	adjective		13	חֲדָה	ḥăḏâ	one; a; first	as card. one; as article single; as an ordinal, first; adverbially, at once	um
 3702	noun		13	כַסְפָּ	ḵaspā	silver; money	money, silver.	prata
-3705	particle		13	כְּעַן	kəʿan	now	now	
+3705	particle		13	כְּעַן	kəʿan	now	now	agora
 6922	adjective		13	קַדִּישִׁין	qaddîšîn	holy; saints	holy (One), saint.	sagrado
 7690	adjective		13	שַׂגִּיא	śaggîʾ	great; abundant; greatly	large (in size, quantity or number, also adverbial)	amplo
 1156	verb		12	בָּעֵא	bāʿēʾ	asked; prays; made a request		perguntar
-1994	particle		12	הִמּוֹ	himmô	them; are		
+1994	particle		12	הִמּוֹ	himmô	them; are		eles
 2376	noun		12	חֶזְוֵי	ḥezwê	visions; vision; seemed	a sight	visão
 3202	verb		12	יָכְלִין	yoḵlîn	able; can; could	be able, can, couldest, prevail.	enlatar
 5457	verb		12	יִסְגֻּד	yisguḏ	worship; worshiped	worship.	adorar
@@ -115,8 +115,8 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 927	verb		10	יְבַהֲלֻנַּ	yəḇahălunna	terrified; haste; alarm	to terrify, hasten	aterrorizar
 3062	noun		10	יְהוּדָיֵ	yəhûḏāyē	jews		judeu
 6399	verb		10	יִפְלְחוּן	yip̄ləḥûn	serve; servants	to serve or worship	servir
-4479	particle		10	מַן	man	who; whom; what	who or what (properly, interrogatively, hence, also indefinitely and relatively)	
-4996b	particle		10	נָא	nāʾ	us; our; we		
+4479	particle		10	מַן	man	who; whom; what	who or what (properly, interrogatively, hence, also indefinitely and relatively)	quem
+4996b	particle		10	נָא	nāʾ	us; our; we		nós
 6347	noun		10	פַּחַת	paḥaṯ	governor; governors	captain, governor.	governador
 6634	verb		10	צָבֵא	ṣāḇēʾ	wanted; wishes; desired		desejar
 7990	adjective		10	שַׁלִּיט	šallîṭ	sovereign; lawful; official	mighty; abstractly, permission; concretely, a premier	soberano
@@ -140,7 +140,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 1096	name		8	בֵּלְטְשַׁאצַּר	bēləṭəšaʾṣṣar	Belteshazzar	Belteshazzar.	
 1247	noun		8	בַר	ḇar	son; son of	a son, grandson, etc.	menino
 1251	noun		8	בָּרָ	bārā	field	a field	campo
-2004a	particle		8	הֵין	hên	them		
+2004a	particle		8	הֵין	hên	them		eles
 2452	noun		8	חָכְמְתָ	ḥoḵməṯā	wisdom	wisdom	sabedoria
 4291	verb		8	יִמְטֵא	yimṭēʾ	reached; arrived; came	to arrive, extend or happen	chegar
 3345	verb		8	יָקִדְתָּ	yāqiḏtā	blazing	burning.	coriscar
@@ -156,12 +156,12 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 7261	noun		8	רַבְרְבָנוֹ	raḇrəḇānô	nobles		Lorde
 236	verb		7	אֲזַל	ʾăzal	went; go	to depart	ir
 399	verb		7	אֲכַלוּ	ʾăḵalû	devour; devoured; accused	accuse, devour, eat.	devorar
-629	particle		7	אָסְפַּרְנָא	ʾosparnāʾ	with all diligence; diligently; in full	diligently	
+629	particle		7	אָסְפַּרְנָא	ʾosparnāʾ	with all diligence; diligently; in full	diligently	diligentemente
 633	noun		7	אֱסָר	ʾĕsār	decree; edict; interdict	an interdict	acta
 1113	name		7	בֵּלְשַׁאצַּר	bēləšaʾṣṣar	Belshazzar	Belshazzar.	
 1753	verb		7	דָיְרִין	ḏoyrîn	inhabitants; live; lived	to reside	viver
 7	verb		7	הוֹבָדָה	hôḇāḏâ	destroyed; destroy; perish	destroy, perish.	destruir
-1931b	particle		7	הִיא	hîʾ	it; she; this		
+1931b	particle		7	הִיא	hîʾ	it; she; this		ela
 7981	verb		7	הַשְׁלְטֵ	hašləṭē	made ~ ruler; rank; had ~ effect	have the mastery, have power, bear rule, be (make) ruler.	colocar-se
 6992	verb		7	הִתְקְטָלָה	hiṯqəṭālâ	killed; execute; executed	to kill	executar
 2429	noun		7	חַיִל	ḥayil	aloud; army; host	an army, or strength	exército
@@ -169,10 +169,10 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3367	noun		7	יקָר	yəqār	glory; honor	glory, honour.	glória
 3635	verb		7	יִשְׁתַּכְלְלוּן	yištaḵləlûn	finished; finish; finishing	to complete	acabar
 5415	verb		7	יִתְּנִנַּ	yittəninna	gives; provide; give	give	dar
-3652	particle		7	כֵן	ḵēn	so; thus; this	so	
+3652	particle		7	כֵן	ḵēn	so; thus; this	so	assim
 3675	noun		7	כְנָוָתְ	ḵnāwoṯ	associates	companion.	associado
 3825	noun		7	לִבְבֵ	liḇəḇē	mind; heart	heart.	mente
-3861a	particle		7	לָהֵן	lāhēn	except; but; unless	therefore; also except	
+3861a	particle		7	לָהֵן	lāhēn	except; but; unless	therefore; also except	exceto
 3961	noun		7	לִשָּׁנַיָּ	liššānayyā	language; languages	speech, i.e. a nation	idioma
 3984	noun		7	מָאנַיָּ	māʾnayyā	vessels	a utensil	vaso
 5649	noun		7	עַבְדוֹ	ʿaḇḏô	servants; servant	a servant	servidor
@@ -187,9 +187,9 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 826	noun		6	אָשְׁפַיָּ	ʾāšəp̄ayyā	enchanters; enchanter	astrologer.	feiticeiro
 989	verb		6	בַטִּלוּ	ḇaṭṭilû	stop; stopped; delay	to stop	parar
 1505	verb		6	גָזְרַיָּ	ḡozrayyā	diviners; cut out	to quarry; determine	cortar
-1668	particle		6	דָא	ḏāʾ	this; another; one	this	
+1668	particle		6	דָא	ḏāʾ	this; another; one	this	este
 1763	verb		6	דָחֲלִין	ḏāḥălîn	terrifying; feared; frightened	to slink, i.e. (by implication) to fear, or (causatively) be formidable	aterrorizar
-1886f	particle		6	הֲ	hă	?		
+1886f	particle		6	הֲ	hă	?		-
 2122	noun		6	זִיוֺ	zîô	face; brilliance; splendor	(figuratively) cheerfulness	rosto
 2418	verb		6	חֱיִי	ḥĕyî	live; kept alive		viver
 2562	noun		6	חַמְרָ	ḥamrā	wine	wine	vinho
@@ -208,15 +208,15 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 7655	adjective		6	שִׁבְעָה	šiḇʿâ	seven; seven times		
 2255	verb		6	תִתְחַבַּל	ṯiṯḥabbal	destroyed; destroy; hurt	to ruin	destruir
 321	adjective		5	אָחֳרָן	ʾoḥŏrān	another; one; other	other	outro
-431	particle		5	אֲלוּ	ʾălû	behold	lo!	
-459	particle		5	אִלֵּין	ʾillên	these	these	
+431	particle		5	אֲלוּ	ʾălû	behold	lo!	eis
+459	particle		5	אִלֵּין	ʾillên	these	these	estes
 636	noun		5	אָע	ʾāʿ	timber; wood; beam	a tree or wood	madeira
-718	particle		5	אֲרוּ	ʾărû	behold	lo!	
+718	particle		5	אֲרוּ	ʾărû	behold	lo!	eis
 746a	name		5	אַרְיוֹךְ	ʾaryôḵ	Arioch	Arjok, the name of two Babylonians	
 8355	verb		5	אִשְׁתִּיו	ʾištîw	drank; drinking; drink	drink.	beber
 870	noun		5	אַתְרֵ	ʾaṯrē	place; site; trace	a place; (adverb) after	região
 1240	verb		5	בַקַּרוּ	ḇaqqarû	searched; a search ~ conducted; a search ~ made	inquire, make search.	procurar
-1297	particle		5	בְּרַם	bəram	but; however; nevertheless	properly, highly, i.e. surely; but used adversatively, however	
+1297	particle		5	בְּרַם	bəram	but; however; nevertheless	properly, highly, i.e. surely; but used adversatively, however	mas
 1655	noun		5	גֶשְׁמְ	ḡešmə	body; bodies	used in a peculiar sense, the body (probably for the (figuratively) idea of a hard rain)	corpo
 1780	noun		5	דִינָ	ḏînā	court; judgment; just	judgement.	corte
 2417	adjective		5	חַיַּיָּ	ḥayyayyā	living; lives	alive; also (as noun in plural) life	viva
@@ -225,7 +225,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 6647	verb		5	יִצְטַבַּע	yiṣṭabbaʿ	drenched	to dip	encharcar
 3330	adjective		5	יַצִּיבָא	yaṣṣîḇāʾ	certain; certainly; stands	fixed, sure; concretely, certainty	certo
 3488	verb		5	יְתִב	yəṯiḇ	live; sat; settled	to sit or dwell	viver
-3660	particle		5	כְּנֵמָא	kənēmāʾ	this; as follows; thus	so or thus	
+3660	particle		5	כְּנֵמָא	kənēmāʾ	this; as follows; thus	so or thus	assim
 3916	noun		5	לֵילְיָ	lêləyā	night		noite
 4449	verb		5	מְמַלִּל	məmallil	speaking; spoke; speak	to speak	falar
 4483	verb		5	מַנִּי	mannî	appointed; appoint; numbered		nomear
@@ -242,15 +242,15 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 7868	noun		5	שָׂבֵי	śāḇê	elders		ancião
 7662	verb		5	שְׁבֻקוּ	šəḇuqû	leave; leave ~ alone; left	to quit, i.e. allow to remain	ir
 8160	noun		5	שַׁעֲתָ	šaʿăṯā	moment; while	properly, a look, i.e. a moment	momento
-8460	particle		5	תְּחֹתוֹ	təḥōṯô	under	beneath	
+8460	particle		5	תְּחֹתוֹ	təḥōṯô	under	beneath	debaixo
 8624	adjective		5	תַקִּיפָה	ṯaqqîp̄â	strong; mighty	mighty, strong.	forte
 8631	verb		5	תְקִף	ṯqip̄	strong; enforce; hardened	to become (causatively, make) mighty or (figuratively) obstinate	forçar
-409	particle		4	אַל	ʾal	not	not.	
+409	particle		4	אַל	ʾal	not	not.	não
 506	adjective		4	אֲלַף	ʾălap̄	thousand; thousands	thousand.	mil
 521	noun		4	אַמִּין	ʾammîn	cubits	cubit.	côvado
-581	particle		4	אִנּוּן	ʾinnûn	they; those		
-586	particle		4	אֲנַחְנָא	ʾănaḥnāʾ	we	we	
-638	particle		4	אַף	ʾap̄	also	also.	
+581	particle		4	אִנּוּן	ʾinnûn	they; those		eles
+586	particle		4	אֲנַחְנָא	ʾănaḥnāʾ	we	we	nós
+638	particle		4	אַף	ʾap̄	also	also.	também
 1289a	verb		4	בְּרִיךְ	bərîḵ	blessed	bless, kneel.	abençoar
 1547	noun		4	גָלוּתָ	ḡālûṯā	exile		expatriado
 1859	noun		4	דָר	ḏār	generation	an age	geração
@@ -266,7 +266,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 2499	verb		4	יַחְלְפוּן	yaḥləp̄ûn	pass	to pass on (of time)	passar
 4223	verb		4	יְמַחֵא	yəmaḥēʾ	struck; hold back; impaled	to strike in pieces; also to arrest; specifically to impale	bater
 3546	verb		4	כָהֲלִין	ḵāhălîn	able; could	to be able	
-3706	particle		4	כְעֶנֶת	ḵʿeneṯ	now	thus (only in the formula 'and so forth')	
+3706	particle		4	כְעֶנֶת	ḵʿeneṯ	now	thus (only in the formula 'and so forth')	agora
 3879	noun		4	לֵוָיֵ	lēwāyē	levites	Levite.	tribo de Levi
 4076	name		4	מָדַי	māḏay	medes; Media	Mede(-s).	
 4070	noun		4	מְדֹרָ	məḏōrā	dwelling; live	a dwelling	casa
@@ -287,12 +287,12 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 8001	noun		4	שְׁלָמְ	šəlom	prosperity; greetings; peace	prosperity	prosperidade
 8124	name		4	שִׁמְשַׁי	šimšay	Shimshai	Shimshai, a Samaritan	
 8361	adjective		4	שִׁתִּין	šittîn	sixty	sixty	
-8536	particle		4	תַּמָּה	tammâ	there		
+8536	particle		4	תַּמָּה	tammâ	there		ali
 8648	adjective		4	תְּרֵי	tərê	two of; second; two	two	dois
 8674	name		4	תַּתְּנַי	tattənay	Tattenai	Tattenai, a Persian	
 104	noun		3	אִגַּרְתָּ	ʾiggartā	letter		carta
 228	verb		3	אֵזֵה	ʾēzê	heat; heated; hot		aquecer
-311	particle		3	אַחֲרֵי	ʾaḥărê	after	after	
+311	particle		3	אַחֲרֵי	ʾaḥărê	after	after	depois
 563	noun		3	אִמְּרִין	ʾimmərîn	lambs	a lamb	anho
 4	noun		3	אִנְבֵּ	ʾinbē	fruit	fruit.	fruto
 613	noun		3	אֱסוּר	ʾĕsûr	band; imprisonment	band, imprisonment.	grupo
@@ -306,7 +306,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 1321	noun		3	בִּשְׂרָ	biśrā	flesh; living beings; mortals	flesh.	carne
 1596	noun		3	גִנְזַיָּ	ḡinzayyā	treasury	treasure	
 1611	noun		3	גַפִּין	ḡappîn	wings	a wing	asa
-1797	particle		3	דִכֵּן	ḏikkēn	this; that	this	
+1797	particle		3	דִכֵּן	ḏikkēn	this; that	this	este
 1798	noun		3	דִּכְרִין	diḵrîn	rams	properly, a male, i.e. of sheep	Memória de Leitura e Escrita
 1923	noun		3	הַדְרִ	haḏri	majesty	magnificence	majestade
 1922	verb		3	הַדְּרֵת	haddərēṯ	honored; honor	to magnify (figuratively)	honrar
@@ -326,7 +326,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 6902	verb		3	יקַבְּלוּן	yəqabbəlûn	receive; received	to acquire	receber
 7680	verb		3	יִשְׂגֵּא	yiśgēʾ	abound; grow; increase	to increase	abundar
 3764	noun		3	כָרְסָוָן	ḵorsāwān	throne; thrones	a throne	trono
-3861	particle		3	לָהֵן	lāhēn	therefore	therefore; also except	
+3861	particle		3	לָהֵן	lāhēn	therefore	therefore; also except	portanto
 3904	noun		3	לְחֵנָתֵ	lḥēnāṯē	concubines	a concubine	cortesã
 1981	verb		3	מַהְלְכִין	mahləḵîn	walking; walk	to walk	ir
 5142	verb		3	מְהַנְזְקַת	mhanzəqaṯ	defrauded; hurtful; reduced	to suffer (causatively, inflict) loss	trapacear
@@ -366,8 +366,8 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 754a	noun		2	אַרְכָה	ʾarḵâ	extension; prolonged		extensão
 846	noun		2	אֻשַּׁרְנָ	ʾuššarnā	structure		estrutura
 849	noun		2	אֶשְׁתַּדּוּר	ʾeštaddûr	sedition	rebellion	
-870a	particle		2	בָּאתַר	bāʾṯar	after		
-997	particle		2	בֵּין	bên	among; between	among, between.	
+870a	particle		2	בָּאתַר	bāʾṯar	after		depois
+997	particle		2	בֵּין	bên	among; between	among, between.	entre
 1159	noun		2	בָעוּ	ḇāʿû	prayer; prayers	a request	carola
 1325	noun		2	בַּתִּין	battîn	baths	bath.	banho
 1370	noun		2	גְבוּרְתָ	ḡḇûrəṯā	power	power	poder
@@ -459,21 +459,21 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 8614	noun		2	תִּפְתָּיֵ	tip̄tāyē	magistrates	judicial, i.e. a lawyer	magistrado
 8625a	noun		2	תְּקֵל	təqēl	tekel	to balance	
 8651	noun		2	תְרַע	ṯraʿ	court; door	a door; by implication, a palace	corte
-1784	particle		1	א	ʾ			
+1784	particle		1	א	ʾ			-
 144	name		1	אֲדָר	ʾăḏār	Adar	Adar.	
-149	particle		1	אַדְרַזְדָּא	ʾaḏrazdāʾ	with diligence	quickly or carefully	
+149	particle		1	אַדְרַזְדָּא	ʾaḏrazdāʾ	with diligence	quickly or carefully	diligentemente
 147	noun		1	אִדְּרֵי	ʾiddərê	threshing floors	ample, i.e. a threshing-floor	
 153	noun		1	אֶדְרָע	ʾeḏrāʿ	force	an arm, i.e. (figuratively) power	força
 252	noun		1	אֶחָ	ʾeḥā	brothers	brother.	irmão
 280	noun		1	אֲחִידָן	ʾăḥîḏān	riddles	an enigma	adivinha
 307	name		1	אַחְמְתָא	ʾaḥməṯāʾ	Ecbatana	Achmetha (i.e. Ecbatana), the summer capital of Persia	
-318	particle		1	אָחֳרֵין	ʾoḥŏrên	finally	last	
+318	particle		1	אָחֳרֵין	ʾoḥŏrên	finally	last	finalmente
 320	noun		1	אַחֲרִית	ʾaḥărîṯ	end		final
 574a	adjective		1	אֵימְתָנִי	ʾêməṯānî	dreadful		horrível
 412	noun		1	אֵל	ʾēl	these	these.	
-429	particle		1	אֵלֶּה	ʾēllê	these	these.	
+429	particle		1	אֵלֶּה	ʾēllê	these	these.	estes
 598	verb		1	אָנֵס	ʾānēs	difficult	figuratively, to distress	
-608	particle		1	אַנְתּוּן	ʾantûn	you	ye	
+608	particle		1	אַנְתּוּן	ʾantûn	you	ye	vocês
 620	name		1	אָסְנַפַּר	ʾosnappar	Osnappar	Osnappar, an Assyrian king	
 670	noun		1	אֲפָרְסָיֵ	ʾăp̄ārəsāyē	persians	an Apherasite or inhabitant of an unknown region of Assyria	Persa
 671a	noun		1	אֲפַרְסַתְכָיֵ	ʾăp̄arsaṯḵāyē	envoys		representante
@@ -525,9 +525,9 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 1799	noun		1	דִּכְרוֹנָ	diḵrônā	record	a register	registro
 1815	verb		1	דָּלִק	dāliq	burning	burn.	queimar
 1872	noun		1	דְרָעוֹ	ḏrāʿô	arms	an arm	braço
-1886g	particle		1	ה		the		
-1888a	particle		1	הֵא	hēʾ	even	even, lo.	
-1888	particle		1	הָא	hāʾ	look	even, lo.	
+1886g	particle		1	ה		the		o
+1888a	particle		1	הֵא	hēʾ	even	even, lo.	até mesmo
+1888	particle		1	הָא	hāʾ	look	even, lo.	olhe
 3255	verb		1	הוּסְפַת	hûsp̄aṯ	added	add.	adicionar
 2103	verb		1	הֲזָדָה	hăzāḏâ	acted proudly		
 2164	verb		1	הִזְדְּמִנְתּוּן	hizdəmintûn	conspired	to agree (on a time and place)	conspirar
@@ -559,7 +559,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 2305	noun		1	חֶדְוָה	ḥeḏwâ	joy	joy.	alegria
 2323	adjective		1	חֲדַת	ḥăḏaṯ	one	new	um
 2358	adjective		1	חִוָּר	ḥiwwār	white	white	branco
-2370	particle		1	חֲזֵית	ḥăzêṯ	seen		
+2370	particle		1	חֲזֵית	ḥăzêṯ	seen		visto
 2408	noun		1	חֲטָאָ	ḥăṭāʾā	sins		pecado
 2409	verb		1	חַטָּאָה	ḥaṭṭāʾâ	sin offering		
 2608a	name		1	חֲנַנְיָה	ḥănanyâ	Hananiah	Chananjah, the name of thirteen Israelites	
@@ -574,7 +574,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 2857	verb		1	חַתְמַ	ḥaṯma	sealed	to seal	selar
 2868	verb		1	טְאֵב	ṭəʾēḇ	glad	to rejoice	
 2877	noun		1	טַבָּחַיָּ	ṭabbāḥayyā	guard	a lifeguardsman	guarda
-2908	particle		1	טְוָת	ṭəwāṯ	fasting	hunger (as twisting)	
+2908	particle		1	טְוָת	ṭəwāṯ	fasting	hunger (as twisting)	jejum
 2967	noun		1	טַרְפְּלָיֵ	ṭarpəlāyē	officials	a Tarpelite (collectively) or inhabitants of Tarpel, a place in Assyria	servidor público
 1080	verb		1	יְבַלֵּא	yəḇallēʾ	wear out		exaurir
 3007	noun		1	יַבֶּשְׁתָּ	yabbeštā	earth		Terra
@@ -588,11 +588,11 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3410	noun		1	יַרְכָתֵ	yarḵāṯē	thighs		coxa
 3443	name		1	יֵשׁוּעַ	yēšûaʿ	Jeshua	Jeshua.	
 8120	verb		1	יְשַׁמְּשׁוּנֵּ	yəšamməšûnnē	served	to serve	servir
-3487	particle		1	יָתְ	yoṯ		a sign of the object of a verb	
+3487	particle		1	יָתְ	yoṯ		a sign of the object of a verb	-
 2110	verb		1	יִתְּזִין	yittəzîn	fed	feed.	alimentar
 5256	verb		1	יִתְנְסַח	yiṯnəsaḥ	pulled	pull down.	puxar
 3538	adjective		1	כִדְבָה	ḵiḏḇâ	lying		
-3542	particle		1	כָּה	kâ	this point	hitherto.	
+3542	particle		1	כָּה	kâ	this point	hitherto.	até aqui
 3551	noun		1	כַוִּין	ḵawwîn	windows		janela
 3604	noun		1	כַּכְּרִין	kakkərîn	talents	a talent	talento
 3606	verb		1	כָּל	kol	all	all, any, (forasmuch) as, be-(for this) cause, every, no (manner, -ne), there (where) -fore, though, what (where, who) -soever, (the) whole.	
@@ -602,7 +602,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3744	noun		1	כָרוֹזָ	ḵārôzā	herald	a herald	arauto
 3734a	noun		1	כֹּרִין	kōrîn	cors	properly, a deep round vessel, i.e. (specifically) a cor or measure for things dry	
 3821	noun		1	לִבִּ	libbi	heart	heart.	coração
-3890	particle		1	לְוָתָ	ləwāṯā	with	properly, adhesion, i.e. (as preposition) with	
+3890	particle		1	לְוָתָ	ləwāṯā	with	properly, adhesion, i.e. (as preposition) with	com
 3900	noun		1	לְחֶם	ləḥem	feast	feast.	banquete
 3977	noun		1	מֹאזַנְיָ	mōʾzanyā	scales		padrão
 1519	verb		1	מְגִיחָן	məḡîḥān	stirring up		
@@ -633,7 +633,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 5330	verb		1	מִתְנַצַּח	miṯnaṣṣaḥ	distinguished	to become chief	diferenciar
 5017	noun		1	נְבוּאַת	nḇûʾaṯ	prophesying	inspired teaching	
 5043	noun		1	נֶבְרַשְׁתָּ	neḇraštā	lampstand		
-5049	particle		1	נֶגֶד	neḡeḏ	toward	opposite	
+5049	particle		1	נֶגֶד	neḡeḏ	toward	opposite	para
 5047	verb		1	נָגֵד	nāḡēḏ	flowing	to flow (through the idea of clearing the way)	fluir
 5053	noun		1	נָגְהָ	noḡhā	light	dawn	luz
 5085	noun		1	נִדְנֶה	niḏnê	body	a sheath; figuratively, the body (as the receptacle of the soul)	corpo
@@ -653,14 +653,14 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 5463	verb		1	סֲגַר	săḡar	shut	shut up.	fechar
 5642a	verb		1	סַתְרֵ	saṯrē	destroyed	to conceal; figuratively, to demolish	destruir
 5732	adjective		1	עִדָּנִין	ʿiddānîn	times	a set time; technically, a year	
-5751	particle		1	עוֹד	ʿôḏ	still	while.	
+5751	particle		1	עוֹד	ʿôḏ	still	while.	enquanto
 5758	noun		1	עֲוָיָתָ	ʿăwāyāṯā	iniquities		maldade
 5784	noun		1	עוּר	ʿûr	chaff	chaff (as the naked husk)	palha
 5796	noun		1	עִזִּין	ʿizzîn	goats	goat.	Bode
 5839	name		1	עֲזַרְיָה	ʿăzaryâ	Azariah	Azarjah, one of Daniel's companions	
 5843	noun		1	עֵטָא	ʿēṭāʾ	discretion		prudência
 5943	noun		1	עִלָּאָ	ʿillāʾā	most high	supreme (i.e. God)	
-5924	particle		1	עֵלָּא	ʿēllāʾ	over	above	
+5924	particle		1	עֵלָּא	ʿēllāʾ	over	above	acima
 5928	noun		1	עֲלָוָן	ʿălāwān	burnt offerings		
 5952	noun		1	עִלִּיתֵ	ʿillîṯē	upstairs room		
 5962	noun		1	עֵלְמָיֵ	ʿēləmāyē	elamites	an Elamite or inhabitant of Elam	Língua elamita

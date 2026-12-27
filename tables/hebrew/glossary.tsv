@@ -1,27 +1,27 @@
 lemma	class	stem	freq	original	academic	english	strong	translated
-2050b	particle		50272	וְ	wə	and; then; but		
-1886a	particle		30321	הַ	ha	the; those; a		
-3807a	particle		20378	לְ	lə	to; for; of		
-871a	particle		15539	בְּ	bə	in; with; on		
-2050c	particle		11950	וֹ	ô	his; him; its		
-853	particle		10939	אֶת	ʾeṯ	with; to; for	properly, self (but generally used to point out more definitely the object of a verb or preposition, even or namely)	
-4480	particle		7559	מִ	mi	from; of; at	properly, a part of; hence (prepositionally), from or out of in many senses	
-3963a	particle		7080	ם	m	them; their; they		
-2967a	particle		7065	י		my; me; I		
-3509b	particle		6970	ךָ	ḵā	your; you; yourself		
+2050b	particle		50272	וְ	wə	and; then; but		e
+1886a	particle		30321	הַ	ha	the; those; a		o
+3807a	particle		20378	לְ	lə	to; for; of		para
+871a	particle		15539	בְּ	bə	in; with; on		em
+2050c	particle		11950	וֹ	ô	his; him; its		dele
+853	particle		10939	אֶת	ʾeṯ	with; to; for	properly, self (but generally used to point out more definitely the object of a verb or preposition, even or namely)	com
+4480	particle		7559	מִ	mi	from; of; at	properly, a part of; hence (prepositionally), from or out of in many senses	de
+3963a	particle		7080	ם	m	them; their; they		eles
+2967a	particle		7065	י		my; me; I		meu
+3509b	particle		6970	ךָ	ḵā	your; you; yourself		seu
 3068	name		6513	יְהוָה	yəhwâ	LORD; Lord; LORD’s	(the) self-Existent or Eternal; Jeho-vah, Jewish national name of God	
-5921	particle		5768	עַל	ʿal	on; over; against	above, over, upon, or against (yet always in this last relation with a downward aspect) in a great variety of applications	
-413	particle		5514	אֶל	ʾel	to; into; against	near, with or among; often in general, to	
-834	particle		5500	אֲשֶׁר	ʾăšer	that; who; which	who, which, what, that; also (as an adverb and a conjunction) when, where, how, because, in order that, etc.	
+5921	particle		5768	עַל	ʿal	on; over; against	above, over, upon, or against (yet always in this last relation with a downward aspect) in a great variety of applications	sobre
+413	particle		5514	אֶל	ʾel	to; into; against	near, with or among; often in general, to	para
+834	particle		5500	אֲשֶׁר	ʾăšer	that; who; which	who, which, what, that; also (as an adverb and a conjunction) when, where, how, because, in order that, etc.	que
 3605	noun		5412	כָּל	kol	all; every; any	properly, the whole; hence, all, any or every (in the singular only, but often in a plural sense)	
 559	verb	qal	5284	יֹּאמֶר	yōʾmer	said; saying; say	to say (used with great latitude)	dizer
-3808	particle		5168	לֹא	lōʾ	not; no; never	not (the simple or abs. negation); by implication, no; often used with other particles	
+3808	particle		5168	לֹא	lōʾ	not; no; never	not (the simple or abs. negation); by implication, no; often used with other particles	não
 1121	noun		4933	בְּנֵי	bənê	son; sons; descendants	a son (as a builder of the family name), in the widest sense (of literal and figurative relationship, including grandson, subject, nation, quality or condition, etc., (like father or brother), etc.)	menino
-3588	particle		4483	כִּי	kî	for; that; because	(by implication) very widely used as a relative conjunction or adverb (as below); often largely modified by other particles annexed	
+3588	particle		4483	כִּי	kî	for; that; because	(by implication) very widely used as a relative conjunction or adverb (as below); often largely modified by other particles annexed	porque
 1961	verb	qal	3540	יְהִי	yhî	be; was; were	to exist, i.e. be or become, come to pass (always emphatic, and not a mere copula or auxiliary)	estar
-1886d	particle		3116	הּ	h	her; it; its		
-3509a	particle		2903	כְּ	kə	like; as; according to		
-3641b	particle		2651	כֶם	ḵem	you; your; yourselves		
+1886d	particle		3116	הּ	h	her; it; its		ela
+3509a	particle		2903	כְּ	kə	like; as; according to		como
+3641b	particle		2651	כֶם	ḵem	you; your; yourselves		seu
 430	noun		2601	אֱלֹהִים	ʾĕlōhîm	God; gods; god	gods in the ordinary sense; but specifically used (in the plural thus, especially with the article) of the supreme God; occasionally applied by way of deference to magistrates; and sometimes as a superlative	Deus
 6213	verb	qal	2526	עָשָׂה	ʿāśâ	do; made; did	to do or make, in the broadest sense and widest application	fazer
 4428	noun		2523	מֶּלֶךְ	meleḵ	king; kings; king’s	a king	rei
@@ -34,54 +34,54 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 935	verb	qal	1984	יָּבֹא	yāḇōʾ	came; come; go	to go or come (in a wide variety of applications)	vir
 5414	verb	qal	1918	נָתַן	nāṯan	give; gave; put	to give, used with greatest latitude of application (put, make, etc.)	dar
 5971	noun		1833	עָם	ʿām	people; peoples; troops	a people (as a congregated unit); specifically, a tribe (as those of Israel); hence (collectively) troops or attendants; figuratively, a flock	povo
-5105a	particle		1637	נוּ	nû	us; our; we		
+5105a	particle		1637	נוּ	nû	us; our; we		nós
 3027	noun		1618	יַד	yaḏ	hand; hands; hand of	a hand (the open one [indicating power, means, direction, etc.], in distinction from 3709, the closed one); used (as noun, adverb, etc.) in a great variety of applications, both literally and figuratively, both proximate and remote [as follows]	pata
 1697	noun		1441	דָּבָר	dāḇār	word; words; thing	a word; by implication, a matter (as spoken of) or thing; adverbially, a cause	palavra
 1980	verb	qal	1412	יֵּלֶךְ	yēleḵ	go; went; walk	to walk (in a great variety of applications, literally and figuratively)	ir
-1931	particle		1394	הוּא	hûʾ	he; that; it	he (she or it); only expressed when emphatic or without a verb; also (intensively) self, or (especially with the article) the same; sometimes (as demonstrative) this or that; occasionally (instead of copula) as or are	
-3509c	particle		1373	ךְ	ḵ	your; you; yourself		
-5704	particle		1260	עַד	ʿaḏ	to; until; as far as	as far (or long, or much) as, whether of space (even unto) or time (during, while, until) or degree (equally with)	
+1931	particle		1394	הוּא	hûʾ	he; that; it	he (she or it); only expressed when emphatic or without a verb; also (intensively) self, or (especially with the article) the same; sometimes (as demonstrative) this or that; occasionally (instead of copula) as or are	ele
+3509c	particle		1373	ךְ	ḵ	your; you; yourself		seu
+5704	particle		1260	עַד	ʿaḏ	to; until; as far as	as far (or long, or much) as, whether of space (even unto) or time (during, while, until) or degree (equally with)	até
 1	noun		1210	אָבִי	ʾāḇî	father; fathers; father’s	father, in a literal and immediate, or figurative and remote application	pai
-2088	particle		1177	זֶּה	zê	this; these; that	the masculine demonstrative pronoun, this or that	
-5204a	particle		1169	נִי	nî	me; I; my		
+2088	particle		1177	זֶּה	zê	this; these; that	the masculine demonstrative pronoun, this or that	este
+5204a	particle		1169	נִי	nî	me; I; my		eu
 7200	verb	qal	1126	יַּרְא	yarʾ	see; saw; seen	to see, literally or figuratively (in numerous applications, direct and implied, transitive, intransitive and causative)	ver
 5892	noun		1090	עִיר	ʿîr	city; cities; towns	a city (a place guarded by waking or a watch) in the widest sense (even of a mere encampment or post)	cidade
-1886c	particle		1089	ה		to; at; on		
+1886c	particle		1089	ה		to; at; on		para
 1696	verb	piel	1086	דִּבֶּר	dibber	spoke; speak; spoken	perhaps properly, to arrange; but used figuratively (of words), to speak; rarely (in a destructive sense) to subdue	falar
 1732	name		1075	דָּוִד	dāwiḏ	David; David’s	David, the youngest son of Jesse	
-518	particle		1068	אִם	ʾim	if; or; only	used very widely as demonstrative, lo!; interrogative, whether?; or conditional, if, although; also Oh that!, when; hence, as a negative, not	
-1930a	particle		1064	הוּ	hû	him; his; it		
-2009	particle		1059	הִנֵּה	hinnê	behold; look; here	lo!	
+518	particle		1068	אִם	ʾim	if; or; only	used very widely as demonstrative, lo!; interrogative, whether?; or conditional, if, although; also Oh that!, when; hence, as a negative, not	se
+1930a	particle		1064	הוּ	hû	him; his; it		dele
+2009	particle		1059	הִנֵּה	hinnê	behold; look; here	lo!	eis
 8085	verb	qal	1051	שִׁמְעוּ	šimʿû	heard; hear; listen	to hear intelligently (often with implication of attention, obedience, etc.; causatively, to tell, etc.)	escutar
-5973	particle		1048	עִם	ʿim	with; to; against	adverb or preposition, with (i.e. in conjunction with), in varied applications; specifically, equally with; often with prepositional prefix (and then usually unrepresented in English)	
+5973	particle		1048	עִם	ʿim	with; to; against	adverb or preposition, with (i.e. in conjunction with), in varied applications; specifically, equally with; often with prepositional prefix (and then usually unrepresented in English)	com
 3427	verb	qal	1032	יֹשְׁבֵי	yōšəḇê	inhabitants; live; lived	properly, to sit down (specifically as judge. in ambush, in quiet); by implication, to dwell, to remain; causatively, to settle, to marry	viver
 259	adjective		970	אֶחָד	ʾeḥāḏ	one; each; a	properly, united, i.e. one; or (as an ordinal) first	um
 3947	verb	qal	937	יִּקַּח	yiqqaḥ	took; take; taken	to take (in the widest variety of applications)	fazer
-854	particle		926	אֶת	ʾeṯ	with; to; against	properly, nearness (used only as a preposition or an adverb), near; hence, generally, with, by, at, among, etc.	
+854	particle		926	אֶת	ʾeṯ	with; to; against	properly, nearness (used only as a preposition or an adverb), near; hence, generally, with, by, at, among, etc.	com
 5869	noun		886	עֵינֵי	ʿênê	eyes; sight; eye	an eye (literally or figuratively); by analogy, a fountain (as the eye of the landscape)	olho
-589	particle		874	אֲנִי	ʾănî	I; me; myself	I	
+589	particle		874	אֲנִי	ʾănî	I; me; myself	I	eu
 8034	noun		864	שֵׁם	šēm	name; names; named	an appellation, as a mark or memorial of individuality; by implication honor, authority, character	nome
 8141	noun		848	שָׁנָה	šānâ	year; years; year of	a year (as a revolution of time)	ano
-8033	particle		834	שָׁם	šām	there; ~there; it	there (transferring to time) then; often thither, or thence	
+8033	particle		834	שָׁם	šām	there; ~there; it	there (transferring to time) then; often thither, or thence	ali
 3045	verb	qal	821	יָדַעְתִּי	yāḏaʿtî	know; knows; knew	to know (properly, to ascertain by seeing); used in a great variety of senses, figuratively, literally, euphemistically and inferentially (including observation, care, recognition; and causatively, instruction, designation, punishment, etc.)	saber
 3063	name		819	יְהוּדָה	yəhûḏâ	Judah; Judah’s	Jehudah (or Judah), the name of five Israelites; also of the tribe descended from the first, and of its territory	
 5650	noun		800	עַבְדְּ	ʿaḇdə	servant; servants; slave	a servant	servidor
 3318	verb	qal	787	יֵּצֵא	yēṣēʾ	went out; go out; came out	to go (causatively, bring) out, in a great variety of applications, literally and figuratively, direct and proxim.	partir
-369	particle		785	אֵין	ʾên	no; not; there is no	a nonentity; generally used as a negative particle	
+369	particle		785	אֵין	ʾên	no; not; there is no	a nonentity; generally used as a negative particle	não
 802	noun		781	אִשָּׁה	ʾiššâ	wife; woman; women	a woman	mulher
-1571	particle		769	גַּם	gam	also; even; and	properly, assemblage; used only adverbially also, even, yea, though; often repeated as correl. both...and	
+1571	particle		769	גַּם	gam	also; even; and	properly, assemblage; used only adverbially also, even, yea, though; often repeated as correl. both...and	também
 8147	adjective		768	שְׁנֵי	šənê	two; both; two of	two; also (as ordinal) twofold	dois
 4872	name		766	מֹשֶׁה	mōšê	Moses; Moses’	Mosheh, the Israelite lawgiver	
 5315	noun		754	נַפְשִׁ	nap̄ši	soul; life; person	properly, a breathing creature, i.e. animal of (abstractly) vitality; used very widely in a literal, accommodated or figurative sense (bodily or mental)	alma
-4100	particle		752	מַה	ma	what; why?; how	properly, interrogative what? (including how? why? when?); but also exclamation, what! (including how!), or indefinitely what (including whatever, and even relatively, that which); often used with prefixes in various adverbial or conjunctive senses	
+4100	particle		752	מַה	ma	what; why?; how	properly, interrogative what? (including how? why? when?); but also exclamation, what! (including how!), or indefinitely what (including whatever, and even relatively, that which); often used with prefixes in various adverbial or conjunctive senses	o que
 3548	noun		750	כֹּהֵן	kōhēn	priest; priests; priest’s	literally one officiating, a priest; also (by courtesy) an acting priest (although a layman)	clérigo
-1886b	particle		749	הֲ	hă	?; whether; if		
-428	particle		746	אֵלֶּה	ʾēllê	these; this; those	these or those	
-859	particle		744	אַתָּה	ʾattâ	you; yourself; your	thou and thee, or (plural) ye and you	
-3651	particle		743	כֵּן	kēn	so; this; that	properly, set upright; hence (figuratively as adjective) just; but usually (as adverb or conjunction) rightly or so (in various applications to manner, time and relation; often with other particles)	
+1886b	particle		749	הֲ	hă	?; whether; if		se
+428	particle		746	אֵלֶּה	ʾēllê	these; this; those	these or those	estes
+859	particle		744	אַתָּה	ʾattâ	you; yourself; your	thou and thee, or (plural) ye and you	você
+3651	particle		743	כֵּן	kēn	so; this; that	properly, set upright; hence (figuratively as adjective) just; but usually (as adverb or conjunction) rightly or so (in various applications to manner, time and relation; often with other particles)	assim
 398	verb	qal	739	אֱכֹל	ʾĕḵōl	eat; ate; devour	to eat (literally or figuratively)	comer
-408	particle		730	אַל	ʾal	not; no; don’t	not (the qualified negation, used as a deprecative); once (Job 24:25) as a noun, nothing	
-310	particle		719	אַחֲרֵי	ʾaḥărê	after; behind; following	properly, the hind part; generally used as an adverb or conjunction, after (in various senses)	
+408	particle		730	אַל	ʾal	not; no; don’t	not (the qualified negation, used as a deprecative); once (Job 24:25) as a noun, nothing	não
+310	particle		719	אַחֲרֵי	ʾaḥărê	after; behind; following	properly, the hind part; generally used as an adverb or conjunction, after (in various senses)	depois
 1870	noun		706	דֶּרֶךְ	dereḵ	way; ways; road	a road (as trodden); figuratively, a course of life or mode of action, often adverb	maneira
 4714	name		681	מִצְרַיִם	miṣrayim	Egypt; Egyptians; Egyptian	Mitsrajim, i.e. Upper and Lower Egypt	
 7725	verb	qal	681	שׁוּב	šûḇ	return; returned; again	to turn back (hence, away) transitively or intransitively, literally or figuratively (not necessarily with the idea of return to the starting point); generally to retreat; often adverbial, again	retornar
@@ -90,7 +90,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 251	noun		629	אָחִי	ʾāḥî	brothers; brother; relatives	a brother (used in the widest sense of literal relationship and metaphorical affinity or resemblance [like 1])	irmão
 4191	verb	qal	622	מֵת	mēṯ	die; died; dead	to die (literally or figuratively); causatively, to kill	morrer
 5927	verb	qal	609	יַּעַל	yaʿal	went up; go up; came up	to ascend, intransitively (be high) or actively (mount); used in a great variety of senses, primary and secondary, literal and figurative	subir
-2063	particle		604	זֹּאת	zōʾṯ	this; so; that	this (often used adverb)	
+2063	particle		604	זֹּאת	zōʾṯ	this; so; that	this (often used adverb)	este
 3820	noun		600	לֵב	lēḇ	heart; hearts; mind	the heart; also used (figuratively) very widely for the feelings, the will and even the intellect; likewise for the centre of anything	coração
 7218	noun		599	רֹאשׁ	rōʾš	head; heads; top	the head (as most easily shaken), whether literal or figurative (in many applications, of place, time, rank, itc.)	cabeça
 5375	verb	qal	597	יִּשְׂאוּ	yiśʾû	bear; lift up; lifted up	to lift, in a great variety of applications, literal and figurative, absolute and relative	portar
@@ -98,23 +98,23 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 7760	verb	qal	581	יָּשֶׂם	yāśem	put; set; make		colocar
 4325	noun		581	מַיִם	mayim	water; waters; flood	water; figuratively, juice; by euphemism, urine, semen	água
 3967	adjective		579	מֵאוֹת	mēʾôṯ	hundred; one hundred; a hundred	a hundred; also as a multiplicative and a fraction	c
-3541	particle		577	כֹּה	kô	thus; this; so	properly, like this, i.e. by implication, (of manner) thus (or so); also (of place) here (or hither); or (of time) now	
+3541	particle		577	כֹּה	kô	thus; this; so	properly, like this, i.e. by implication, (of manner) thus (or so); also (of place) here (or hither); or (of time) now	assim
 7971	verb	qal	563	יִּשְׁלַח	yišlaḥ	sent; send; sending	to send away, for, or out (in a great variety of applications)	enviar
-1992	particle		562	הֵמָּה	hēmmâ	they; those; these		
+1992	particle		562	הֵמָּה	hēmmâ	they; those; these		eles
 2022	noun		558	הַר	har	mountain; mountains; mount	a mountain or range of hills (sometimes used figuratively)	montanha
 1471	noun		555	גּוֹיִם	gôyim	nations; nation; people	a foreign nation; hence, a Gentile; also (figuratively) a troop of animals, or a flight of locusts	nação
 120	noun		550	אָדָם	ʾāḏām	man; men; human	ruddy i.e. a human being (an individual or the species, mankind, etc.)	homem
 935	verb	hiphil	548	יָּבֵא	yāḇēʾ	bring; brought; bringing	to go or come (in a wide variety of applications)	levar
 1419	adjective		525	גָּדוֹל	gāḏôl	great; large; loud	great (in any sense); hence, older; also insolent	amplo
-5105b	particle		516	נּוּ	nû	him; it; he		
+5105b	particle		516	נּוּ	nû	him; it; he		ele
 6963	noun		505	קוֹל	qôl	voice; sound; voices	a voice or sound	voz
-8478	particle		503	תַּחַת	taḥaṯ	under; in ~ place; for	the bottom (as depressed); only adverbially, below (often with prepositional prefix underneath), in lieu of, etc.	
+8478	particle		503	תַּחַת	taḥaṯ	under; in ~ place; for	the bottom (as depressed); only adverbially, below (often with prepositional prefix underneath), in lieu of, etc.	debaixo
 6310	noun		498	פִּי	pî	mouth; command; mouths	the mouth (as the means of blowing), whether literal or figurative (particularly speech); specifically edge, portion or side; adverbially (with preposition) according to	boca
 505	adjective		493	אֶלֶף	ʾelep̄	thousand; a thousand; thousands	hence (the ox's head being the first letter of the alphabet, and this eventually used as a numeral) a thousand	mil
-5750	particle		490	עוֹד	ʿôḏ	again; longer; still	properly, iteration or continuance; used only adverbially (with or without preposition), again, repeatedly, still, more	
+5750	particle		490	עוֹד	ʿôḏ	again; longer; still	properly, iteration or continuance; used only adverbially (with or without preposition), again, repeatedly, still, more	novamente
 2896	adjective		486	טוֹב	ṭôḇ	good; better; pleases	good (as an adjective) in the widest sense; used likewise as a noun, both in the masculine and the feminine, the singular and the plural (good, a good or good thing, a good man or woman; the good, goods or good things, good men or women), also as an adverb (well)	bom
 6635	noun		486	צְבָאוֹת	ṣəḇāʾôṯ	hosts; army; war	a mass of persons (or figuratively, things), especially reg. organized for war (an army); by implication, a campaign, literally or figuratively (specifically, hardship, worship)	anfitrião
-1931a	particle		485	הִיא	hîʾ	that; she; it		
+1931a	particle		485	הִיא	hîʾ	that; she; it		aquele
 6680	verb	piel	485	צִוָּה	ṣiwwâ	commanded; command; commanding	(intensively) to constitute, enjoin	comandar
 5221	verb	hiphil	481	יַּךְ	yaḵ	struck; killed; defeated	to strike (lightly or severely, literally or figuratively)	bater
 6944	noun		469	קֹדֶשׁ	qōḏeš	holy; sanctuary; holy ones	a sacred place or thing; rarely abstract, sanctity	santuário
@@ -123,20 +123,20 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 5769	noun		439	עוֹלָם	ʿôlām	forever; everlasting; ever	properly, concealed, i.e. the vanishing point; generally, time out of mind (past or future), i.e. (practically) eternity; frequentatively, adverbial (especially with prepositional prefix) always	
 136	noun		438	אֲדֹנָ	ʾăḏōnā	Lord; lord; lords	the Lord (used as a proper name of God only)	Senhor
 5975	verb	qal	434	עֹמֵד	ʿōmēḏ	stood; stand; standing	to stand, in various relations (literal and figurative, intransitive and transitive)	levantar
-6258	particle		433	עַתָּה	ʿattâ	now; then; by now	at this time, whether adverb, conjunction or expletive	
+6258	particle		433	עַתָּה	ʿattâ	now; then; by now	at this time, whether adverb, conjunction or expletive	agora
 7969	adjective		430	שְׁלֹשָׁה	šəlōšâ	three; three of; third		três
-1886j	particle		427	ה		to		
+1886j	particle		427	ה		to		para
 8104	verb	qal	427	שְׁמֹר	šmōr	keep; kept; careful	properly, to hedge about (as with thorns), i.e. guard; generally, to protect, attend to, etc.	manter
-4310	particle		423	מִי	mî	who; whom; what	who? (occasionally, by a peculiar idiom, of things); also (indefinitely) whoever; often used in oblique construction with prefix or suffix	
+4310	particle		423	מִי	mî	who; whom; what	who? (occasionally, by a peculiar idiom, of things); also (indefinitely) whoever; often used in oblique construction with prefix or suffix	quem
 4941	noun		422	מִשְׁפָּט	mišpāṭ	justice; ordinances; judgment	properly, a verdict (favorable or unfavorable) pronounced judicially, especially a sentence or formal decree (human or (participant's) divine law, individual or collective), including the act, the place, the suit, the crime, and the penalty; abstractly, justice, including a participant's right or privilege (statutory or customary), or even a style	justiça
 7227	adjective		422	רַבִּים	rabbîm	many; great; much	abundant (in quantity, size, age, number, rank, quality)	muito
 8064	noun		421	שָּׁמַיִם	šāmayim	heaven; heavens; air	the sky (as aloft; the dual perhaps alluding to the visible arch in which the clouds move, as well as to the higher ether where the celestial bodies revolve)	céu
 8269	noun		421	שָׂרֵי	śārê	commanders; officials; princes	a head person (of any rank or class)	comandante
 8432	noun		418	תוֹךְ	ṯôḵ	midst; middle; among	a bisection, i.e. (by implication) the centre	meio
 2719	noun		413	חֶרֶב	ḥereḇ	sword; swords; knives	drought; also a cutting instrument (from its destructive effect), as a knife, sword, or other sharp implement	espada
-996	particle		407	בֵּין	bên	between; among; at	between (repeated before each noun, often with other particles); also as a conjunction, either...or	
+996	particle		407	בֵּין	bên	between; among; at	between (repeated before each noun, often with other particles); also as a conjunction, either...or	entre
 7586	name		406	שָׁאוּל	šāʾûl	Saul; Saul’s; Shaul	Shaul, the name of an Edomite and two Israelites	
-4994	particle		404	נָא	nāʾ	please; now; oh	'I pray', 'now', or 'then'; added mostly to verbs (in the Imperative or Future), or to interjections, occasionally to an adverb or conjunction	
+4994	particle		404	נָא	nāʾ	please; now; oh	'I pray', 'now', or 'then'; added mostly to verbs (in the Imperative or Future), or to interjections, occasionally to an adverb or conjunction	por favor
 3701	noun		403	כֶּסֶף	kesep̄	silver; money; pieces of silver	silver (from its pale color); by implication, money	prata
 4196	noun		401	מִּזְבֵּחַ	mizbēaḥ	altar; altars	an altar	altar
 4725	noun		401	מָּקוֹם	māqôm	place; places; home	properly, a standing, i.e. a spot; but used widely of a locality (general or specific); also (figuratively) of a condition (of body or mind)	região
@@ -149,7 +149,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 8179	noun		372	שַׁעַר	šaʿar	gate; gates; towns	an opening, i.e. door or gate	portão
 5307	verb	qal	367	יִּפֹּל	yippōl	fall; fell; fallen	to fall, in a great variety of applications (intransitive or causative, literal or figurative)	cair
 1818	noun		360	דָּם	dām	blood; bloodshed; bloodguilt	blood (as that which when shed causes death) of man or an animal; by analogy, the juice of the grape; figuratively (especially in the plural) bloodshed (i.e. drops of blood)	sangue
-595	particle		359	אָנֹכִי	ʾānōḵî	I; me	I	
+595	particle		359	אָנֹכִי	ʾānōḵî	I; me	I	eu
 7725	verb	hiphil	358	הָשִׁיב	hāšîḇ	restore; bring ~ back; return	to turn back (hence, away) transitively or intransitively, literally or figuratively (not necessarily with the idea of return to the starting point); generally to retreat; often adverbial, again	restabelecer
 7451	adjective		352	רָע	rāʿ	evil; bad; harm	bad or (as noun) evil (natural or moral)	ruim
 3290	name		349	יַעֲקֹב	yaʿăqōḇ	Jacob; Jacob’s	Jaakob, the Israelitish patriarch	
@@ -163,21 +163,21 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 5439	noun		335	סָבִיב	sāḇîḇ	around; all around; surrounding	(as noun) a circle, neighbour, or environs; but chiefly (as adverb, with or without preposition) around	
 6086	noun		330	עֵץ	ʿēṣ	wood; tree; trees	a tree (from its firmness); hence, wood (plural sticks)	madeira
 3627	noun		325	כְּלֵי	kəlê	vessels; utensils; weapons	something prepared, i.e. any apparatus (as an implement, utensil, dress, vessel or weapon)	vaso
-176	particle		320	אוֹ	ʾô	or; if; whether ~ or	desire (and so probably in Proverbs 31:4); hence (by way of alternative) or, also if	
+176	particle		320	אוֹ	ʾô	or; if; whether ~ or	desire (and so probably in Proverbs 31:4); hence (by way of alternative) or, also if	ou
 7704	noun		320	שָּׂדֶה	śāḏê	field; fields; wild	a field (as flat)	campo
 4421	noun		319	מִּלְחָמָה	milḥāmâ	battle; war; fighting	a battle (i.e. the engagement); generally, war (i.e. war-fare)	luta
 702	adjective		318	אַרְבַּע	ʾarbaʿ	four; four of; fours	four	
 3069	name		315	יְהוִה	yəhwi	GOD; GOD’s; LORD	God.	
 5030	noun		315	נָּבִיא	nāḇîʾ	prophet; prophets; prophecy	a prophet or (generally) inspired man	profeta
 6242	adjective		315	עֶשְׂרִים	ʿeśrîm	twenty; twentieth; 20	twenty; also (ordinal) twentieth	vigésima
-4993b	particle		310	ן	n	drip with		
+4993b	particle		310	ן	n	drip with		gotejar
 6030	verb	qal	309	יַּעַן	yaʿan	answered; answer; said	properly, to eye or (generally) to heed, i.e. pay attention; by implication, to respond; by extension to begin to speak; specifically to sing, shout, testify, announce	responder
 3381	verb	qal	307	יֵּרֶד	yēreḏ	go down; went down; come down	to descend (literally, to go downwards; or conventionally to a lower region, as the shore, a boundary, the enemy, etc.; or figuratively, to fall); causatively, to bring down (in all the above applications)	cair
 4672	verb	qal	307	מָצָאתִי	māṣāʾṯî	found; find; finds	properly, to come forth to, i.e. appear or exist; transitively, to attain, i.e. find or acquire; figuratively, to occur, meet or be present	achar
 7451b	noun		305	רָעָה	rāʿâ	evil; disaster; wickedness		maldade
 4940	noun		303	מִשְׁפַּחַת	mišpaḥaṯ	clan; clans; families		família
 3899	noun		297	לֶחֶם	leḥem	bread; food; loaves of bread	food (for man or beast), especially bread, or grain (for making it)	pão
-3966	particle		297	מְאֹד	məʾōḏ	very; greatly; great	properly, vehemence, i.e. (with or without preposition) vehemently; by implication, wholly, speedily, etc. (often with other words as an intensive or superlative; especially when repeated)	
+3966	particle		297	מְאֹד	məʾōḏ	very; greatly; great	properly, vehemence, i.e. (with or without preposition) vehemently; by implication, wholly, speedily, etc. (often with other words as an intensive or superlative; especially when repeated)	muito
 4427	verb	qal	297	מָלַךְ	mālaḵ	reigned; became king; reign	to reign; inceptively, to ascend the throne; causatively, to induct into royalty; hence (by implication) to take counsel	reinar
 6256	noun		295	עֵת	ʿēṯ	time; times; season	time, especially (adverb with preposition) now, when, etc.	vez
 2403	noun		293	חַטָּאת	ḥaṭṭāʾṯ	sin offering; sin; sins		pecado
@@ -186,14 +186,14 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 5930	noun		287	עֹלָה	ʿōlâ	burnt offering; burnt offerings; going up	a step or (collectively, stairs, as ascending); usually a holocaust (as going up in smoke)	
 3881	noun		286	לְוִיִּם	lwiyyim	Levites; Levite; Levitical		tribo de Levi
 1285	noun		284	בְּרִית	bərîṯ	covenant; treaty; allies	a compact (because made by passing between pieces of flesh)	pacto
-859a	particle		283	אַתֶּם	ʾattem	you; yourselves		
+859a	particle		283	אַתֶּם	ʾattem	you; yourselves		vocês
 2320	noun		283	חֹדֶשׁ	ḥōḏeš	month; months; new moon	the new moon; by implication, a month	mês
 341	verb	qal	282	אֹיְבֵי	ʾōyəḇê	enemies; enemy; enemy’s	hating; an adversary	
 3318	verb	hiphil	276	הוֹצִיא	hôṣîʾ	brought ~ out; brought out; bring ~ out	to go (causatively, bring) out, in a great variety of applications, literally and figuratively, direct and proxim.	
 6547	name		274	פַּרְעֹה	parʿô	Pharaoh; Pharaoh’s	Paroh, a general title of Egyptian kings	
 6629	noun		274	צֹאן	ṣōʾn	sheep; flock; flocks	a collective name for a flock (of sheep or goats); also figuratively (of men)	carneiro
 68	noun		272	אֶבֶן	ʾeḇen	stones; stone; weight	a stone	pedra
-4616	particle		272	לְמַעַן	ləmaʿan	so that; for ~ sake; for the sake of		
+4616	particle		272	לְמַעַן	ləmaʿan	so that; for ~ sake; for the sake of		para que
 1320	noun		270	בָּשָׂר	bāśār	flesh; meat; body	flesh (from its freshness); by extension, body, person; also (by euphemistically) the pudenda of a man	carne
 4057	noun		270	מִּדְבָּר	miḏbār	wilderness; desert	a pasture (i.e. open field, whither cattle are driven); by implication, a desert; also speech (including its organs)	deserto
 5647	verb	qal	270	עֲבֹד	ʿăḇōḏ	serve; served; worship	to work (in any sense); by implication, to serve, till, (causatively) enslave, etc.	servir
@@ -243,9 +243,9 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 5800	verb	qal	200	יַּעֲזֹב	yaʿăzōḇ	forsaken; forsake; abandoned	to loosen, i.e. relinquish, permit, etc.	abandonar
 3519	noun		200	כְּבוֹד	kəḇôḏ	glory; honor; glorious	properly, weight, but only figuratively in a good sense, splendor or copiousness	glória
 7901	verb	qal	198	יִּשְׁכַּב	yiškaḇ	slept; lie down; lie	to lie down (for rest, sexual connection, decease or any other purpose)	cochilar
-2004	particle		197	הֶן	hen	their; them; they		
+2004	particle		197	הֶן	hen	their; them; they		eles
 157	verb	qal	196	אֹהֵב	ʾōhēḇ	love; loved; loves	to have affection for (sexually or otherwise)	amar
-5089a	particle		195	נָּה	nâ	it; her; she		
+5089a	particle		195	נָּה	nâ	it; her; she		ela
 3201	verb	qal	193	יוּכַל	yûḵal	able; could; can	to be able, literally (can, could) or morally (may, might)	enlatar
 3709	noun		193	כַּף	kap̄	hands; hand; dish	the hollow hand or palm (so of the paw of an animal, of the sole, and even of the bowl of a dish or sling, the handle of a bolt, the leaves of a palm-tree); figuratively, power	pata
 8081	noun		193	שֶׁמֶן	šemen	oil; olive; fat	grease, especially liquid (as from the olive, often perfumed); figuratively, richness	óleo
@@ -286,7 +286,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 2077	noun		162	זֶבַח	zeḇaḥ	sacrifice; sacrifices; offerings	properly, a slaughter, i.e. the flesh of an animal; by implication, a sacrifice (the victim or the act)	perda
 7592	verb	qal	162	יִּשְׁאַל	yišʾal	ask; asked; inquired	to inquire; by implication, to request; by extension, to demand	perguntar
 352	noun		161	אַיִל	ʾayil	ram; rams; leaders	properly, strength; hence, anything strong; specifically a chief (politically); also a ram (from his strength); a pilaster (as a strong support); an oak or other strong tree	Memória de Leitura e Escrita
-389	particle		161	אַךְ	ʾaḵ	only; surely; but	a particle of affirmation, surely; hence (by limitation) only	
+389	particle		161	אַךְ	ʾaḵ	only; surely; but	a particle of affirmation, surely; hence (by limitation) only	somente
 905	noun		160	בַד	ḇaḏ	himself; addition to; themselves	properly, separation; by implication, a part of the body, branch of a tree, bar for carrying; figuratively, chief of a city; especially (with prepositional prefix) as an adverb, apart, only, besides	adição
 5493	verb	qal	160	סָר	sār	depart; turn aside; turned aside	to turn off (literally or figuratively)	partir
 3423	verb	qal	160	רִשְׁתָּ	rištā	possess; take possession of; took possession of	to occupy (by driving out previous tenants, and possessing in their place); by implication, to seize, to rob, to inherit; also to expel, to impoverish, to ruin	possuir
@@ -302,7 +302,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 6828	noun		153	צָּפוֹן	ṣāp̄ôn	north; northern; north side	properly, hidden, i.e. dark; used only of the north as a quarter (gloomy and unknown)	norte
 2416	noun		152	חַיִּים	ḥayyîm	life; live; lives		vida
 7230	noun		152	רֹב	rōḇ	abundance; many; great	abundance (in any respect)	abundância
-5048	particle		151	נֶגֶד	neḡeḏ	before; opposite; in the presence of	a front, i.e. part opposite; specifically a counterpart, or mate; usually (adverbial, especially with preposition) over against or before	
+5048	particle		151	נֶגֶד	neḡeḏ	before; opposite; in the presence of	a front, i.e. part opposite; specifically a counterpart, or mate; usually (adverbial, especially with preposition) over against or before	diante de
 804	name		150	אַשּׁוּר	ʾaššûr	Assyria; Asshur; Assyrians	Ashshur, the second son of Shem; also his descendants and the country occupied by them (i.e. Assyria), its region and its empire	
 2451	noun		149	חָכְמָה	ḥoḵmâ	wisdom; skill; wise	wisdom (in a good sense)	sabedoria
 5712	noun		148	עֵדָה	ʿēḏâ	congregation; community; company	a stated assemblage (specifically, a concourse, or generally, a family or crowd)	congregação
@@ -312,20 +312,20 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 5656	noun		145	עֲבֹדַת	ʿăḇōḏaṯ	service; work; laborious	work of any kind	serviço
 1008	name		144	אֵל	ʾēl		Beth-El, a place in Palestine	
 2583	verb	qal	143	יַּחֲנוּ	yaḥănû	camped; camp; encamped	properly, to incline; by implication, to decline (of the slanting rays of evening); specifically, to pitch a tent; generally to encamp (for abode or siege)	acampar
-227	particle		141	אָז	ʾāz	then; at that time; of old	at that time or place; also as a conjunction, therefore	
+227	particle		141	אָז	ʾāz	then; at that time; of old	at that time or place; also as a conjunction, therefore	então
 3196	noun		141	יַיִן	yayin	wine; banquet; grape	wine (as fermented); by implication, intoxication	vinho
 3615	verb	piel	141	כַלּוֹת	ḵallôṯ	finished; consumed; destroy	to end, whether intransitive (to cease, be finished, perish) or transitive (to complete, prepare, consume)	acabar
-3644	particle		141	כְּמוֹ	kəmô	like; as; so	as, thus, so	
-4605	particle		140	מַעְלָ	maʿlā	above; more; upward	properly,the upper part, used only adverbially with prefix upward, above, overhead, from the top, etc.	
+3644	particle		141	כְּמוֹ	kəmô	like; as; so	as, thus, so	como
+4605	particle		140	מַעְלָ	maʿlā	above; more; upward	properly,the upper part, used only adverbially with prefix upward, above, overhead, from the top, etc.	acima
 4672	verb	niphal	140	נִמְצָא	nimṣāʾ	found; present; caught	properly, to come forth to, i.e. appear or exist; transitively, to attain, i.e. find or acquire; figuratively, to occur, meet or be present	
 8050	name		140	שְׁמוּאֵל	šəmûʾēl	Samuel; Shemuel	Shemuël, the name of three Israelites	
 3225	noun		139	יְמִינ	yəmîn	right hand; right; south	the right hand or side (leg, eye) of a person or other object (as the stronger and more dexterous); locally, the south	direita
 4908	noun		139	מִּשְׁכָּן	miškān	tabernacle; dwellings; dwelling place	a residence (including a shepherd's hut, the lair of animals, figuratively, the grave; also the Temple); specifically, the Tabernacle (properly, its wooden walls)	casa
 5158	noun		139	נַחַל	naḥal	valley; wadi; river	a stream, especially a winter torrent; (by implication) a (narrow) valley (in which a brook runs); also a shaft (of a mine)	vale
 5178	noun		139	נְחֹשֶׁת	nəḥōšeṯ	bronze; bronze shackles; bronze fetters	copper, hence, something made of that metal, i.e. coin, a fetter; figuratively, base (as compared with gold or silver)	bronze
-7578a	particle		139	שֶׁ	še	that; who; which		
+7578a	particle		139	שֶׁ	še	that; who; which		que
 4191	verb	hiphil	138	הָמִית	hāmîṯ	kill; killed; put ~ todeath	to die (literally or figuratively); causatively, to kill	matar
-3426	particle		138	יֵשׁ	yēš	there is; is there; is	there is or are (or any other form of the verb to be, as may suit the connection)	
+3426	particle		138	יֵשׁ	yēš	there is; is there; is	there is or are (or any other form of the verb to be, as may suit the connection)	há
 2450	adjective		137	חָכָם	ḥāḵām	wise; skilled; artisans	wise, (i.e. intelligent, skilful or artful)	sábio
 5483	noun		137	סוּס	sûs	horses; horse; horses’	a horse (as leaping); also a swallow (from its rapid flight)	cavalo
 5186	verb	qal	136	יֵּט	yēṭ	stretched out; stretch out; outstretched	to stretch or spread out; by implication, to bend away (including moral deflection); used in a great variety of application (as follows)	esticar
@@ -336,10 +336,10 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 4557	noun		134	מִסְפַּר	mispar	number; few; list	a number, definite (arithmetical) or indefinite (large, innumerable; small, a few); also (abstractly) narration	número
 6153	noun		134	עֶרֶב	ʿereḇ	evening; twilight; evenings	dusk	anoitecer
 8121	noun		134	שֶּׁמֶשׁ	šemeš	sun; broad daylight; battlements	the sun; by implication, the east; figuratively, a ray, i.e. (architectural) a notched battlement	sol
-637	particle		133	אַף	ʾap̄	also; indeed; even	meaning accession (used as an adverb or conjunction); also or yea; adversatively though	
+637	particle		133	אַף	ʾap̄	also; indeed; even	meaning accession (used as an adverb or conjunction); also or yea; adversatively though	também
 5493	verb	hiphil	133	הֵסִיר	hēsîr	remove; removed; put away	to turn off (literally or figuratively)	remover
 2346	noun		133	חוֹמָה	ḥômâ	wall; walls; walled	a wall of protection	parede
-6435	particle		133	פֶּן	pen	or; not; lest	properly, removal; used only (in the construction) adverb as conjunction, lest	
+6435	particle		133	פֶּן	pen	or; not; lest	properly, removal; used only (in the construction) adverb as conjunction, lest	para que não
 6499	noun		133	פָּר	pār	bull; bulls; bull’s	a bullock (apparently as breaking forth in wild strength, or perhaps as dividing the hoof)	touro
 7122	verb	qal	132	קְרַאת	qraʾṯ	meet; against; befallen	to encounter, whether accidentally or in a hostile manner	encontrar
 3680	verb	piel	131	כַסּוֹת	ḵassôṯ	cover; covered; covers	properly, to plump, i.e. fill up hollows; by implication, to cover (for clothing or secrecy)	cobrir
@@ -358,7 +358,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 6951	noun		123	קָּהָל	qāhāl	assembly; company; congregation	assemblage (usually concretely)	companhia
 1060	noun		122	בְּכוֹר	bəḵôr	firstborn; oldest; firstlings		filho mais velho
 216	noun		120	אוֹר	ʾôr	light; lightning; lights	illumination or (concrete) luminary (in every sense, including lightning, happiness, etc.)	luz
-587	particle		120	אֲנַחְנוּ	ʾănaḥnû	we; us	we	
+587	particle		120	אֲנַחְנוּ	ʾănaḥnû	we; us	we	nós
 5104	noun		119	נָּהָר	nāhār	river; rivers; euphrates	a stream (including the sea; expectation the Nile, Euphrates, etc.); figuratively, prosperity	rio
 6529	noun		119	פְּרִי	pərî	fruit; produce; fruitful	fruit (literally or figuratively)	fruto
 6664	noun		119	צֶדֶק	ṣeḏeq	righteousness; righteous; honest	the right (natural, moral or legal); also (abstractly) equity or (figuratively) prosperity	justiça
@@ -379,7 +379,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 982	verb	qal	113	בֹּטְחִים	bōṭəḥîm	trust; trusted; trusts	properly, to hie for refuge (but not so precipitately as 2620); figuratively, to trust, be confident or sure	crer
 1984a	verb	piel	113	הַלְלוּ	haləlû	praise; praised; praising	to be clear (orig. of sound, but usually of color); to shine; hence, to make a show, to boast; and thus to be (clamorously) foolish; to rave; causatively, to celebrate; also to stultify	louvar
 8267	noun		113	שֶׁקֶר	šeqer	lies; false; lying	an untruth; by implication, a sham (often adverbial)	mentira
-1115	particle		112	בִלְתִּי	ḇiltî	not; no; nothing		
+1115	particle		112	בִלְתִּי	ḇiltî	not; no; nothing		não
 7235	verb	hiphil	112	הִרְבֵּיתִי	hirbêṯî	multiply; multiplied; increase	to increase (in whatever respect)	multiplicar
 1058	verb	qal	112	יִּבְכּוּ	yiḇkû	wept; weep; weeping	to weep; generally to bemoan	choramingar
 2076	verb	qal	112	יִּזְבַּח	yizbaḥ	sacrifice; sacrificed; offer	to slaughter an animal (usually in sacrifice)	oferecer
@@ -393,7 +393,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 53	name		109	אַבְשָׁלוֹם	ʾaḇšālôm	Absalom; Absalom’s		
 3671	noun		109	כַּנְפֵי	kanp̄ê	wings; wing; winged	an edge or extremity; specifically (of a bird or army) a wing, (of a garment or bedclothing) a flap, (of the earth) a quarter, (of a building) a pinnacle	asa
 5045	noun		109	נֶּגֶב	neḡeḇ	south; Negev; southern	the south (from its drought); specifically, the Negeb or southern district of Judah, occasionally, Egypt (as south to Palestine)	Sul
-7535	particle		109	רַק	raq	only; but; nevertheless	properly, leanness, i.e. (figuratively) limitation; only adverbial, merely, or conjunctional, although	
+7535	particle		109	רַק	raq	only; but; nevertheless	properly, leanness, i.e. (figuratively) limitation; only adverbial, merely, or conjunctional, although	somente
 8083	adjective		109	שְׁמֹנֶה	šəmōnê	eight; eighth; eight of	a cardinal number, eight (as if a surplus above the 'perfect' seven); also (as ordinal) eighth	oitavo
 8111	name		109	שֹׁמְרוֹן	šōmərôn	Samaria	Shomeron, a place in Palestine	
 3559	verb	hiphil	108	הֵכִין	hēḵîn	prepared; prepare; established	properly, to be erect (i.e. stand perpendicular); hence (causatively) to set up, in a great variety of applications, whether literal (establish, fix, prepare, apply), or figurative (appoint, render sure, proper or prosperous)	preparar
@@ -401,7 +401,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 5060	verb	qal	107	נֹּגֵעַ	nōḡēaʿ	touches; touch; touched	properly, to touch, i.e. lay the hand upon (for any purpose; euphemistically, to lie with a woman); by implication, to reach (figuratively, to arrive, acquire); violently, to strike (punish, defeat, destroy, etc.)	tocar
 5983	name		106	עַמּוֹן	ʿammôn	Ammon; Ammonites	Ammon, a son of Lot; also his posterity and their country	
 622	verb	qal	105	יֶּאֱסֹף	yeʾĕsōp̄	gather; gathered; gathers	to gather for any purpose; hence, to receive, take away, i.e. remove (destroy, leave behind, put up, restore, etc.)	reunir
-1157	particle		104	בְּעַד	bəʿaḏ	for; behind; around	in up to or over against; generally at, beside, among, behind, for, etc.	
+1157	particle		104	בְּעַד	bəʿaḏ	for; behind; around	in up to or over against; generally at, beside, among, behind, for, etc.	por
 5117	verb	hiphil	104	הִנִּיחַ	hinnîaḥ	leave; left; put	to rest, i.e. settle down; used in a great variety of applications, literal and figurative, intransitive, transitive and causative (to dwell, stay, let fall, place, let alone, withdraw, give comfort, etc.)	ir
 2708	noun		104	חֻקַּת	ḥuqqaṯ	statutes; statute; ordinance	appointed, custom, manner, ordinance, site, statute.	estatuto
 3379	name		104	יָרָבְעָם	yāroḇʿām	Jeroboam; Jeroboam’s	Jarobam, the name of two Israelite kings	
@@ -417,8 +417,8 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 123	name		100	אֱדוֹם	ʾĕḏôm	Edom; Edomites		
 3034	verb	hiphil	100	הוֹדוּ	hôḏû	give thanks; praise; confess	physically, to throw (a stone, an arrow) at or away; especially to revere or worship (with extended hands); intensively, to bemoan (by wringing the hands)	apreciar
 4390	verb	qal	100	מָלְאוּ	molʾû	filled; full of; full	to fill or (intransitively) be full of, in a wide application (literally and figuratively)	encher
-2005	particle		99	הֵן	hēn	behold; look; if	lo!; also (as expressing surprise) if	
-3282	particle		99	יַעַן	yaʿan	because; for; since	properly, heed; by implication, purpose (sake or account); used adverbially to indicate the reason or cause	
+2005	particle		99	הֵן	hēn	behold; look; if	lo!; also (as expressing surprise) if	eis
+3282	particle		99	יַעַן	yaʿan	because; for; since	properly, heed; by implication, purpose (sake or account); used adverbially to indicate the reason or cause	porque
 6213	verb	niphal	99	יֵעָשֶׂה	yēʿāśê	done; made; used	to do or make, in the broadest sense and widest application	
 5785	noun		99	עוֹר	ʿôr	skin; leather; skins	skin (as naked); by implication, hide, leather	pele
 7637	adjective		98	שְּׁבִיעִי	šəḇîʿî	seventh; seventh time	seventh	sétima
@@ -427,7 +427,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 8334	verb	piel	97	שָׁרֵת	šārēṯ	minister; ministers; ministering	to attend as a menial or worshipper; figuratively, to contribute to	ministrar
 2416c	noun		96	חַיַּת	ḥayyaṯ	animals; beasts; living creatures		besta
 2543	noun		96	חֲמוֹר	ḥămôr	donkey; donkeys; donkey’s	a male ass (from its dun red)	asno
-3162a	particle		96	יַחְדָּו	yaḥdāw	together; all; alike		
+3162a	particle		96	יַחְדָּו	yaḥdāw	together; all; alike		juntos
 3499	noun		96	יֶתֶר	yeṯer	rest; left; remnant	properly, an overhanging, i.e. (by implication) an excess, superiority, remainder; also a small rope (as hanging free)	sobra
 7323	verb	qal	96	רָצִים	rāṣîm	run; ran; guards	to run (for whatever reason, especially to rush)	correr
 753	noun		95	אֹרֶךְ	ʾōreḵ	long; length; base	length	base militar
@@ -488,7 +488,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3083	name		82	יְהוֹנָתָן	yəhônāṯān	Jonathan; Jehonathan; Jonathan’s	Jehonathan, the name of four Israelites	
 3092	name		82	יְהוֹשָׁפָט	yəhôšāp̄āṭ	Jehoshaphat	Jehoshaphat, the name of six Israelites; also of a valley near Jerusalem	
 3498	verb	niphal	82	נּוֹתָרִים	nôṯārîm	left; rest; remaining	to jut over or exceed; by implication, to excel; (intransitively) to remain or be left; causatively to leave, cause to abound, preserve	
-6311	particle		82	פֹּה	pô	here; side; either side	this place (French ici), i.e. here or hence	
+6311	particle		82	פֹּה	pô	here; side; either side	this place (French ici), i.e. here or hence	aqui
 622	verb	niphal	81	נֶאֶסְפוּ	neʾesp̄û	gathered; assembled; taken away	to gather for any purpose; hence, to receive, take away, i.e. remove (destroy, leave behind, put up, restore, etc.)	
 1481	verb	qal	80	גָּר	gār	resides; settle; sojourn	properly, to turn aside from the road (for a lodging or any other purpose), i.e. sojourn (as a guest); also to shrink, fear (as in a strange place); also to gather for hostility (as afraid)	morar
 1964	noun		80	הֵיכַל	hêḵal	temple; nave; palace	a large public building, such as a palace or temple	templo
@@ -530,11 +530,11 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3190	verb	hiphil	74	הֵיטִיב	hêṭîḇ	do good; right; do ~ good	to be (causative) make well, literally (sound, beautiful) or figuratively (happy, successful, right)	beneficiar
 2396a	name		74	חִזְקִיָּהוּ	ḥizqiyyāhû	Hezekiah		
 4217	noun		74	מִזְרָחָ	mizrāḥā	east; rise of; rising	sunrise, i.e. the east	L
-5542	particle		74	סֶלָה	selâ	selah	suspension (of music), i.e. pause	
+5542	particle		74	סֶלָה	selâ	selah	suspension (of music), i.e. pause	selá
 5795	noun		74	עִזִּים	ʿizzîm	goats; goat; goat hair	a she-goat (as strong), but masculine in plural (which also is used elliptically for goat's hair)	Bode
 7023	noun		74	קִּיר	qîr	wall; walls; sides	a wall (as built in a trench)	parede
 730	noun		73	אֲרָזִים	ʾărāzîm	cedar; cedars	a cedar tree (from the tenacity of its roots)	cedro
-1077	particle		73	בַּל	bal	not; no; cannot	properly, a failure; by implication nothing; usually (adverb) not at all; also lest	
+1077	particle		73	בַּל	bal	not; no; cannot	properly, a failure; by implication nothing; usually (adverb) not at all; also lest	não
 1892	noun		73	הֶבֶל	heḇel	vanity; idols; breath	emptiness or vanity; figuratively, something transitory and unsatisfactory; often used as an adverb	vaidade
 2654	verb	qal	73	חָפֵץ	ḥāp̄ēṣ	delight; desire; pleased	properly, to incline to; by implication (literally but rarely) to bend; figuratively, to be pleased with, desire	encantar
 2781	noun		73	חֶרְפָּה	ḥerpâ	disgrace; reproach; insults	contumely, disgrace, the pudenda	vergonha
@@ -545,7 +545,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 990	noun		72	בֶּטֶן	beṭen	womb; belly; birth	the belly, especially the womb; also the bosom or body of anything	útero
 1410	name		72	גָד	ḡāḏ	Gad	Gad, a son of Jacob, including his tribe and its territory; also a prophet	
 3064	noun		72	יְּהוּדִים	yəhûḏîm	Jews; Jew; Judeans	a Jehudite (i.e. Judaite or Jew), or descendant of Jehudah (i.e. Judah)	judeu
-4069	particle		72	מַדּוּעַ	maddûaʿ	why	what (is) known?; i.e. (by implication) (adverbially) why?	
+4069	particle		72	מַדּוּעַ	maddûaʿ	why	what (is) known?; i.e. (by implication) (adverbially) why?	por que
 7205	name		72	רְאוּבֵן	rəʾûḇēn	Reuben	Reuben, a son of Jacob	
 7782	noun		72	שׁוֹפָר	šôp̄ār	trumpet; trumpets; horn	a cornet (as giving a clear sound) or curved horn	trombeta
 452	name		71	אֵלִיָּהוּ	ʾēliyyāhû	Elijah	Elijah, the name of the famous prophet and of two other Israelites	
@@ -624,16 +624,16 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 34	adjective		61	אֶבְיוֹן	ʾeḇyôn	needy; poor	destitute	indigente
 87	name		61	אַבְרָם	ʾaḇrām	Abram; Abram’s	Abram, the original name of Abraham	
 319	noun		61	אַחֲרִית	ʾaḥărîṯ	end; future; last	the last or end, hence, the future; also posterity	final
-349	particle		61	אֵיךְ	ʾêḵ	how; what; why	how? or how!; also where	
-639	particle		61	אַף	ʾap̄	anger; angry; even	properly, the nose or nostril; hence, the face, and occasionally a person; also (from the rapid breathing in passion) ire	
-681	particle		61	אֵצֶל	ʾēṣel	beside; near; at	a side; (as a preposition) near	
+349	particle		61	אֵיךְ	ʾêḵ	how; what; why	how? or how!; also where	como
+639	particle		61	אַף	ʾap̄	anger; angry; even	properly, the nose or nostril; hence, the face, and occasionally a person; also (from the rapid breathing in passion) ire	ira
+681	particle		61	אֵצֶל	ʾēṣel	beside; near; at	a side; (as a preposition) near	junto a
 1369	noun		61	גְבוּרָה	ḡḇûrâ	might; strength; power	force (literally or figuratively); by implication, valor, victory	força
 1730	noun		61	דוֹדִ	ḏôḏi	beloved; uncle; love	(figuratively) to love; by implication, a love-token, lover, friend; specifically an uncle	amor
 5307	verb	hiphil	61	הִפַּלְתִּי	hippaltî	cast; fall; allot	to fall, in a great variety of applications (intransitive or causative, literal or figurative)	lançar
 995	verb	hiphil	61	מֵבִין	mēḇîn	understand; give ~ understanding; understanding	to separate mentally (or distinguish), i.e.(generally) understand	entender
 6160	noun		61	עֲרָבָה	ʿărāḇâ	arabah; plains; desert	a desert; especially (with the article prefix) the (generally) sterile valley of the Jordan and its continuation to the Red Sea	campanha
 441	noun		60	אַלּוּף	ʾallûp̄	chief; chiefs; clans	familiar; a friend, also gentle; hence, a bullock (as being tame; applied, although masculine, to a cow); and so, a chieftain (as notable, like neat cattle)	chefe
-859b	particle		60	אַתְּ	ʾatt	you		
+859b	particle		60	אַתְּ	ʾatt	you		você
 1109	name		60	בִּלְעָם	bilʿām	Balaam; Balaam’s	Bilam, a Mesopotamian prophet; also a place in Palestine	
 1316	name		60	בָּשָׁן	bāšān	Bashan	Bashan (often with the article), a region East of the Jordan	
 8248	verb	hiphil	60	הַשְׁקוֹת	hašqôṯ	drink; water; give ~ todrink	to quaff, i.e. (causatively) to irrigate or furnish a potion to	beber
@@ -683,7 +683,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 2490	verb	hiphil	56	הֵחֵל	hēḥēl	began; begin; begun	properly, to bore, i.e. (by implication) to wound, to dissolve; figuratively, to profane (a person, place or thing), to break (one's word), to begin (as if by an 'opening wedge'); to play (the flute)	começar
 2389	adjective		56	חֲזָקָה	ḥăzāqâ	mighty; strong; hard	strong (usu. in a bad sense, hard, bold, violent)	poderoso
 2421	verb	piel	56	חַיֵּ	ḥayyē	keep ~ alive; revive; give ~ life	to live, whether literally or figuratively; causatively, to revive	reviver
-2962	particle		56	טֶרֶם	ṭerem	before; not yet; no ~ yet	properly, non-occurrence; used adverbially, not yet or before	
+2962	particle		56	טֶרֶם	ṭerem	before; not yet; no ~ yet	properly, non-occurrence; used adverbially, not yet or before	antes
 3293	noun		56	יַעַר	yaʿar	forest; woods; forests	a copse of bushes; hence, a forest; hence, honey in the comb (as hived in trees)	floresta
 4284	noun		56	מַחְשְׁבוֹת	maḥšəḇôṯ	thoughts; plans; plots	a contrivance, i.e. (concretely) a texture, machine, or (abstractly) intention, plan (whether bad, a plot; or good, advice)	pensamento
 6667a	name		56	צִדְקִיָּהוּ	ṣiḏqiyyāhû	Zedekiah		
@@ -721,7 +721,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 2671	noun		53	חִצִּים	ḥiṣṣîm	arrows; arrow; wound	properly, a piercer, i.e. an arrow; by implication, a wound; figuratively, (of God) thunder-bolt; the shaft of a spear	flecha
 1431	verb	qal	53	יִגְדַּל	yiḡdal	great; grew; grew up	to be (causatively make) large (in various senses, as in body, mind, estate or honor, also in pride)	mudar
 3373	adjective		53	יִרְאֵי	yirʾê	fear; fears; feared	fearing; morally, reverent	
-3807z	particle		53	לָ	lā	them; for; to them		
+3807z	particle		53	לָ	lā	them; for; to them		eles
 4082	noun		53	מְדִינָה	məḏînâ	province; provinces; provincial	properly, a judgeship, i.e. jurisdiction; by implication, a district (as ruled by a judge); generally, a region	estado
 4682	noun		53	מַצּוֹת	maṣṣôṯ	unleavened bread; unleavened; unleavened cakes	properly, sweetness; concretely, sweet (i.e. not soured or bittered with yeast); specifically, an unfermented cake or loaf, or (elliptically) the festival of Passover (because no leaven was then used)	hóstia
 5560	noun		53	סֹלֶת	sōleṯ	fine flour; flour; fine	flour (as chipped off)	farinha
@@ -732,7 +732,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 4279	noun		52	מָחָר	māḥār	tomorrow; in the future; in time to come	properly, deferred, i.e. the morrow; usually (adverbially) tomorrow; indefinitely, hereafter	amanhã
 7665	verb	qal	52	שָׁבַרְתִּי	šāḇartî	break; broken; broke	to burst (literally or figuratively)	interromper
 314	adjective		51	אַחֲרוֹן	ʾaḥărôn	last; next; western	hinder; generally, late or last; specifically (as facing the east) western	último
-1945	particle		51	הוֹי	hôy	woe; alas; ah	oh!	
+1945	particle		51	הוֹי	hôy	woe; alas; ah	oh!	ai
 539	verb	hiphil	51	יַאֲמִינוּ	yaʾămînû	believe; believed; trust	properly, to build up or support; to foster as a parent or nurse; figuratively to render (or be) firm or faithful, to trust or believe, to be permanent or quiet; morally to be true or certain;	crer
 3077	name		51	יְהוֹיָדָע	yəhôyāḏāʿ	Jehoiada	Jehojada, the name of three Israelites	
 5162	verb	piel	51	מְנַחֵם	mənaḥēm	comfort; comforted; comforters	properly, to sigh, i.e. breathe strongly; by implication, to be sorry, i.e. (in a favorable sense) to pity, console or (reflexively) rue; or (unfavorably) to avenge (oneself)	aliviar
@@ -745,7 +745,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 1130	name		50	הֲדַד	hăḏaḏ		Ben-Hadad, the name of several Syrian kings	
 7235b	verb	hiphil	50	הַרְבֵּה	harbê	much; many; great	to increase (in whatever respect)	
 2930	verb	piel	50	טִמֵּא	ṭimmēʾ	defiled; defile; pronounce ~ unclean	to be foul, especially in a ceremial or moral sense (contaminated)	manchar
-3119	particle		50	יוֹמָם	yômām	by day; day; in the daytime	daily	
+3119	particle		50	יוֹמָם	yômām	by day; day; in the daytime	daily	de dia
 4148	noun		50	מוּסָר	mûsār	discipline; instruction; correction	properly, chastisement; figuratively, reproof, warning or instruction; also restraint	disciplina
 5324	verb	niphal	50	נִצָּב	niṣṣāḇ	standing; stood; stand	to station, in various applications (literally or figuratively)	
 7346	name		50	רְחַבְעָם	rəḥaḇʿām	Rehoboam	Rechabam, an Israelite king	
@@ -757,7 +757,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 898	verb	qal	49	בֹּגְדִים	bōḡəḏîm	treacherous; faithless; deal treacherously	to cover (with a garment); figuratively, to act covertly; by implication, to pillage	
 1347	noun		49	גְּאוֹן	gəʾôn	pride; majesty; proud	the same as 1346	orgulho
 1698	noun		49	דֶּבֶר	deḇer	plague; pestilence; plagues	a pestilence	peste
-2007	particle		49	הֵנָּה	hēnnâ	they; them; these	themselves (often used emphatic for the copula, also in indirect relation)	
+2007	particle		49	הֵנָּה	hēnnâ	they; them; these	themselves (often used emphatic for the copula, also in indirect relation)	eles
 2885	noun		49	טַבְּעֹת	ṭabbəʿōṯ	rings; signet ring; ring	properly, a seal (as sunk into the wax), i.e. signet (for sealing); hence (generally) a ring of any kind	som
 1869	verb	qal	49	יִדְרֹךְ	yiḏrōḵ	tread; bend; bent	to tread; by implication, to walk; also to string a bow (by treading on it in bending)	dobrar
 3050	name		49	יָהּ	yāh	LORD; Lord; GOD	Jah, the sacred name	
@@ -771,7 +771,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 7105	noun		49	קָצִיר	qāṣîr	harvest; harvest time; harvests	severed, i.e. harvest (as reaped), the crop, the time, the reaper, or figuratively; also a limb (of a tree, or simply foliage)	colheita
 7891	verb	qal	49	שִׁירוּ	šîrû	sing; sang; singers	to sing	cantar
 8504	noun		49	תְּכֵלֶת	təḵēleṯ	blue; blue yarn	the cerulean mussel, i.e. the color (violet) obtained therefrom or stuff dyed therewith	azul
-346	particle		48	אַיֵּה	ʾayyê	where	where?	
+346	particle		48	אַיֵּה	ʾayyê	where	where?	onde
 561	noun		48	אִמְרֵי	ʾimrê	words; sayings; answer	something said	palavra
 1544	noun		48	גִּלּוּלֵי	gillûlê	idols; idolatry		ídolo
 1800	adjective		48	דַּלִּים	dallîm	poor; weak; needy	properly, dangling, i.e. (by implication) weak or thin	pobre
@@ -786,7 +786,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 7706	name		48	שַׁדַּי	šadday	Almighty	the Almighty	
 8242	noun		48	שַׂקִּים	śaqqîm	sackcloth; sack; sacks	properly, a mesh (as allowing a liquid to run through), i.e. coarse loose cloth or sacking (used in mourning and for bagging); hence, a bag (for grain, etc.)	saco
 2763	verb	hiphil	47	הַחֲרֵם	haḥărēm	utterly destroyed; utterly destroy; completely destroy	to seclude; specifically (by a ban) to devote to religious uses (especially destruction); physical and reflexive, to be blunt as to the nose	
-2008	particle		47	הֵנָּה	hēnnâ	here; now; this	hither or thither (but used both of place and time)	
+2008	particle		47	הֵנָּה	hēnnâ	here; now; this	hither or thither (but used both of place and time)	aqui
 2595	noun		47	חֲנִית	ḥănîṯ	spear; spears	a lance (for thrusting, like pitching a tent)	lança
 3101	name		47	יוֹאָשׁ	yôʾāš	Joash; Jehoash	Joash, the name of six Israelites	
 6817	verb	qal	47	יִּצְעַק	yiṣʿaq	cried out; cry out; crying out	to shriek; (by implication) to proclaim (an assembly)	gritar
@@ -807,7 +807,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 5271	noun		46	נְעוּרֶי	nəʿûrê	youth; young		filhote
 6555	verb	qal	46	פָּרַץ	pāraṣ	broken down; urged; break out	to break out (in many applications, direct and indirect, literal and figurative)	urgir
 2232	verb	qal	46	תִּזְרַע	tizraʿ	sow; sown; sowed	to sow; figuratively, to disseminate, plant, fructify	semear
-194	particle		45	אוּלַי	ʾûlay	perhaps; suppose; if	if not; hence perhaps	
+194	particle		45	אוּלַי	ʾûlay	perhaps; suppose; if	if not; hence perhaps	talvez
 1980	verb	hiphil	45	אוֹלֵךְ	ʾôlēḵ	led; brought; carry	to walk (in a great variety of applications, literally and figuratively)	levar
 738a	noun		45	אַרְיֵה	ʾaryê	lion; lion’s; lions		leão
 6942	verb	hiphil	45	הִקְדִּישׁ	hiqdîš	consecrated; dedicated; consecrate	to be (causatively, make, pronounce or observe as) clean (ceremonially or morally)	consagrar
@@ -820,7 +820,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 539	verb	niphal	45	נֶאֱמָן	neʾĕmān	faithful; confirmed; established	properly, to build up or support; to foster as a parent or nurse; figuratively to render (or be) firm or faithful, to trust or believe, to be permanent or quiet; morally to be true or certain;	
 3372	verb	niphal	45	נוֹרָא	nôrāʾ	awesome; feared; terrible	to fear; morally to revere; causatively to frighten	
 5237	adjective		45	נָכְרִיָּה	noḵriyyâ	foreign; foreigner; foreigners	strange, in a variety of degrees and applications (foreign, non-relative, adulterous, different, wonderful)	estrangeiro
-5978	particle		45	עִמָּדִ	ʿimmāḏi	with; to; against	along with	
+5978	particle		45	עִמָּדִ	ʿimmāḏi	with; to; against	along with	com
 6967	noun		45	קוֹמָת	qômāṯ	high; height; tallest	height	alta
 7927a	name		45	שְׁכֶם	šəḵem	Shechem	Shekem, a place in Palestine	
 835a	noun		44	אַשְׁרֵי	ʾašrê	blessed; happy	happiness; only in masculine plural construction as interjection, how happy!	
@@ -847,7 +847,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 4058	verb	qal	43	יָּמָד	yāmoḏ	measured; measure; measure off	properly, to stretch; by implication, to measure (as if by stretching a line); figuratively, to be extended	mensurar
 3485	name		43	יִשָּׂשכָר	yiśśāšḵār	Issachar	Jissaskar, a son of Jacob	
 3871	noun		43	לֻחֹת	luḥōṯ	tablets; tablet; boards	probably meaning to glisten; a tablet (as polished), of stone, wood or metal	prancheta
-4970	particle		43	מָתַי	māṯay	when?; when; how long	properly, extent (of time); but used only adverbially (especially with other particle prefixes), when (either relative or interrogative)	
+4970	particle		43	מָתַי	māṯay	when?; when; how long	properly, extent (of time); but used only adverbially (especially with other particle prefixes), when (either relative or interrogative)	quando
 5057	noun		43	נָגִיד	nāḡîḏ	ruler; leader; chief officer	a commander (as occupying the front), civil, military or religious; generally (abstractly, plural), honorable themes	governador
 5207	noun		43	נִיחֹחַ	nîḥōaḥ	pleasing		
 5331	noun		43	נֶצַח	neṣaḥ	forever; ever; always	properly, a goal, i.e. the bright object at a distance travelled towards; hence (figuratively), splendor, or (subjectively) truthfulness, or (objectively) confidence; but usually (adverbially), continually (i.e. to the most distant point of view)	
@@ -881,7 +881,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 8394	noun		42	תְּבוּנָה	təḇûnâ	understanding; ability; discernment		compreensão
 6	verb	piel	41	אַבֵּד	ʾabbēḏ	destroy; destroyed; annihilate	properly, to wander away, i.e. lose oneself; by implication to perish (causative, destroy)	destruir
 271	name		41	אָחָז	ʾāḥāz	Ahaz	Achaz, the name of a Jewish king and of an Israelite	
-575	particle		41	אָנָה	ʾānâ	where; when?; to there	where?; hence, whither?, when?; also hither and thither	
+575	particle		41	אָנָה	ʾānâ	where; when?; to there	where?; hence, whither?, when?; also hither and thither	onde
 7521	verb	qal	41	אֶרְצֶה	ʾerṣê	accept; pleased; take pleasure in	to be pleased with; specifically, to satisfy a debt	aceitar
 905a	noun		41	בַּדִּים	baddîm	poles; bars; bars of ~ gates	properly, separation; by implication, a part of the body, branch of a tree, bar for carrying; figuratively, chief of a city; especially (with prepositional prefix) as an adverb, apart, only, besides	pau
 1101	verb	qal	41	בְּלוּלָה	bəlûlâ	mixed; anointed; confuse	to overflow (specifically with oil.); by implication, to mix; to fodder	misturar
@@ -923,7 +923,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 6763	noun		40	צֶלַע	ṣelaʿ	side; side rooms; sides	a rib (as curved), literally (of the body) or figuratively (of a door, i.e. leaf); hence, a side, literally (of a person) or figuratively (of an object or the sky, i.e. quarter); architecturally, a (especially floor or ceiling) timber or plank (single or collective, i.e. a flooring)	lado
 6833	noun		40	צִפּוֹר	ṣippôr	bird; birds; sparrow	a little bird (as hopping)	ave
 7523	verb	qal	40	רֹצֵחַ	rōṣēaḥ	manslayer; murderer; murder	properly, to dash in pieces, i.e. kill (a human being), especially to murder	executar
-335	particle		39	אֵי	ʾê	where; what; which	where? hence how?	
+335	particle		39	אֵי	ʾê	where; what; which	where? hence how?	onde
 962	verb	qal	39	בָּזְזוּ	bāzəzû	plunder; plundered; kept as spoil	to plunder	roubar
 1439	name		39	גִּדְעוֹן	giḏʿôn	Gideon	Gidon, an Israelite	
 1767	noun		39	דֵּי	dê	enough; sufficient; often of	enough (as noun or adverb), used chiefly with preposition in phrases	suficiência
@@ -986,7 +986,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 2796	noun		37	חָרָשׁ	ḥārāš	craftsmen; craftsman; carpenters	a fabricator or any material	carpinteiro
 3079	name		37	יְהוֹיָקִים	yəhôyāqîm	Jehoiakim; Zedekiah	Jehojakim, a Jewish king	
 3556	noun		37	כּוֹכָבִים	kôḵāḇîm	stars; star	a star (as round or as shining); figuratively, a prince	estrela
-3602	particle		37	כָּכָה	kāḵâ	thus; so; this	just so, referring to the previous or following context	
+3602	particle		37	כָּכָה	kāḵâ	thus; so; this	just so, referring to the previous or following context	assim
 7891	verb	polel	37	מְשֹׁרְרִים	mšōrərîm	singers; men singing; women singing	to sing	
 5511	name		37	סִיחוֹן	sîḥôn	Sihon	Sichon, an Amoritish king	
 6239	noun		37	עֹשֶׁר	ʿōšer	riches; wealth	wealth	rico
@@ -1004,11 +1004,11 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 7194	verb	qal	36	יִּקְשְׁרוּ	yiqšərû	conspired; bind; tie	to tie, physically (gird, confine, compact) or mentally (in love, league)	conspirar
 3468	noun		36	יִשְׁעִ	yišʿi	salvation; safety; save	liberty, deliverance, prosperity	salvação
 4013	noun		36	מִבְצָר	miḇṣār	fortified; strongholds; fortresses	a fortification, castle, or fortified city; figuratively, a defender	fortaleza
-4136	particle		36	מוּל	mûl	front; opposite; front of	properly, abrupt, i.e. a precipice; by implication, the front; used only adverbially (with prepositional prefix) opposite	
+4136	particle		36	מוּל	mûl	front; opposite; front of	properly, abrupt, i.e. a precipice; by implication, the front; used only adverbially (with prepositional prefix) opposite	defronte
 4159	noun		36	מוֹפֵת	môp̄ēṯ	wonders; sign; miracles	a miracle; by implication, a token or omen	maravilha
 4581	noun		36	מָעוֹז	māʿôz	refuge; stronghold; fortress	a fortified place; figuratively, a defence	refúgio
 4899	noun		36	מְשִׁיחַ	məšîaḥ	anointed	anointed; usually a consecrated person (as a king, priest, or saint); specifically, the Messiah	
-4993c	particle		36	ן	n	their; them; they		
+4993c	particle		36	ן	n	their; them; they		eles
 5236	noun		36	נֵכָר	nēḵār	foreign; foreigner; foreign land	foreign, or (concretely) a foreigner, or (abstractly) heathendom	estrangeiro
 3920	verb	niphal	36	נִלְכְּדָה	nilkəḏâ	captured; taken; caught	to catch (in a net, trap or pit); generally, to capture or occupy; also to choose (by lot); figuratively, to cohere	
 6040	noun		36	עָנְיִ	ʿonyi	affliction; misery; oppression	depression, i.e. misery	sofrimento
@@ -1045,7 +1045,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 8165	name		35	שֵׂעִיר	śēʿîr	Seir	Seir, a mountain of Idumaea and its aboriginal occupants, also one in Palestine	
 423	noun		34	אָלָה	ʾālâ	curse; oath; curses	an imprecation	palavrão
 860	noun		34	אֲתֹנוֹת	ʾăṯōnôṯ	donkey; donkeys; female donkeys	a female donkey (from its docility)	asno
-1097	particle		34	בְּלִי	bəlî	without; not; no	properly, failure, i.e. nothing or destruction; usually (with preposition) without, not yet, because not, as long as, etc.	
+1097	particle		34	בְּלִי	bəlî	without; not; no	properly, failure, i.e. nothing or destruction; usually (with preposition) without, not yet, because not, as long as, etc.	sem
 1516	noun		34	גֵּאָיוֹת	gēʾāyôṯ	valley; valleys	a gorge (from its lofty sides; hence, narrow, but not a gully or winter-torrent)	vale
 215	verb	hiphil	34	הָאִיר	hāʾîr	shine; give light; light	to be (causative, make) luminous (literally and metaphorically)	luzir
 1993	verb	qal	34	הָמוּ	hāmû	roar; disturbed; moan	to make a loud sound (like English 'hum'); by implication, to be in great commotion or tumult, to rage, war, moan, clamor	uivar
@@ -1099,7 +1099,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 2398	verb	hiphil	32	הֶחֱטִיא	heḥĕṭîʾ	sin; commit; bring sin	properly, to miss; hence (figuratively and generally) to sin; by inference, to forfeit, lack, expiate, repent, (causatively) lead astray, condemn	transgredir
 3847	verb	hiphil	32	הִלְבַּשְׁתָּ	hilbaštā	clothed; clothe; put ~ on	properly, wrap around, i.e. (by implication) to put on a garment or clothe (oneself, or another), literally or figuratively	vestir
 5130	verb	hiphil	32	הֵנִיף	hēnîp̄	wave; present; presented	to quiver (i.e. vibrate up and down, or rock to and fro); used in a great variety of applications (including sprinkling, beckoning, rubbing, bastinadoing, sawing, waving, etc.)	acenar
-2600	particle		32	חִנָּם	ḥinnām	without cause; for nothing; cost ~ nothing	gratis, i.e. devoid of cost, reason or advantage	
+2600	particle		32	חִנָּם	ḥinnām	without cause; for nothing; cost ~ nothing	gratis, i.e. devoid of cost, reason or advantage	sem motivo
 2623	adjective		32	חֲסִידָי	ḥăsîḏāy	faithful; godly; loyal	properly, kind, i.e. (religiously) pious (a saint)	fiel
 2876	noun		32	טַבָּחִים	ṭabbāḥîm	guard; cook; bodyguard	properly, a butcher; hence, a lifeguardsman (because he was acting as an executioner); also a cook (usually slaughtering the animal for food)	guarda
 2898	noun		32	טוּב	ṭûḇ	goodness; good things; prosperity	good (as a noun), in the widest sense, especially goodness (superlative concretely, the best), beauty, gladness, welfare	bem
@@ -1160,7 +1160,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 54	name		30	אֶבְיָתָר	ʾeḇyāṯār	Abiathar	Ebjathar, an Israelite	
 2040	verb	qal	30	אֶהֱרֹס	ʾehĕrōs	break down; overthrew; overthrow	to pull down or in pieces, break, destroy	derrubar
 274a	name		30	אֲחַזְיָהוּ	ʾăḥazyāhû	Ahaziah; Ahaziah’s		
-543	particle		30	אָמֵן	ʾāmēn	amen; truth	sure; abstract, faithfulness; adverb, truly	
+543	particle		30	אָמֵן	ʾāmēn	amen; truth	sure; abstract, faithfulness; adverb, truly	amém
 5641	verb	niphal	30	אֶסָּתֵר	ʾessāṯēr	hidden; hide; hid	to hide (by covering), literally or figuratively	
 1065	noun		30	בְּכִי	bəḵî	weeping; weep; sources	a weeping; by analogy, a dripping	pranto
 1314	noun		30	בְּשָׂמִים	bəśāmîm	spices; spice; fragrant	fragrance; by implication, spicery; also the balsam plant	espechiaria
@@ -1172,7 +1172,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 5462	verb	hiphil	30	הִסְגִּיר	hisgîr	confine; surrender; delivered	to shut up; figuratively, to surrender	restringir
 2406	noun		30	חִטִּים	ḥiṭṭîm	wheat	wheat, whether the grain or the plant	trigo
 1129	verb	niphal	30	יִבָּנֶה	yibbānê	rebuilt; built; built up	to build (literally and figuratively)	
-3162	particle		30	יַחַד	yaḥaḏ	together; all; alike	properly, a unit, i.e. (adverb) unitedly	
+3162	particle		30	יַחַד	yaḥaḏ	together; all; alike	properly, a unit, i.e. (adverb) unitedly	juntos
 2803	verb	niphal	30	יֵחָשֵׁב	yēḥāšēḇ	considered; regarded; reckoned	properly, to plait or interpenetrate, i.e. (literally) to weave or (generally) to fabricate; figuratively, to plot or contrive (usually in a malicious sense); hence (from the mental effort) to think, regard, value, compute	
 5157	verb	qal	30	יִנְחָלוּ	yinḥālû	inherit; apportion ~ forinheritance; inherited	to inherit (as a (figurative) mode of descent), or (generally) to occupy; causatively, to bequeath, or (generally) distribute, instate	herdar
 7264	verb	qal	30	יִרְגְּזוּ	yirgəzû	tremble; trembled; disturbed	to quiver (with any violent emotion, especially anger or fear)	tremer
@@ -1335,7 +1335,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 6341	noun		25	פַּח	paḥ	snare; trap; snares	a (metallic) sheet (as pounded thin); also a spring net (as spread out like a lamina)	insídia
 6372	name		25	פִּינְחָס	pînəḥās	Phinehas	Pinechas, the name of three Israelites	
 6532	noun		25	פָּרֹכֶת	pārōḵeṯ	curtain	a separatrix, i.e. (the sacred) screen	cortina
-6597	particle		25	פִּתְאֹם	piṯʾōm	suddenly; sudden; quickness		
+6597	particle		25	פִּתְאֹם	piṯʾōm	suddenly; sudden; quickness		de repente
 6887a	verb	qal	25	צֹרֵר	ṣōrēr	adversaries; enemies; enemy	to cramp, literally or figuratively, transitive or intransitive	
 6924a	noun		25	קֵדְמָ	qēḏmā	east; east side; ~east	the front, of place (absolutely, the fore part, relatively the East) or time (antiquity); often used adverbially (before, anciently, eastward)	L
 7701	noun		25	שֹׁד	šōḏ	destruction; devastation; violence	violence, ravage	devastação
@@ -1343,7 +1343,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 8467	noun		25	תְּחִנָּה	təḥinnâ	plea; petition; supplication	graciousness; causatively, entreaty	súplica
 4513	verb	qal	25	תִּמְנַע	timnaʿ	withheld; withhold; keep	to debar (negatively or positively) from benefit or injury	reter
 60	noun		24	אֵבֶל	ʾēḇel	mourning; mourner; time of mourning	lamentation	luto
-188	particle		24	אוֹי	ʾôy	woe; alas	lamentation; also interjectionally Oh!	
+188	particle		24	אוֹי	ʾôy	woe; alas	lamentation; also interjectionally Oh!	ai
 343	noun		24	אֵיד	ʾêḏ	calamity; disaster; destruction	oppression; by implication misfortune, ruin	desastre
 697	noun		24	אַרְבֶּה	ʾarbê	locusts; locust; swarming locust	a locust (from its rapid increase)	gafanhoto
 7311	verb	polel	24	אֲרוֹמִמְ	ʾărômim	exalt; exalted; exalts	to be high actively, to rise or raise (in various applications, literally or figuratively)	exaltar
@@ -1372,7 +1372,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 6403	verb	piel	24	מְפַלְטִ	mp̄alṭi	deliver; deliverer; delivered	to slip out, i.e. escape; causatively, to deliver	apresentar
 7270	verb	piel	24	מְרַגְּלִים	məraggəlîm	spies; spy out; spied out	to walk along; but only in specifically, applications, to reconnoiter, to be a tale-bearer (i.e. slander); to lead about	ver
 926	verb	niphal	24	נִבְהֲלוּ	niḇhălû	dismayed; terrified; hastens	to tremble inwardly (or palpitate), i.e. (figuratively) be (causative, make) (suddenly) alarmed or agitated; by implication to hasten anxiously	
-5227	particle		24	נֹכַח	nōḵaḥ	opposite; before; facing	properly, the front part; used adverbially (especially with preposition), opposite, in front of, forward, in behalf of	
+5227	particle		24	נֹכַח	nōḵaḥ	opposite; before; facing	properly, the front part; used adverbially (especially with preposition), opposite, in front of, forward, in behalf of	defronte
 5128	verb	qal	24	נָעוּ	nāʿû	sway; wander; shook	to waver, in a great variety of applications, literally and figuratively (as subjoined)	sacudir
 5397	noun		24	נְשָׁמָה	nəšāmâ	breath; breathed; blast	a puff, i.e. wind, angry or vital breath, divine inspiration, intellect. or (concretely) an animal	respiração
 5949	noun		24	עֲלִילוֹתָ	ʿălîlôṯā	deeds; actions; ones slanderous	an exploit (of God), or a performance (of man, often in a bad sense); by implication, an opportunity	ato
@@ -1434,7 +1434,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 8486	noun		23	תֵּימָנָ	têmānā	south; south side; south wind	the south (as being on the right hand of a person facing the east)	Sul
 8518	verb	qal	23	תָּלוּי	tālûy	hanged; hang; hung	to suspend (especially to gibbet)	pendurar
 8537	noun		23	תֻמּ	ṯumm	integrity; full; random	completeness; figuratively, prosperity; usually (morally) innocence	integridade
-8543	particle		23	תְּמוֹל	təmôl	yesterday; before; past	properly, ago, i.e. a (short or long) time since; especially yesterday, or day before yesterday	
+8543	particle		23	תְּמוֹל	təmôl	yesterday; before; past	properly, ago, i.e. a (short or long) time since; especially yesterday, or day before yesterday	ontem
 8444	noun		23	תֹצְאֹתָי	ṯōṣəʾōṯāy	ends of; end; outer limit		final
 348	name		22	אִיזֶבֶל	ʾîzeḇel	Jezebel; Jezebel’s	Izebel, the wife of king Ahab	
 352b	noun		22	אֵילָי	ʾêlāy	jambs; pilasters; portico	properly, strength; hence, anything strong; specifically a chief (politically); also a ram (from his strength); a pilaster (as a strong support); an oak or other strong tree	portal
@@ -1451,7 +1451,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3289	verb	niphal	22	יִּוָּעַץ	yiwwāʿaṣ	consulted; advise; took counsel	to advise; reflexively, to deliberate or resolve	
 2658	verb	qal	22	יַּחְפְּרוּ	yaḥpərû	dug; search out; dig	properly, to pry into; by implication, to delve, to explore	cavar
 4784	verb	hiphil	22	יַּמְרוּ	yamrû	rebelled against; rebelled; rebellious	to be (causatively, make) bitter (or unpleasant); (figuratively) to rebel (or resist; causatively, to provoke)	revoltar
-3863	particle		22	לוּ	lû	if; if only; oh that		
+3863	particle		22	לוּ	lû	if; if only; oh that		se
 4138	noun		22	מוֹלַדְתִּ	môlaḏti	birth; family; born	nativity (plural birth-place); by implication, lineage, native country; also offspring, family	nascimento
 2076	verb	piel	22	מְזַבְּחִים	məzabbəḥîm	sacrificed; sacrificing; sacrifice	to slaughter an animal (usually in sacrifice)	sacrificar
 4229	verb	qal	22	מָחָה	māḥâ	blot out; blotted out; wipes	properly, to stroke or rub; by implication, to erase; also to smooth (as if with oil), i.e. grease or make fat; also to touch, i.e. reach to	apagar
@@ -1504,7 +1504,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 8582	verb	hiphil	21	הִתְעוּ	hiṯʿû	led ~ astray; lead ~ astray; leads ~ astray	to vacillate, i.e. reel or stray (literally or figuratively); also causative of both	
 2216	name		21	זְרֻבָּבֶל	zərubbāḇel	Zerubbabel	Zerubbabel, an Israelite	
 2226	name		21	זֶרַח	zeraḥ	Zerah	Zerach, the name of three Israelites, also of an Idumaean and an Ethiopian prince	
-2486	particle		21	חָלִילָ	ḥālîlā	far be it!; forbid; never!	literal for a profaned thing; used (interj.) far be it!	
+2486	particle		21	חָלִילָ	ḥālîlā	far be it!; forbid; never!	literal for a profaned thing; used (interj.) far be it!	longe disso
 2859a	verb	qal	21	חֹתְנ	ḥōṯən	father-in-law	to give (a daughter) away in marriage; hence (generally) to contract affinity by marriage	
 559	verb	niphal	21	יֵאָמֵר	yēʾāmēr	said; called; told	to say (used with great latitude)	
 2975	noun		21	יְאֹרֵי	yəʾōrê	streams; river; canals	a channel, e.g. a fosse, canal, shaft; specifically the Nile, as the one river of Egypt, including its collateral trenches; also the Tigris, as the main river of Assyria	corrente
@@ -1597,7 +1597,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 8457	noun		20	תַּזְנוּתֶי	taznûṯê	whorings; whoring; lust	harlotry, i.e. (figuratively) idolatry	luxúria
 8673	adjective		20	תִּשְׁעִים	tišʿîm	ninety		
 138a	name		19	אֲדֹנִיָּהוּ	ʾăḏōniyyāhû	Adonijah		
-199	particle		19	אוּלָם	ʾûlām	but; surely; as for	however or on the contrary	
+199	particle		19	אוּלָם	ʾûlām	but; surely; as for	however or on the contrary	mas
 3259	verb	niphal	19	אִוָּעֵד	ʾiwwāʿēḏ	meet; assembled; assemble	to fix upon (by agreement or appointment); by implication, to meet (at a stated time), to summon (to trial), to direct (in a certain quarter or position), to engage (for marriage)	
 281	name		19	אֲחִיָּה	ʾăḥiyyâ	Ahijah; Ahiah	Achijah, the name of nine Israelites	
 819	noun		19	אַשְׁמָה	ʾašmâ	guilt; guilt offering; sins	guiltiness, a fault, the presentation of a sin-offering	culpa
@@ -1626,12 +1626,12 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 6950	verb	niphal	19	יִּקָּהֲלוּ	yiqqāhălû	assembled; gathered; assemble	to convoke	
 7442	verb	qal	19	יָרֹנּוּ	yārōnnû	sing; sing for joy; shout for joy	properly, to creak (or emit a stridulous sound), i.e. to shout (usually for joy)	cantar
 56	verb	hithpael	19	יִּתְאַבֵּל	yiṯʾabbēl	mourned; mourn; mourning	to bewail	lamentar
-3654a	particle		19	כֶן	ḵen	your; you; yourselves		
+3654a	particle		19	כֶן	ḵen	your; you; yourselves		seu
 3852	noun		19	לֶהָבָה	lehāḇâ	flame; flaming; flames	flame(-ming), head (of a spear).	fogo
 3974	noun		19	מָּאוֹר	māʾôr	light; lights; moon	properly, a luminous body or luminary, i.e. (abstractly) light (as an element); figuratively, brightness, i.e.cheerfulness; specifically, a chandelier	luz
 4201	noun		19	מְזוּזַת	məzûzaṯ	doorposts; doorpost; posts	a door-post (as prominent)	portal
 4209	noun		19	מְזִמּוֹת	məzimmôṯ	discretion; schemes; mischief	a plan, usually evil (machination), sometimes good (sagacity)	estratégia
-4295	particle		19	מַטָּה	maṭṭâ	below; bottom; downward	downward, below or beneath; often adverbially with or without prefixes	
+4295	particle		19	מַטָּה	maṭṭâ	below; bottom; downward	downward, below or beneath; often adverbially with or without prefixes	abaixo
 4339	noun		19	מֵישָׁרִים	mêšārîm	equity; what is right; agreement		valor líquido
 4608	noun		19	מַעֲלֵה	maʿălê	ascent; stairway; hill	an elevation, i.e. (concretely) acclivity or platform; abstractly (the relation or state) a rise or (figuratively) priority	ladeira
 4634	noun		19	מַּעֲרָכָה	maʿărāḵâ	battle line; armies; ranks	an arrangement; concretely, a pile; specifically a military array	exército
@@ -1715,17 +1715,17 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 47	adjective		17	אַבִּירִים	ʾabbîrîm	mighty; stallions; bulls	angel, bull, chiefest, mighty (one), stout(-hearted), strong (one), valiant.	poderoso
 249	noun		17	אֶזְרָח	ʾezrāḥ	native; native-born; citizen	a spontaneous growth, i.e. native (tree or persons)	autóctone
 288	name		17	אֲחִימֶלֶךְ	ʾăḥîmeleḵ	Ahimelech	Achimelek, the name of an Israelite and of a Hittite	
-349a	particle		17	אֵיכָה	ʾêḵâ	how; where; what		
+349a	particle		17	אֵיכָה	ʾêḵâ	how; where; what		como
 367	noun		17	אֵימָה	ʾêmâ	terror; dread; terrors	fright; concrete, an idol (as a bugbear)	medo
-370	particle		17	אַיִן	ʾayin	where	where? (only in connection with prepositional prefix, whence)	
-403	particle		17	אָכֵן	ʾāḵēn	surely; but; however	firmly; figuratively, surely; also (adversative) but	
+370	particle		17	אַיִן	ʾayin	where	where? (only in connection with prepositional prefix, whence)	onde
+403	particle		17	אָכֵן	ʾāḵēn	surely; but; however	firmly; figuratively, surely; also (adversative) but	certamente
 475	name		17	אֶלְיָשִׁיב	ʾelyāšîḇ	Eliashib; Eliashib’s	Eljashib, the name of six Israelites	
 476	name		17	אֱלִישָׁמָע	ʾĕlîšāmāʿ	Elishama	Elishama, the name of seven Israelites	
 526	name		17	אָמוֹן	ʾāmôn	Amon	Amon, the name of three Israelites	
 7324a	verb	hiphil	17	אָרִיק	ʾārîq	draw; empty; pour out		tirar
 795	name		17	אַשְׁדּוֹד	ʾašdôḏ	Ashdod	Ashdod, a place in Palestine	
 1061	noun		17	בִּכּוּרֵי	bikkûrê	firstfruits; first fruits; first ripe		
-1107	particle		17	בַּלְעֲדֵי	balʿăḏê	besides; apart from; than	except, without, besides	
+1107	particle		17	בַּלְעֲדֵי	balʿăḏê	besides; apart from; than	except, without, besides	além de
 1234	verb	qal	17	בָקַעְתָּ	ḇāqaʿtā	divided; broke; split	to cleave; generally, to rend, break, rip or open	dividir
 1295	noun		17	בְּרֵכָה	bərēḵâ	pool; pools; reservoirs	a reservoir (at which camels kneel as a resting-place)	piscina
 1363	noun		17	גֹבַהּ	ḡōḇah	height; high; pride	elation, grandeur, arrogance	altura
@@ -1807,10 +1807,10 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 1687	noun		16	דְּבִיר	dəḇîr	inner sanctuary; sanctuary	the shrine or innermost part of the sanctuary	santuário
 1954	name		16	הוֹשֵׁעַ	hôšēaʿ	Hoshea; Hosea; Joshua	Hoshea, the name of five Israelites	
 5221	verb	hophal	16	הֻכָּה	hukkâ	beaten; struck down; slain	to strike (lightly or severely, literally or figuratively)	
-1973	particle		16	הָלְאָה	hālʾâ	beyond; on; onward	to the distance, i.e. far away; also (of time) thus far	
+1973	particle		16	הָלְאָה	hālʾâ	beyond; on; onward	to the distance, i.e. far away; also (of time) thus far	além
 2030	adjective		16	הָרָה	hārâ	pregnant; conceive; conceived	pregnant	grávida
 7646	verb	hiphil	16	הִשְׂבִּיעַ	hiśbîaʿ	satisfy; satisfies; satisfied	to sate, i.e. fill to satisfaction (literally or figuratively)	satisfazer
-2108	particle		16	זוּלָתִי	zûlāṯî	except; besides; only	probably scattering, i.e. removal; used adverbially, except	
+2108	particle		16	זוּלָתִי	zûlāṯî	except; besides; only	probably scattering, i.e. removal; used adverbially, except	exceto
 2148b	name		16	זְכַרְיָהוּ	zəḵaryāhû	Zechariah		
 2186	verb	qal	16	זְנַחְתָּ	zənaḥtā	rejected; reject; deprived	reject, forsake, fail	rejeitar
 2287	verb	qal	16	חַגֹּתֶם	ḥaggōṯem	celebrate; hold a festival; dancing	properly, to move in a circle, i.e. (specifically) to march in a sacred procession, to observe a festival; by implication, to be giddy	celebrar
@@ -1864,7 +1864,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 7179	noun		16	קַשׁ	qaš	stubble; chaff	straw (as dry)	palha
 7195	noun		16	קֶשֶׁר	qešer	conspiracy; treason; treachery	an (unlawful) alliance	traição
 7233	noun		16	רְבָבָה	rəḇāḇâ	ten thousand; ten thousands; countless	abundance (in number), i.e. (specifically) a myriad (whether definite or indefinite)	miríade
-7387	particle		16	רֵיקָם	rêqām	empty-handed; empty; without cause	emptily; figuratively (objective) ineffectually, (subjective) undeservedly	
+7387	particle		16	רֵיקָם	rêqām	empty-handed; empty; without cause	emptily; figuratively (objective) ineffectually, (subjective) undeservedly	de mãos vazias
 7390	adjective		16	רַךְ	raḵ	tender; inexperienced; refined	tender (literally or figuratively); by implication, weak	tenro
 7607	noun		16	שְׁאֵר	šəʾēr	flesh; close relative; meat	flesh (as swelling out), as living or for food; generally food of any kind; figuratively, kindred by blood	carne
 7639	noun		16	שְּׂבָכָה	śəḇāḵâ	network; latticework; latticeworks	a net-work, i.e. (in hunting) a snare, (in architecture) a ballustrade; also a reticulated ornament to a pillar	rede
@@ -1876,14 +1876,14 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 8201	noun		16	שְׁפָטִים	šəp̄āṭîm	judgments; acts of judgment; judgment	a sentence, i.e. infliction	juízo
 2530	verb	qal	16	תַחְמֹד	ṯaḥmōḏ	covet; desire; coveted	to delight in	cobiçar
 8596	noun		16	תֹף	ṯōp̄	tambourine; tambourines	a tambourine	pandeireta
-162	particle		15	אֲהָהּ	ʾăhāh	ah; alas; oh	Oh!	
+162	particle		15	אֲהָהּ	ʾăhāh	ah; alas; oh	Oh!	ah
 3176	verb	hiphil	15	אוֹחִיל	ʾôḥîl	wait; hope; waited	to wait; by implication, to be patient, hope	esperar
 285	name		15	אֲחִיטוּב	ʾăḥîṭûḇ	Ahitub	Achitub, the name of several priests	
 290	name		15	אֲחִימַעַץ	ʾăḥîmaʿaṣ	Ahimaaz	Achimaats, the name of three Israelites	
 464	name		15	אֱלִיפַז	ʾĕlîp̄az	Eliphaz	Eliphaz, the name of one of Job's friends, and of a son of Esau	
 535	verb	pulal	15	אֻמְלְלָה	ʾumləlâ	languish; languishes; languished	to droop; by implication to be sick, to mourn	enlanguescer
 572	noun		15	אַמְתְּחֹתֵי	ʾamtəḥōṯê	sack; sacks	properly, something expansive, i.e. a bag	saco
-645	particle		15	אֵפוֹא	ʾēp̄ôʾ	then; now	strictly a demonstrative particle, here; but used of time, now or then	
+645	particle		15	אֵפוֹא	ʾēp̄ôʾ	then; now	strictly a demonstrative particle, here; but used of time, now or then	agora
 750	adjective		15	אֶרֶךְ	ʾereḵ	slow; long of; length of	long	lento
 1137	name		15	בָּנִי	bānî	Bani	Bani, the name of five Israelites	
 1507	name		15	גֶּזֶר	gezer	Gezer	Gezer, a place in Palestine	
@@ -1898,7 +1898,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 6584	verb	hiphil	15	הִפְשִׁיטוּ	hip̄šîṭû	strip; stripped; skin	to spread out (i.e. deploy in hostile array); by analogy, to strip (i.e. unclothe, plunder, flay, etc.)	privar
 3322	verb	hiphil	15	הִצַּגְתִּי	hiṣṣaḡtî	set; made; establish	to place permanently	carregar
 5362a	verb	hiphil	15	הִקִּיפוּ	hiqqîp̄û	surround; circling; surrounding	to strike with more or less violence (beat, fell, corrode); by implication (of attack) to knock together, i.e. surround or circulate	contornar
-2098	particle		15	זוּ	zû	that; whom; this	this or that	
+2098	particle		15	זוּ	zû	that; whom; this	this or that	este
 2354	name		15	חוּר	ḥûr	Hur	Chur, the name of four Israelites and one Midianite	
 2398	verb	piel	15	חִטֵּאתָ	ḥiṭṭēʾṯā	purify; purified; bore the loss	properly, to miss; hence (figuratively and generally) to sin; by inference, to forfeit, lack, expiate, repent, (causatively) lead astray, condemn	purificar
 2518	name		15	חִלְקִיָּה	ḥilqiyyâ	Hilkiah	Chilhijah, the name of eight Israelites	
@@ -2008,7 +2008,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3516	noun		14	כָּבֵד	kāḇēḏ	liver; heart	the liver (as the heaviest of the viscera)	fígado
 3550	noun		14	כְּהֻנָּה	kəhunnâ	priesthood; priestly office	priesthood	
 3759	noun		14	כַּרְמֶל	karmel	fruitful field; fruitful land; densest	a planted field (garden, orchard, vineyard or park); by implication, garden produce	
-3884	particle		14	לוּלֵי	lûlê	if ~ not; not; surely	if not	
+3884	particle		14	לוּלֵי	lûlê	if ~ not; not; surely	if not	se não
 3950	verb	qal	14	לְקֹט	lqōṭ	gather; gathered; gather ~ up	properly, to pick up, i.e. (generally) to gather; specifically, to glean	reunir
 4272	verb	qal	14	מָחַץ	māḥaṣ	shatter; struck ~ down; crush	to dash asunder; by implication, to crush, smash or violently plunge; figuratively, to subdue or destroy	estilhaçar
 4383	noun		14	מִכְשׁוֹל	miḵšôl	stumbling block; stumble; obstacles	a stumbling-block, literally or figuratively (obstacle, enticement (specifically an idol), scruple)	obstáculo
@@ -2058,7 +2058,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 425	name		13	אֵלָה	ʾēlâ	Elah	Elah, the name of an Edomite, of four Israelites, and also of a place in Palestine	
 531	name		13	אָמוֹץ	ʾāmôṣ	Amoz	Amots, an Israelite	
 568	name		13	אֲמַרְיָה	ʾămaryâ	Amariah	Amarjah, the name of nine Israelites	
-577	particle		13	אָנָּה	ʾonnâ	o; alas; please	oh now!	
+577	particle		13	אָנָּה	ʾonnâ	o; alas; please	oh now!	ó
 707	verb	qal	13	אֹרְגִים	ʾōrəḡîm	weaver’s; weaver; weave	to plait or weave	tecer
 1197	verb	piel	13	בִעֲרוּ	ḇiʿărû	burn; fuel; kindle	to kindle, i.e. consume (by fire or by eating); to be (-come) brutish	queimar
 1250	noun		13	בָּר	bār	grain; wheat	grain of any kind (even while standing in the field); by extension the open country	grão
@@ -2140,7 +2140,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 5992	name		13	עַמִּינָדָב	ʿammînāḏāḇ	Amminadab	Amminadab, the name of four Israelites	
 6068a	name		13	עֲנָתוֹת	ʿănāṯôṯ	Anathoth	Anathoth, the name of two Israelites, also of a place in Pal	
 6382	noun		13	פֶלֶא	p̄eleʾ	wonders; wonderful; appalling	a miracle	maravilha
-6441	particle		13	פְּנִימָה	pənîmâ	inside; within; in	faceward, i.e. indoors	
+6441	particle		13	פְּנִימָה	pənîmâ	inside; within; in	faceward, i.e. indoors	dentro
 6496	noun		13	פָקִיד	p̄āqîḏ	officer; overseer; in command	a superintendent (civil, military or religious)	oficial
 6679	verb	qal	13	צָדוּ	ṣāḏû	hunt; hunted; hunts	to lie alongside (i.e. in wait); by implication, to catch an animal (figuratively, men); to victual (for a journey)	caçar
 6854	noun		13	צְפַרְדְּעִים	ṣp̄ardəʿîm	frogs	a marsh-leaper, i.e. frog	sapo
@@ -2180,7 +2180,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 831	name		12	אַשְׁקְלוֹן	ʾašqəlôn	Ashkelon	Ashkelon, a place in Palestine	
 934	noun		12	בַּהֶרֶת	bahereṯ	spot; spots	a whitish spot on the skin	região
 972	adjective		12	בְּחִירִ	bəḥîri	chosen	select	
-994	particle		12	בִּי	bî	please; oh; o	oh that!; with leave, or if it please	
+994	particle		12	בִּי	bî	please; oh; o	oh that!; with leave, or if it please	por favor
 1106	name		12	בֶּלַע	belaʿ	Bela	Bela, the name of a place, also of an Edomite and of two Israelites	
 1187	name		12	בַעַל	ḇaʿal		Baal-Peor, a Moabitish deity	
 1234	verb	piel	12	בִּקֵּעַ	biqqēaʿ	break out; split; chopped up	to cleave; generally, to rend, break, rip or open	separar
@@ -2191,11 +2191,11 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 1538	noun		12	גֻלְגְּלֹתָ	ḡulgəlōṯā	heads of; head; skull	a skull (as round); by implication, a head (in enumeration of persons)	cabeça
 1677	noun		12	דֹב	ḏōḇ	bear; bears	the bear (as slow)	ursídeos
 1688	name		12	דְּבִר	dəḇir	Debir		
-1889	particle		12	הֶאָח	heʾāḥ	aha; ah	aha!	
+1889	particle		12	הֶאָח	heʾāḥ	aha; ah	aha!	ah
 1904	name		12	הָגָר	hāḡār	Hagar	Hagar, the mother of Ishmael	
 1908	name		12	הֲדַד	hăḏaḏ	Hadad	Hadad, the name of an idol, and of several kings of Edom	
 3557	verb	hiphil	12	הָכִיל	hāḵîl	endure; held; hold	properly, to keep in; hence, to measure; figuratively, to maintain (in various senses)	suportar
-1988	particle		12	הֲלֹם	hălōm	here; closer; here and there	hither	
+1988	particle		12	הֲלֹם	hălōm	here; closer; here and there	hither	aqui
 5358	verb	niphal	12	הִנָּקֵם	hinnāqēm	avenge; avenged; pay back	to grudge, i.e. avenge or punish	
 6381	verb	hiphil	12	הִפְלִיא	hip̄lîʾ	wonderful; do amazing things; makes ~ special	properly, perhaps to separate, i.e. distinguish (literally or figuratively); by implication, to be (causatively, make) great, difficult, wonderful	
 6504	verb	niphal	12	הִפָּרֶד	hippāreḏ	separated; divided; isolates	to break through, i.e. spread or separate (oneself)	
@@ -2292,7 +2292,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 8558	noun		12	תְּמָרִים	təmārîm	palm; palm tree; palm trees	a palm tree	palma
 7114a	verb	qal	12	תִּקְצַר	tiqṣar	impatient; short; became impatient	to dock off, i.e. curtail (transitive or intransitive, literal or figurative); especially to harvest (grass or grain)	atalhar
 48	name		11	אֲבִירָם	ʾăḇîrām	Abiram	Abiram, the name of two Israelites	
-61	particle		11	אֲבָל	ʾăḇāl	but; however; nevertheless	nay, i.e. truly or yet	
+61	particle		11	אֲבָל	ʾăḇāl	but; however; nevertheless	nay, i.e. truly or yet	mas
 56	verb	qal	11	אָבַל	ʾāḇal	mourn; mourns; lament	to bewail	lamentar
 182	noun		11	אֹדוֹת	ʾōḏôṯ	reasons of; accounts of; because	turnings (i.e. occasions); (adverb) on account of	razão
 211a	name		11	אוֹפִיר	ʾôp̄îr	Ophir; gold of Ophir	Ophir, the name of a son of Joktan, and of a gold region in the East	
@@ -2320,7 +2320,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3034	verb	hithpael	11	הִתְוַדָּה	hiṯwaddâ	confess; confessing; confessed	physically, to throw (a stone, an arrow) at or away; especially to revere or worship (with extended hands); intensively, to bemoan (by wringing the hands)	confessar
 2859	verb	hithpael	11	הִתְחַתֵּן	hiṯḥattēn	become ~ son-in-law; intermarry; allied ~ bymarriage	to give (a daughter) away in marriage; hence (generally) to contract affinity by marriage	
 2087	noun		11	זָדוֹן	zāḏôn	pride; arrogant; presumption	arrogance	orgulho
-2090	particle		11	זֹה	zô	this; another; it	this or that	
+2090	particle		11	זֹה	zô	this; another; it	this or that	este
 2134	adjective		11	זַךְ	zaḵ	pure	clear	puro
 2180	noun		11	זָנָב	zānāḇ	tail; stumps; tails	the tail (literally or figuratively)	rabo
 2194	verb	qal	11	זָעַם	zāʿam	angry; denounce; indignation	properly, to foam at the mouth, i.e. to be enraged	denunciar
@@ -2420,7 +2420,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 107	noun		10	אִגְּרוֹת	ʾiggərôṯ	letters; letter	an epistle	carta
 231	noun		10	אֵזֹב	ʾēzōḇ	hyssop	hyssop	
 357	name		10	אַיָּלוֹן	ʾayyālôn	Aijalon	Ajalon, the name of five places in Palestine	
-375	particle		10	אֵיפֹה	ʾêp̄ô	where; what kind	what place?; also (of time) when?; or (of means) how?	
+375	particle		10	אֵיפֹה	ʾêp̄ô	where; what kind	what place?; also (of time) when?; or (of means) how?	onde
 436	noun		10	אֵלוֹן	ʾēlôn	oak; oaks	an oak or other strong tree	carvalho
 447	name		10	אֱלִיאֵל	ʾĕlîʾēl	Eliel	Eliel, the name of nine Israelites	
 5956	verb	hiphil	10	אַעְלִים	ʾaʿlîm	hide; close; blind	to veil from sight, i.e. conceal (literally or figuratively)	esconder
@@ -2484,7 +2484,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3504	noun		10	יִתְרוֹן	yiṯrôn	advantage; gain; gained	preeminence, gain	vantagem
 3524	adjective		10	כַּבִּיר	kabbîr	mighty; great; much	vast, whether in extent (figuratively, of power, mighty; of time, aged), or in number, many	poderoso
 3608	noun		10	כֶּלֶא	keleʾ	prison; imprisonment	a prison	prisão
-3651a	particle		10	כֵּן	kēn	right; so; as	properly, set upright; hence (figuratively as adjective) just; but usually (as adverb or conjunction) rightly or so (in various applications to manner, time and relation; often with other particles)	
+3651a	particle		10	כֵּן	kēn	right; so; as	properly, set upright; hence (figuratively as adjective) just; but usually (as adverb or conjunction) rightly or so (in various applications to manner, time and relation; often with other particles)	certo
 3653	noun		10	כַּנּ	kann	stand; base; pedestal	a stand, i.e. pedestal or station	base
 3774	noun		10	כְּרֵתִי	kərēṯî	Cherethites	a Kerethite or life-guardsman	
 3820b	name		10	לְבוֹא	ləḇôʾ	entrance; lebo; lebo-hamath		
@@ -2559,9 +2559,9 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 164	name		9	אֵהוּד	ʾēhûḏ	Ehud	Ehud, the name of two or three Israelites	
 5201	verb	qal	9	אֶטּוֹר	ʾeṭṭôr	angry; bear a grudge; keep ~ anger	to guard; figuratively, to cherish (anger)	
 3474	verb	piel	9	אֲיַשֵּׁר	ʾăyaššēr	carefully follow; directed; go straight	to be straight or even; figuratively, to be (causatively, to make) right, pleasant, prosperous	dirigir
-411	particle		9	אֵל	ʾēl	these; those	these or those	
+411	particle		9	אֵל	ʾēl	these; those	these or those	estes
 467	name		9	אֱלִיפֶלֶט	ʾĕlîp̄eleṭ	Eliphelet; Elpelet	Eliphelet or Elpelet, the name of six Israelites	
-551	particle		9	אָמְנָם	ʾomnām	truly; indeed; true	verily	
+551	particle		9	אָמְנָם	ʾomnām	truly; indeed; true	verily	verdadeiramente
 558	name		9	אֲמַצְיָה	ʾămaṣyâ	Amaziah	Amatsjah, the name of four Israelites	
 4191	verb	polel	9	אֲמֹתְתֵ	ʾămōṯəṯē	killed; kill; put ~ todeath	to die (literally or figuratively); causatively, to kill	matar
 652	noun		9	אֹפֶל	ʾōp̄el	darkness; gloom; shadows	dusk	escuridão
@@ -2577,7 +2577,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 863	name		9	אִתַּי	ʾittay	Ittai; Ithai	Ittai or Ithai, the name of a Gittite and of an Israelite	
 883	name		9	בְּאֵר	bəʾēr		Beer-Lachai-Roi, a place in the Desert	
 62	name		9	בֵּית	bêṯ		Abel of Beth-maakah, a place in Palestine	
-1119	particle		9	בְּמוֹ	bəmô	in; with; from	in, with, by, etc.	
+1119	particle		9	בְּמוֹ	bəmô	in; with; from	in, with, by, etc.	em
 1212	name		9	בְּצַלְאֵל	bəṣalʾēl	Bezalel	Betsalel, the name of two Israelites	
 1328	name		9	בְּתוּאֵל	bəṯûʾēl	Bethuel	Bethuel, the name of a nephew of Abraham, and of a place in Palestine	
 1404	noun		9	גְּבִרְתָּ	gəḇirtā	mistress; queen	mistress	amante
@@ -2635,7 +2635,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3500	name		9	יֶתֶר	yeṯer	Jether; Jethro	Jether, the name of five or six Israelites and of one Midianite	
 3148	noun		9	יֹתֵר	yōṯēr	advantage; besides; in addition to	properly, redundant; hence, over and above, as adjective, noun, adverb or conjunction	vantagem
 3503	name		9	יִתְרוֹ	yiṯrô	Jethro	Jethro, Moses' father-in-law	
-3528	particle		9	כְּבָר	kəḇār	already	properly, extent of time, i.e. a great while; hence, long ago, formerly, hitherto	
+3528	particle		9	כְּבָר	kəḇār	already	properly, extent of time, i.e. a great while; hence, long ago, formerly, hitherto	já
 3564	noun		9	כּוּר	kûr	furnace	a pot or furnace (as if excavated)	forno
 3591	noun		9	כִידוֹן	ḵîḏôn	javelin	properly, something to strike with, i.e. a dart	lança
 3713	noun		9	כְפוֹר	ḵp̄ôr	bowls; dish	properly, a cover, i.e. (by implication) a tankard (or covered goblet); also white frost (as covering the ground)	tigela
@@ -2944,7 +2944,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 234	noun		7	אַזְכָּרָתָ	ʾazkārāṯā	memorial portion; memorial offering	a reminder; specifically remembrance-offering	
 274	name		7	אֲחַזְיָה	ʾăḥazyâ	Ahaziah	Achazjah, the name of a Jewish and an Israelite king	
 293	name		7	אֲחִינֹעַם	ʾăḥînōʿam	Ahinoam	Achinoam, the name of two Israelitesses	
-322	particle		7	אֲחֹרַנִּית	ʾăḥōrannîṯ	back; backward; backwards	backwards	
+322	particle		7	אֲחֹרַנִּית	ʾăḥōrannîṯ	back; backward; backwards	backwards	para trás
 3243	verb	qal	7	אִינָק	ʾînāq	suck; nurse	to suck; causatively, to give milk	chupar
 406	noun		7	אִכָּרִים	ʾikkārîm	farmers; farmer	a farmer	agricultor
 454a	name		7	אֶלְיוֹעֵינַי	ʾelyôʿênay	Elioenai		
@@ -2985,7 +2985,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 6367	name		7	הַחִירֹת	haḥîrōṯ	Pi-hahiroth	Pi-ha-Chiroth, a place in Egypt	
 2505a	verb	hiphil	7	הֶחֱלִיקָה	heḥĕlîqâ	flatters; flatter; smooth	to be smooth (figuratively); by implication (as smooth stones were used for lots) to apportion or separate	bajular
 1959	noun		7	הֵידָד	hêḏāḏ	shout; shouting; shout of joy	acclamation	grito
-1975	particle		7	הַלָּז	hallāz	this; that; the other		
+1975	particle		7	הַלָּז	hallāz	this; that; the other		este
 6279	verb	hiphil	7	הַעְתִּירוּ	haʿtîrû	pray	to burn incense in worship, i.e. intercede (reciprocally, listen to prayer)	orar
 6509	verb	hiphil	7	הִפְרֵיתִי	hip̄rêṯî	make ~ fruitful; made ~ fruitful	to bear fruit (literally or figuratively)	
 7264	verb	hiphil	7	הִרְגִּיז	hirgîz	tremble; disturbed; provoke	to quiver (with any violent emotion, especially anger or fear)	tremer
@@ -3466,7 +3466,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 7860	noun		6	שֹׁטְרִים	šōṭərîm	officers; officials	properly, a scribe, i.e. (by analogy or implication) an official superintendent or magistrate	oficial
 7909	adjective		6	שַׁכּוּל	šakkûl	bereaved; robbed of ~ cubs; childless	bereaved	sem filhos
 8019	name		6	שְׁלֹמִית	šəlōmîṯ	Shelomith; Shelomoth	Shelomith, the name of five Israelites and three Israelitesses	
-8032	particle		6	שִׁלְשֹׁם	šilšōm	before; past	trebly, i.e. (in time) day before yesterday	
+8032	particle		6	שִׁלְשֹׁם	šilšōm	before; past	trebly, i.e. (in time) day before yesterday	antes
 8060	name		6	שַׁמַּי	šammay	Shammai	Shammai, the name of three Israelites	
 8229	noun		6	שִׁפְעַת	šip̄ʿaṯ	company; flood; multitude	copiousness	companhia
 8336	noun		6	שֵּׁשׁ	šēš	fine linen	bleached stuff, i.e. white linen or (by analogy) marble	
@@ -3518,8 +3518,8 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 500	name		5	אֶלְעָלֵה	ʾelʿālê	Elealeh		
 4058	verb	piel	5	אֲמַדֵּד	ʾămaddēḏ	portion out; drags on; measured	properly, to stretch; by implication, to measure (as if by stretching a line); figuratively, to be extended	dividir
 529	noun		5	אֱמוּנִים	ʾĕmûnîm	faithful; faith; faithfulness	established, i.e. (figuratively) trusty; also (abstractly) trustworthiness	fé
-552	particle		5	אֻמְנָם	ʾumnām	indeed; really	in (very) deed; of a surety.	
-570	particle		5	אֶמֶשׁ	ʾemeš	last night; night; yesterday	yesterday or last night	
+552	particle		5	אֻמְנָם	ʾumnām	indeed; really	in (very) deed; of a surety.	de fato
+570	particle		5	אֶמֶשׁ	ʾemeš	last night; night; yesterday	yesterday or last night	ontem à noite
 611	noun		5	אָסוֹן	ʾāsôn	harm; serious injury	hurt	dano
 622	verb	pual	5	אֻסְּפוּ	ʾussəp̄û	gathered; collected	to gather for any purpose; hence, to receive, take away, i.e. remove (destroy, leave behind, put up, restore, etc.)	
 656	verb	qal	5	אָפֵס	ʾāp̄ēs	gone; no more; ceased	to disappear, i.e. cease	ir
@@ -3535,7 +3535,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 8074	verb	hithpolel	5	אֶשְׁתּוֹמֵם	ʾeštômēm	appalled; destroy; dismayed	to stun (or intransitively, grow numb), i.e. devastate or (figuratively) stupefy (both usually in a passive sense)	horrorizar
 855	noun		5	אִתִּים	ʾittîm	plowshares; mattocks	a hoe or other digging implement	
 862a	noun		5	אַתִּיק	ʾattîq	galleries; gallery		galeria
-859c	particle		5	אַתֵּנָה	ʾattēnâ	you		
+859c	particle		5	אַתֵּנָה	ʾattēnâ	you		você
 5307	verb	hithpael	5	אֶתְנַפַּל	ʾeṯnappal	lay prostrate; fall; prostrated myself	to fall, in a great variety of applications (intransitive or causative, literal or figurative)	cair
 881	name		5	בְאֵרוֹת	ḇʾērôṯ	Beeroth	Beeroth, a place in Palestine	
 886	noun		5	בְּאֵרֹתִי	bəʾērōṯî	Beerothite; Beerothites	a Beerothite or inhabitant of Beeroth	
@@ -3715,7 +3715,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 4554	noun		5	מִסְפּוֹא	mispôʾ	fodder	fodder	bucha de canhão
 5641	verb	hithpael	5	מִסְתַּתֵּר	mistattēr	hiding; hidden; hides	to hide (by covering), literally or figuratively	esconder
 4571	verb	qal	5	מָעֲדוּ	māʿăḏû	slip; unstable; wavering	to waver	desaparecer
-4592	particle		5	מְּעָט	məʿāṭ	a little; little; a little while	a little or few (often adverbial or comparative)	
+4592	particle		5	מְּעָט	məʿāṭ	a little; little; a little while	a little or few (often adverbial or comparative)	pouco
 4612	noun		5	מַעֲמַד	maʿămaḏ	attendance; duty; position	(figuratively) a position	presença
 4615	noun		5	מַעֲמַקֵּי	maʿămaqqê	depths; deep		profundeza
 4692a	noun		5	מָצוֹר	māṣôr	fortified; defense; fortress	something hemming in, i.e. (objectively) a mound (of besiegers), (abstractly) a siege, (figuratively) distress; or (subjectively) a fastness	defesa
@@ -3738,7 +3738,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 5032	name		5	נְבָיוֹת	nəḇāyôṯ	Nebaioth	Nebajoth, a son of Ismael, and the country settled by him	
 2976	verb	niphal	5	נוֹאָשׁ	nôʾāš	hopeless; despair; despairing	to desist, i.e. (figuratively) to despond	
 5140a	verb	qal	5	נֹזְלִים	nōzəlîm	streams; floods; flowing water	to drip, or shed by trickling	inundar
-5168	particle		5	נַחְנוּ	naḥnû	we	we	
+5168	particle		5	נַחְנוּ	naḥnû	we	we	nós
 2782	verb	niphal	5	נֶחֱרָצָה	neḥĕrāṣâ	decreed; decree; determined	properly, to point sharply, i.e. (literally) to wound; figuratively, to be alert, to decide	
 5184	name		5	נַחַת	naḥaṯ	Nahath	Nachath, the name of an Edomite and of two Israelites	
 3533	verb	niphal	5	נִכְבְּשָׁה	niḵbəšâ	subdued; enslaved	to tread down; hence, negatively, to disregard; positively, to conquer, subjugate, violate	
@@ -3761,7 +3761,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 5518a	noun		5	סִירִים	sîrîm	thorns; hooks		acúleo
 5566	noun		5	סֵמֶל	sēmel	idol; image; figure	a likeness	ídolo
 5579	noun		5	סְנַפִּיר	sənappîr	fins	a fin (collectively)	grelha
-5668	particle		5	עֲבוּר	ʿăḇûr	order to; because of; so that	properly, crossed, i.e. (abstractly) transit; used only adverbially, on account of, in order that	
+5668	particle		5	עֲבוּר	ʿăḇûr	order to; because of; so that	properly, crossed, i.e. (abstractly) transit; used only adverbially, on account of, in order that	para que
 5672	noun		5	עָבְי	ʿoḇy	thickness; clay; thick	density, i.e. depth or width	grossura
 5682	name		5	עֲבָרִים	ʿăḇārîm	Abarim	Abarim, a place in Palestine	
 5700	name		5	עֶגְלוֹן	ʿeḡlôn	Eglon	Eglon, the name of a place in Palestine and of a Moabitish king	
@@ -3917,9 +3917,9 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 289	name		4	אֲחִימַן	ʾăḥîman	Ahiman	Achiman, the name of an Anakite and of an Israelite	
 2363	verb	hiphil	4	אֲחִישֶׁ	ʾăḥîše	hasten; hurry; quickly	to hurry; figuratively, to be eager with excitement or enjoyment	apressar
 323	noun		4	אֲחַשְׁדַּרְפְּנִים	ʾăḥašdarpənîm	satraps	a satrap or governor of a main province (of Persia)	Sátrapas da Pérsia
-328	particle		4	אַט	ʾaṭ	gently; dejectedly; slowly	(as a noun) a necromancer (from their soft incantations), (as an adverb) gently	
+328	particle		4	אַט	ʾaṭ	gently; dejectedly; slowly	(as a noun) a necromancer (from their soft incantations), (as an adverb) gently	suavemente
 329	noun		4	אָטָד	ʾāṭāḏ	bramble; thorns	a thorn-tree (especially the buckthorn)	acúleo
-349b	particle		4	אֵיכָכָה	ʾêḵāḵâ	how		
+349b	particle		4	אֵיכָכָה	ʾêḵāḵâ	how		como
 352a	noun		4	אֵילִים	ʾêlîm	oaks; trees		carvalho
 380	noun		4	אִישׁוֹן	ʾîšôn	apple; midst	the little man of the eye; the pupil or ball; hence, the middle (of night)	maçã
 392	name		4	אַכְזִיב	ʾaḵzîḇ	Achzib	Akzib, the name of two places in Palestine	
@@ -4025,7 +4025,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 1854	verb	qal	4	דַּק	daq	crush; fine; powder	to crush (or intransitively) crumble	oprimir
 1871	noun		4	דַּרְכְּמוֹנִים	darkəmônîm	darics		
 1834b	name		4	דַרְמֶשֶׂק	ḏarmeśeq	Damascus		
-6307	particle		4	ה				
+6307	particle		4	ה				-
 2735	name		4	הַגִּדְגָּד	haggiḏgāḏ		Chor-hag-Gidgad, a place in the Desert	
 1896	name		4	הֵגַי	hēḡay	Hegai		
 1902	noun		4	הִגָּיוֹן	higgāyôn	higgaion; meditation; melody	a murmuring sound, i.e. a musical notation (probably similar to the modern affettuoso to indicate solemnity of movement); by implication, a machination	meditação
@@ -4039,7 +4039,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3510	verb	hiphil	4	הִכְאַבְתִּי	hiḵʾaḇtî	disheartened; ruin; sharp	properly, to feel pain; by implication, to grieve; figuratively, to spoil	desencorajar
 1984	verb	hiphil	4	הִלּ	hill	shone; flash forth; give	to be clear (orig. of sound, but usually of color); to shine; hence, to make a show, to boast; and thus to be (clamorously) foolish; to rave; causatively, to celebrate; also to stultify	luzir
 5144	verb	niphal	4	הִנָּזֵר	hinnāzēr	consecrated; deal respectfully; fast	to hold aloof, i.e. (intransitivey) abstain (from food and drink, from impurity, and even from divine worship (i.e. apostatize)); specifically, to set apart (to sacred purposes), i.e. devote	
-2013a	particle		4	הַס	has	be silent; be still	to hush	
+2013a	particle		4	הַס	has	be silent; be still	to hush	calar-se
 5532	verb	hiphil	4	הִסְכַּנְתִּי	hiskantî	acquainted; agree; in the habit	to be familiar with; by implication, to minister to, be serviceable to, to cherish, be customary	apresentar
 5863	name		4	הָעֲבָרִים	hāʿăḇārîm		Ije-ha-Abarim, a place near Palestine	
 5826	verb	niphal	4	הֵעָזֵר	hēʿāzēr	helped; they will receive help	to surround, i.e. protect or aid	
@@ -4195,7 +4195,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3896	name		4	לֶּחִי	leḥî	Lehi	Lechi, a place in Palestine	
 3898	verb	qal	4	לְחַם	ləḥam	fight; fighting	to feed on; figuratively, to consume; by implication, to battle (as destruction)	lutar
 3919a	name		4	לַיִשׁ	layiš	Laish	Laish, the name of two places in Palestine	
-3926	particle		4	לְמוֹ	ləmô	for; in; on	to or for	
+3926	particle		4	לְמוֹ	ləmô	for; in; on	to or for	para
 3979	noun		4	מַּאֲכֶלֶת	maʾăḵeleṯ	knife; knives	something to eat with, i.e. a knife	faca
 3986	verb	piel	4	מָאֵן	māʾēn	refuse	unwilling	recusar
 1310	verb	pual	4	מְבֻשָּׁל	məḇuššāl	boiled; cooked	properly, to boil up; hence, to be done in cooking; figuratively to ripen	
@@ -4481,14 +4481,14 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 201	name		3	אוֹמָר	ʾômār	Omar	Omar, a grandson of Esau	
 219	noun		3	אוֹרָה	ʾôrâ	light; morning		luz
 223a	name		3	אוּרִיָּהוּ	ʾûriyyāhû	Uriah		
-233	particle		3	אֲזַי	ʾăzay	then	at that time	
+233	particle		3	אֲזַי	ʾăzay	then	at that time	então
 250	noun		3	אֶזְרָחִי	ʾezrāḥî	Ezrahite	an Ezrachite or descendant of Zerach	
-253	particle		3	אָח	ʾāḥ	ah; alas; brother	Oh! (expressive of grief or surprise)	
+253	particle		3	אָח	ʾāḥ	ah; alas; brother	Oh! (expressive of grief or surprise)	ah
 254	noun		3	אָח	ʾāḥ	brazier	a fire-pot or chafing dish	
 2254a	verb	qal	3	אֶחְבֹּל	ʾeḥbōl	acted corruptly; offend; to act wickedly	to wind tightly (as a rope), i.e. to bind; specifically, by a pledge; figuratively, to pervert, destroy; also to writhe in pain (especially of parturition)	ofender
 260	noun		3	אָחוּ	ʾāḥû	reeds	a bulrush or any marshy grass (particularly that along the Nile)	John Reed
 294	name		3	אֲחִיסָמָךְ	ʾăḥîsāmāḵ	Ahisamach	Achisamak, an Israelite	
-339	particle		3	אִי	ʾî	coast; coastland	properly, a habitable spot (as desirable); dry land, a coast, an island	
+339	particle		3	אִי	ʾî	coast; coastland	properly, a habitable spot (as desirable); dry land, a coast, an island	litoral
 344	noun		3	אַיָּה	ʾayyâ	falcon; falcon’s	the screamer, i.e. a hawk	falcão
 338	noun		3	אִיִּים	ʾiyyîm	hyenas	a howler (used only in the plural), i.e. any solitary wild creature	Hienídeo
 358	name		3	אֵילוֹן	ʾêlôn		Elon of Beth-chanan, a place in Palestine	
@@ -4859,12 +4859,12 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3835a	verb	qal	3	לְבֹּן	lbōn	bricks; let us make; making	to be (or become) white; to make bricks	fazer
 3842	noun		3	לְּבָנָה	ləḇānâ	moon	properly, (the) white, i.e. the moon	lua
 3830a	adjective		3	לְבֻשֵׁי	ləḇušê	armed; clothed; dressed	a garment (literally or figuratively); by implication (euphemistically) a wife	armado
-3860	particle		3	לָהֵן	lāhēn	therefore; they		
+3860	particle		3	לָהֵן	lāhēn	therefore; they		portanto
 3878	noun		3	לֵּוִי	lēwî	Levi; Levite; Levites	Levi, a son of Jacob	Mateus
 3914	noun		3	לֹיוֹת	lōyôṯ	wreaths	a wreath	terço
 3918	noun		3	לַיִשׁ	layiš	lion	a lion (from his destructive blows)	leão
 3944	noun		3	לָצוֹן	lāṣôn	scoffing; mockery	derision	paródia
-4445a	particle		3	ם	m			
+4445a	particle		3	ם	m			-
 3966	noun		3	מְאֹד	məʾōḏ	might; very	properly, vehemence, i.e. (with or without preposition) vehemently; by implication, wholly, speedily, etc. (often with other words as an intensive or superlative; especially when repeated)	força
 3982	noun		3	מַאֲמַר	maʾămar	command; orders	something (authoritatively) said, i.e. an edict	ordem
 4001	noun		3	מְבוּסָה	mḇûsâ	conquering; trampling	a trampling	conquista
@@ -5069,7 +5069,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 6397	noun		3	פְּלוֹנִי	pəlônî	Pelonite		
 6410	name		3	פְּלַטְיָה	pəlaṭyâ	Pelatiah	Pelatjah, the name of four Israelites	
 6414	noun		3	פְּלִילִים	pəlîlîm	concede; judges; offense	a magistrate	juiz
-6423	particle		3	פְּלֹנִי	pəlōnî	certain; friend; such	such a one, i.e. a specified person	
+6423	particle		3	פְּלֹנִי	pəlōnî	certain; friend; such	such a one, i.e. a specified person	certo
 6444	name		3	פְנִנָּה	p̄ninnâ	Peninnah	Peninnah, an Israelitess	
 6481	verb	qal	3	פְצָעוּ	p̄əṣāʿû	wounded; crushed	to split, i.e. wound	machucar
 6487	noun		3	פִקָּדוֹן	p̄iqqāḏôn	deposit; reserve	a deposit	aluvião
@@ -5084,7 +5084,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 6584	verb	piel	3	פַשֵּׁט	p̄aššēṭ	strip	to spread out (i.e. deploy in hostile array); by analogy, to strip (i.e. unclothe, plunder, flay, etc.)	privar
 6335	verb	qal	3	פִשְׁתֶּם	p̄ištem	charge; frolic; leap	to spread; figuratively, act proudly	atacar
 6612a	noun		3	פְתָאיִם	p̄əṯāʾyim	simple; ignorance	silly (i.e. seducible)	simples
-6621	particle		3	פֶּתַע	peṯaʿ	suddenly; in a moment	a wink, i.e. moment (used only [with or without preposition] adverbially, quickly or unexpectedly)	
+6621	particle		3	פֶּתַע	peṯaʿ	suddenly; in a moment	a wink, i.e. moment (used only [with or without preposition] adverbially, quickly or unexpectedly)	de repente
 6648	noun		3	צְבָעִים	ṣəḇāʿîm	dyed stuffs; dyed work	a dye	
 6669	adjective		3	צָהֹב	ṣāhōḇ	yellow	golden in color	amarelado
 6689	name		3	צוּף	ṣûp̄	Zuph	Tsuph or Tsophai or Tsiph, the name of an Israelite and of a place in Palestine	
@@ -5240,7 +5240,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 75	verb	qal	2	אֲבוּסִים	ʾăḇûsîm	fattened	to fodder	engordar
 33	name		2	אֲבִי	ʾăḇî			
 45	name		2	אֲבִי	ʾăḇî		Abialbon, an Israelite	
-15a	particle		2	אָבִי	ʾāḇî	my father; would that		
+15a	particle		2	אָבִי	ʾāḇî	my father; would that		meu pai
 8512	name		2	אָבִיב	ʾāḇîḇ		Tel-Abib, a place in Chaldaea	
 28	name		2	אֲבִידָע	ʾăḇîḏāʿ	Abida	Abida, a son of Abraham by Keturah	
 29a	name		2	אֲבִיָּהוּ	ʾăḇiyyāhû	Abijah		
@@ -5293,11 +5293,11 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 277	name		2	אֲחִי	ʾăḥî	Ahi	Achi, the name of two Israelites	
 279	name		2	אֲחִיאָם	ʾăḥîʾām	Ahiam	Achiam, an Israelite	
 304	name		2	אַחְלָי	ʾaḥlāy	Ahlai	Achlai, the name of an Israelitess and of an Israelite	
-305	particle		2	אַחֲלֵי	ʾaḥălê	if only; oh that	would that!	
+305	particle		2	אַחֲלֵי	ʾaḥălê	if only; oh that	would that!	quem dera
 306	noun		2	אַחְלָמָה	ʾaḥlāmâ	amethyst	a gem, probably the amethyst	ametista
 327	adjective		2	אֲחַשְׁתְּרָנִים	ʾăḥaštərānîm	royal	a mule	real
 334	adjective		2	אִטֵּר	ʾiṭṭēr	bound of	shut up, i.e. impeded (as to the use of the right hand)	destinado
-337	particle		2	אִי	ʾî	pity; woe	alas!	
+337	particle		2	אִי	ʾî	pity; woe	alas!	ai
 350	name		2	אִיכָבוֹד	ʾîḵāḇôḏ	Ichabod’s	Ikabod, a son of Phineas	
 364	name		2	אֵיל	ʾêl		El-Paran, a portion of the district of Paran	
 879	name		2	אֵילִים	ʾêlîm		Beer-Elim, a place in the Desert	
@@ -5307,7 +5307,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 419	name		2	אֶלְדָּד	ʾeldāḏ	Eldad	Eldad, an Israelite	
 420	name		2	אֶלְדָּעָה	ʾeldāʿâ	Eldaah	Eldaah, a son of Midian	
 422	noun		2	אָלָה	ʾālâ	oath; swears	properly, to adjure, i.e. (usually in a bad sense) imprecate	palavrão
-432	particle		2	אִלּוּ	ʾillû	if	nay, i.e. (softened) if	
+432	particle		2	אִלּוּ	ʾillû	if	nay, i.e. (softened) if	se
 439	name		2	אַלּוֹן	ʾallôn	Allon; Bacuth		
 442	name		2	אָלוּשׁ	ʾālûš	Alush	Alush, a place in the Desert	
 443	name		2	אֶלְזָבָד	ʾelzāḇāḏ	Elzabad	Elzabad, the name of two Israelites	
@@ -5317,7 +5317,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 466	name		2	אֱלִיפְלֵהוּ	ʾĕlîp̄əlēhû	Eliphelehu	Eliphelehu, an Israelite	
 474	name		2	אֱלִישׁוּעַ	ʾĕlîšûaʿ	Elishua	Elishua, the son of King David	
 448	name		2	אֱלִיָּתָה	ʾĕliyyāṯâ	Eliathah		
-480	particle		2	אַלְלַי	ʾaləlay	woe	alas!	
+480	particle		2	אַלְלַי	ʾaləlay	woe	alas!	ai
 482	noun		2	אֵלֶם	ʾēlem	gods; silent	silence (i.e. mute justice)	Deus
 486	name		2	אַלְמוֹדָד	ʾalmôḏāḏ	Almodad	Almodad, a son of Joktan	
 488a	noun		2	אַלְמְנוֹתָי	ʾalmənôṯāy	strongholds; towers		baluarte
@@ -5332,14 +5332,14 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 534	noun		2	אָמִיר	ʾāmîr	amorites; branch	a summit (of a tree or mountain)	ramo
 548	noun		2	אֲמָנָה	ʾămānâ	binding agreement; settled provision	something fixed, i.e. a covenant. an allowance	
 549	name		2	אֲמָנָה	ʾămānâ	Abana; Amana	Amanah, a mountain near Damascus	
-546	particle		2	אָמְנָה	ʾomnâ	really; true	adverb, surely	
+546	particle		2	אָמְנָה	ʾomnâ	really; true	adverb, surely	verdadeiramente
 557	name		2	אַמְצִי	ʾamṣî	Amzi	Amtsi, an Israelite	
 554	adjective		2	אֲמֻצִּים	ʾămuṣṣîm	strong	of a strong color, i.e. red (others fleet)	forte
 564a	name		2	אִמֵּר	ʾimmēr	Immer	Immer, the name of five Israelites	
 566	name		2	אִמְרִי	ʾimrî	Imri	Imri, the name of two Israelites	
 569	name		2	אַמְרָפֶל	ʾamrāp̄el	Amraphel	Amraphel, a king of Shinar	
 573	name		2	אֲמִתַּי	ʾămittay	Amittai	Amittai, an Israelite	
-578	particle		2	אָנוּ	ʾānû	lament; mourn	to groan	
+578	particle		2	אָנוּ	ʾānû	lament; mourn	to groan	lamentar
 205a	noun		2	אֹנִי	ʾōnî	mourners’; mourning		luto
 592	noun		2	אֲנִיָּה	ʾăniyyâ	lamentation	groaning	lamento
 601	noun		2	אֲנָפָה	ʾănāp̄â	heron	an unclean bird, perhaps the parrot (from its irascibility)	Heron de Alexandria
@@ -5383,7 +5383,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 765	name		2	אֲרָן	ʾărān	Aran	Aran, an Edomite	
 768	noun		2	אַרְנֶבֶת	ʾarneḇeṯ	hare	the hare	lebre
 7523	verb	niphal	2	אֵרָצֵחַ	ʾērāṣēaḥ	killed; murdered	properly, to dash in pieces, i.e. kill (a human being), especially to murder	
-786	particle		2	אִשׁ	ʾiš	he is; is there	entity, used only adverbially, there is or are	
+786	particle		2	אִשׁ	ʾiš	he is; is there	entity, used only adverbially, there is or are	há
 790	name		2	אֶשְׁבָּן	ʾešbān	Eshban	Eshban, an Idumaean	
 792	name		2	אֶשְׁבָּעַל	ʾešbāʿal	Esh-baal	Eshbaal (or Ishbosheth), a son of Saul	
 794	noun		2	אֲשֵׁדוֹת	ʾăšēḏôṯ	slopes		declives
@@ -5404,7 +5404,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3045	verb	hithpael	2	אֶתְוַדָּע	ʾeṯwaddāʿ	made ~ known; make ~ known	to know (properly, to ascertain by seeing); used in a great variety of senses, figuratively, literally, euphemistically and inferentially (including observation, care, recognition; and causatively, instruction, designation, punishment, etc.)	
 4422	verb	hithpael	2	אֶתְמַלְּטָ	ʾeṯmalləṭā	escaped; shoot out	properly, to be smooth, i.e. (by implication) to escape (as if by slipperiness); causatively, to release or rescue; specifically, to bring forth young, emit sparks	escapar
 6962	verb	hithpolel	2	אֶתְקוֹטָט	ʾeṯqôṭāṭ	disgust; loathe	properly, to cut off, i.e. (figuratively) detest	revoltar
-1281	particle		2	בָ	ḇā	as		
+1281	particle		2	בָ	ḇā	as		como
 1192	name		2	בְּאֵר	bəʾēr		Baalath-Beer, a place in Palestine	
 876	name		2	בְּאֵרָ	bəʾērā	Beer	Beer, a place in the Desert, also one in Palestine	
 882	name		2	בְּאֵרִי	bəʾērî	Beeri	Beeri, the name of a Hittite and of an Israelite	
@@ -5571,7 +5571,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 1741	noun		2	דְוֵי	ḏwê	loathsome; sick	sickness; figuratively, loathing	doentes
 1744	noun		2	דּוּכִיפַת	dûḵîp̄aṯ	hoopoe	the hoopoe or else the grouse	boubela
 1745	noun		2	דוּמָה	ḏûmâ	silence	silence; figuratively, death	silêncio
-1748	particle		2	דוּמָם	ḏûmām	in silence; quietly	still; adverbially, silently	
+1748	particle		2	דוּמָם	ḏûmām	in silence; quietly	still; adverbially, silently	em silêncio
 1765	verb	qal	2	דְחוּפִים	ḏəḥûp̄îm	quickly; urged	to urge, i.e. hasten	urgir
 1762	noun		2	דֶּחִי	deḥî	stumbling	a push, i.e. (by implication) a fall	
 1766	verb	qal	2	דֹחֲקֵי	ḏōḥăqê	afflicted; jostle	to press, i.e. oppress	afligir
@@ -5598,7 +5598,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 1863	noun		2	דַרְדַּר	ḏardar	thistle; thistles	a thorn	cardo
 1866	noun		2	דְרוֹר	ḏrôr	swallow	the swift, a kind of swallow	gole
 1874	name		2	דַרְקוֹן	ḏarqôn	Darkon	Darkon, one of 'Solomon's servants'	
-1887	particle		2	הֵא	hēʾ	behold; here	lo!	
+1887	particle		2	הֵא	hēʾ	behold; here	lo!	eis
 56	verb	hiphil	2	הֶאֱבַלְתִּי	heʾĕḇaltî	caused grieving; caused ~ tolament	to bewail	
 79	verb	niphal	2	הֵאָבְק	hēʾoḇq	wrestled	to bedust, i.e. grapple	
 6762a	name		2	הָאֶלֶף	hāʾelep̄			
@@ -5614,7 +5614,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 1912	name		2	הֹדּוּ	hōddû	India	Hodu (i.e. Hindustan)	
 1758	verb	niphal	2	הִדּוּשׁ	hiddûš	trampled; trampled down	to trample or thresh	
 1814	verb	hiphil	2	הַדְלֵק	haḏlēq	inflamed; kindle	to flame (literally or figuratively)	inflamar
-1930	particle		2	הוֹ	hô	alas	oh!	
+1930	particle		2	הוֹ	hô	alas	oh!	ai
 3245	verb	niphal	2	הִוָּסְדָ	hiwwosḏā	foundation ~ laid; founded	to set (literally or figuratively); intensively, to found; reflexively, to sit down together, i.e. settle, consult	
 3245a	verb	niphal	2	הִוָּסְדָ	hiwwosḏā	scheme; take counsel	to set (literally or figuratively); intensively, to found; reflexively, to sit down together, i.e. settle, consult	
 7324a	verb	hophal	2	הוּרַק	hûraq	emptied; poured out		
@@ -5626,7 +5626,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 2734	verb	hiphil	2	הֶחֱרָה	heḥĕrâ	kindled; zealously	to glow or grow warm; figuratively (usually) to blaze up, of anger, zeal, jealousy	suscitar
 1516b	name		2	הַחֲרָשִׁים	haḥărāšîm			
 2902	verb	niphal	2	הִטֹּחַ	hiṭṭōaḥ	replastered	to smear, especially with lime	
-1963	particle		2	הֵיךְ	hêḵ	how	how?	
+1963	particle		2	הֵיךְ	hêḵ	how	how?	como
 4313	name		2	הַיַּרְקוֹן	hayyarqôn			
 3466a	name		2	הַיְשָׁנָה	hayšānâ			
 3474	verb	hiphil	2	הַיְשַׁר	hayšar	make ~ straight; straight	to be straight or even; figuratively, to be (causatively, to make) right, pleasant, prosperous	
@@ -5634,10 +5634,10 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3637	verb	hophal	2	הָכְלְמוּ	hoḵləmû	humiliated; suffered ~ harm	properly, to wound; but only figuratively, to taunt or insult	
 3873a	name		2	הַלּוֹחֵשׁ	hallôḥēš	Hallohesh		
 1974	noun		2	הִלּוּלִים	hillûlîm	festival; offering of praise		festival
-1976	particle		2	הַלָּזֶה	hallāzê	that; this		
+1976	particle		2	הַלָּזֶה	hallāzê	that; this		aquele
 1982	noun		2	הֵלֶךְ	hēleḵ	flow; traveler	properly, a journey, i.e. (by implication) a wayfarer; also a flowing	fluxo
 1985	name		2	הִלֵּל	hillēl	Hillel	Hillel, an Israelite	
-5921|3963a	particle		2	הֶם	hem	against; them		
+5921|3963a	particle		2	הֶם	hem	against; them		contra eles
 5555	name		2	הַמַּחְלְקוֹת	hammaḥləqôṯ			
 1999	noun		2	הֲמֻלָּה	hămullâ	tumult	a sound	tumulto
 4414a	verb	hophal	2	הָמְלֵחַ	homlēaḥ	rubbed with salt; to be rubbed with salt	properly, to rub to pieces or pulverize; intransitively, to disappear as dust; also to salt whether internally (to season with salt) or externally (to rub with salt)	
@@ -5701,7 +5701,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 2102	verb	qal	2	זָדָה	zāḏâ	arrogantly defied; dealt arrogantly		
 2096	noun		2	זֹהַר	zōhar	brightness	brilliancy	luminosidade
 2099	name		2	זִו	ziw	Ziv	Ziv (corresponding to Ijar or May)	
-2097	particle		2	זוֹ	zô	that; this	this or that	
+2097	particle		2	זוֹ	zô	that; this	this or that	este
 2106	noun		2	זָוִיֹּת	zāwiyyōṯ	corner pillars; corners	an angle (as projecting), i.e. (by implication) a corner-column (or anta)	canto
 2119	verb	qal	2	זֹחֲלֵי	zōḥălê	crawling; things crawling	to crawl; by implication, to fear	engatinhar
 2123	noun		2	זִיז	zîz	creatures	fulness of the breast; also a moving creature	ser
@@ -5763,7 +5763,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 2481	noun		2	חֲלִי	ḥălî	jewels; ornament	a trinket (as polished)	gema
 2488	noun		2	חֲלִיצוֹתָ	ḥălîṣôṯā	spoil	spoil	pilhagem
 2489	noun		2	חֵלְכָה	ḥēləḵâ	helpless		
-2500	particle		2	חֵלֶף	ḥēlep̄	in return for	properly, exchange; hence (as preposition) instead of	
+2500	particle		2	חֵלֶף	ḥēlep̄	in return for	properly, exchange; hence (as preposition) instead of	em troca de
 2498a	verb	qal	2	חָלְפָה	ḥolp̄â	pierce; pierced	properly, to slide by, i.e. (by implication) to hasten away, pass on, spring up, pierce or change	penetrar
 2507	name		2	חֵלֶק	ḥēleq	Helek	Chelek, an Israelite	
 2510	name		2	חָלָק	ḥālāq	halak	Chalak, a mountain of Idumaea	
@@ -6077,8 +6077,8 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3772	verb	pual	2	כָרַּת	ḵorraṯ	cut; cut down	to cut (off, down or asunder); by implication, to destroy or consume; specifically, to covenant (i.e. make an alliance or bargain, originally by cutting flesh and passing between the pieces)	
 3789	verb	piel	2	כִּתֵּבוּ	kittēḇû	laws; writers	to grave, by implication, to write (describe, inscribe, prescribe, subscribe)	
 3803a	verb	piel	2	כִּתְּרוּ	kittərû	encircle; surrounded	to enclose; hence (in a friendly sense) to crown, (in a hostile one) to besiege; also to wait (as restraining oneself)	circular
-3820b	particle		2	לְ	lə			
-3819	particle		2	לֹא	lōʾ		Lo-Ruchamah, the symbolic name of a son of Hosea	
+3820b	particle		2	לְ	lə			-
+3819	particle		2	לֹא	lōʾ		Lo-Ruchamah, the symbolic name of a son of Hosea	Lo-Ruama
 3820a	name		2	לֵב	lēḇ			
 3823	verb	piel	2	לִבַּבְתִּ	libbaḇti	ravished ~ heart; stolen ~ heart	properly, to be enclosed (as if with fat); by implication (as denominative from 3824); to unheart; i.e. (in a good sense) transport (with love), or (in a bad sense) stultify; to make cakes	
 3833a	noun		2	לְבִיָּא	ləḇiyyāʾ	lioness; lionesses		leoa
@@ -6420,7 +6420,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 5694	noun		2	עֲגִילִים	ʿăḡîlîm	earrings	something round, i.e. a ring (for the ears)	brinco
 5698	name		2	עֶגְלָה	ʿeḡlâ	Eglah	Eglah, a wife of David	
 5704	noun		2	עֲדֵי	ʿăḏê	to	as far (or long, or much) as, whether of space (even unto) or time (during, while, until) or degree (equally with)	
-5728	particle		2	עֲדֶן	ʿăḏen	still; yet	till now	
+5728	particle		2	עֲדֶן	ʿăḏen	still; yet	till now	ainda
 5731a	name		2	עֵדֶן	ʿēḏen	Eden	Eden, the region of Adam's home	
 5733	name		2	עַדְנָא	ʿaḏnāʾ	Adna	Adna, the name of two Israelites	
 5737b	verb	qal	2	עֲדֹר	ʿăḏōr	arrayed; help	to arrange, as a battle, a vineyard (to hoe); hence, to muster and so to miss (or find wanting)	ordenar
@@ -6584,7 +6584,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 6896	noun		2	קֳבָתָ	qŏḇāṯā	belly; stomach	the paunch (as a cavity) or first stomach of ruminants	estômago
 6916	noun		2	קִדָּה	qiddâ	cassia	cassia bark (as in shrivelled rolls)	Cassia
 6920	noun		2	קַּדַּחַת	qaddaḥaṯ	fever	inflammation, i.e. febrile disease	febre
-6924a	particle		2	קֵדְמָ	qēḏmā	east; ~east	the front, of place (absolutely, the fore part, relatively the East) or time (antiquity); often used adverbially (before, anciently, eastward)	
+6924a	particle		2	קֵדְמָ	qēḏmā	east; ~east	the front, of place (absolutely, the fore part, relatively the East) or time (antiquity); often used adverbially (before, anciently, eastward)	leste
 6929	name		2	קֵדְמָה	qēḏmâ	Kedemah	Kedemah, a son of Ishmael	
 6952	noun		2	קְהִלַּת	qəhillaṯ	assembly	an assemblage	construção
 6954	name		2	קְהֵלָתָה	qhēlāṯâ	Kehelathah	Kehelathah, a place in the Desert	
@@ -6776,7 +6776,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 2790	verb	niphal	2	תֵחָרֵשׁ	ṯēḥārēš	plowed	to scratch, i.e. (by implication) to engrave, plough; hence (from the use of tools) to fabricate (of any material); figuratively, to devise (in a bad sense); hence (from the idea of secrecy) to be silent, to let alone; hence (by implication) to be deaf (as an accompaniment of dumbness)	
 8480	name		2	תַחַת	ṯaḥaṯ	Tahath	Tachath, the name of a place in the Desert, also of three Israelites	
 8480a	name		2	תָחַת	ṯāḥaṯ	Tahath	Tachath, the name of a place in the Desert, also of three Israelites	
-8480	particle		2	תַּחַת	taḥaṯ	Tahath	Tachath, the name of a place in the Desert, also of three Israelites	
+8480	particle		2	תַּחַת	taḥaṯ	Tahath	Tachath, the name of a place in the Desert, also of three Israelites	Taate
 8478	noun		2	תָּחַת	tāḥaṯ	beneath	the bottom (as depressed); only adverbially, below (often with prepositional prefix underneath), in lieu of, etc.	
 3021	verb	piel	2	תְּיַגְּעֶ	təyaggəʿe	wearies; weary	properly, to gasp; hence, to be exhausted, to tire, to toil	exaurir
 8490	noun		2	תִימֲרוֹת	ṯîmărôṯ	column; columns	a column, i.e. cloud	coluna
@@ -6818,13 +6818,13 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 2616	verb	hithpael	2	תִּתְחַסָּד	tiṯḥassāḏ	show ~ loyal	properly, perhaps to bow (the neck only [compare 2603] in courtesy to an equal), i.e. to be kind; also (by euphemistically [compare 1288], but rarely) to reprove	
 8552	verb	hithpael	2	תִּתַּמָּם	tittammām	show ~ blameless	to complete, in a good or a bad sense, literal, or figurative, transitive or intransitive	
 6617	verb	hithpael	2	תִּתְפַּתָּל	tiṯpattāl	show ~ perverse; show ~ shrewd	to twine, i.e. (literally) to struggle or (figuratively) be (morally) tortuous	
-1a	particle		1	א	ʾ	her		
+1a	particle		1	א	ʾ	her		dela
 5	name		1	אֲבַגְתָא	ʾăḇaḡṯāʾ	Abagtha	Abagtha, a eunuch of Xerxes	
 10a	noun		1	אֲבַדּוֹ	ʾăḇaddô	abaddon	a perishing	
 12	noun		1	אַבְדָן	ʾaḇḏān	destroying	a perishing	
 13	noun		1	אָבְדַן	ʾoḇḏan	destruction	a perishing	destruição
 16	noun		1	אֵבֶה	ʾēḇê	papyrus	the papyrus	Cyperus papyrus
-17	particle		1	אֲבוֹי	ʾăḇôy	sorrow	want	
+17	particle		1	אֲבוֹי	ʾăḇôy	sorrow	want	tristeza
 178a	noun		1	אֹבוֹת	ʾōḇôṯ	wineskins	properly, a mumble, i.e. a water-skin (from its hollow sound); hence a necromancer (ventriloquist, as from a jar)	
 19	noun		1	אִבְחַת	ʾiḇḥaṯ	slaughter	brandishing of a sword	surra
 20	noun		1	אֲבַטִּחִים	ʾăḇaṭṭiḥîm	melons	a melon (only plural)	melão
@@ -6836,7 +6836,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 2120	noun		1	אֶבֶן	ʾeḇen			
 77	name		1	אָבֶץ	ʾāḇeṣ	Ebez	Ebets, a place in Palestine	
 81	noun		1	אַבְקַת	ʾaḇqaṯ	fragrant powders	powder.	
-86	particle		1	אַבְרֵךְ	ʾaḇrēḵ	bow the knee	kneel	
+86	particle		1	אַבְרֵךְ	ʾaḇrēḵ	bow the knee	kneel	ajoelhar-se
 89	name		1	אָגֵא	ʾāḡēʾ	Agee	Age, an Israelite	
 1351	verb	hiphil	1	אֶגְאָלְתִּי	ʾeḡʾāltî	stained	to soil or (figuratively) desecrate	colorir
 93	noun		1	אֱגוֹז	ʾĕḡôz	nut trees	a nut	
@@ -6868,7 +6868,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 179	name		1	אוֹבִיל	ʾôḇîl	Obil	Obil, an Ishmaelite	
 186	name		1	אוּזַי	ʾûzay	Uzai	Uzai, an Israelite	
 187a	name		1	אוּזָּל	ʾûzzāl	Uzal	Uzal, a son of Joktan	
-190	particle		1	אוֹיָה	ʾôyâ	woe	woe.	
+190	particle		1	אוֹיָה	ʾôyâ	woe	woe.	ai
 193	noun		1	אוּלָ	ʾûlā	bodies	the body (as being rolled together); also powerful	corpo
 196	adjective		1	אֱוִלִי	ʾĕwilî	foolish	silly, foolish; hence (morally) impious	tolo
 206	name		1	אָוֶן	ʾāwen	On	Aven, the contemptuous synonym of three places, one in Coele-Syria, one in Egypt (On), and one in Palestine (Bethel)	
@@ -6912,22 +6912,22 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 313	name		1	אַחֵר	ʾaḥēr	Aher	Acher, an Israelite	
 315	name		1	אַחְרַח	ʾaḥraḥ	Aharah	Achrach, an Israelite	
 316	name		1	אֲחַרְחֵל	ʾăḥarḥēl	Aharhel	Acharchel, an Israelite	
-268	particle		1	אֲחֹרֵי	ʾăḥōrê	back	the hinder part; hence (adverb) behind, backward; also (as facing north) the West	
+268	particle		1	אֲחֹרֵי	ʾăḥōrê	back	the hinder part; hence (adverb) behind, backward; also (as facing north) the West	atrás
 310	noun		1	אַחֲרֵי	ʾaḥărê	butt	properly, the hind part; generally used as an adverb or conjunction, after (in various senses)	traseiro
 326	name		1	אֲחַשְׁתָּרִי	ʾăḥaštārî	Haahashtari	an achastarite (i.e. courier); the designation (rather than name) of an Israelite	
 328	noun		1	אִטִּ	ʾiṭṭi	slowly	(as a noun) a necromancer (from their soft incantations), (as an adverb) gently	
 330	noun		1	אֵטוּן	ʾēṭûn	linen	properly, twisted (yarn), i.e. tapestry	linho
 328a	noun		1	אִטִּים	ʾiṭṭîm	ghosts		fantasma
 2936	verb	piel	1	אֲטַנְּפֵ	ʾăṭannəp̄ē	soil	to soil	manchar
-336	particle		1	אִי	ʾî	not	not	
-350	particle		1	אִי	ʾî		Ikabod, a son of Phineas	
+336	particle		1	אִי	ʾî	not	not	não
+350	particle		1	אִי	ʾî		Ikabod, a son of Phineas	Icabô
 340	verb	qal	1	אָיַבְתִּי	ʾāyaḇtî	be an enemy	to hate (as one of an opposite tribe or party); hence to be hostile	
-351	particle		1	אֵיכֹה	ʾêḵô	where	where	
+351	particle		1	אֵיכֹה	ʾêḵô	where	where	onde
 353	noun		1	אֱיָל	ʾĕyāl	strength	strength	força
 356b	name		1	אֵילוֹן	ʾêlôn	Elon	Elon, the name of a place in Palestine, and also of one Hittite, two Israelites	
 360	noun		1	אֱיָלוּתִ	ʾĕyālûṯi	help	power; by implication, protection	assistência
 368	noun		1	אֵימִים	ʾêmîm	Emim	Emim, an early Canaanitish (or Maobitish) tribe	
-371	particle		1	אִין	ʾîn	not	is it not?	
+371	particle		1	אִין	ʾîn	not	is it not?	não
 3256	verb	hiphil	1	אַיְסִרֵ	ʾaysirē	discipline	to chastise, literally (with blows) or figuratively (with words); hence, to instruct	disciplinar
 372	name		1	אִיעֶזֶר	ʾîʿezer	Iezer	Iezer, an Israelite	
 373	noun		1	אִיעֶזְרִי	ʾîʿezrî	Iezerites	an Iezrite or descendant of Iezer	
@@ -6939,7 +6939,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 396	noun		1	אֲכִילָה	ʾăḵîlâ	food	something eatable, i.e. food	comida
 400	verb	qal	1	אָכְל	ʾoḵl	eaten	food	comer
 401	name		1	אֻכָל	ʾuḵāl	Ucal	Ucal, a fancy name	
-403a	particle		1	אָכֵן	ʾāḵēn	for	firmly; figuratively, surely; also (adversative) but	
+403a	particle		1	אָכֵן	ʾāḵēn	for	firmly; figuratively, surely; also (adversative) but	pois
 3721	verb	niphal	1	אִכַּף	ʾikkap̄	bow	to curve	
 405	noun		1	אַכְפִּ	ʾaḵpi	pressure	a load; by implication, a stroke (others dignity)	pressão
 404	verb	qal	1	אָכַף	ʾāḵap̄	urges ~ on	to urge	
@@ -6965,7 +6965,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 498	name		1	אֶלְעוּזַי	ʾelʿûzay	Eluzai	Eluzai, an Israelite	
 505a	noun		1	אַלְפִּ	ʾalpi	clan	hence (the ox's head being the first letter of the alphabet, and this eventually used as a numeral) a thousand	família
 504	adjective		1	אֲלָפִים	ʾălāp̄îm	oxen	a family; also (from the sense of yoking or taming) an ox or cow	
-510	particle		1	אַלְקוּם	ʾalqûm	army	a non-rising (i.e. resistlessness)	
+510	particle		1	אַלְקוּם	ʾalqûm	army	a non-rising (i.e. resistlessness)	exército
 512	noun		1	אֶלְקֹשִׁי	ʾelqōšî	Elkoshite	an Elkoshite or native of Elkosh	
 515	name		1	אֶלְתְּקֹן	ʾeltəqōn	Eltekon	Eltekon, a place in Palestine	
 522	name		1	אַמָּה	ʾammâ	Ammah	Ammah, a hill in Palestine	
@@ -7011,7 +7011,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 650a	noun		1	אֲפִיקִים	ʾăp̄îqîm	strong	properly, containing, i.e. a tube; also a bed or valley of a stream; also a strong thing or a hero	
 651	adjective		1	אָפֵל	ʾāp̄ēl	gloom	dusky	
 655	noun		1	אָפְנָי	ʾop̄nāy	fitly	a turn, i.e. a season	
-657	particle		1	אַפְסֵי	ʾap̄sê	ends	cessation, i.e. an end (especially of the earth); often used adverb, no further; also the ankle (in the dual), as being the extremity of the leg or foot	
+657	particle		1	אַפְסֵי	ʾap̄sê	ends	cessation, i.e. an end (especially of the earth); often used adverb, no further; also the ankle (in the dual), as being the extremity of the leg or foot	fins
 657a	noun		1	אָפְסָיִם	ʾop̄sāyim	ankle-deep		
 659	noun		1	אָפַע	ʾāp̄aʿ	worthless	properly, a breath, i.e. nothing	
 6463	verb	qal	1	אֶפְעֶה	ʾep̄ʿê	cry out	to scream	gritar
@@ -7091,7 +7091,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 8150	verb	hithpolel	1	אֶשְׁתּוֹנָן	ʾeštônān	pricked	to point (transitive or intransitive); intensively, to pierce; figuratively, to inculcate	picar
 851	name		1	אֶשְׁתְּמֹה	ʾeštəmô	Eshtemoh	Eshtemoa or Eshtemoh, a place in Palestine	
 856	name		1	אֶתְבַּעַל	ʾeṯbaʿal	Ethbaal	Ethbaal, a Phoenician king	
-865	particle		1	אֶתְמוּל	ʾeṯmûl	recently	heretofore; definitely yesterday	
+865	particle		1	אֶתְמוּל	ʾeṯmûl	recently	heretofore; definitely yesterday	recentemente
 4911	verb	hithpael	1	אֶתְמַשֵּׁל	ʾeṯmaššēl	become	to liken, i.e. (transitively) to use figurative language (an allegory, adage, song or the like); intransitively, to resemble	ficar
 866	noun		1	אֶתְנָה	ʾeṯnâ	wages	a present (as the price of harlotry)	retribuição
 5095	verb	hithpael	1	אֶתְנָהֲלָה	ʾeṯnāhălâ	move along	properly, to run with a sparkle, i.e. flow; hence (transitively), to conduct, and (by inference) to protect, sustain	
@@ -7180,7 +7180,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 1140	noun		1	בִּנְיָה	binyâ	building	a structure	prédio
 1148	name		1	בְּנִינוּ	bənînû	Beninu	Beninu, an Israelite	
 1152	name		1	בְּסוֹדְיָה	bəsôḏəyâ	Besodeiah	Besodejah, an Israelite	
-1157a	particle		1	בְעַד	ḇəʿaḏ	fee	in up to or over against; generally at, beside, among, behind, for, etc.	
+1157a	particle		1	בְעַד	ḇəʿaḏ	fee	in up to or over against; generally at, beside, among, behind, for, etc.	pagamento
 1168b	name		1	בָּעַל	bāʿal	Baal	Baal, a Phoenician deity	
 1182	name		1	בְעֶלְיָדָע	ḇʿelyāḏāʿ	Beeliada	Beeljada, an Israelite	
 1183	name		1	בְעַלְיָה	ḇʿalyâ	Bealiah	Bealjah, an Israelite	
@@ -7282,7 +7282,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 1451	noun		1	גְּדֵרִי	gəḏērî	Gederite	a Gederite, or inhabitant of Geder	
 1452	noun		1	גְּדֵרָתִי	gəḏērāṯî	Gederathite	a Gederathite, or inhabitant of Gederah	
 1453	name		1	גְדֵרֹתָיִם	ḡḏērōṯāyim	Gederothaim	Gederothajim, a place in Palestine	
-1454	particle		1	גֵּה	gê	this		
+1454	particle		1	גֵּה	gê	this		este
 1456	noun		1	גֵּהָה	gēhâ	medicine	a cure	remédio
 1460a	noun		1	גֵּו	gēw	society	the back; by analogy, the middle	sociedade
 1462	noun		1	גוֹב	ḡôḇ	locust swarm of	the locust (from its grubbing as a larvae)	
@@ -7413,14 +7413,14 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 1873	name		1	דָרַע	ḏāraʿ	Dara	Dara, an Israelite	
 1876	verb	qal	1	דָשְׁאוּ	ḏošʾû	green	to sprout	esverdear
 1878	verb	qal	1	דָשֵׁן	ḏāšēn	grown fat	to be fat; transitively, to fatten (or regard as fat); specifically to anoint; figuratively, to satisfy; to remove (fat) ashes (of sacrifices)	
-1662	particle		1	ה				
-1842	particle		1	ה				
-62	particle		1	ה				
-884	particle		1	ה				
-4965	particle		1	הָ	hā	the		
+1662	particle		1	ה				-
+1842	particle		1	ה				-
+62	particle		1	ה				-
+884	particle		1	ה				-
+4965	particle		1	הָ	hā	the		o
 2186a	verb	hiphil	1	הֶאֶזְנִיחוּ	heʾeznîḥû	stink	reject, forsake, fail	feder
 329b	name		1	הָאָטָד	hāʾāṭāḏ			
-329b	particle		1	הָאָטָד	hāʾāṭāḏ			
+329b	particle		1	הָאָטָד	hāʾāṭāḏ			-
 1018	name		1	הָאֵצֶל	hāʾēṣel		Beth-ha-Etsel, a place in Palestine	
 816	verb	hiphil	1	הַאֲשִׁימֵ	haʾăšîmē	bear ~ guilt	to be guilty; by implication to be punished or perish	
 1890	noun		1	הַבְהָבַ	haḇhāḇa	gifts		dom
@@ -7449,7 +7449,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 1924	name		1	הֲדַר	hăḏar	Hadar	Hadar, an Edomite	
 1925	noun		1	הֶדֶר	heḏer	glory	honour; used (figuratively) for the capital city (Jerusalem)	glória
 1878	verb	hothpaal	1	הֻדַּשְׁנָה	huddašnâ	covered	to be fat; transitively, to fatten (or regard as fat); specifically to anoint; figuratively, to satisfy; to remove (fat) ashes (of sacrifices)	cobrir
-1929	particle		1	הָהּ	hāh	alas	ah! expressing grief	
+1929	particle		1	הָהּ	hāh	alas	ah! expressing grief	ai
 2015	verb	hophal	1	הָהְפַּךְ	hohpaḵ	turned	to turn about or over; by implication, to change, overturn, return, pervert	
 1933	verb	qal	1	הֱוֵא	hĕwēʾ	fall		cair
 1936	name		1	הוֹד	hôḏ	Hod	Hod, an Israelite	
@@ -7480,7 +7480,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 2937	verb	hiphil	1	הִטְעוּ	hiṭʿû	misled	to wander; causatively to lead astray	induzir ao erro
 2963	verb	hiphil	1	הַטְרִיפֵ	haṭrîp̄ē	feed	to pluck off or pull to pieces; causatively to supply with food (as in morsels)	alimentar
 1958	noun		1	הִי	hî	woe	lamentation	infelicidade
-1958a	particle		1	הִי	hî	his		
+1958a	particle		1	הִי	hî	his		dele
 1960	noun		1	הֻיְּדוֹת	huyyəḏôṯ	songs of thanksgiving		
 1966	noun		1	הֵילֵל	hêlēl	morning star	the morning-star	lúcifer
 1967	name		1	הֵימָם	hêmām	Hemam	Hemam, an Idumaean	
@@ -7489,7 +7489,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 1971	noun		1	הַכָּרַת	hakkāraṯ	look	respect, i.e. partiality	aparência
 3772	verb	hophal	1	הָכְרַת	hoḵraṯ	cut off	to cut (off, down or asunder); by implication, to destroy or consume; specifically, to covenant (i.e. make an alliance or bargain, originally by cutting flesh and passing between the pieces)	
 3787	verb	hiphil	1	הַכְשֵׁר	haḵšēr	brings success	by implication, to be acceptable; also to succeed or prosper	
-1977	particle		1	הַלֵּזוּ	hallēzû	this		
+1977	particle		1	הַלֵּזוּ	hallēzû	this		este
 1978	noun		1	הֲלִיכַ	hălîḵa	steps	a walk, i.e. (by implication) a step	passo
 1987	name		1	הֵלֶם	hēlem	Helem	Helem, the name of two Israelites	
 1989	noun		1	הַלְמוּת	halmûṯ	hammer	a hammer (or mallet)	martelo
@@ -7610,7 +7610,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 7107	verb	hithpael	1	הִתְקַצַּף	hiṯqaṣṣap̄	enraged	to crack off, i.e. (figuratively) burst out in rage	enfurecer
 7364	verb	hithpael	1	הִתְרָחַצְתִּי	hiṯrāḥaṣtî	wash	to lave (the whole or a part of a thing)	lavar
 7751	verb	hithpolel	1	הִתְשׁוֹטַטְנָה	hiṯšôṭaṭnâ	run back and forth	properly, to push forth; (but used only figuratively) to lash, i.e. (the sea with oars) to row; by implication, to travel	
-1886j|2050b	particle		1	וְ	wə	and		
+1886j|2050b	particle		1	וְ	wə	and		e
 2051	name		1	וְדָן	wəḏān	Vedan	Vedan (or Aden), a place in Arabia	
 2052	name		1	וָהֵב	wāhēḇ	Waheb	Vaheb, a place in Moab	
 2054	adjective		1	וָזָר	wāzār	guilty	crime	culpado
@@ -7740,7 +7740,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 2428a	name		1	חֵילֵךְ	ḥêlēḵ	Helech		
 2433	noun		1	חִין	ḥîn	graceful	beauty	
 2434	noun		1	חַיִץ	ḥayiṣ	flimsy wall	a wall	
-2440	particle		1	חִישׁ	ḥîš	quickly	properly, a hurry; hence (adverb) quickly	
+2440	particle		1	חִישׁ	ḥîš	quickly	properly, a hurry; hence (adverb) quickly	depressa
 2447	adjective		1	חַכְלִילִי	ḥaḵlîlî	darker		
 2448	noun		1	חַכְלִלוּת	ḥaḵlilûṯ	redness	flash (of the eyes); in a bad sense, blearedness	inflamação
 2450	noun		1	חָכָם	ḥāḵām	wise	wise, (i.e. intelligent, skilful or artful)	maneira
@@ -7921,7 +7921,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 2955	name		1	טָפַת	ṭāp̄aṯ	Taphath	Taphath, an Israelitess	
 2963	verb	pual	1	טֹרַף	ṭōrap̄	torn to pieces	to pluck off or pull to pieces; causatively to supply with food (as in morsels)	
 2963	verb	qal_passive	1	טֹרָף	ṭōrāp̄	he was torn	to pluck off or pull to pieces; causatively to supply with food (as in morsels)	dividir
-5993	particle		1	י				
+5993	particle		1	י				-
 82	verb	hiphil	1	יַאֲבֶר	yaʾăḇer	soars	to soar	disparar
 2968	verb	qal	1	יָאָבְתִּי	yāʾāḇtî	long	to desire	desejar
 119	verb	hiphil	1	יַאְדִּימוּ	yaʾdîmû	red	to show blood (in the face), i.e. flush or turn rosy	
@@ -8401,7 +8401,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3583	verb	qal	1	כָּחַלְתְּ	kāḥalt	painted	to paint (with stibium)	pintar
 3584	verb	qal	1	כָּחַשׁ	kāḥaš	become gaunt	to be untrue, in word (to lie, feign, disown) or deed (to disappoint, fail, cringe)	
 3586	adjective		1	כֶּחָשִׁים	keḥāšîm	deceitful	faithless	enganoso
-3587	particle		1	כִּי	kî	branding	a brand or scar	
+3587	particle		1	כִּי	kî	branding	a brand or scar	marca
 2589	noun		1	כִּיד	kîḏ	destruction		destruição
 3590	noun		1	כִּידוֹדֵי	kîḏôḏê	sparks	properly, something struck off, i.e. a spark (as struck)	fagulha
 3593	noun		1	כִּידוֹר	kîḏôr	battle	perhaps tumult	luta
@@ -8429,8 +8429,8 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3647	verb	qal	1	כָּמֻס	kāmus	laid up in store	to store away, i.e. (figuratively) in the memory	
 3650	noun		1	כִּמְרִירֵי	kimrîrê	blackness	obscuration (as if from shrinkage of light), i.e. an eclipse (only in plural)	preto
 3651	adjective		1	כֵן	ḵēn	so	properly, set upright; hence (figuratively as adjective) just; but usually (as adverb or conjunction) rightly or so (in various applications to manner, time and relation; often with other particles)	
-3654	particle		1	כֵן	ḵēn	gnats	a gnat	
-3653	particle		1	כֵּן	kēn	pedestal	a stand, i.e. pedestal or station	
+3654	particle		1	כֵן	ḵēn	gnats	a gnat	mosquitos
+3653	particle		1	כֵּן	kēn	pedestal	a stand, i.e. pedestal or station	pedestal
 3656	name		1	כַנֵּה	ḵannê	Canneh	Canneh, a place in Assyria	
 3657	noun		1	כַנָּה	ḵannâ	root	a plant (as set)	raiz
 3674	noun		1	כְּנָוֺתָי	kənāwōṯāy	colleagues	a colleague (as having the same title)	colega
@@ -8478,7 +8478,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3798	name		1	כִתְלִישׁ	ḵiṯlîš	Chitlish	Kithlish, a place in Palestine	
 3803	verb	piel	1	כַּתַּר	kattar	bear	to enclose; hence (in a friendly sense) to crown, (in a hostile one) to besiege; also to wait (as restraining oneself)	portar
 3807	verb	pual	1	כֻתְּתוּ	ḵuttəṯû	crushed	to bruise or violently strike	
-3818	particle		1	לֹא	lōʾ		Lo-Ammi, the symbolic name of a son of Hosea	
+3818	particle		1	לֹא	lōʾ		Lo-Ammi, the symbolic name of a son of Hosea	Lo-Ami
 3813	verb	qal	1	לָאַט	lāʾaṭ	covered		cobrir
 3815	name		1	לָאֵל	lāʾēl	Lael	Laël an Israelite	
 3817	name		1	לְאֻמִּים	lʾummîm	Leummim	Leummim, an Arabian	
@@ -8532,7 +8532,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 3949	name		1	לִקְחִי	liqḥî	Likhi	Likchi, an Israelite	
 3962	name		1	לָשַׁע	lāšaʿ	Lasha	Lesha, a place probably East of the Jordan	
 3963	noun		1	לֵתֶךְ	lēṯeḵ	measure	a measure for things dry	medida
-7969a	particle		1	מִ	mi			
+7969a	particle		1	מִ	mi			-
 3965	noun		1	מַאֲבֻסֶי	maʾăḇusê	granaries	a granary	Celeiro
 3970	noun		1	מַאֲוַיֵּי	maʾăwayyê	desires		desejo
 3971	noun		1	מֻאוּם	muʾûm	spot	a blemish (physically or morally)	região
@@ -8611,10 +8611,10 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 7106a	verb	hophal	1	מְׄהֻׄקְׄצָׄעׄוֹׄתׄ	məhuqṣāʿôṯ	corners	to strip off, i.e. (partially) scrape; by implication, to segregate (as an angle)	
 4118	adjective		1	מַהֵר	mahēr	rapidly	properly, hurrying; hence (adverbially) in a hurry	
 4123	noun		1	מַהֲתַלּוֹת	mahăṯallôṯ	illusions		ilusão
-4168	particle		1	מוֹ	mô			
+4168	particle		1	מוֹ	mô			-
 947	verb	hophal	1	מוּבָס	mûḇās	trampled underfoot	to trample (literally or figuratively)	
 2114	verb	hophal	1	מוּזָר	mûzār	stranger	to turn aside (especially for lodging); hence to be a foreigner, strange, profane; specifically (active participle) to commit adultery	
-4135	particle		1	מוּל	mûl	circumcised	to cut short, i.e. curtail (specifically the prepuce, i.e. to circumcise); by implication, to blunt; figuratively, to destroy	
+4135	particle		1	מוּל	mûl	circumcised	to cut short, i.e. curtail (specifically the prepuce, i.e. to circumcise); by implication, to blunt; figuratively, to destroy	circuncidado
 4140	name		1	מוֹלִיד	môlîḏ	Molid	Molid, an Israelite	
 4139	noun		1	מּוּלֹת	mûlōṯ	circumcision	circumcision	Ano Novo
 4141	noun		1	מוּסַב	mûsaḇ	surrounding	a turn, i.e. circuit (of a building)	
@@ -8764,7 +8764,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 4911	verb	piel	1	מְמַשֵּׁל	məmaššēl	composing	to liken, i.e. (transitively) to use figurative language (an allegory, adage, song or the like); intransitively, to resemble	compor
 4476	noun		1	מִמְשַׁק	mimšaq	place	a possession	região
 4482a	noun		1	מִנֵּ	minnē	share	a part; hence, a musical chord (as parted into strings)	atribuição
-4478a	particle		1	מָן	mān	what	literally a whatness (so to speak), i.e. manna (so called from the question about it)	
+4478a	particle		1	מָן	mān	what	literally a whatness (so to speak), i.e. manna (so called from the question about it)	o que
 5006	verb	hithpolel	1	מִנֹּאָץ	minnōʾāṣ	blasphemed	to scorn; or (in Ecclesiastes 12:5), by interchange for 5132, to bloom	blasfemar
 4485	noun		1	מַנְגִּינָתָ	mangînāṯā	mocking song	a satire	
 5080	verb	pual	1	מְנֻדָּח	mənuddāḥ	thrust	to push off; used in a great variety of applications, literally and figuratively (to expel, mislead, strike, inflict, etc.)	
@@ -8777,7 +8777,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 4506a	name		1	מָנָחַת	mānāḥaṯ	Manahath	Manachath, the name of an Edomite and of a place in Moab	
 2680a	noun		1	מָּנַחְתִּי	mānaḥtî	Manahathites		
 4507	name		1	מְנִי	mnî	Destiny	the Apportioner, i.e. Fate (as an idol)	
-4482	particle		1	מִנִּי	minnî	stringed instruments	a part; hence, a musical chord (as parted into strings)	
+4482	particle		1	מִנִּי	minnî	stringed instruments	a part; hence, a musical chord (as parted into strings)	instrumentos de cordas
 4508	name		1	מִנִּי	minnî	Minni	Minni, an Armenian province	
 4482	noun		1	מִנִּים	minnîm	strings	a part; hence, a musical chord (as parted into strings)	corda
 4512	noun		1	מִנְלָ	minlā	possessions		propriedade
@@ -8792,7 +8792,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 4527	noun		1	מַּסָּד	massāḏ	foundation	a foundation	fundação
 4528	noun		1	מִּסְדְּרוֹנָ	misdərônā	vestibule	a colonnade or internal portico (from its rows of pillars)	vestíbulo
 4534	noun		1	מְּסוּכָה	məsûḵâ	thorn hedge	a hedge	
-4535	particle		1	מַסָּח	massāḥ	take turns	a cordon, (adverbially) or (as a) military barrier	
+4535	particle		1	מַסָּח	massāḥ	take turns	a cordon, (adverbially) or (as a) military barrier	revezar-se
 4536	noun		1	מִסְחַר	misḥar	business	trade	empresa
 4538	noun		1	מֶסֶךְ	meseḵ	mixed	a mixture, i.e. of wine with spices	
 5533b	verb	pual	1	מְסֻכָּן	msukkān	impoverished	properly, to cut, i.e. damage; also to grow (causatively, make) poor	
@@ -8841,7 +8841,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 4600	verb	pual	1	מֹעֲכוּ	mōʿăḵû	fondled	to press, i.e. to pierce, emasculate, handle	
 4601b	name		1	מַעֲכָת	maʿăḵāṯ	Maacath		
 4607	noun		1	מֹעַל	mōʿal	lifting up	a raising (of the hands)	
-4604	particle		1	מַּעַל	maʿal	unfaithfulness	treachery, i.e. sin	
+4604	particle		1	מַּעַל	maʿal	unfaithfulness	treachery, i.e. sin	infidelidade
 4613	noun		1	מָעֳמָד	moʿŏmāḏ	foothold	literally a foothold	Cabeça de ponte
 4614	noun		1	מַעֲמָסָה	maʿămāsâ	heavy	burdensomeness	
 6014	verb	piel	1	מְעַמֵּר	məʿammēr	binder of sheaves	properly, apparently to heap; figuratively, to chastise (as if piling blows); to gather grain	
@@ -9054,7 +9054,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 7326	verb	hithpolel	1	מִתְרוֹשֵׁשׁ	miṯrôšēš	pretends to be poor	to be destitute	
 7514	verb	hithpael	1	מִתְרַפֶּקֶת	miṯrappeqeṯ	leaning	to recline	inclinar
 4992	name		1	מַתַּתָּה	mattattâ	Mattattah	Mattattah, an Israelite	
-4995	particle		1	נָא	nāʾ	raw	properly, tough, i.e. uncooked (flesh)	
+4995	particle		1	נָא	nāʾ	raw	properly, tough, i.e. uncooked (flesh)	cru
 157	verb	niphal	1	נֶּאֱהָבִים	neʾĕhāḇîm	beloved	to have affection for (sexually or otherwise)	
 4998	verb	niphal	1	נַאֲוָה	naʾăwâ	befits	properly, to be at home, i.e. (by implication) to be pleasant (or suitable), i.e. beautiful	
 247	verb	niphal	1	נֶאְזָר	neʾzār	girded	to belt	
@@ -9299,7 +9299,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 5433a	noun		1	סָבָאִים	sāḇāʾîm	drunkards	to quaff to satiety, i.e. become tipsy	borracho
 5437	verb	piel	1	סַבֵּב	sabbēḇ	change	to revolve, surround, or border; used in various applications, literally and figuratively	mudar
 5438	noun		1	סִבָּה	sibbâ	turn of events	a (providential) turn (of affairs)	
-5439	particle		1	סָּבִיב	sāḇîḇ	all around	(as noun) a circle, neighbour, or environs; but chiefly (as adverb, with or without preposition) around	
+5439	particle		1	סָּבִיב	sāḇîḇ	all around	(as noun) a circle, neighbour, or environs; but chiefly (as adverb, with or without preposition) around	ao redor
 5440	verb	qal	1	סְבֻכִים	səḇuḵîm	entangled	to entwine	aprisionar
 5451	noun		1	סִבֹּלֶת	sibbōleṯ	sibboleth	an ear of grain	
 5453	name		1	סִבְרַיִם	siḇrayim	Sibraim	Sibrajim, a place in Syria	
@@ -9405,7 +9405,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 5685	verb	qal	1	עָבְשׁוּ	ʿoḇšû	shrivel	to dry up	enrugar
 5691	noun		1	עַגְבָתָ	ʿaḡḇāṯā	lust	love (abstractly), i.e. amorousness	luxúria
 5701	verb	qal	1	עָגְמָה	ʿāḡəmâ	grieved	to be sad	sofrer
-5703	particle		1	עַד	ʿaḏ	eternal	properly, a (peremptory) terminus, i.e. (by implication) duration, in the sense of advance or perpetuity (substantially as a noun, either with or without a preposition)	
+5703	particle		1	עַד	ʿaḏ	eternal	properly, a (peremptory) terminus, i.e. (by implication) duration, in the sense of advance or perpetuity (substantially as a noun, either with or without a preposition)	eterno
 5714d	name		1	עִדֹּא	ʿiddōʾ	Iddo		
 5710	verb	qal	1	עָדָה	ʿāḏâ	passed	to advance, i.e. pass on or continue; causatively, to remove; specifically, to bedeck (i.e. bring an ornament upon)	passar
 5718a	name		1	עֲדָיָהוּ	ʿăḏāyāhû	Adaiah		
@@ -9541,7 +9541,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 6110	noun		1	עֲצֻמוֹתֵי	ʿăṣumôṯê	arguments		argumento
 6112a	noun		1	עֶצְנִי	ʿeṣnî	spear		lança
 6114	noun		1	עֶצֶר	ʿeṣer	wealth	restraint	riqueza
-6118	particle		1	עֵקֶב	ʿēqeḇ	because	a heel, i.e. (figuratively) the last of anything (used adverbially, for ever); also result, i.e. compensation; and so (adverb with preposition or relatively) on account of	
+6118	particle		1	עֵקֶב	ʿēqeḇ	because	a heel, i.e. (figuratively) the last of anything (used adverbially, for ever); also result, i.e. compensation; and so (adverb with preposition or relatively) on account of	porque
 6121a	adjective		1	עָקֹב	ʿāqōḇ	deceitful	(transitive) fraudulent or (intransitive) tracked	enganoso
 6121a	noun		1	עָקֹב	ʿāqōḇ	rough ground	(transitive) fraudulent or (intransitive) tracked	
 6121	adjective		1	עֲקֻבָּה	ʿăqubbâ	footprints	(transitive) fraudulent or (intransitive) tracked	
@@ -9640,7 +9640,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 6417	noun		1	פְּלִילִיָּה	pəlîliyyâ	judgment	judicature	juízo
 6420	name		1	פָּלָל	pālāl	Palal	Palal, an Israelite	
 6421	name		1	פְּלַלְיָה	pəlalyâ	Pelaliah	Pelaljah, an Israelite	
-6422	particle		1	פַּלְמוֹנִי	palmônî	one		
+6422	particle		1	פַּלְמוֹנִי	palmônî	one		um
 6436	noun		1	פַנַּג	p̄annaḡ	millet	probably pastry	milhete
 6439c	name		1	פְּנִיאֵל	pənîʾēl	Peniel		
 6441	noun		1	פְנִים	p̄nîm	inner		
@@ -9818,10 +9818,10 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 6930	adjective		1	קַּדְמוֹנָה	qaḏmônâ	eastern	eastern	oriental
 6935	noun		1	קַּדְמֹנִי	qaḏmōnî	Kadmonites	Kadmonite (collectively), the name of a tribe in Palestine	
 6940	noun		1	קַדְרוּת	qaḏrûṯ	blackness	duskiness	preto
-6941	particle		1	קְדֹרַנִּית	qəḏōrannîṯ	mourners	blackish ones (i.e. in sackcloth); used adverbially, in mourning weeds	
+6941	particle		1	קְדֹרַנִּית	qəḏōrannîṯ	mourners	blackish ones (i.e. in sackcloth); used adverbially, in mourning weeds	enlutados
 6945	noun		1	קְּדֵשָׁה	qəḏēšâ	cult prostitute	a (quasi) sacred person, i.e. (technically) a (male) devotee (by prostitution) to licentious idolatry	
 6949	verb	piel	1	קֵהָה	qēhâ	blunt	to be dull	anestesiar
-6968	particle		1	קוֹמְמִיּוּת	qôməmiyyûṯ	erect	elevation, i.e. (adverbially) erectly (figuratively)	
+6968	particle		1	קוֹמְמִיּוּת	qôməmiyyûṯ	erect	elevation, i.e. (adverbially) erectly (figuratively)	ereto
 6970	name		1	קוֹעַ	qôaʿ	Koa	Koa, a region of Babylon	
 6976	name		1	קוֹץ	qôṣ	Koz	Kots, the name of two Israelites	
 7197	verb	qal	1	קוֹשּׁוּ	qôššû	gather together	to forage for straw, stubble or wood; figuratively, to assemble	
@@ -9927,7 +9927,7 @@ lemma	class	stem	freq	original	academic	english	strong	translated
 7351	noun		1	רַהִיטֵ	rahîṭē	rafters		trave
 7279	verb	qal	1	רוֹגְנִים	rôḡənîm	grumble	to grumble, i.e. rebel	resmungar
 7315	noun		1	רוֹם	rôm	high	elevation, i.e. (adverbially) aloft	alta
-7317	particle		1	רוֹמָה	rômâ	proudly	elation, i.e. (adverbially) proudly	
+7317	particle		1	רוֹמָה	rômâ	proudly	elation, i.e. (adverbially) proudly	orgulhosamente
 7311	verb	poel	1	רוֹמֵם	rômēm	set up	to be high actively, to rise or raise (in various applications, literally or figuratively)	lançar
 7427	noun		1	רוֹמְמֻתֶ	rôməmuṯe	majesty		majestade
 7329	verb	qal	1	רָזָה	rāzâ	shrivel	to emaciate, i.e. make (become) thin (literally or figuratively)	enrugar
