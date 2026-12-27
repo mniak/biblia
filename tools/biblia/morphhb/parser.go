@@ -134,8 +134,8 @@ func split(w word, ref, kq string) ([]pipeline.Token, error) {
 			Text:             texts[i],
 			Lemma:            lemma,
 			Morph:            morphs[i],
-			TranslitSimple:   simple.TransliterateWord(texts[i]),
-			TranslitAcademic: academic.TransliterateWord(texts[i]),
+			TranslitSimple:   simple.TransliterateChunk(texts, i, i+1),
+			TranslitAcademic: academic.TransliterateChunk(texts, i, i+1),
 		}
 	}
 	return tokens, nil

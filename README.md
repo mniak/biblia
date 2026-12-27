@@ -4,7 +4,7 @@ Uma tradução da Bíblia para o português tratada como um projeto de código a
 a partir dos originais, e cada decisão de tradução fica registrada e versionada.
 
 **Estágio atual:** apenas o livro de Rute, ainda sem traduções preenchidas. Onde falta tradução, o texto mostra a
-transliteração da palavra original.
+[transliteração fonética](docs/transliteration.md) da palavra original.
 
 ## Como funciona
 

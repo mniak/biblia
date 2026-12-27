@@ -12,14 +12,14 @@ var _ bible.Transliterator = AcademicTransliterator()
 
 func TestAcademic_Simple(t *testing.T) {
 	testData := map[string]string{
-		"בְּרֵאשִׁ֖ית": "b'rēʾšîṯ",
+		"בְּרֵאשִׁ֖ית": "bərēʾšîṯ",
 		"בָּרָ֣א":      "bārāʾ",
-		"אֱלֹהִ֑ים":    "ʾĕlohîm",
+		"אֱלֹהִ֑ים":    "ʾĕlōhîm",
 		"אֵ֥ת":         "ʾēṯ",
 		"הַשָּׁמַ֖יִם": "haššāmayim",
-		"וְאֵ֥ת":       "w'ʾēṯ",
+		"וְאֵ֥ת":       "wəʾēṯ",
 		"הָאָֽרֶץ׃":    "hāʾāreṣ",
-		"תֹ֙הוּ֙":      "ṯohû",
+		"תֹ֙הוּ֙":      "ṯōhû",
 		"א֑וֹר":        "ʾôr",
 	}
 

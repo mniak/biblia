@@ -1,12 +1,11 @@
 package pipeline
 
 import (
-	"cmp"
 	"fmt"
 	"strconv"
 	"strings"
 
-	"github.com/mniak/biblia/tools/biblia/hebrew"
+	"github.com/mniak/biblia/tools/biblia/bible"
 )
 
 const Omit = "-"
@@ -39,22 +38,45 @@ func (c Coverage) Percent() float64 {
 	return 100 * float64(c.Translated) / float64(c.Total)
 }
 
-// Assemble builds the verses, writing the simple transliteration wherever a translation is missing.
-func Assemble(glossed []Glossed) (Book, Coverage, error) {
+// Assemble builds the verses, writing the transliteration wherever a translation is missing.
+func Assemble(glossed []Glossed, transliterator bible.ChunkTransliterator) (Book, Coverage, error) {
 	var book Book
 	var coverage Coverage
-	var word, untranslated string
+	var word string
+	var segments []Glossed
 	var words []string
 
-	transliterator := hebrew.SimpleTransliterator()
-	flushUntranslated := func() {
-		if untranslated != "" {
-			words = append(words, cmp.Or(transliterator.TransliterateWord(untranslated), untranslated))
-			untranslated = ""
+	flushWord := func() {
+		texts := make([]string, len(segments))
+		for i, g := range segments {
+			texts[i] = g.Text
 		}
+		start := 0
+		// consecutive untranslated segments are transliterated as a single word
+		transliterate := func(end int) {
+			if start < end {
+				if s := transliterator.TransliterateChunk(texts, start, end); s != "" {
+					words = append(words, s)
+				}
+			}
+		}
+		for i, g := range segments {
+			if g.Translation == "" {
+				continue
+			}
+			transliterate(i)
+			start = i + 1
+			if g.Translation != Omit {
+				words = append(words, g.Translation)
+			}
+			coverage.Translated++
+		}
+		transliterate(len(segments))
+		coverage.Total += len(segments)
+		segments = nil
 	}
 	flushVerse := func() {
-		flushUntranslated()
+		flushWord()
 		if len(book.Chapters) > 0 {
 			verses := book.Chapters[len(book.Chapters)-1].Verses
 			verses[len(verses)-1].Text = strings.Join(words, " ")
@@ -91,21 +113,10 @@ func Assemble(glossed []Glossed) (Book, Coverage, error) {
 			continue
 		}
 		if w := strings.Join(parts[:4], "."); w != word {
-			flushUntranslated()
+			flushWord()
 			word = w
 		}
-
-		coverage.Total++
-		if g.Translation == "" {
-			// consecutive untranslated segments are transliterated as a single word
-			untranslated += stripCantillation(g.Text)
-			continue
-		}
-		flushUntranslated()
-		if g.Translation != Omit {
-			words = append(words, g.Translation)
-		}
-		coverage.Translated++
+		segments = append(segments, g)
 	}
 	flushVerse()
 	book.Name = book.Code

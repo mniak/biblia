@@ -9,6 +9,7 @@ import (
 	"github.com/mniak/biblia/tools/biblia/bible"
 	"github.com/mniak/biblia/tools/biblia/morphhb"
 	"github.com/mniak/biblia/tools/biblia/pipeline"
+	"github.com/mniak/biblia/tools/biblia/portuguese"
 	"github.com/spf13/cobra"
 )
 
@@ -173,7 +174,7 @@ func assembleBook(code bible.BookCode) (pipeline.Book, pipeline.Coverage, error)
 	if err != nil {
 		return pipeline.Book{}, pipeline.Coverage{}, err
 	}
-	book, coverage, err := pipeline.Assemble(glossed)
+	book, coverage, err := pipeline.Assemble(glossed, portuguese.PhoneticTransliterator())
 	if err != nil {
 		return book, coverage, err
 	}

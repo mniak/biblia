@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/mniak/biblia/tools/biblia/hebrew"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -47,7 +48,7 @@ func TestUpdateGlossary_FrequencyThenHebrewAlphabeticalOrder(t *testing.T) {
 }
 
 func assemble(t *testing.T, glossed []Glossed) (Book, Coverage) {
-	book, coverage, err := Assemble(glossed)
+	book, coverage, err := Assemble(glossed, hebrew.SimpleTransliterator())
 	require.NoError(t, err)
 	return book, coverage
 }
@@ -64,7 +65,7 @@ func TestGlossAndAssemble(t *testing.T) {
 
 	book, coverage := assemble(t, Gloss(tokens, glossary))
 
-	assert.Equal(t, []Chapter{{Number: 1, Verses: []Verse{{1, "e raab"}, {2, "e"}}}}, book.Chapters)
+	assert.Equal(t, []Chapter{{Number: 1, Verses: []Verse{{1, "e raav"}, {2, "e"}}}}, book.Chapters)
 	assert.Equal(t, Coverage{Translated: 3, Total: 4}, coverage)
 }
 
@@ -89,7 +90,7 @@ func TestAssemble_UntranslatedSegmentsRebuildTheWord(t *testing.T) {
 		{Ref: "RUT.1.1.3.1", Text: "\u05e9\u05c1\u05b0\u05e4\u05b9\u05a3\u05d8"},
 	})
 
-	assert.Equal(t, "wayᵉhi em yme shᵉpot", book.Chapters[0].Verses[0].Text)
+	assert.Equal(t, "vayhi em yeme shefot", book.Chapters[0].Verses[0].Text)
 }
 
 func TestFormats(t *testing.T) {

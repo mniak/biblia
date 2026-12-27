@@ -105,7 +105,7 @@ func buildEntries(tokens []Token) []GlossaryEntry {
 		var total int
 		for f, n := range counts {
 			total += n
-			if n > counts[best] || n == counts[best] && f.text < best.text {
+			if n > counts[best] || n == counts[best] && cmp.Or(cmp.Compare(f.text, best.text), cmp.Compare(f.translit, best.translit)) < 0 {
 				best = f
 			}
 		}

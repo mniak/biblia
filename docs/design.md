@@ -79,7 +79,7 @@ Nome do livro; para cada capítulo, o rótulo com o número e uma linha `<versí
 Um arquivo por livro em [USFM](https://docs.usfm.bible/), com `\id`, `\usfm`, `\h`, `\mt1`, `\c`, `\p` e `\v`. Por
 enquanto há um parágrafo por capítulo.
 
-Nos dois formatos o ketiv não aparece. Sem tradução, sai a transliteração simples da palavra original; segmentos
+Nos dois formatos o ketiv não aparece. Sem tradução, sai a [transliteração fonética](transliteration.md) da palavra original; segmentos
 seguidos sem tradução são reunidos em uma só palavra.
 
 ### `gen/output/site/`

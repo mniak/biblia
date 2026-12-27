@@ -12,12 +12,12 @@ var _ bible.Transliterator = SimpleTransliterator()
 
 func TestPortuguese_Simple(t *testing.T) {
 	testData := map[string]string{
-		"בְּרֵאשִׁ֖ית": "bᵉreshit",
+		"בְּרֵאשִׁ֖ית": "bereshit",
 		"בָּרָ֣א":      "bara",
 		"אֱלֹהִ֑ים":    "elohim",
 		"אֵ֥ת":         "et",
 		"הַשָּׁמַ֖יִם": "hashamayim",
-		"וְאֵ֥ת":       "wᵉet",
+		"וְאֵ֥ת":       "veet",
 		"הָאָֽרֶץ׃":    "haarets",
 		"תֹ֙הוּ֙":      "tohu",
 		"א֑וֹר":        "or",

@@ -1,166 +1,93 @@
 package hebrew
 
-import (
-	"strings"
-
-	"github.com/mniak/biblia/tools/biblia/runeutils"
-)
+import "strings"
 
 type academicTransliterator struct{}
 
+// AcademicTransliterator follows the academic style of the SBL Handbook of Style.
 func AcademicTransliterator() *academicTransliterator {
 	return &academicTransliterator{}
 }
 
 func (t *academicTransliterator) TransliterateWord(word string) string {
-	walker := runeutils.NewReverseRuneWalker(word)
-	walker.Filter(func(r rune) bool {
-		_, ignored := ignoredSet[r]
-		return !ignored
-	})
-
-	resultChars := make([]string, 0)
-	for walker.Walk() {
-		resultChars = append(resultChars, t.getLastChar(walker))
-	}
-
-	var sb strings.Builder
-	for i := len(resultChars) - 1; i >= 0; i-- {
-		sb.WriteString(resultChars[i])
-	}
-	return sb.String()
+	return t.TransliterateChunk([]string{word}, 0, 1)
 }
 
-func (t *academicTransliterator) getLastChar(walker runeutils.RuneWalker) string {
-	basicTable := map[rune]string{
-		'א': "ʾ",
-		'ב': "ḇ",
-		'ג': "ḡ",
-		'ד': "ḏ",
-		'ה': "h",
-		'ו': "w",
-		'ז': "z",
-		'ח': "ḥ",
-		'ט': "ṭ",
-		'י': "y",
-		'כ': "ḵ",
-		'ך': "ḵ",
-		'ל': "l",
-		'מ': "m",
-		'ם': "m",
-		'נ': "n",
-		'ן': "n",
-		'ס': "s",
-		'ע': "ʿ",
-		'פ': "p̄",
-		'ף': "p̄",
-		'צ': "ṣ",
-		'ץ': "ṣ",
-		'ק': "q",
-		'ר': "r",
-		'ש': "š",
-		'ת': "ṯ",
+func (t *academicTransliterator) TransliterateChunk(segments []string, from, to int) string {
+	return Spell(Chunk(Analyze(segments), from, to), spellAcademic)
+}
 
-		// Vowels
-		QAMATS:   "ā",
-		PATAH:    "a",
-		SEGOL:    "e",
-		TSERE:    "ē",
-		HIRIK:    "i",
-		HOLAM:    "o",
-		QUBUTS:   "u",
-		SHEVA:    "'",
-		'\u05b2': "ă", // HATAF_PATAH
-		'\u05b3': "ŏ", // HATAF QAMATS
-		'\u05b1': "ĕ", // HATAF_SEGOL
+var academicConsonants = map[rune]string{
+	'א': "ʾ", 'ב': "ḇ", 'ג': "ḡ", 'ד': "ḏ", 'ה': "h", 'ו': "w", 'ז': "z", 'ח': "ḥ", 'ט': "ṭ", 'י': "y",
+	'כ': "ḵ", 'ך': "ḵ", 'ל': "l", 'מ': "m", 'ם': "m", 'נ': "n", 'ן': "n", 'ס': "s", 'ע': "ʿ", 'פ': "p̄",
+	'ף': "p̄", 'צ': "ṣ", 'ץ': "ṣ", 'ק': "q", 'ר': "r", 'ש': "š", 'ת': "ṯ",
+}
 
-		// Punctuation
-		// Hebrew 		|	Latin
-		// -------------|-----------------
-		// maqaf		|	hyphen
-		// geresh		|	apostrophe
-		// gershayim	|	quotation mark
-		// meteg		|	comma
-		// inverted nun	|	bracket
-		// Source: https://en.wikipedia.org/wiki/Hebrew_punctuation
+var academicHard = map[rune]string{'ב': "b", 'ג': "g", 'ד': "d", 'כ': "k", 'ך': "k", 'פ': "p", 'ף': "p", 'ת': "t"}
 
-		'\u05bd': ",", // Meteg
-		'\u05be': "-", // Maqaf
-	}
+var academicVowels = map[rune]string{
+	SHEVA: "", HATAF_SEGOL: "ĕ", HATAF_PATAH: "ă", HATAF_QAMATS: "ŏ", HIRIK: "i", TSERE: "ē", SEGOL: "e",
+	PATAH: "a", QAMATS: "ā", HOLAM: "ō", QUBUTS: "u", QAMATS_QATAN: "o",
+}
 
-	dageshTable := map[rune]string{
-		'ב': "b",
-		'ג': "g",
-		'ד': "d",
-		'כ': "k",
-		'פ': "p",
-		'ת': "t",
-	}
+// long vowels written with the help of a yod or a final he
+var academicFull = map[string]map[rune]string{
+	"י": {HIRIK: "î", TSERE: "ê", SEGOL: "ê"},
+	"ה": {QAMATS: "â", TSERE: "ê", SEGOL: "ê", HOLAM: "ô"},
+}
 
-	shinTable := map[rune]string{
-		'\u05c2': "ś",
-		'\u05c1': "š",
-	}
-
-	materLectionisTable := map[rune]map[rune]string{
-		'ה': {
-			QAMATS: "â",
-		},
-		'י': {
-			TSERE: "ê",
-			SEGOL: "ê",
-			HIRIK: "î",
-		},
-		HOLAM: {
-			'ו': "ô",
-		},
-		DAGESH: {
-			'ו': "û",
-		},
-	}
-
-	current := walker.Rune()
-
-	// Mater Lectionis
-	if entry, ok := materLectionisTable[current]; ok {
-		if walker.Walk() {
-			if char, ok := entry[walker.Rune()]; ok {
-				return char
+func spellAcademic(word []Letter) string {
+	var b strings.Builder
+	for i, l := range word {
+		switch {
+		case l.Shureq():
+			b.WriteString("û")
+			continue
+		case l.HolamVav():
+			b.WriteString("ô")
+			continue
+		case l.Mater && l.Consonant != 'א':
+			// already written by the previous vowel, except for the yod of the suffix "āyw"
+			if l.Consonant == 'י' && i > 0 && word[i-1].has(QAMATS) {
+				b.WriteString("y")
 			}
+			continue
+		}
 
-			walker.WalkBack()
+		consonant := academicConsonants[l.Consonant]
+		if hard, ok := academicHard[l.Consonant]; ok && l.Dagesh {
+			consonant = hard
+		}
+		if l.Consonant == 'ש' && l.Sin {
+			consonant = "ś"
+		}
+		if l.Forte {
+			consonant += consonant
+		}
+		if l.Furtive {
+			b.WriteString("a" + consonant)
+			continue
+		}
+		b.WriteString(consonant)
+
+		for j, v := range l.Vowels {
+			vowel := academicVowels[v]
+			if v == SHEVA && l.VocalSheva {
+				vowel = "ə"
+			}
+			if i+1 < len(word) && j == len(l.Vowels)-1 {
+				next := word[i+1]
+				if full, ok := academicFull[string(next.Consonant)][v]; ok && next.Mater {
+					vowel = full
+				}
+				// the holam of a vav that follows is written by the vav
+				if v == HOLAM && next.Consonant == 'ו' && next.Mater {
+					vowel = "ô"
+					word[i+1].Vowels = nil
+				}
+			}
+			b.WriteString(vowel)
 		}
 	}
-
-	// Dagesh
-	if current == DAGESH {
-		if !walker.Walk() {
-			return INVALID
-		}
-
-		if char, ok := dageshTable[walker.Rune()]; ok {
-			return char
-		}
-		char := t.getLastChar(walker)
-		return char + char
-	}
-
-	// Shin
-	if current == '\u05c2' || current == '\u05c1' {
-		if !walker.Walk() {
-			return INVALID
-		}
-
-		if walker.Rune() == 'ש' {
-			return shinTable[current]
-		}
-
-		return t.getLastChar(walker) + INVALID
-	}
-
-	if char, ok := basicTable[current]; ok {
-		return char
-	}
-
-	return ""
+	return b.String()
 }

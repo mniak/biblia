@@ -6,6 +6,7 @@ import (
 	"github.com/mniak/biblia/tools/biblia/bible"
 	"github.com/mniak/biblia/tools/biblia/greek"
 	"github.com/mniak/biblia/tools/biblia/hebrew"
+	"github.com/mniak/biblia/tools/biblia/portuguese"
 	"github.com/mniak/biblia/tools/biblia/sources/byzantine"
 	"github.com/mniak/biblia/tools/biblia/sources/wlc"
 	"github.com/mniak/biblia/tools/biblia/text"
@@ -58,6 +59,8 @@ func Command() *cobra.Command {
 				transliterator = hebrew.AcademicTransliterator()
 			case "simple":
 				transliterator = hebrew.SimpleTransliterator()
+			case "phonetic":
+				transliterator = portuguese.PhoneticTransliterator()
 			default:
 				return fmt.Errorf("invalid transliterator: %s", flags.transliterator)
 			}
@@ -70,7 +73,7 @@ func Command() *cobra.Command {
 		},
 	}
 	otCmd.Flags().StringVarP(&flags.sourceFlag, "source", "s", "wlc", "Source text to use (options: wlc)")
-	otCmd.Flags().StringVarP(&flags.transliterator, "transliterator", "t", "academic", "Transliterator to use (options: academic, simple)")
+	otCmd.Flags().StringVarP(&flags.transliterator, "transliterator", "t", "academic", "Transliterator to use (options: academic, simple, phonetic)")
 	cmd.AddCommand(&otCmd)
 
 	ntCmd := cobra.Command{
