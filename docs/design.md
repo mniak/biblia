@@ -3,7 +3,7 @@
 ## Fluxo
 
 ```
-assets/macula ─ import ─▶ gen/intermediate/1-tokens ─┬─ glossary ─▶ tables/glossary.tsv
+assets/macula ─ import ─▶ gen/intermediate/1-tokens ─┬─ glossary ─▶ tables/<língua>/glossary.tsv
                                                       │                    │
                                                       └────── gloss ◀──────┘
                                                                ▼
@@ -46,10 +46,13 @@ Os arquivos TSV são UTF-8, com cabeçalho. Campos não podem conter tab nem que
 `ref` (`LIVRO.capítulo.versículo.palavra.segmento`), `word_id`, `lang` (`H` hebraico, `A` aramaico), `text`,
 `lemma`, `lemma_hebrew`, `morph`, `english`, `translit_academic`, `translit_simple`.
 
-### `tables/glossary.tsv`
+### `tables/<língua>/glossary.tsv`
 
-`lemma`, `class` (`noun`, `name`, `adjective`, `verb` ou `particle`), `stem` (o tronco, nos verbos hebraicos), `freq` (total nos livros importados), `hebrew` (forma mais frequente, sem acentos), `academic`, `english` (as três glosas mais frequentes), `strong` (a definição do dicionário) e `translated`, a única que
-você preenche. Ordenado por `freq` e, no empate, pelo alfabeto hebraico.
+Um por língua original (`hebrew`, `aramaic`, `greek`), com todos os livros das fontes.
+
+
+`lemma`, `class` (`noun`, `name`, `adjective`, `verb` ou `particle`), `stem` (o tronco, nos verbos hebraicos), `freq` (total nas fontes), `original` (forma mais frequente, sem acentos), `academic`, `english` (as três glosas mais frequentes), `strong` (a definição do dicionário) e `translated`, a única que
+você preenche. Ordenado por `freq` e, no empate, pelo alfabeto da língua.
 
 ### `tables/verb-exceptions.tsv`
 

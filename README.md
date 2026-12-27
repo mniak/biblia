@@ -43,7 +43,7 @@ Abra <http://localhost:8080>. Ao salvar uma tabela, o programa gera tudo de novo
 
 | Tabela | Para quê |
 |---|---|
-| `tables/glossary.tsv` | a tradução de cada lema |
+| `tables/<língua>/glossary.tsv` | a tradução de cada lema, por língua original |
 | `tables/booknames.tsv` | nomes dos livros, e quais livros são gerados |
 | `tables/constants.tsv` | textos fixos, como "Capítulo" |
 | `tables/verb-exceptions.tsv` | formas verbais que fogem da regra |

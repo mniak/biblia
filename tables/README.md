@@ -9,14 +9,19 @@ você escreveu. O que está em `gen/` é o contrário: gerado, e não deve ser e
 |---|---|
 | `booknames.tsv`, `constants.tsv` | só lê |
 | `verb-exceptions.tsv` | só lê |
-| `glossary.tsv` | `glossary` preserva `translated`, acrescenta lemas e **recalcula** as outras colunas e a ordem; `glossary fill` preenche só os `translated` vazios |
+| `hebrew/`, `aramaic/`, `greek/glossary.tsv` | `glossary` preserva `translated`, acrescenta lemas e **recalcula** as outras colunas e a ordem; `glossary fill` preenche só os `translated` vazios |
 
 ## `glossary.tsv`
+
+Há um glossário para cada língua original, em `hebrew/`, `aramaic/` e `greek/`. `glossary` os gera com **todos os
+livros** das fontes. No grego, o texto de origem não traz lema escrito, glosas nem dicionário: a coluna `original` mostra
+a forma mais frequente, `academic`, `english` e `strong` ficam vazias, e só os nomes indeclináveis são marcados como
+`name`.
 
 Uma linha por lema e classe e, nos verbos hebraicos, por tronco, da mais frequente para a menos frequente. Preencha só a coluna `translated`, a última. Use `-` para
 omitir a palavra. Sem tradução, o texto mostra a transliteração.
 
-As colunas `english` (glosas mais comuns nos livros importados) e `strong` (dicionário de Strong, de 1894) são só para
+As colunas `english` (glosas mais comuns) e `strong` (dicionário de Strong, de 1894) são só para
 consulta e não entram no texto. Prefixos e sufixos não têm definição de Strong.
 
 ### Preenchimento automático

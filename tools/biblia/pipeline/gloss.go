@@ -24,11 +24,16 @@ type Glossed struct {
 
 var glossedHeader = []string{"ref", "lemma", "morph", "text", "translation"}
 
-func Gloss(tokens []Token, glossary []GlossaryEntry, conjugator Conjugator) []Glossed {
-	translations := translationsByKey(glossary)
+// Gloss translates each token with the glossary of its language.
+func Gloss(tokens []Token, glossaries map[string][]GlossaryEntry, conjugator Conjugator) []Glossed {
+	byLanguage := map[string]map[glossaryKey]string{}
+	for language, glossary := range glossaries {
+		byLanguage[language] = translationsByKey(glossary)
+	}
 	glossed := make([]Glossed, len(tokens))
 	for i, t := range tokens {
 		key := t.key()
+		translations := byLanguage[t.Language()]
 		translation := translations[key]
 		if translation == "" && passiveStems[key.stem] {
 			// a passive left blank is built from the qal of the same verb

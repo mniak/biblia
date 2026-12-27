@@ -49,22 +49,30 @@ func fill(cmd *cobra.Command, dryRun, names bool) error {
 	}
 	suggest := suggester(english, target, names)
 
-	path := glossaryPath
-	if dryRun {
-		if path, err = temporaryCopy(glossaryPath); err != nil {
+	total := 0
+	for _, language := range pipeline.Languages {
+		filled, err := fillGlossary(glossaryPath(language), dryRun, suggest)
+		if err != nil {
 			return err
+		}
+		for _, e := range filled {
+			cmd.Printf("%s\t%s\t%s\t%s\t%s\n", language, e.Class, e.Stem, e.English, e.Translation)
+		}
+		total += len(filled)
+	}
+	cmd.Printf("%d translations filled\n", total)
+	return nil
+}
+
+func fillGlossary(path string, dryRun bool, suggest func(pipeline.GlossaryEntry) string) ([]pipeline.GlossaryEntry, error) {
+	if dryRun {
+		var err error
+		if path, err = temporaryCopy(path); err != nil {
+			return nil, err
 		}
 		defer os.Remove(path)
 	}
-	filled, err := pipeline.FillGlossary(path, suggest)
-	if err != nil {
-		return err
-	}
-	for _, e := range filled {
-		cmd.Printf("%s\t%s\t%s\t%s\n", e.Class, e.Stem, e.English, e.Translation)
-	}
-	cmd.Printf("%d translations filled\n", len(filled))
-	return nil
+	return pipeline.FillGlossary(path, suggest)
 }
 
 // suggester fills either the proper names or the other words, never both.

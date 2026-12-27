@@ -15,7 +15,7 @@ import (
 func TestUpdateGlossary_KeepsTranslations(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "glossary.tsv")
 	require.NoError(t, UpdateGlossary(path, []Token{{Lemma: "c", Text: "וְ"}, {Lemma: "1961", Text: "הָיָה"}}, undefined))
-	require.NoError(t, os.WriteFile(path, []byte("lemma\tclass\tstem\tfreq\thebrew\tacademic\tenglish\tstrong\ttranslated\nc\tparticle\t\t1\t\t\t\t\te\n1961\tparticle\t\t1\t\t\t\t\tser\n"), 0o644))
+	require.NoError(t, os.WriteFile(path, []byte("lemma\tclass\tstem\tfreq\toriginal\tacademic\tenglish\tstrong\ttranslated\nc\tparticle\t\t1\t\t\t\t\te\n1961\tparticle\t\t1\t\t\t\t\tser\n"), 0o644))
 
 	require.NoError(t, UpdateGlossary(path, []Token{{Lemma: "c"}, {Lemma: "c"}, {Lemma: "559"}}, undefined))
 
@@ -64,7 +64,7 @@ func TestGlossAndAssemble(t *testing.T) {
 	}
 	glossary := []GlossaryEntry{{Lemma: "c", Class: ClassParticle, Translation: "e"}, {Lemma: "853", Class: ClassParticle, Translation: Omit}}
 
-	book, coverage := assemble(t, Gloss(tokens, glossary, conjugator(t)))
+	book, coverage := assemble(t, Gloss(tokens, map[string][]GlossaryEntry{Hebrew: glossary}, conjugator(t)))
 
 	assert.Equal(t, []Chapter{{Number: 1, Verses: []Verse{{1, "e raav"}, {2, "e"}}}}, book.Chapters)
 	assert.Equal(t, Coverage{Translated: 3, Total: 4}, coverage)
@@ -103,7 +103,7 @@ func TestFormats(t *testing.T) {
 
 func TestUpdateGlossary_DuplicatedLemmasNeverLoseTranslations(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "glossary.tsv")
-	header := "lemma\tclass\tstem\tfreq\thebrew\tacademic\tenglish\tstrong\ttranslated\n"
+	header := "lemma\tclass\tstem\tfreq\toriginal\tacademic\tenglish\tstrong\ttranslated\n"
 	require.NoError(t, os.WriteFile(path, []byte(header+"c\tparticle\t\t1\t\t\t\t\te\nc\tparticle\t\t1\t\t\t\t\t\n9\tparticle\t\t1\t\t\t\t\tnove\n9\tparticle\t\t1\t\t\t\t\t\n"), 0o644))
 
 	require.NoError(t, UpdateGlossary(path, []Token{{Lemma: "c"}}, undefined))
@@ -130,7 +130,7 @@ func TestUpdateGlossary_Columns(t *testing.T) {
 
 	data, err := os.ReadFile(path)
 	require.NoError(t, err)
-	assert.Equal(t, "lemma\tclass\tstem\tfreq\thebrew\tacademic\tenglish\tstrong\ttranslated\n"+
+	assert.Equal(t, "lemma\tclass\tstem\tfreq\toriginal\tacademic\tenglish\tstrong\ttranslated\n"+
 		"b\tparticle\t\t1\tבִּ\tbi\t\t\t\n3117\tparticle\t\t1\tימֵי\tmê\t\t\t\n", string(data))
 }
 
@@ -191,7 +191,7 @@ func TestGloss_Verbs(t *testing.T) {
 	}
 
 	var got []string
-	for _, g := range Gloss(tokens, glossary, conjugator(t)) {
+	for _, g := range Gloss(tokens, map[string][]GlossaryEntry{Hebrew: glossary}, conjugator(t)) {
 		got = append(got, g.Translation)
 	}
 

@@ -11,15 +11,16 @@ import (
 	"github.com/mniak/biblia/tools/biblia/macula"
 	"github.com/mniak/biblia/tools/biblia/pipeline"
 	"github.com/mniak/biblia/tools/biblia/portuguese"
+	"github.com/mniak/biblia/tools/biblia/sources/byzantine"
 	"github.com/mniak/biblia/tools/biblia/strong"
 	"github.com/spf13/cobra"
 )
 
 const (
 	maculaPath     = "assets/macula-hebrew/macula-hebrew.tsv"
+	byzantineDir   = "assets/byzantine-majority-text/csv-unicode/strongs/with-parsing"
 	lexiconPath    = "assets/hebrew-lexicon/HebrewStrong.xml"
 	tokensDir      = "gen/intermediate/1-tokens"
-	glossaryPath   = "tables/glossary.tsv"
 	booknamesPath  = "tables/booknames.tsv"
 	exceptionsPath = "tables/verb-exceptions.tsv"
 	constantsPath  = "tables/constants.tsv"
@@ -76,7 +77,7 @@ func importCmd() *cobra.Command {
 func glossaryCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "glossary",
-		Short: "Add the new lemmas of the imported books to the glossary",
+		Short: "Add the lemmas of every book of the sources to the glossary of each language",
 		Args:  cobra.NoArgs,
 		Run: func(cmd *cobra.Command, args []string) {
 			cobra.CheckErr(updateGlossary(cmd))
@@ -91,22 +92,39 @@ func updateGlossary(cmd *cobra.Command) error {
 	if err != nil {
 		return err
 	}
-	paths, err := filepath.Glob(filepath.Join(tokensDir, "*.tsv"))
+	file, err := os.Open(maculaPath)
 	if err != nil {
 		return err
 	}
-	if len(paths) == 0 {
-		return fmt.Errorf("no books imported in %s", tokensDir)
+	defer file.Close()
+	old, err := macula.Parse(file, macula.Books...)
+	if err != nil {
+		return err
 	}
-	var all []pipeline.Token
-	for _, path := range paths {
-		tokens, err := pipeline.ReadTokens(path)
-		if err != nil {
+	greek, err := byzantine.Tokens(byzantineDir)
+	if err != nil {
+		return err
+	}
+	byLanguage := map[string][]pipeline.Token{}
+	for _, t := range append(old, greek...) {
+		byLanguage[t.Language()] = append(byLanguage[t.Language()], t)
+	}
+	for _, language := range pipeline.Languages {
+		define := dictionary.Define
+		// the dictionary is only of Hebrew and Aramaic, whose numbers mean other words in Greek
+		if language == pipeline.Greek {
+			define = func(string, string) string { return "" }
+		}
+		if err := pipeline.UpdateGlossary(glossaryPath(language), byLanguage[language], define); err != nil {
 			return err
 		}
-		all = append(all, tokens...)
+		cmd.Println(glossaryPath(language))
 	}
-	return pipeline.UpdateGlossary(glossaryPath, all, dictionary.Define)
+	return nil
+}
+
+func glossaryPath(language string) string {
+	return filepath.Join(tablesDir, language, "glossary.tsv")
 }
 
 func glossCmd() *cobra.Command {
@@ -169,9 +187,13 @@ func glossBook(book bible.BookCode) error {
 	if err != nil {
 		return err
 	}
-	glossary, err := pipeline.ReadGlossary(glossaryPath)
-	if err != nil {
-		return err
+	glossaries := map[string][]pipeline.GlossaryEntry{}
+	for _, language := range pipeline.Languages {
+		glossary, err := pipeline.ReadGlossary(glossaryPath(language))
+		if err != nil {
+			return err
+		}
+		glossaries[language] = glossary
 	}
 	exceptions, err := pipeline.ReadVerbExceptions(exceptionsPath)
 	if err != nil {
@@ -181,7 +203,7 @@ func glossBook(book bible.BookCode) error {
 	if err != nil {
 		return fmt.Errorf("%s: %w", exceptionsPath, err)
 	}
-	return pipeline.WriteGlossed(glossedPath(book), pipeline.Gloss(tokens, glossary, conjugator))
+	return pipeline.WriteGlossed(glossedPath(book), pipeline.Gloss(tokens, glossaries, conjugator))
 }
 
 func renderBook(cmd *cobra.Command, code bible.BookCode) error {

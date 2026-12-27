@@ -5,6 +5,7 @@ import (
 	"bufio"
 	"fmt"
 	"io"
+	"slices"
 	"strings"
 
 	"github.com/mniak/biblia/tools/biblia/bible"
@@ -23,8 +24,8 @@ var Books = []bible.BookCode{
 // license, so they are deliberately left out.
 var columns = []string{"xml:id", "ref", "text", "strongnumberx", "stronglemma", "english", "morph", "lang"}
 
-// Parse returns the morphemes of a book.
-func Parse(r io.Reader, book bible.BookCode) ([]pipeline.Token, error) {
+// Parse returns the morphemes of the books.
+func Parse(r io.Reader, books ...bible.BookCode) ([]pipeline.Token, error) {
 	scanner := bufio.NewScanner(r)
 	scanner.Buffer(nil, 1<<20)
 	if !scanner.Scan() {
@@ -56,12 +57,8 @@ func Parse(r io.Reader, book bible.BookCode) ([]pipeline.Token, error) {
 		word = nil
 	}
 
-	prefix := "\t" + string(book) + " "
 	for scanner.Scan() {
 		line := scanner.Text()
-		if !strings.Contains(line, prefix) {
-			continue
-		}
 		fields := strings.Split(line, "\t")
 		field := func(name string) string {
 			if i := position[name]; i < len(fields) {
@@ -71,8 +68,9 @@ func Parse(r io.Reader, book bible.BookCode) ([]pipeline.Token, error) {
 		}
 
 		// a reference looks like "RUT 1:1!2"
-		ref, ok := strings.CutPrefix(field("ref"), string(book)+" ")
-		if !ok {
+		code, ref, ok := strings.Cut(field("ref"), " ")
+		book := bible.BookCode(code)
+		if !ok || !slices.Contains(books, book) {
 			continue
 		}
 		chapter, rest, ok1 := strings.Cut(ref, ":")
@@ -105,7 +103,7 @@ func Parse(r io.Reader, book bible.BookCode) ([]pipeline.Token, error) {
 		return nil, err
 	}
 	if len(tokens) == 0 {
-		return nil, fmt.Errorf("book not found: %s", book)
+		return nil, fmt.Errorf("books not found: %v", books)
 	}
 	return tokens, nil
 }

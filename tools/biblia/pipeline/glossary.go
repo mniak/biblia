@@ -25,7 +25,7 @@ type GlossaryEntry struct {
 	Translation string
 }
 
-var glossaryHeader = []string{"lemma", "class", "stem", "freq", "hebrew", "academic", "english", "strong", "translated"}
+var glossaryHeader = []string{"lemma", "class", "stem", "freq", "original", "academic", "english", "strong", "translated"}
 
 func ReadGlossary(path string) ([]GlossaryEntry, error) {
 	rows, err := readTSV(path, glossaryHeader)
@@ -194,10 +194,13 @@ func mostCommon(counts map[string]int, limit int) string {
 
 var finalLetters = strings.NewReplacer("ך", "כ", "ם", "מ", "ן", "נ", "ף", "פ", "ץ", "צ")
 
-// alphabeticalKey keeps only the consonants, so that vowels do not affect the Hebrew alphabetical order.
+// alphabeticalKey keeps only the letters that define the order: the Hebrew consonants and the Greek letters.
 func alphabeticalKey(s string) string {
 	return finalLetters.Replace(strings.Map(func(r rune) rune {
-		if r >= 'א' && r <= 'ת' {
+		if r == 'ς' {
+			return 'σ'
+		}
+		if r >= 'א' && r <= 'ת' || r >= 'α' && r <= 'ω' {
 			return r
 		}
 		return -1

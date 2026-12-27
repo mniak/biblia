@@ -21,12 +21,12 @@ Tudo roda a partir da raiz do repositório. Com [direnv](https://direnv.net), ro
 
 ```
 biblia build            # gera texto, USFM e site dos livros de booknames.tsv
-biblia glossary         # acrescenta lemas novos ao glossário
-go test ./tools/biblia/{download,wordnet,macula,strong,pipeline,portuguese,hebrew,serve}/
+biblia glossary         # atualiza o glossário de cada língua com todos os livros
+go test ./tools/biblia/{download,wordnet,macula,strong,pipeline,portuguese,hebrew,serve,sources/byzantine}/
 ```
 
 Os submódulos e a tabela do MACULA (84 MB) que faltarem são baixados pelo `build`. O `build` não atualiza o glossário: rode
-`glossary` depois de gerar um livro novo pela primeira vez. O uso das tabelas está em
+`glossary` depois de atualizar as fontes. O uso das tabelas está em
 [`tables/README.md`](../tables/README.md).
 
 ## Site e publicação
