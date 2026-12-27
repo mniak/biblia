@@ -14,11 +14,12 @@ import (
 )
 
 const (
-	sourceDir     = "assets/morphhb/wlc"
-	tokensDir     = "gen/intermediate/1-tokens"
-	glossaryPath  = "tables/glossary.tsv"
-	booknamesPath = "tables/booknames.tsv"
-	constantsPath = "tables/constants.tsv"
+	sourceDir      = "assets/morphhb/wlc"
+	tokensDir      = "gen/intermediate/1-tokens"
+	glossaryPath   = "tables/glossary.tsv"
+	booknamesPath  = "tables/booknames.tsv"
+	exceptionsPath = "tables/verb-exceptions.tsv"
+	constantsPath  = "tables/constants.tsv"
 )
 
 func Commands() []*cobra.Command {
@@ -145,7 +146,15 @@ func glossBook(book bible.BookCode) error {
 	if err != nil {
 		return err
 	}
-	return pipeline.WriteGlossed(glossedPath(book), pipeline.Gloss(tokens, glossary, portuguese.Conjugator()))
+	exceptions, err := pipeline.ReadVerbExceptions(exceptionsPath)
+	if err != nil {
+		return err
+	}
+	conjugator, err := portuguese.Conjugator(exceptions...)
+	if err != nil {
+		return fmt.Errorf("%s: %w", exceptionsPath, err)
+	}
+	return pipeline.WriteGlossed(glossedPath(book), pipeline.Gloss(tokens, glossary, conjugator))
 }
 
 func renderBook(cmd *cobra.Command, code bible.BookCode) error {

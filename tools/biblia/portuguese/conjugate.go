@@ -1,15 +1,48 @@
 package portuguese
 
 import (
+	"fmt"
+	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/mniak/biblia/tools/biblia/bible"
 )
 
-type conjugator struct{}
+type slot struct{ verb, tense, person string }
 
-// Conjugator inflects a Portuguese infinitive following the morphology of a Hebrew verb, by regular rules.
-func Conjugator() *conjugator {
-	return &conjugator{}
+type conjugator struct {
+	exceptions map[slot]string
+}
+
+var personNames = [6]string{"1s", "2s", "3s", "1p", "2p", "3p"}
+
+var exceptionPersons = map[string][]string{
+	"preterite": personNames[:], "future": personNames[:], "subjunctive": personNames[:],
+	"imperative": {"2s", "2p"}, "gerund": {""}, "participle": {"ms", "fs", "mp", "fp"},
+}
+
+// Conjugator inflects a Portuguese infinitive following the morphology of a Hebrew verb, by regular rules
+// unless there is an exception for the form.
+func Conjugator(exceptions ...bible.VerbException) (*conjugator, error) {
+	c := &conjugator{exceptions: map[slot]string{}}
+	for _, e := range exceptions {
+		persons, ok := exceptionPersons[e.Tense]
+		switch {
+		case !ok:
+			return nil, fmt.Errorf("verb %q: unknown tense %q", e.Verb, e.Tense)
+		case !slices.Contains(persons, e.Person):
+			return nil, fmt.Errorf("verb %q: invalid person %q for the tense %q", e.Verb, e.Person, e.Tense)
+		}
+		key := slot{e.Verb, e.Tense, e.Person}
+		if _, duplicated := c.exceptions[key]; duplicated {
+			return nil, fmt.Errorf("verb %q: %s %s is filled twice", e.Verb, e.Tense, e.Person)
+		}
+		if e.Translated != "" {
+			c.exceptions[key] = e.Translated
+		}
+	}
+	return c, nil
 }
 
 var tenses = map[byte]string{
@@ -64,27 +97,41 @@ func parseForm(morph string) (form, bool) {
 
 var pronouns = [6]string{"me", "te", "se", "nos", "vos", "se"}
 
-// Conjugate returns false when the base is not an infinitive or the morphology is not of a verb.
-func (c *conjugator) Conjugate(base, morph string) (string, bool) {
-	f, ok := parseForm(morph)
-	if !ok {
-		return "", false
-	}
-	first, rest, hasRest := strings.Cut(base, " ")
+type base struct {
+	verb      verb
+	reflexive bool
+}
+
+func parseBase(text string) (base, bool) {
+	first, rest, hasRest := strings.Cut(text, " ")
 	if hasRest {
 		rest = " " + rest
 	}
 	infinitive, reflexive := strings.CutSuffix(first, "-se")
 	v, err := parse(infinitive)
 	if err != nil {
+		return base{}, false
+	}
+	v.rest = rest
+	return base{verb: v, reflexive: reflexive}, true
+}
+
+// Conjugate returns false when the base is not an infinitive or the morphology is not of a verb.
+func (c *conjugator) Conjugate(text, morph string) (string, bool) {
+	f, ok := parseForm(morph)
+	if !ok {
+		return "", false
+	}
+	b, ok := parseBase(text)
+	if !ok {
 		return "", false
 	}
 	if f.tense == "infinitive" {
-		return base, true
+		return text, true
 	}
 
-	word := c.word(v, f)
-	if reflexive {
+	word := c.word(b.verb, f)
+	if b.reflexive {
 		switch f.tense {
 		case "preterite", "future", "subjunctive":
 			word = pronouns[f.person] + " " + word
@@ -97,10 +144,65 @@ func (c *conjugator) Conjugate(base, morph string) (string, bool) {
 	if f.tense == "subjunctive" {
 		word = "que " + word
 	}
-	return word + rest, true
+	return word + b.verb.rest, true
+}
+
+// Passive is "ser" in the asked form followed by the participle, which agrees with the subject.
+func (c *conjugator) Passive(text, morph string) (string, bool) {
+	f, ok := parseForm(morph)
+	if !ok {
+		return "", false
+	}
+	b, ok := parseBase(text)
+	if !ok {
+		return "", false
+	}
+
+	agreement := f.agreement
+	switch f.tense {
+	case "preterite", "future", "subjunctive", "imperative":
+		gender, number := "m", "s"
+		if morph[4] == 'f' {
+			gender = "f"
+		}
+		if f.person >= 3 {
+			number = "p"
+		}
+		agreement = gender + number
+	case "infinitive":
+		agreement = "ms"
+	}
+	participle := c.word(b.verb, form{tense: "participle", agreement: agreement}) + b.verb.rest
+	// the passive participle of a passive stem is already passive
+	if f.tense == "participle" {
+		return participle, true
+	}
+	auxiliary, _ := c.Conjugate("ser", morph)
+	return auxiliary + " " + participle, true
 }
 
 func (c *conjugator) word(v verb, f form) string {
+	// "pôr" is split into "p" and the class of "or", without its accent
+	infinitive := v.stem + v.class
+	if infinitive == "por" {
+		infinitive = "pôr"
+	}
+	person := ""
+	switch f.tense {
+	case "preterite", "future", "subjunctive", "imperative":
+		person = personNames[f.person]
+	case "participle":
+		person = f.agreement
+	}
+	if word, ok := c.exceptions[slot{infinitive, f.tense, person}]; ok {
+		return word
+	}
+	if f.tense == "participle" {
+		if masculine, ok := c.exceptions[slot{infinitive, f.tense, "ms"}]; ok {
+			return agree(masculine, f.agreement)
+		}
+	}
+
 	class := classes[v.class]
 	switch f.tense {
 	case "preterite":

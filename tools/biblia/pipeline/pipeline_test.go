@@ -65,7 +65,7 @@ func TestGlossAndAssemble(t *testing.T) {
 	}
 	glossary := []GlossaryEntry{{Lemma: "c", Class: ClassParticle, Translation: "e"}, {Lemma: "853", Class: ClassParticle, Translation: Omit}}
 
-	book, coverage := assemble(t, Gloss(tokens, glossary, portuguese.Conjugator()))
+	book, coverage := assemble(t, Gloss(tokens, glossary, conjugator(t)))
 
 	assert.Equal(t, []Chapter{{Number: 1, Verses: []Verse{{1, "e raav"}, {2, "e"}}}}, book.Chapters)
 	assert.Equal(t, Coverage{Translated: 3, Total: 4}, coverage)
@@ -192,9 +192,17 @@ func TestGloss_Verbs(t *testing.T) {
 	}
 
 	var got []string
-	for _, g := range Gloss(tokens, glossary, portuguese.Conjugator()) {
+	for _, g := range Gloss(tokens, glossary, conjugator(t)) {
 		got = append(got, g.Translation)
 	}
 
-	assert.Equal(t, []string{"guardou", "", "haja", "lar"}, got)
+	assert.Equal(t, []string{"guardou", "foi guardado", "haja", "lar"}, got)
+}
+
+func conjugator(t *testing.T) Conjugator {
+	exceptions, err := ReadVerbExceptions("../../../tables/verb-exceptions.tsv")
+	require.NoError(t, err)
+	c, err := portuguese.Conjugator(exceptions...)
+	require.NoError(t, err)
+	return c
 }

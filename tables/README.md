@@ -8,6 +8,7 @@ você escreveu. O que está em `gen/` é o contrário: gerado, e não deve ser e
 | Arquivo | O programa |
 |---|---|
 | `booknames.tsv`, `constants.tsv` | só lê |
+| `verb-exceptions.tsv` | só lê |
 | `hebrew/*.yaml` | cria; se já existir, recusa |
 | `glossary.tsv` | só o comando `glossary` escreve: preserva `translated`, acrescenta lemas e **recalcula** as outras colunas e a ordem |
 
@@ -32,6 +33,24 @@ regular, conforme a morfologia de cada ocorrência:
 
 As regras mantêm a grafia (*fiquei*, *comecei*, *vença*), mas não conhecem nenhum verbo irregular. O que não for
 infinitivo aparece exatamente como foi escrito.
+
+### Troncos
+
+Cada tronco tem a sua linha. Um tronco ativo em branco sai transliterado. Um passivo em branco (nifal, pual ou hofal)
+vira *ser* + particípio do verbo do qal (*foi guardado*).
+
+## `verb-exceptions.tsv`
+
+As formas que fogem da regra. O programa só lê. Vale para o verbo em português, seja qual for a palavra hebraica.
+
+| Coluna | Valores |
+|---|---|
+| `verb` | o infinitivo, sem `-se` |
+| `tense` | `preterite`, `future`, `subjunctive`, `imperative`, `gerund` ou `participle` |
+| `person` | `1s` a `3p`; no imperativo, `2s` e `2p`; no particípio, `ms`, `fs`, `mp` e `fp`; no gerúndio, vazio |
+| `translated` | a forma |
+
+No particípio basta o `ms`: as outras são derivadas. A tabela já traz as formas de *ser*, usadas nos passivos.
 
 ## `booknames.tsv`
 

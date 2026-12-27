@@ -9,7 +9,10 @@ import (
 // Conjugator inflects a verb of the translation as asked by the morphology of the original one.
 type Conjugator interface {
 	Conjugate(base, morph string) (string, bool)
+	Passive(base, morph string) (string, bool)
 }
+
+var passiveStems = map[string]bool{"niphal": true, "pual": true, "hophal": true}
 
 type Glossed struct {
 	Ref         string
@@ -28,7 +31,12 @@ func Gloss(tokens []Token, glossary []GlossaryEntry, conjugator Conjugator) []Gl
 	for i, t := range tokens {
 		key := t.key()
 		translation := translations[key]
-		if key.class == ClassVerb && translation != "" && translation != Omit {
+		if translation == "" && passiveStems[key.stem] {
+			// a passive left blank is built from the qal of the same verb
+			if qal := translations[glossaryKey{t.Lemma, ClassVerb, "qal"}]; qal != "" && qal != Omit {
+				translation, _ = conjugator.Passive(qal, t.Morph)
+			}
+		} else if key.class == ClassVerb && translation != "" && translation != Omit {
 			// what is not an infinitive is written as it was filled
 			if conjugated, ok := conjugator.Conjugate(translation, t.Morph); ok {
 				translation = conjugated
