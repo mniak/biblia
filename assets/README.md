@@ -5,7 +5,8 @@ licença.
 
 | Pasta | Conteúdo | Licença |
 |---|---|---|
-| `morphhb/` | Texto hebraico, lemas e morfologia (submódulo de [openscriptures/morphhb](https://github.com/openscriptures/morphhb)) | CC BY 4.0 (lemas e morfologia); o texto é domínio público |
+| `macula-hebrew/` | Texto hebraico, morfologia, números de Strong e glosas do [MACULA](https://github.com/Clear-Bible/macula-hebrew). A tabela é baixada pelo programa, em versão fixa, e não vai para o git | CC BY 4.0; o programa não lê as colunas derivadas do dicionário da UBS |
+| `hebrew-lexicon/` | Dicionário de Strong (submódulo de [openscriptures/HebrewLexicon](https://github.com/openscriptures/HebrewLexicon)) | CC BY 4.0; o texto de Strong é domínio público |
 | `byzantine-majority-text/` | Novo Testamento grego bizantino de Robinson-Pierpont (submódulo de [byztxt/byzantine-majority-text](https://github.com/byztxt/byzantine-majority-text)) | Domínio público |
 | `wlc-uxlc/` | Westminster Leningrad Codex (tanach.us) | Cópia livre, citação apreciada |
 | `world-english-bible/` | World English Bible | Domínio público; o nome é marca da eBible.org |

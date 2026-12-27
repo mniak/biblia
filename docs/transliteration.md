@@ -57,5 +57,5 @@ Têm outro propósito e ficam em `tools/biblia/hebrew`:
 
 | Nome | Uso | Exemplo |
 |---|---|---|
-| `simple` | coluna `translit` do glossário e nomes dos arquivos de verbos | *bereshit* |
-| `academic` | escrita rigorosa, no estilo da SBL (Society of Biblical Literature) | *bərēʾšîṯ* |
+| `simple` | coluna `simple` de `tables/booknames.tsv` | *bereshit* |
+| `academic` | coluna `academic` do glossário; escrita rigorosa, no estilo da SBL (Society of Biblical Literature) | *bərēʾšîṯ* |

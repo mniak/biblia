@@ -3,7 +3,7 @@
 ## Fluxo
 
 ```
-assets/morphhb ─ import ─▶ gen/intermediate/1-tokens ─┬─ glossary ─▶ tables/glossary.tsv
+assets/macula ─ import ─▶ gen/intermediate/1-tokens ─┬─ glossary ─▶ tables/glossary.tsv
                                                       │                    │
                                                       └────── gloss ◀──────┘
                                                                ▼
@@ -33,9 +33,9 @@ assets/morphhb ─ import ─▶ gen/intermediate/1-tokens ─┬─ glossary �
 
 `וַ/יְהִ֗י` são dois segmentos: `c` (e) e `1961` (ser). Cada um é uma linha.
 
-Sufixos não têm lema no morphhb. A chave deles é `+` seguido do código morfológico, por exemplo `+Sp3ms` (dele)
-ou `+Td` (artigo aramaico). Letras depois do número distinguem homônimos (`1350 a`). O `+` no fim (`1035+`) marca
-a primeira parte de um nome composto (Belém).
+A chave de cada lema é o número usado pelo MACULA: o de Strong (`776`), com uma letra quando distingue homônimos
+(`1254a`). Prefixos e sufixos têm números próprios, que não são de Strong (`2050b` é o *e*, `3807a` é o *para*). O
+artigo que a preposição absorve é um segmento sem letras.
 
 ## Formatos
 
@@ -43,13 +43,13 @@ Os arquivos TSV são UTF-8, com cabeçalho. Campos não podem conter tab nem que
 
 ### `gen/intermediate/1-tokens/<LIVRO>.tsv`
 
-`ref` (`LIVRO.capítulo.versículo.palavra.segmento`), `word_id`, `kq` (vazio, `k` ketiv ou `q` qere), `lang`
-(`H` hebraico, `A` aramaico), `text`, `lemma`, `morph`, `translit_academic`, `translit_simple`.
+`ref` (`LIVRO.capítulo.versículo.palavra.segmento`), `word_id`, `lang` (`H` hebraico, `A` aramaico), `text`,
+`lemma`, `lemma_hebrew`, `morph`, `english`, `translit_academic`, `translit_simple`.
 
 ### `tables/glossary.tsv`
 
-`lemma`, `class` (`noun`, `name`, `adjective`, `verb` ou `particle`), `stem` (o tronco, nos verbos hebraicos), `freq` (total nos livros importados), `hebrew` (forma mais frequente, sem acentos), `academic`, `simple`,
-`phonetic` e `translated`, a única que você preenche. Ordenado por `freq` e, no empate, pelo alfabeto hebraico.
+`lemma`, `class` (`noun`, `name`, `adjective`, `verb` ou `particle`), `stem` (o tronco, nos verbos hebraicos), `freq` (total nos livros importados), `hebrew` (forma mais frequente, sem acentos), `academic`, `english` (as três glosas mais frequentes), `strong` (a definição do dicionário) e `translated`, a única que
+você preenche. Ordenado por `freq` e, no empate, pelo alfabeto hebraico.
 
 ### `tables/verb-exceptions.tsv`
 
@@ -58,15 +58,15 @@ dela.
 
 ### `gen/intermediate/2-glossed/<LIVRO>.tsv`
 
-`ref`, `kq`, `lemma`, `morph`, `text`, `translation`.
+`ref`, `lemma`, `morph`, `text`, `translation`.
 
 ### `tables/booknames.tsv` e `tables/constants.tsv`
 
 `code`, `hebrew`, `academic`, `simple`, `phonetic` e `translated`; `key` e `value`. As chaves usadas são
 `language`, `site_title`, `chapter`, `contents`, `previous` e `next`.
 
-Toda tabela com transliterações usa a mesma sequência: identificação, `hebrew`, `academic`, `simple`, `phonetic` e,
-por último, `translated`.
+Toda tabela com transliterações usa a mesma sequência: identificação, `hebrew`, as transliterações (a partir de `academic`, na ordem `academic`, `simple`, `phonetic`) e,
+por último, `translated`. O glossário só tem a `academic`.
 
 ### `gen/output/plaintext/<LIVRO>.txt`
 
@@ -77,7 +77,7 @@ Nome do livro; para cada capítulo, o rótulo com o número e uma linha `<versí
 Um arquivo por livro em [USFM](https://docs.usfm.bible/), com `\id`, `\usfm`, `\h`, `\mt1`, `\c`, `\p` e `\v`. Por
 enquanto há um parágrafo por capítulo.
 
-Nos dois formatos o ketiv não aparece. Sem tradução, sai a [transliteração fonética](transliteration.md) da palavra original; segmentos
+O texto segue o *qere*, a única leitura que o MACULA traz. Sem tradução, sai a [transliteração fonética](transliteration.md) da palavra original; segmentos
 seguidos sem tradução são reunidos em uma só palavra.
 
 Nomes próprios (morfologia `Np`) começam com maiúscula; um prefixo sem tradução se liga a eles com hífen.

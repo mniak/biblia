@@ -5,8 +5,17 @@ import (
 	"os/exec"
 	"strings"
 
+	"github.com/mniak/biblia/tools/biblia/macula"
 	"github.com/spf13/cobra"
 )
+
+// SetupSources downloads the third-party data that is missing.
+func SetupSources(cmd *cobra.Command) error {
+	if err := SetupSubmodules(cmd); err != nil {
+		return err
+	}
+	return macula.Download(maculaPath, cmd.ErrOrStderr())
+}
 
 // SetupSubmodules only downloads what is missing, so it never moves a submodule that is already checked out.
 func SetupSubmodules(cmd *cobra.Command) error {

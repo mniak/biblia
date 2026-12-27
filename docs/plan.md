@@ -35,4 +35,4 @@ versionado, comparável por `git diff` e publicado como texto estruturado.
 - Testar a publicação na Vercel.
 - O transliterador grego simples tem um erro conhecido, e seu teste falha.
 - `TestPredefinedRanges` (pacote `bible`) já falhava antes da entrega 1 e precisa ser investigado.
-- O leitor antigo do WLC (tanach.us) ignora o qere. O AT agora vem do morphhb, então ele não é usado na tradução.
+- O leitor antigo do WLC (tanach.us) ignora o qere. O AT agora vem do MACULA, então ele não é usado na tradução.

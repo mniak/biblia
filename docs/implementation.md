@@ -7,9 +7,9 @@
 | `translate` | Comandos `build`, `import`, `glossary`, `gloss`, `render`, `site` |
 | `site` | Gerador do site estático (modelos embutidos) |
 | `serve` | Servidor local com recarga automática |
-| `morphhb` | Lê o XML OSIS e o divide em tokens |
+| `macula` | Baixa a tabela do MACULA e a divide em tokens |
+| `strong` | Lê o dicionário de Strong |
 | `pipeline` | Tokens, glossário, glosa, texto e USFM |
-| `hebrewlexicon` | Forma de dicionário de cada lema |
 | `portuguese` | Tudo o que depende do português: conjugação por regra e transliteração fonética |
 
 ## Uso
@@ -20,10 +20,10 @@ Tudo roda a partir da raiz do repositório. Com [direnv](https://direnv.net), ro
 ```
 biblia build            # gera texto, USFM e site dos livros de booknames.tsv
 biblia glossary         # acrescenta lemas novos ao glossário
-go test ./tools/biblia/{morphhb,pipeline,portuguese,hebrew,serve}/
+go test ./tools/biblia/{macula,strong,pipeline,portuguese,hebrew,serve}/
 ```
 
-Os submódulos que faltarem são baixados pelo `build`. O `build` não atualiza o glossário: rode
+Os submódulos e a tabela do MACULA (84 MB) que faltarem são baixados pelo `build`. O `build` não atualiza o glossário: rode
 `glossary` depois de gerar um livro novo pela primeira vez. O uso das tabelas está em
 [`tables/README.md`](../tables/README.md).
 
@@ -38,11 +38,13 @@ Na Vercel, o `vercel.json` roda `tools/vercel-build.sh`, que instala o Go se pre
 
 ## Regras de importação
 
-- `<w type="x-ketiv">` vira `kq=k`; `<w>` dentro de `<rdg type="x-qere">` vira `kq=q`. Outras notas são ignoradas.
-- Texto, lema e morfologia são divididos em `/`. Um segmento sem lema é identificado pela morfologia.
-- Em Amós 6:14 há um lema a mais que os segmentos; os excedentes são unidos no último.
+- A referência `RUT 1:1!2` dá o livro, o capítulo, o versículo e a palavra; os segmentos são numerados na ordem.
+- Só são lidas as colunas `xml:id`, `ref`, `text`, `strongnumberx`, `stronglemma`, `english`, `morph` e `lang`.
+- A tabela vem de uma versão fixa, conferida por SHA-256.
+- A definição de Strong só é usada quando as consoantes do verbete batem com as do lema, porque os números de prefixos e
+  sufixos coincidem com números de Strong de outras palavras.
 
 ## Testes
 
-Cobrem qere/ketiv, sufixos, a leitura de todo o AT, preservação do glossário, classes e troncos, conjugação,
+Cobrem a leitura do MACULA e de todo o AT, o download, o dicionário, preservação do glossário, classes e troncos, conjugação,
 passivos, exceções, transliteração e o servidor local.

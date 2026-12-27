@@ -4,17 +4,20 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/mniak/biblia/tools/biblia/bible"
-	"github.com/mniak/biblia/tools/biblia/morphhb"
+	"github.com/mniak/biblia/tools/biblia/macula"
 	"github.com/mniak/biblia/tools/biblia/pipeline"
 	"github.com/mniak/biblia/tools/biblia/portuguese"
+	"github.com/mniak/biblia/tools/biblia/strong"
 	"github.com/spf13/cobra"
 )
 
 const (
-	sourceDir      = "assets/morphhb/wlc"
+	maculaPath     = "assets/macula-hebrew/macula-hebrew.tsv"
+	lexiconPath    = "assets/hebrew-lexicon/HebrewStrong.xml"
 	tokensDir      = "gen/intermediate/1-tokens"
 	glossaryPath   = "tables/glossary.tsv"
 	booknamesPath  = "tables/booknames.tsv"
@@ -32,7 +35,7 @@ func buildCmd() *cobra.Command {
 		Short: "Generate the text files and the site of every book in tables/booknames.tsv",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if err := SetupSubmodules(cmd); err != nil {
+			if err := SetupSources(cmd); err != nil {
 				return err
 			}
 			return build(cmd)
@@ -66,6 +69,9 @@ func importCmd() *cobra.Command {
 		Short: "Split the source text of a book into tokens",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
+			if err := SetupSources(cmd); err != nil {
+				return err
+			}
 			return importBook(bookCode(args[0]))
 		},
 	}
@@ -77,6 +83,10 @@ func glossaryCmd() *cobra.Command {
 		Short: "Add the new lemmas of the imported books to the glossary",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
+			dictionary, err := readDictionary(cmd)
+			if err != nil {
+				return err
+			}
 			paths, err := filepath.Glob(filepath.Join(tokensDir, "*.tsv"))
 			if err != nil {
 				return err
@@ -92,7 +102,7 @@ func glossaryCmd() *cobra.Command {
 				}
 				all = append(all, tokens...)
 			}
-			return pipeline.UpdateGlossary(glossaryPath, all, portuguese.PhoneticTransliterator())
+			return pipeline.UpdateGlossary(glossaryPath, all, dictionary.Define)
 		},
 	}
 }
@@ -120,21 +130,32 @@ func renderCmd() *cobra.Command {
 }
 
 func importBook(book bible.BookCode) error {
-	filename, ok := morphhb.FileNames[book]
-	if !ok {
+	if !slices.Contains(macula.Books, book) {
 		return fmt.Errorf("unsupported book: %s", book)
 	}
-	file, err := os.Open(filepath.Join(sourceDir, filename))
+	file, err := os.Open(maculaPath)
 	if err != nil {
 		return err
 	}
 	defer file.Close()
 
-	tokens, err := morphhb.Parse(file, book)
+	tokens, err := macula.Parse(file, book)
 	if err != nil {
 		return err
 	}
 	return pipeline.WriteTokens(tokensPath(book), tokens)
+}
+
+func readDictionary(cmd *cobra.Command) (strong.Dictionary, error) {
+	if err := SetupSources(cmd); err != nil {
+		return nil, err
+	}
+	file, err := os.Open(lexiconPath)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
+	return strong.Parse(file)
 }
 
 func glossBook(book bible.BookCode) error {

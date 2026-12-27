@@ -16,6 +16,9 @@ você escreveu. O que está em `gen/` é o contrário: gerado, e não deve ser e
 Uma linha por lema e classe e, nos verbos hebraicos, por tronco, da mais frequente para a menos frequente. Preencha só a coluna `translated`, a última. Use `-` para
 omitir a palavra. Sem tradução, o texto mostra a transliteração.
 
+As colunas `english` (glosas mais comuns nos livros importados) e `strong` (dicionário de Strong, de 1894) são só para
+consulta e não entram no texto. Prefixos e sufixos não têm definição de Strong.
+
 ### Verbos
 
 Nas linhas de verbo, escreva o **infinitivo** (*guardar*, *levantar-se*, *dar à luz*). O programa conjuga por regra

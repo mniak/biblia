@@ -18,7 +18,7 @@ func serveCmd() *cobra.Command {
 		Short: "Serve the site, rebuilding and reloading the browser when the tables change",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if err := SetupSubmodules(cmd); err != nil {
+			if err := SetupSources(cmd); err != nil {
 				return err
 			}
 			// a broken table is reported and can be fixed while the server keeps running

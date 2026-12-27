@@ -14,10 +14,10 @@ import (
 
 func TestUpdateGlossary_KeepsTranslations(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "glossary.tsv")
-	require.NoError(t, UpdateGlossary(path, []Token{{Lemma: "c", Text: "וְ"}, {Lemma: "1961", Text: "הָיָה"}}, hebrew.SimpleTransliterator()))
-	require.NoError(t, os.WriteFile(path, []byte("lemma\tclass\tstem\tfreq\thebrew\tacademic\tsimple\tphonetic\ttranslated\nc\tparticle\t\t1\t\t\t\t\te\n1961\tparticle\t\t1\t\t\t\t\tser\n"), 0o644))
+	require.NoError(t, UpdateGlossary(path, []Token{{Lemma: "c", Text: "וְ"}, {Lemma: "1961", Text: "הָיָה"}}, undefined))
+	require.NoError(t, os.WriteFile(path, []byte("lemma\tclass\tstem\tfreq\thebrew\tacademic\tenglish\tstrong\ttranslated\nc\tparticle\t\t1\t\t\t\t\te\n1961\tparticle\t\t1\t\t\t\t\tser\n"), 0o644))
 
-	require.NoError(t, UpdateGlossary(path, []Token{{Lemma: "c"}, {Lemma: "c"}, {Lemma: "559"}, {Lemma: "1", KQ: Ketiv}}, hebrew.SimpleTransliterator()))
+	require.NoError(t, UpdateGlossary(path, []Token{{Lemma: "c"}, {Lemma: "c"}, {Lemma: "559"}}, undefined))
 
 	entries, err := ReadGlossary(path)
 	require.NoError(t, err)
@@ -37,7 +37,7 @@ func TestUpdateGlossary_FrequencyThenHebrewAlphabeticalOrder(t *testing.T) {
 		{Lemma: "4", Text: "אָב"},
 		{Lemma: "5", Text: "תָּו"},
 		{Lemma: "5", Text: "תָּו"},
-	}, hebrew.SimpleTransliterator()))
+	}, undefined))
 
 	entries, err := ReadGlossary(path)
 
@@ -60,8 +60,7 @@ func TestGlossAndAssemble(t *testing.T) {
 		{Ref: "RUT.1.1.1.1", Lemma: "c"},
 		{Ref: "RUT.1.1.2.1", Lemma: "853"},
 		{Ref: "RUT.1.1.3.1", Lemma: "7458", Text: "רָעָ֖ב"},
-		{Ref: "RUT.1.2.1.1", Lemma: "c", KQ: Ketiv},
-		{Ref: "RUT.1.2.2.1", Lemma: "c", KQ: Qere},
+		{Ref: "RUT.1.2.2.1", Lemma: "c"},
 	}
 	glossary := []GlossaryEntry{{Lemma: "c", Class: ClassParticle, Translation: "e"}, {Lemma: "853", Class: ClassParticle, Translation: Omit}}
 
@@ -104,10 +103,10 @@ func TestFormats(t *testing.T) {
 
 func TestUpdateGlossary_DuplicatedLemmasNeverLoseTranslations(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "glossary.tsv")
-	header := "lemma\tclass\tstem\tfreq\thebrew\tacademic\tsimple\tphonetic\ttranslated\n"
+	header := "lemma\tclass\tstem\tfreq\thebrew\tacademic\tenglish\tstrong\ttranslated\n"
 	require.NoError(t, os.WriteFile(path, []byte(header+"c\tparticle\t\t1\t\t\t\t\te\nc\tparticle\t\t1\t\t\t\t\t\n9\tparticle\t\t1\t\t\t\t\tnove\n9\tparticle\t\t1\t\t\t\t\t\n"), 0o644))
 
-	require.NoError(t, UpdateGlossary(path, []Token{{Lemma: "c"}}, hebrew.SimpleTransliterator()))
+	require.NoError(t, UpdateGlossary(path, []Token{{Lemma: "c"}}, undefined))
 
 	entries, err := ReadGlossary(path)
 	require.NoError(t, err)
@@ -115,7 +114,7 @@ func TestUpdateGlossary_DuplicatedLemmasNeverLoseTranslations(t *testing.T) {
 
 	conflicting := []byte(header + "c\tparticle\t\t1\t\t\t\t\te\nc\tparticle\t\t1\t\t\t\t\tmas\n")
 	require.NoError(t, os.WriteFile(path, conflicting, 0o644))
-	assert.Error(t, UpdateGlossary(path, []Token{{Lemma: "c"}}, hebrew.SimpleTransliterator()))
+	assert.Error(t, UpdateGlossary(path, []Token{{Lemma: "c"}}, undefined))
 	data, err := os.ReadFile(path)
 	require.NoError(t, err)
 	assert.Equal(t, conflicting, data)
@@ -125,14 +124,14 @@ func TestUpdateGlossary_Columns(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "glossary.tsv")
 
 	require.NoError(t, UpdateGlossary(path, []Token{
-		{Ref: "RUT.1.1.1.1", Lemma: "b", Text: "בִּ", TranslitSimple: "bi", TranslitAcademic: "bi"},
-		{Ref: "RUT.1.1.1.2", Lemma: "3117", Text: "ימֵי֙", TranslitSimple: "me", TranslitAcademic: "mê"},
-	}, portuguese.PhoneticTransliterator()))
+		{Ref: "RUT.1.1.1.1", Lemma: "b", Text: "בִּ", TranslitAcademic: "bi"},
+		{Ref: "RUT.1.1.1.2", Lemma: "3117", Text: "ימֵי֙", TranslitAcademic: "mê"},
+	}, undefined))
 
 	data, err := os.ReadFile(path)
 	require.NoError(t, err)
-	assert.Equal(t, "lemma\tclass\tstem\tfreq\thebrew\tacademic\tsimple\tphonetic\ttranslated\n"+
-		"b\tparticle\t\t1\tבִּ\tbi\tbi\tbi\t\n3117\tparticle\t\t1\tימֵי\tmê\tme\tiemé\t\n", string(data))
+	assert.Equal(t, "lemma\tclass\tstem\tfreq\thebrew\tacademic\tenglish\tstrong\ttranslated\n"+
+		"b\tparticle\t\t1\tבִּ\tbi\t\t\t\n3117\tparticle\t\t1\tימֵי\tmê\t\t\t\n", string(data))
 }
 
 func TestAssemble_ProperNamesAreCapitalized(t *testing.T) {
@@ -164,7 +163,7 @@ func TestUpdateGlossary_OneRowPerClassAndStem(t *testing.T) {
 		{Lemma: "+Sp3ms", Lang: "H", Morph: "Sp3ms"},
 	}
 
-	require.NoError(t, UpdateGlossary(path, tokens, portuguese.PhoneticTransliterator()))
+	require.NoError(t, UpdateGlossary(path, tokens, undefined))
 
 	entries, err := ReadGlossary(path)
 	require.NoError(t, err)
@@ -205,4 +204,25 @@ func conjugator(t *testing.T) Conjugator {
 	c, err := portuguese.Conjugator(exceptions...)
 	require.NoError(t, err)
 	return c
+}
+
+func undefined(string, string) string { return "" }
+
+func TestUpdateGlossary_Dictionaries(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "glossary.tsv")
+	var tokens []Token
+	for _, english := range []string{"earth", "land", "land", "country", "ground", ""} {
+		tokens = append(tokens, Token{Lemma: "776", LemmaHebrew: "אֶרֶץ", English: english})
+	}
+	tokens[2].Text = "אֶרֶץ"
+	define := func(lemma, hebrew string) string { return "the " + lemma + " " + hebrew }
+
+	require.NoError(t, UpdateGlossary(path, tokens, define))
+
+	entries, err := ReadGlossary(path)
+	require.NoError(t, err)
+	assert.Equal(t, []GlossaryEntry{{
+		Lemma: "776", Class: ClassParticle, Freq: 6, Form: "אֶרֶץ",
+		English: "land; country; earth", Strong: "the 776 אֶרֶץ",
+	}}, entries)
 }

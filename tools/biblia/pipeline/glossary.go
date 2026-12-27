@@ -5,27 +5,27 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"slices"
 	"strconv"
 	"strings"
 	"unicode"
-
-	"github.com/mniak/biblia/tools/biblia/bible"
 )
 
 type GlossaryEntry struct {
-	Lemma       string
-	Class       string
-	Stem        string
-	Freq        int
-	Form        string
-	Academic    string
-	Simple      string
-	Phonetic    string
+	Lemma    string
+	Class    string
+	Stem     string
+	Freq     int
+	Form     string
+	Academic string
+	// English lists the most common glosses of the word, and Strong its dictionary definition.
+	English     string
+	Strong      string
 	Translation string
 }
 
-var glossaryHeader = []string{"lemma", "class", "stem", "freq", "hebrew", "academic", "simple", "phonetic", "translated"}
+var glossaryHeader = []string{"lemma", "class", "stem", "freq", "hebrew", "academic", "english", "strong", "translated"}
 
 func ReadGlossary(path string) ([]GlossaryEntry, error) {
 	rows, err := readTSV(path, glossaryHeader)
@@ -41,7 +41,7 @@ func ReadGlossary(path string) ([]GlossaryEntry, error) {
 		}
 		e := GlossaryEntry{
 			Lemma: r[0], Class: r[1], Stem: r[2], Freq: freq,
-			Form: r[4], Academic: r[5], Simple: r[6], Phonetic: r[7], Translation: r[8],
+			Form: r[4], Academic: r[5], English: r[6], Strong: r[7], Translation: r[8],
 		}
 		if e.Translation != "" {
 			if previous := filled[e.key()]; previous != "" && previous != e.Translation {
@@ -55,15 +55,18 @@ func ReadGlossary(path string) ([]GlossaryEntry, error) {
 	return entries, nil
 }
 
+// Definer returns the dictionary definition of a lemma, or nothing.
+type Definer func(lemma, hebrew string) string
+
 // UpdateGlossary adds new words and refreshes the computed columns, never discarding translations.
-func UpdateGlossary(path string, tokens []Token, phonetic bible.ChunkTransliterator) error {
+func UpdateGlossary(path string, tokens []Token, define Definer) error {
 	existing, err := ReadGlossary(path)
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return err
 	}
 	translations := translationsByKey(existing)
 
-	entries := buildEntries(tokens, phonetic)
+	entries := buildEntries(tokens, define)
 	for i := range entries {
 		entries[i].Translation = translations[entries[i].key()]
 		delete(translations, entries[i].key())
@@ -91,7 +94,7 @@ func UpdateGlossary(path string, tokens []Token, phonetic bible.ChunkTranslitera
 	for i, e := range entries {
 		rows[i] = []string{
 			e.Lemma, e.Class, e.Stem, strconv.Itoa(e.Freq),
-			e.Form, e.Academic, e.Simple, e.Phonetic, e.Translation,
+			e.Form, e.Academic, e.English, e.Strong, e.Translation,
 		}
 	}
 	return writeTSV(path, glossaryHeader, rows)
@@ -107,32 +110,23 @@ func translationsByKey(entries []GlossaryEntry) map[glossaryKey]string {
 	return translations
 }
 
-func buildEntries(tokens []Token, phonetic bible.ChunkTransliterator) []GlossaryEntry {
-	type form struct{ text, phonetic, simple, academic string }
-	compare := func(a, b form) int {
-		return cmp.Or(
-			cmp.Compare(a.text, b.text),
-			cmp.Compare(a.phonetic, b.phonetic),
-			cmp.Compare(a.simple, b.simple),
-			cmp.Compare(a.academic, b.academic),
-		)
-	}
+func buildEntries(tokens []Token, define Definer) []GlossaryEntry {
+	type form struct{ text, academic string }
 	forms := map[glossaryKey]map[form]int{}
-	for start, end := 0, 0; start < len(tokens); start = end {
-		var word []string
-		for end = start; end < len(tokens) && wordRef(tokens[end].Ref) == wordRef(tokens[start].Ref); end++ {
-			word = append(word, tokens[end].Text)
+	english := map[glossaryKey]map[string]int{}
+	lemmas := map[glossaryKey]string{}
+	for _, t := range tokens {
+		lemmas[t.key()] = t.LemmaHebrew
+		if english[t.key()] == nil {
+			english[t.key()] = map[string]int{}
 		}
-		for i, t := range tokens[start:end] {
-			if t.KQ == Ketiv {
-				continue
-			}
-			if forms[t.key()] == nil {
-				forms[t.key()] = map[form]int{}
-			}
-			sound := phonetic.TransliterateChunk(word, i, i+1)
-			forms[t.key()][form{stripCantillation(t.Text), sound, t.TranslitSimple, t.TranslitAcademic}]++
+		if t.English != "" {
+			english[t.key()][t.English]++
 		}
+		if forms[t.key()] == nil {
+			forms[t.key()] = map[form]int{}
+		}
+		forms[t.key()][form{stripCantillation(t.Text), t.TranslitAcademic}]++
 	}
 
 	var entries []GlossaryEntry
@@ -141,21 +135,32 @@ func buildEntries(tokens []Token, phonetic bible.ChunkTransliterator) []Glossary
 		var total int
 		for f, n := range counts {
 			total += n
-			if n > counts[best] || n == counts[best] && compare(f, best) < 0 {
+			if total == n || preferred(f.text, f.academic, n, best.text, best.academic, counts[best]) {
 				best = f
 			}
 		}
 		entries = append(entries, GlossaryEntry{
 			Lemma: key.lemma, Class: key.class, Stem: key.stem, Freq: total,
-			Form: best.text, Phonetic: best.phonetic, Simple: best.simple, Academic: best.academic,
+			Form: best.text, Academic: best.academic,
+			English: mostCommon(english[key], 3), Strong: define(key.lemma, lemmas[key]),
 		})
 	}
 	return entries
 }
 
-// wordRef drops the segment number from a token reference.
-func wordRef(ref string) string {
-	return ref[:max(strings.LastIndex(ref, "."), 0)]
+// preferred reports whether a form is a better example than the best one so far. An elided article has no
+// letters, so any written form is better than it.
+func preferred(text, academic string, n int, bestText, bestAcademic string, bestN int) bool {
+	if (text == "") != (bestText == "") {
+		return text != ""
+	}
+	return cmp.Or(cmp.Compare(bestN, n), cmp.Compare(text, bestText), cmp.Compare(academic, bestAcademic)) < 0
+}
+
+func mostCommon(counts map[string]int, limit int) string {
+	words := slices.Sorted(maps.Keys(counts))
+	slices.SortStableFunc(words, func(a, b string) int { return cmp.Compare(counts[b], counts[a]) })
+	return strings.Join(words[:min(limit, len(words))], "; ")
 }
 
 var finalLetters = strings.NewReplacer("ך", "כ", "ם", "מ", "ן", "נ", "ף", "פ", "ץ", "צ")

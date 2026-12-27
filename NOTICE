@@ -1,10 +1,23 @@
 Este repositório inclui dados de terceiros, mantidos em assets/, cada um sob a sua própria licença.
 Veja a lista em assets/README.md. O restante está sob a licença MIT (veja LICENSE.md).
 
-A atribuição abaixo é exigida neste texto, em inglês:
+As atribuições abaixo são exigidas, em inglês:
+
+MACULA Hebrew Linguistic Datasets, available at https://github.com/Clear-Bible/macula-hebrew/ (CC BY 4.0).
+
+Cherith Glosses for the Hebrew Old Testament, by Andi Wu, Copyright (C) 2022 by Cherith Analytics (CC BY 4.0).
 
 Original work of the Open Scriptures Hebrew Bible available at
 https://github.com/openscriptures/morphhb (CC BY 4.0).
 
-Os identificadores de lema e a morfologia dessa obra são processados nos arquivos gerados em gen/ e na
-coluna lemma de tables/glossary.tsv.
+Open Scriptures HebrewLexicon (https://github.com/openscriptures/HebrewLexicon, CC BY 4.0), from the Open Scriptures
+Hebrew Bible Project. Strong's Hebrew Dictionary (1894) is in the public domain.
+
+Onde esses dados aparecem:
+
+- a numeração dos lemas, na coluna lemma de tables/glossary.tsv, e a morfologia, nos arquivos gerados em gen/;
+- as glosas Cherith, na coluna english de tables/glossary.tsv;
+- o dicionário de Strong, na coluna strong da mesma tabela.
+
+As colunas english e strong são só para consulta: nada delas entra no texto da tradução. Dados com licença que exige
+compartilhar pela mesma licença, como o dicionário da UBS incluído no MACULA, não são lidos pelo programa.

@@ -128,9 +128,6 @@ func Assemble(glossed []Glossed, transliterator bible.ChunkTransliterator) (Book
 			}
 			book.Chapters[n-1].Verses = append(book.Chapters[n-1].Verses, Verse{Number: verse})
 		}
-		if g.KQ == Ketiv {
-			continue
-		}
 		if w := strings.Join(parts[:4], "."); w != word {
 			flushWord()
 			word = w

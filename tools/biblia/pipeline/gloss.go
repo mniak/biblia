@@ -16,14 +16,13 @@ var passiveStems = map[string]bool{"niphal": true, "pual": true, "hophal": true}
 
 type Glossed struct {
 	Ref         string
-	KQ          string
 	Lemma       string
 	Morph       string
 	Text        string
 	Translation string
 }
 
-var glossedHeader = []string{"ref", "kq", "lemma", "morph", "text", "translation"}
+var glossedHeader = []string{"ref", "lemma", "morph", "text", "translation"}
 
 func Gloss(tokens []Token, glossary []GlossaryEntry, conjugator Conjugator) []Glossed {
 	translations := translationsByKey(glossary)
@@ -42,7 +41,7 @@ func Gloss(tokens []Token, glossary []GlossaryEntry, conjugator Conjugator) []Gl
 				translation = conjugated
 			}
 		}
-		glossed[i] = Glossed{Ref: t.Ref, KQ: t.KQ, Lemma: t.Lemma, Morph: t.Morph, Text: t.Text, Translation: translation}
+		glossed[i] = Glossed{Ref: t.Ref, Lemma: t.Lemma, Morph: t.Morph, Text: t.Text, Translation: translation}
 	}
 	return glossed
 }
@@ -50,7 +49,7 @@ func Gloss(tokens []Token, glossary []GlossaryEntry, conjugator Conjugator) []Gl
 func WriteGlossed(path string, glossed []Glossed) error {
 	rows := make([][]string, len(glossed))
 	for i, g := range glossed {
-		rows[i] = []string{g.Ref, g.KQ, g.Lemma, g.Morph, g.Text, g.Translation}
+		rows[i] = []string{g.Ref, g.Lemma, g.Morph, g.Text, g.Translation}
 	}
 	return writeTSV(path, glossedHeader, rows)
 }
@@ -62,7 +61,7 @@ func ReadGlossed(path string) ([]Glossed, error) {
 	}
 	glossed := make([]Glossed, len(rows))
 	for i, r := range rows {
-		glossed[i] = Glossed{r[0], r[1], r[2], r[3], r[4], r[5]}
+		glossed[i] = Glossed{r[0], r[1], r[2], r[3], r[4]}
 	}
 	return glossed, nil
 }
