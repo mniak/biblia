@@ -148,13 +148,29 @@ func glossCmd() *cobra.Command {
 
 func renderCmd() *cobra.Command {
 	return &cobra.Command{
-		Use:   "render BOOK",
-		Short: "Generate the text files of a glossed book",
-		Args:  cobra.ExactArgs(1),
+		Use:   "render [BOOK]",
+		Short: "Generate the text files of a glossed book, or of every book in tables/booknames.tsv",
+		Args:  cobra.MaximumNArgs(1),
 		Run: func(cmd *cobra.Command, args []string) {
-			cobra.CheckErr(renderBook(cmd, bookCode(args[0])))
+			cobra.CheckErr(render(cmd, args))
 		},
 	}
+}
+
+func render(cmd *cobra.Command, args []string) error {
+	if len(args) == 1 {
+		return renderBook(cmd, bookCode(args[0]))
+	}
+	books, err := pipeline.ReadBookNames(booknamesPath)
+	if err != nil {
+		return err
+	}
+	for _, b := range books {
+		if err := renderBook(cmd, bookCode(b.Code)); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func supportedBook(_ *cobra.Command, args []string) error {
