@@ -10,6 +10,8 @@ import (
 	"strconv"
 	"strings"
 	"unicode"
+
+	"golang.org/x/text/unicode/norm"
 )
 
 type GlossaryEntry struct {
@@ -194,7 +196,8 @@ func mostCommon(counts map[string]int, limit int) string {
 
 var finalLetters = strings.NewReplacer("ך", "כ", "ם", "מ", "ן", "נ", "ף", "פ", "ץ", "צ")
 
-// alphabeticalKey keeps only the letters that define the order: the Hebrew consonants and the Greek letters.
+// alphabeticalKey keeps only the letters that define the order: the Hebrew consonants and the Greek letters,
+// without accents.
 func alphabeticalKey(s string) string {
 	return finalLetters.Replace(strings.Map(func(r rune) rune {
 		if r == 'ς' {
@@ -204,7 +207,7 @@ func alphabeticalKey(s string) string {
 			return r
 		}
 		return -1
-	}, s))
+	}, strings.ToLower(norm.NFD.String(s))))
 }
 
 func stripCantillation(s string) string {

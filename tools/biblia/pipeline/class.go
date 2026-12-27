@@ -40,10 +40,10 @@ func classify(lang, morph string) (class, stem string) {
 	return ClassParticle, ""
 }
 
-// classifyGreek reads Robinson's parsing codes, which only tell the indeclinable proper names apart.
+// classifyGreek reads Robinson's parsing codes, with the proper names marked as "Np".
 func classifyGreek(morph string) string {
 	switch {
-	case morph == "N-PRI":
+	case strings.HasPrefix(morph, "Np"):
 		return ClassName
 	case strings.HasPrefix(morph, "N-"):
 		return ClassNoun

@@ -14,7 +14,10 @@ func SetupSources(cmd *cobra.Command) error {
 	if err := SetupSubmodules(cmd); err != nil {
 		return err
 	}
-	return macula.Download(maculaPath, cmd.ErrOrStderr())
+	if err := macula.Download(maculaPath, cmd.ErrOrStderr()); err != nil {
+		return err
+	}
+	return macula.DownloadGreek(maculaGreek, cmd.ErrOrStderr())
 }
 
 // SetupSubmodules only downloads what is missing, so it never moves a submodule that is already checked out.

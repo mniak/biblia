@@ -7,6 +7,10 @@ MACULA Hebrew Linguistic Datasets, available at https://github.com/Clear-Bible/m
 
 Cherith Glosses for the Hebrew Old Testament, by Andi Wu, Copyright (C) 2022 by Cherith Analytics (CC BY 4.0).
 
+MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/ (CC BY 4.0). They include
+the Nestle 1904 Greek New Testament, transcribed by Diego Santos, with morphology by Ulrik Sandborg-Petersen and
+markup by Jonathan Robie, and glosses of the Berean Interlinear Bible (public domain).
+
 Original work of the Open Scriptures Hebrew Bible available at
 https://github.com/openscriptures/morphhb (CC BY 4.0).
 
@@ -21,9 +25,9 @@ WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved. Used un
 
 Where this data appears:
 
-- the lemma numbering, in the lemma column of tables/glossary.tsv, and the morphology, in the files generated in gen/;
-- the Cherith glosses, in the english column of tables/glossary.tsv;
-- Strong's dictionary, in the strong column of the same table;
+- the lemma numbering and the Greek lemmas, in the lemma column of tables/*/glossary.tsv, and the morphology, in the files generated in gen/;
+- the Cherith and Berean glosses, in the english column of the same tables;
+- Strong's dictionary, in the strong column of the Hebrew and Aramaic tables;
 - words from OpenWordnet-PT, chosen with WordNet, in the translated column, when filled by the glossary fill command.
 
 The english and strong columns are for reference only: nothing in them is copied into the text of the translation.
@@ -41,6 +45,10 @@ Conjuntos de dados linguísticos do hebraico MACULA, disponíveis em https://git
 
 Glosas Cherith para o Antigo Testamento hebraico, de Andi Wu, Copyright (C) 2022 da Cherith Analytics (CC BY 4.0).
 
+Conjuntos de dados linguísticos do grego MACULA, disponíveis em https://github.com/Clear-Bible/macula-greek/
+(CC BY 4.0). Incluem o Novo Testamento grego de Nestle de 1904, transcrito por Diego Santos, com morfologia de Ulrik
+Sandborg-Petersen e marcação de Jonathan Robie, e glosas da Berean Interlinear Bible (domínio público).
+
 Obra original da Bíblia Hebraica da Open Scriptures, disponível em
 https://github.com/openscriptures/morphhb (CC BY 4.0).
 
@@ -55,9 +63,9 @@ WordNet 3.0, Copyright 2006 da Universidade de Princeton. Todos os direitos rese
 
 Onde esses dados aparecem:
 
-- a numeração dos lemas, na coluna lemma de tables/glossary.tsv, e a morfologia, nos arquivos gerados em gen/;
-- as glosas Cherith, na coluna english de tables/glossary.tsv;
-- o dicionário de Strong, na coluna strong da mesma tabela;
+- a numeração dos lemas e os lemas gregos, na coluna lemma de tables/*/glossary.tsv, e a morfologia, nos arquivos gerados em gen/;
+- as glosas Cherith e Berean, na coluna english das mesmas tabelas;
+- o dicionário de Strong, na coluna strong das tabelas de hebraico e aramaico;
 - palavras do OpenWordnet-PT, escolhidas com o WordNet, na coluna translated, quando preenchida pelo comando
   glossary fill.
 

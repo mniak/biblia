@@ -14,9 +14,8 @@ você escreveu. O que está em `gen/` é o contrário: gerado, e não deve ser e
 ## `glossary.tsv`
 
 Há um glossário para cada língua original, em `hebrew/`, `aramaic/` e `greek/`. `glossary` os gera com **todos os
-livros** das fontes. No grego, o texto de origem não traz lema escrito, glosas nem dicionário: a coluna `original` mostra
-a forma mais frequente, `academic`, `english` e `strong` ficam vazias, e só os nomes indeclináveis são marcados como
-`name`.
+livros** das fontes. No grego, o texto é o de Nestle de 1904: a coluna `lemma` é a forma de dicionário, e `academic` e
+`strong` ficam vazias.
 
 Uma linha por lema e classe e, nos verbos hebraicos, por tronco, da mais frequente para a menos frequente. Preencha só a coluna `translated`, a última. Use `-` para
 omitir a palavra. Sem tradução, o texto mostra a transliteração.

@@ -11,14 +11,13 @@ import (
 	"github.com/mniak/biblia/tools/biblia/macula"
 	"github.com/mniak/biblia/tools/biblia/pipeline"
 	"github.com/mniak/biblia/tools/biblia/portuguese"
-	"github.com/mniak/biblia/tools/biblia/sources/byzantine"
 	"github.com/mniak/biblia/tools/biblia/strong"
 	"github.com/spf13/cobra"
 )
 
 const (
 	maculaPath     = "assets/macula-hebrew/macula-hebrew.tsv"
-	byzantineDir   = "assets/byzantine-majority-text/csv-unicode/strongs/with-parsing"
+	maculaGreek    = "assets/macula-greek/macula-greek.tsv"
 	lexiconPath    = "assets/hebrew-lexicon/HebrewStrong.xml"
 	tokensDir      = "gen/intermediate/1-tokens"
 	booknamesPath  = "tables/booknames.tsv"
@@ -101,7 +100,7 @@ func updateGlossary(cmd *cobra.Command) error {
 	if err != nil {
 		return err
 	}
-	greek, err := byzantine.Tokens(byzantineDir)
+	greek, err := readGreek()
 	if err != nil {
 		return err
 	}
@@ -111,7 +110,7 @@ func updateGlossary(cmd *cobra.Command) error {
 	}
 	for _, language := range pipeline.Languages {
 		define := dictionary.Define
-		// the dictionary is only of Hebrew and Aramaic, whose numbers mean other words in Greek
+		// the dictionary is only of Hebrew and Aramaic
 		if language == pipeline.Greek {
 			define = func(string, string) string { return "" }
 		}
@@ -121,6 +120,15 @@ func updateGlossary(cmd *cobra.Command) error {
 		cmd.Println(glossaryPath(language))
 	}
 	return nil
+}
+
+func readGreek() ([]pipeline.Token, error) {
+	file, err := os.Open(maculaGreek)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
+	return macula.ParseGreek(file)
 }
 
 func glossaryPath(language string) string {

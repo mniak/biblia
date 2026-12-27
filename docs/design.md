@@ -48,7 +48,7 @@ Os arquivos TSV são UTF-8, com cabeçalho. Campos não podem conter tab nem que
 
 ### `tables/<língua>/glossary.tsv`
 
-Um por língua original (`hebrew`, `aramaic`, `greek`), com todos os livros das fontes.
+Um por língua original (`hebrew`, `aramaic`, `greek`), com todos os livros das fontes. O grego vem do MACULA Greek (Nestle 1904), baixado em `assets/macula-greek/`.
 
 
 `lemma`, `class` (`noun`, `name`, `adjective`, `verb` ou `particle`), `stem` (o tronco, nos verbos hebraicos), `freq` (total nas fontes), `original` (forma mais frequente, sem acentos), `academic`, `english` (as três glosas mais frequentes), `strong` (a definição do dicionário) e `translated`, a única que
