@@ -19,13 +19,14 @@ versionado, comparável por `git diff` e publicado como texto estruturado.
 | # | Entrega | Situação |
 |---|---|---|
 | 1 | Rute: `import`, `glossary`, `gloss`, `render` em USFM | Feita |
-| 2 | Tabelas de verbos hebraicos e seu gerador | Feita |
+| 2 | Glossário por lema, classe e tronco | Feita |
 | 3 | Texto corrido, USFM, site estático e publicação na Vercel | Feita |
-| 4 | Usar as tabelas de verbos no texto gerado | Próxima |
-| 5 | Fase `rules` (artigo, contrações, ordem das palavras) e exceções por versículo | Futura |
-| 6 | Outros livros do AT, com tabelas de verbos aramaicos | Futura |
-| 7 | NT, começando por 1 João, com tabelas de verbos gregos | Futura |
-| 8 | Diagramação (`layout.tsv`), PDF com PTXprint e releases com o USFM | Futura |
+| 4 | Conjugação dos verbos por regra, passivos, exceções e maiúscula nos nomes | Feita |
+| 5 | Plural e gênero dos substantivos e adjetivos, artigos e junções (*no*, *da*) | Próxima |
+| 6 | Ordem das palavras e exceções por versículo | Futura |
+| 7 | Outros livros do AT, com os troncos aramaicos | Futura |
+| 8 | NT, começando por 1 João, com os verbos gregos | Futura |
+| 9 | Diagramação (`layout.tsv`), PDF com PTXprint e releases com o USFM | Futura |
 
 ## Pendências e decisões em aberto
 

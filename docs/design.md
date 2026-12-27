@@ -14,8 +14,8 @@ assets/morphhb ─ import ─▶ gen/intermediate/1-tokens ─┬─ glossary �
                                           gen/output/{plaintext,usfm}  gen/output/site
 ```
 
-`tables/booknames.tsv` define os livros gerados. `biblia verb new` cria as tabelas em `tables/hebrew/`, que ainda
-não entram no fluxo.
+`tables/booknames.tsv` define os livros gerados.
+`tables/verb-exceptions.tsv` traz as formas verbais que fogem da regra.
 
 ## Pastas
 
@@ -51,15 +51,10 @@ Os arquivos TSV são UTF-8, com cabeçalho. Campos não podem conter tab nem que
 `lemma`, `class` (`noun`, `name`, `adjective`, `verb` ou `particle`), `stem` (o tronco, nos verbos hebraicos), `freq` (total nos livros importados), `hebrew` (forma mais frequente, sem acentos), `academic`, `simple`,
 `phonetic` e `translated`, a única que você preenche. Ordenado por `freq` e, no empate, pelo alfabeto hebraico.
 
-### `tables/hebrew/<verbo>-<lema>.yaml`
+### `tables/verb-exceptions.tsv`
 
-`lemma`, `headword` (forma de dicionário) e um bloco por tronco em que o verbo ocorre no AT. Cada bloco tem `base`
-(o infinitivo na língua da tradução) e, nesta ordem: `perfect`, `weqatal`, `imperfect`, `wayyiqtol`,
-`cohortative`, `jussive`, `imperative`, `participle_active`, `participle_passive`, `infinitive_construct`,
-`infinitive_absolute`. As pessoas seguem a ordem eu, tu, ele, nós, vós, eles.
-
-A ordem é validada pelo programa: chave faltando, sobrando ou fora de lugar é erro. O `e` de *wayyiqtol* e
-*weqatal* é um segmento à parte (`c`), então não entra na tabela.
+`verb`, `tense`, `person` e `translated`. Os verbos são conjugados por regra regular; só o que está nesta tabela foge
+dela.
 
 ### `gen/intermediate/2-glossed/<LIVRO>.tsv`
 
@@ -93,5 +88,5 @@ Nomes próprios (morfologia `Np`) começam com maiúscula; um prefixo sem tradu�
 
 ## Limites atuais
 
-A saída é uma glosa palavra a palavra: não usa as tabelas de verbos, não faz plural nem concordância e mantém a
-ordem do hebraico.
+A saída é uma glosa palavra a palavra: não faz plural nem concordância de substantivos, não insere pronomes sujeitos e
+mantém a ordem do hebraico.

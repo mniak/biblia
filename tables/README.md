@@ -9,7 +9,6 @@ você escreveu. O que está em `gen/` é o contrário: gerado, e não deve ser e
 |---|---|
 | `booknames.tsv`, `constants.tsv` | só lê |
 | `verb-exceptions.tsv` | só lê |
-| `hebrew/*.yaml` | cria; se já existir, recusa |
 | `glossary.tsv` | só o comando `glossary` escreve: preserva `translated`, acrescenta lemas e **recalcula** as outras colunas e a ordem |
 
 ## `glossary.tsv`
@@ -63,27 +62,3 @@ consulta: não aparecem no texto gerado.
 ## `constants.tsv`
 
 Textos da tradução que não vêm do original, como o rótulo "Capítulo" e os textos do site.
-
-## `hebrew/<verbo>-<lema>.yaml`
-
-Uma tabela por verbo hebraico, com um bloco por tronco e, em cada bloco, a tradução de cada forma. O nome usa a
-transliteração simples e o número do lema, porque só a transliteração se repete entre verbos diferentes.
-
-```
-biblia verb new hebrew 559 --base dizer
-biblia verb new hebrew 398 --base comer --template 559
-biblia verb new hebrew 1350a --blank
-biblia verb check
-```
-
-- `--base dizer` vale para o primeiro tronco. Para os outros, use `--base niphal=ser`.
-- Sem `--template` nem `--blank`, o programa conjuga pelas regras regulares do português. É um rascunho: revise os
-  verbos irregulares e as mudanças de grafia.
-- `--template` copia a tabela de outro verbo e troca o radical. Os dois precisam ter a mesma terminação. O que não
-  começa pelo radical é copiado e avisado.
-- As chaves precisam ficar todas presentes e na ordem em que foram criadas; `biblia verb check` confere.
-
-As formas do particípio são `ms`, `fs`, `mp`, `fp`; as pessoas são `1cs`, `2ms`, `2fs`, `3ms`, `3fs`, `1cp`,
-`2mp`, `2fp`, `3mp`, `3fp` (`3cp` no perfeito).
-
-**Estas tabelas ainda não são usadas no texto gerado.**

@@ -1,4 +1,4 @@
-// Package portuguese holds everything in the verb generator that depends on the target language being Portuguese.
+// Package portuguese holds everything that depends on the target language being Portuguese.
 package portuguese
 
 import (

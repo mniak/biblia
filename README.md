@@ -46,7 +46,7 @@ Abra <http://localhost:8080>. Ao salvar uma tabela, o programa gera tudo de novo
 | `tables/glossary.tsv` | a tradução de cada lema |
 | `tables/booknames.tsv` | nomes dos livros, e quais livros são gerados |
 | `tables/constants.tsv` | textos fixos, como "Capítulo" |
-| `tables/hebrew/` | tabelas de verbos (ainda não usadas no texto) |
+| `tables/verb-exceptions.tsv` | formas verbais que fogem da regra |
 
 Detalhes em [`tables/README.md`](tables/README.md).
 

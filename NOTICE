@@ -8,6 +8,3 @@ https://github.com/openscriptures/morphhb (CC BY 4.0).
 
 Os identificadores de lema e a morfologia dessa obra são processados nos arquivos gerados em gen/ e na
 coluna lemma de tables/glossary.tsv.
-
-Os verbetes do cabeçalho das tabelas de verbos vêm do Open Scriptures HebrewLexicon
-(https://github.com/openscriptures/HebrewLexicon, CC BY 4.0), do Open Scriptures Hebrew Bible Project.
