@@ -9,17 +9,6 @@ import (
 
 const siteDir = "gen/output/site"
 
-func siteCmd() *cobra.Command {
-	return &cobra.Command{
-		Use:   "site",
-		Short: "Generate the static site from the glossed books",
-		Args:  cobra.NoArgs,
-		Run: func(cmd *cobra.Command, args []string) {
-			cobra.CheckErr(buildSite(cmd))
-		},
-	}
-}
-
 func buildSite(cmd *cobra.Command) error {
 	constants, err := pipeline.ReadConstants(constantsPath, "language", "site_title", "chapter", "contents", "previous", "next")
 	if err != nil {

@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"slices"
 	"strings"
 
 	"github.com/mniak/biblia/tools/biblia/bible"
@@ -26,7 +25,7 @@ const (
 )
 
 func Commands() []*cobra.Command {
-	return []*cobra.Command{buildCmd(), importCmd(), glossaryCmd(), glossCmd(), renderCmd(), siteCmd(), serveCmd()}
+	return []*cobra.Command{buildCmd(), glossaryCmd(), serveCmd()}
 }
 
 func buildCmd() *cobra.Command {
@@ -59,18 +58,6 @@ func build(cmd *cobra.Command) error {
 		}
 	}
 	return buildSite(cmd)
-}
-
-func importCmd() *cobra.Command {
-	return &cobra.Command{
-		Use:   "import BOOK",
-		Short: "Split the source text of a book into tokens",
-		Args:  cobra.MatchAll(cobra.ExactArgs(1), supportedBook),
-		Run: func(cmd *cobra.Command, args []string) {
-			cobra.CheckErr(SetupSources(cmd))
-			cobra.CheckErr(importBook(bookCode(args[0])))
-		},
-	}
 }
 
 func glossaryCmd() *cobra.Command {
@@ -133,51 +120,6 @@ func readGreek() ([]pipeline.Token, error) {
 
 func glossaryPath(language string) string {
 	return filepath.Join(tablesDir, language, "glossary.tsv")
-}
-
-func glossCmd() *cobra.Command {
-	return &cobra.Command{
-		Use:   "gloss BOOK",
-		Short: "Apply the glossary to an imported book",
-		Args:  cobra.ExactArgs(1),
-		Run: func(cmd *cobra.Command, args []string) {
-			cobra.CheckErr(glossBook(bookCode(args[0])))
-		},
-	}
-}
-
-func renderCmd() *cobra.Command {
-	return &cobra.Command{
-		Use:   "render [BOOK]",
-		Short: "Generate the text files of a glossed book, or of every book in tables/booknames.tsv",
-		Args:  cobra.MaximumNArgs(1),
-		Run: func(cmd *cobra.Command, args []string) {
-			cobra.CheckErr(render(cmd, args))
-		},
-	}
-}
-
-func render(cmd *cobra.Command, args []string) error {
-	if len(args) == 1 {
-		return renderBook(cmd, bookCode(args[0]))
-	}
-	books, err := pipeline.ReadBookNames(booknamesPath)
-	if err != nil {
-		return err
-	}
-	for _, b := range books {
-		if err := renderBook(cmd, bookCode(b.Code)); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-func supportedBook(_ *cobra.Command, args []string) error {
-	if book := bookCode(args[0]); !slices.Contains(macula.Books, book) {
-		return fmt.Errorf("unsupported book: %s", book)
-	}
-	return nil
 }
 
 func importBook(book bible.BookCode) error {

@@ -4,7 +4,7 @@
 
 | Pacote | Responsabilidade |
 |---|---|
-| `translate` | Comandos `build`, `import`, `glossary`, `gloss`, `render`, `site` |
+| `translate` | Comandos `build`, `serve`, `glossary` |
 | `site` | Gerador do site estático (modelos embutidos) |
 | `serve` | Servidor local com recarga automática |
 | `macula` | Baixa a tabela do MACULA e a divide em tokens |
