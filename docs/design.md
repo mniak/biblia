@@ -44,12 +44,12 @@ Os arquivos TSV são UTF-8, com cabeçalho. Campos não podem conter tab nem que
 ### `gen/intermediate/1-tokens/<LIVRO>.tsv`
 
 `ref` (`LIVRO.capítulo.versículo.palavra.segmento`), `word_id`, `kq` (vazio, `k` ketiv ou `q` qere), `lang`
-(`H` hebraico, `A` aramaico), `text`, `lemma`, `morph`, `translit_simple`, `translit_academic`.
+(`H` hebraico, `A` aramaico), `text`, `lemma`, `morph`, `translit_academic`, `translit_simple`.
 
 ### `tables/glossary.tsv`
 
-`lemma`, `form` (forma mais frequente, sem acentos), `translit`, `freq` (total nos livros importados) e
-`translation`, a única que você preenche. Ordenado por `freq` e, no empate, pelo alfabeto hebraico.
+`lemma`, `freq` (total nos livros importados), `hebrew` (forma mais frequente, sem acentos), `academic`, `simple`,
+`phonetic` e `translated`, a única que você preenche. Ordenado por `freq` e, no empate, pelo alfabeto hebraico.
 
 ### `tables/hebrew/<verbo>-<lema>.yaml`
 
@@ -67,8 +67,11 @@ A ordem é validada pelo programa: chave faltando, sobrando ou fora de lugar é 
 
 ### `tables/booknames.tsv` e `tables/constants.tsv`
 
-`code` e `name`; `key` e `value`. As chaves usadas são `language`, `site_title`, `chapter`, `contents`, `previous` e
-`next`.
+`code`, `hebrew`, `academic`, `simple`, `phonetic` e `translated`; `key` e `value`. As chaves usadas são
+`language`, `site_title`, `chapter`, `contents`, `previous` e `next`.
+
+Toda tabela com transliterações usa a mesma sequência: identificação, `hebrew`, `academic`, `simple`, `phonetic` e,
+por último, `translated`.
 
 ### `gen/output/plaintext/<LIVRO>.txt`
 

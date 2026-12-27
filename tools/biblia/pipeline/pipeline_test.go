@@ -6,16 +6,17 @@ import (
 	"testing"
 
 	"github.com/mniak/biblia/tools/biblia/hebrew"
+	"github.com/mniak/biblia/tools/biblia/portuguese"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 func TestUpdateGlossary_KeepsTranslations(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "glossary.tsv")
-	require.NoError(t, UpdateGlossary(path, []Token{{Lemma: "c", Text: "וְ"}, {Lemma: "1961", Text: "הָיָה"}}))
-	require.NoError(t, os.WriteFile(path, []byte("lemma\tform\ttranslit\tfreq\ttranslation\nc\t\t\t1\te\n1961\t\t\t1\tser\n"), 0o644))
+	require.NoError(t, UpdateGlossary(path, []Token{{Lemma: "c", Text: "וְ"}, {Lemma: "1961", Text: "הָיָה"}}, hebrew.SimpleTransliterator()))
+	require.NoError(t, os.WriteFile(path, []byte("lemma\tfreq\thebrew\tacademic\tsimple\tphonetic\ttranslated\nc\t1\t\t\t\t\te\n1961\t1\t\t\t\t\tser\n"), 0o644))
 
-	require.NoError(t, UpdateGlossary(path, []Token{{Lemma: "c"}, {Lemma: "c"}, {Lemma: "559"}, {Lemma: "1", KQ: Ketiv}}))
+	require.NoError(t, UpdateGlossary(path, []Token{{Lemma: "c"}, {Lemma: "c"}, {Lemma: "559"}, {Lemma: "1", KQ: Ketiv}}, hebrew.SimpleTransliterator()))
 
 	entries, err := ReadGlossary(path)
 	require.NoError(t, err)
@@ -35,7 +36,7 @@ func TestUpdateGlossary_FrequencyThenHebrewAlphabeticalOrder(t *testing.T) {
 		{Lemma: "4", Text: "אָב"},
 		{Lemma: "5", Text: "תָּו"},
 		{Lemma: "5", Text: "תָּו"},
-	}))
+	}, hebrew.SimpleTransliterator()))
 
 	entries, err := ReadGlossary(path)
 
@@ -102,19 +103,33 @@ func TestFormats(t *testing.T) {
 
 func TestUpdateGlossary_DuplicatedLemmasNeverLoseTranslations(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "glossary.tsv")
-	header := "lemma\tform\ttranslit\tfreq\ttranslation\n"
-	require.NoError(t, os.WriteFile(path, []byte(header+"c\t\t\t1\te\nc\t\t\t1\t\n9\t\t\t1\tnove\n9\t\t\t1\t\n"), 0o644))
+	header := "lemma\tfreq\thebrew\tacademic\tsimple\tphonetic\ttranslated\n"
+	require.NoError(t, os.WriteFile(path, []byte(header+"c\t1\t\t\t\t\te\nc\t1\t\t\t\t\t\n9\t1\t\t\t\t\tnove\n9\t1\t\t\t\t\t\n"), 0o644))
 
-	require.NoError(t, UpdateGlossary(path, []Token{{Lemma: "c"}}))
+	require.NoError(t, UpdateGlossary(path, []Token{{Lemma: "c"}}, hebrew.SimpleTransliterator()))
 
 	entries, err := ReadGlossary(path)
 	require.NoError(t, err)
 	assert.Equal(t, []GlossaryEntry{{Lemma: "c", Freq: 1, Translation: "e"}, {Lemma: "9", Translation: "nove"}}, entries)
 
-	conflicting := []byte(header + "c\t\t\t1\te\nc\t\t\t1\tmas\n")
+	conflicting := []byte(header + "c\t1\t\t\t\t\te\nc\t1\t\t\t\t\tmas\n")
 	require.NoError(t, os.WriteFile(path, conflicting, 0o644))
-	assert.Error(t, UpdateGlossary(path, []Token{{Lemma: "c"}}))
+	assert.Error(t, UpdateGlossary(path, []Token{{Lemma: "c"}}, hebrew.SimpleTransliterator()))
 	data, err := os.ReadFile(path)
 	require.NoError(t, err)
 	assert.Equal(t, conflicting, data)
+}
+
+func TestUpdateGlossary_Columns(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "glossary.tsv")
+
+	require.NoError(t, UpdateGlossary(path, []Token{
+		{Ref: "RUT.1.1.1.1", Lemma: "b", Text: "בִּ", TranslitSimple: "bi", TranslitAcademic: "bi"},
+		{Ref: "RUT.1.1.1.2", Lemma: "3117", Text: "ימֵי֙", TranslitSimple: "me", TranslitAcademic: "mê"},
+	}, portuguese.PhoneticTransliterator()))
+
+	data, err := os.ReadFile(path)
+	require.NoError(t, err)
+	assert.Equal(t, "lemma\tfreq\thebrew\tacademic\tsimple\tphonetic\ttranslated\n"+
+		"b\t1\tבִּ\tbi\tbi\tbi\t\n3117\t1\tימֵי\tmê\tme\tiemé\t\n", string(data))
 }

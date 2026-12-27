@@ -170,6 +170,13 @@ func TestTransliterators_Chunks(t *testing.T) {
 	}
 }
 
+func TestAcademic_DoubledLetterOpeningAChunk(t *testing.T) {
+	segments := []string{"וַ", "תֹּ֥אמֶר"}
+
+	assert.Equal(t, "tōʾmer", hebrew.AcademicTransliterator().TransliterateChunk(segments, 1, 2))
+	assert.Equal(t, "wattōʾmer", hebrew.AcademicTransliterator().TransliterateChunk(segments, 0, 2))
+}
+
 func TestTransliterators_Empty(t *testing.T) {
 	for _, word := range []string{"", "׃", "abc"} {
 		assert.Empty(t, PhoneticTransliterator().TransliterateWord(word), word)

@@ -9,17 +9,20 @@ você escreveu. O que está em `gen/` é o contrário: gerado, e não deve ser e
 |---|---|
 | `booknames.tsv`, `constants.tsv` | só lê |
 | `hebrew/*.yaml` | cria; se já existir, recusa |
-| `glossary.tsv` | só o comando `glossary` escreve: preserva `translation`, acrescenta lemas e **recalcula** `form`, `translit`, `freq` e a ordem |
+| `glossary.tsv` | só o comando `glossary` escreve: preserva `translated`, acrescenta lemas e **recalcula** as outras colunas e a ordem |
 
 ## `glossary.tsv`
 
-Uma linha por lema, da mais frequente para a menos frequente. Preencha só a coluna `translation`. Use `-` para
+Uma linha por lema, da mais frequente para a menos frequente. Preencha só a coluna `translated`, a última. Use `-` para
 omitir a palavra. Sem tradução, o texto mostra a transliteração.
 
 ## `booknames.tsv`
 
-`code` é o código USFM do livro e `name`, o nome que aparece no texto e no site. **Só os livros listados são
+`code` é o código USFM do livro e `translated`, o nome que aparece no texto e no site. **Só os livros listados são
 gerados**, na ordem das linhas. Sem nome, aparece o código.
+
+`hebrew` é o nome tradicional em hebraico, e `academic`, `simple` e `phonetic`, as suas transliterações. São só para
+consulta: não aparecem no texto gerado.
 
 ## `constants.tsv`
 

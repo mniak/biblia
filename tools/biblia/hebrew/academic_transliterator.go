@@ -61,7 +61,8 @@ func spellAcademic(word []Letter) string {
 		if l.Consonant == 'ש' && l.Sin {
 			consonant = "ś"
 		}
-		if l.Forte {
+		// the first letter of a segment read on its own is not written twice
+		if l.Forte && i > 0 {
 			consonant += consonant
 		}
 		if l.Furtive {

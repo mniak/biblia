@@ -91,7 +91,7 @@ func glossaryCmd() *cobra.Command {
 				}
 				all = append(all, tokens...)
 			}
-			return pipeline.UpdateGlossary(glossaryPath, all)
+			return pipeline.UpdateGlossary(glossaryPath, all, portuguese.PhoneticTransliterator())
 		},
 	}
 }

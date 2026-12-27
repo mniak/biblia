@@ -9,17 +9,21 @@ import (
 	"strconv"
 	"strings"
 	"unicode"
+
+	"github.com/mniak/biblia/tools/biblia/bible"
 )
 
 type GlossaryEntry struct {
 	Lemma       string
-	Form        string
-	Translit    string
 	Freq        int
+	Form        string
+	Academic    string
+	Simple      string
+	Phonetic    string
 	Translation string
 }
 
-var glossaryHeader = []string{"lemma", "form", "translit", "freq", "translation"}
+var glossaryHeader = []string{"lemma", "freq", "hebrew", "academic", "simple", "phonetic", "translated"}
 
 func ReadGlossary(path string) ([]GlossaryEntry, error) {
 	rows, err := readTSV(path, glossaryHeader)
@@ -29,23 +33,23 @@ func ReadGlossary(path string) ([]GlossaryEntry, error) {
 	entries := make([]GlossaryEntry, len(rows))
 	filled := map[string]string{}
 	for i, r := range rows {
-		if lemma, translation := r[0], r[4]; translation != "" {
+		if lemma, translation := r[0], r[6]; translation != "" {
 			if previous := filled[lemma]; previous != "" && previous != translation {
 				return nil, fmt.Errorf("%s: lemma %q has two translations: %q and %q", path, lemma, previous, translation)
 			}
 			filled[lemma] = translation
 		}
-		freq, err := strconv.Atoi(r[3])
+		freq, err := strconv.Atoi(r[1])
 		if err != nil {
 			return nil, err
 		}
-		entries[i] = GlossaryEntry{r[0], r[1], r[2], freq, r[4]}
+		entries[i] = GlossaryEntry{Lemma: r[0], Freq: freq, Form: r[2], Academic: r[3], Simple: r[4], Phonetic: r[5], Translation: r[6]}
 	}
 	return entries, nil
 }
 
 // UpdateGlossary adds new lemmas and refreshes the computed columns, never discarding translations.
-func UpdateGlossary(path string, tokens []Token) error {
+func UpdateGlossary(path string, tokens []Token, phonetic bible.ChunkTransliterator) error {
 	existing, err := ReadGlossary(path)
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return err
@@ -57,7 +61,7 @@ func UpdateGlossary(path string, tokens []Token) error {
 		}
 	}
 
-	entries := buildEntries(tokens)
+	entries := buildEntries(tokens, phonetic)
 	for i := range entries {
 		entries[i].Translation = translations[entries[i].Lemma]
 		delete(translations, entries[i].Lemma)
@@ -81,22 +85,37 @@ func UpdateGlossary(path string, tokens []Token) error {
 
 	rows := make([][]string, len(entries))
 	for i, e := range entries {
-		rows[i] = []string{e.Lemma, e.Form, e.Translit, strconv.Itoa(e.Freq), e.Translation}
+		rows[i] = []string{e.Lemma, strconv.Itoa(e.Freq), e.Form, e.Academic, e.Simple, e.Phonetic, e.Translation}
 	}
 	return writeTSV(path, glossaryHeader, rows)
 }
 
-func buildEntries(tokens []Token) []GlossaryEntry {
-	type form struct{ text, translit string }
+func buildEntries(tokens []Token, phonetic bible.ChunkTransliterator) []GlossaryEntry {
+	type form struct{ text, phonetic, simple, academic string }
+	compare := func(a, b form) int {
+		return cmp.Or(
+			cmp.Compare(a.text, b.text),
+			cmp.Compare(a.phonetic, b.phonetic),
+			cmp.Compare(a.simple, b.simple),
+			cmp.Compare(a.academic, b.academic),
+		)
+	}
 	forms := map[string]map[form]int{}
-	for _, t := range tokens {
-		if t.KQ == Ketiv {
-			continue
+	for start, end := 0, 0; start < len(tokens); start = end {
+		var word []string
+		for end = start; end < len(tokens) && wordRef(tokens[end].Ref) == wordRef(tokens[start].Ref); end++ {
+			word = append(word, tokens[end].Text)
 		}
-		if forms[t.Lemma] == nil {
-			forms[t.Lemma] = map[form]int{}
+		for i, t := range tokens[start:end] {
+			if t.KQ == Ketiv {
+				continue
+			}
+			if forms[t.Lemma] == nil {
+				forms[t.Lemma] = map[form]int{}
+			}
+			sound := phonetic.TransliterateChunk(word, i, i+1)
+			forms[t.Lemma][form{stripCantillation(t.Text), sound, t.TranslitSimple, t.TranslitAcademic}]++
 		}
-		forms[t.Lemma][form{stripCantillation(t.Text), t.TranslitSimple}]++
 	}
 
 	var entries []GlossaryEntry
@@ -105,13 +124,21 @@ func buildEntries(tokens []Token) []GlossaryEntry {
 		var total int
 		for f, n := range counts {
 			total += n
-			if n > counts[best] || n == counts[best] && cmp.Or(cmp.Compare(f.text, best.text), cmp.Compare(f.translit, best.translit)) < 0 {
+			if n > counts[best] || n == counts[best] && compare(f, best) < 0 {
 				best = f
 			}
 		}
-		entries = append(entries, GlossaryEntry{Lemma: lemma, Form: best.text, Translit: best.translit, Freq: total})
+		entries = append(entries, GlossaryEntry{
+			Lemma: lemma, Freq: total,
+			Form: best.text, Phonetic: best.phonetic, Simple: best.simple, Academic: best.academic,
+		})
 	}
 	return entries
+}
+
+// wordRef drops the segment number from a token reference.
+func wordRef(ref string) string {
+	return ref[:max(strings.LastIndex(ref, "."), 0)]
 }
 
 var finalLetters = strings.NewReplacer("ך", "כ", "ם", "מ", "ן", "נ", "ף", "פ", "ץ", "צ")
