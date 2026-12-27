@@ -17,7 +17,7 @@ func TestSimple_Examples(t *testing.T) {
 		"ὑπομονὴ":   "hypomone",
 		"τῶν":       "ton",
 		"ἁγίων":     "hagion",
-		"ἐστίν·":    "estin",
+		"ἐστίν·":    "estin;",
 		"οἱ":        "hoi",
 		"τηροῦντες": "terountes",
 		"τὰς":       "tas",
@@ -28,6 +28,9 @@ func TestSimple_Examples(t *testing.T) {
 		"τὴν":       "ten",
 		"πίστιν":    "pistin",
 		"Ἰησοῦ":     "Iesou",
+		"λόγος,":    "logos,",
+		"τίς;":      "tis?",
+		"κατ’":      "kat’",
 	}
 
 	trans := SimpleTransliterator()
