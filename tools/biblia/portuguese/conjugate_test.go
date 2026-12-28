@@ -12,17 +12,26 @@ import (
 
 var _ pipeline.Conjugator = &conjugator{}
 
-// withTable reads the exceptions of the translation itself, which teach the forms of "ser".
-func withTable(t *testing.T, extra ...bible.VerbForm) *conjugator {
-	exceptions, err := verbtable.ReadDir("../../../tables/verbs")
+const tablesDir = "../../../tables"
+
+func tables(t *testing.T) Tables {
+	read, err := ReadTables(tablesDir)
 	require.NoError(t, err)
-	c, err := Conjugator(append(exceptions, extra...)...)
+	return read
+}
+
+// withTable reads the tables of the translation itself, which teach the irregular verbs.
+func withTable(t *testing.T, extra ...bible.VerbForm) *conjugator {
+	exceptions, err := verbtable.ReadDir(tablesDir + "/verbs")
+	require.NoError(t, err)
+	c, err := Conjugator(tables(t), append(exceptions, extra...)...)
 	require.NoError(t, err)
 	return c
 }
 
+// regular knows no verb: every form follows the rules.
 func regular(t *testing.T) *conjugator {
-	c, err := Conjugator()
+	c, err := Conjugator(tables(t))
 	require.NoError(t, err)
 	return c
 }
@@ -39,7 +48,7 @@ func TestConjugate(t *testing.T) {
 		{"guardar", "Vqsfpa", "guardadas"}, {"guardar", "Vqa", "guardar"}, {"guardar", "Vqc", "guardar"},
 		{"comer", "Vqp3ms", "comeu"}, {"comer", "Vqv2fs", "come"}, {"comer", "Vqsfsa", "comida"},
 		{"partir", "Vqp3ms", "partiu"}, {"partir", "Vqi1cp", "partiremos"},
-		// no irregular verb is known
+		// no particular verb is known
 		{"fazer", "Vqp3ms", "fazeu"}, {"dizer", "Vqi1cs", "dizerei"},
 		{"ficar", "Vqp1cs", "fiquei"}, {"ficar", "Vqj3ms", "que fique"}, {"ficar", "Vqp3ms", "ficou"},
 		{"chegar", "Vqp1cs", "cheguei"}, {"começar", "Vqp1cs", "comecei"}, {"começar", "Vqj3mp", "que comecem"},
@@ -50,7 +59,6 @@ func TestConjugate(t *testing.T) {
 		{"levantar-se", "Vqrmsa", "levantando-se"}, {"levantar-se", "Vqc", "levantar-se"},
 		{"levantar-se", "Vqsmsa", "levantado"},
 		{"dar à luz", "Vqw3fs", "dou à luz"}, {"dar à luz", "Vqc", "dar à luz"},
-		{"pôr", "Vqsmsa", "posto"},
 	}
 	for _, test := range tests {
 		actual, ok := regular(t).Conjugate(test.base, test.morph)
@@ -104,7 +112,7 @@ func TestConjugate_Tables(t *testing.T) {
 	)
 	tests := []struct{ base, morph, expected string }{
 		{"dizer", "Vqp3ms", "disse"}, {"dizer", "Vqp3fs", "disse"}, {"dizer", "Vqw3ms", "disse"},
-		{"dizer", "Vqp3cp", "dizeram"}, {"dizer", "Vqi3ms", "dirá"}, {"dizer", "Vqq3fs", "dirá"},
+		{"dizer", "Vqp3cp", "disseram"}, {"dizer", "Vqi3ms", "dirá"}, {"dizer", "Vqq3fs", "dirá"},
 		{"dizer", "Vqj3ms", "que diga"}, {"dizer", "Vqh1cs", "que eu diga"}, {"dizer", "Vqrmpa", "dizente"},
 		{"dizer", "Vqc", "o dizer"}, {"dizer", "Vqa", "dizer"}, {"dizer a verdade", "Vqp3ms", "disse a verdade"},
 		{"abrir", "Vqsmsa", "aberto"}, {"abrir", "Vqsfpa", "abertas"},
@@ -122,13 +130,31 @@ func TestConjugate_Tables(t *testing.T) {
 	assert.Equal(t, "foi vista", passive)
 }
 
+func TestConjugate_IrregularTables(t *testing.T) {
+	tests := []struct{ base, morph, expected string }{
+		{"fazer", "Vqw3ms", "fez"}, {"dizer", "Vqi1cs", "direi"}, {"vir", "Vqw3mp", "vieram"},
+		{"satisfazer", "Vqp3ms", "satisfez"}, {"satisfazer", "Vqj3ms", "que satisfaça"}, {"repor", "Vqp3ms", "repôs"},
+		{"ter sede", "Vqp2ms", "tiveste sede"}, {"construir", "Vqp3cp", "construíram"},
+		{"pôr", "Vqsmsa", "posto"}, {"repor", "Vqsfsa", "reposta"}, {"dar à luz", "Vqw3fs", "deu à luz"},
+	}
+	for _, test := range tests {
+		actual, ok := withTable(t).Conjugate(test.base, test.morph)
+		assert.True(t, ok, "%s %s", test.base, test.morph)
+		assert.Equal(t, test.expected, actual, "%s %s", test.base, test.morph)
+	}
+	for base, expected := range map[string]string{"ver": "que vê", "manter": "que mantém", "guardar": "que guarda"} {
+		actual, _ := withTable(t).Relative(base, "Vqrmsa")
+		assert.Equal(t, expected, actual, base)
+	}
+}
+
 func TestConjugator_InvalidForm(t *testing.T) {
-	_, err := Conjugator(bible.VerbForm{Verb: "ser", Form: "present", Person: "1s", Translated: "sou"})
+	_, err := Conjugator(Tables{}, bible.VerbForm{Verb: "ser", Form: "gerund", Person: "1s", Translated: "sendo"})
 	assert.Error(t, err)
 }
 
 func TestVerbTable(t *testing.T) {
-	name, forms, err := VerbTable("levantar-se cedo")
+	name, forms, err := VerbTable("levantar-se cedo", tables(t))
 	require.NoError(t, err)
 	assert.Equal(t, "levantar-se", name)
 	got := map[string]string{}
@@ -143,9 +169,9 @@ func TestVerbTable(t *testing.T) {
 		assert.Equal(t, want, got[slot], slot)
 	}
 
-	name, _, err = VerbTable("pôr")
+	name, _, err = VerbTable("pôr", tables(t))
 	require.NoError(t, err)
 	assert.Equal(t, "pôr", name)
-	_, _, err = VerbTable("casa")
+	_, _, err = VerbTable("casa", tables(t))
 	assert.Error(t, err)
 }

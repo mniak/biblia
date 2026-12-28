@@ -1,0 +1,50 @@
+present:
+  3s: "" # ouve
+  3p: "" # ouvem
+perfect:
+  1s: "" # ouvi
+  2s: "" # ouviste
+  3s: "" # ouviu
+  1p: "" # ouvimos
+  2p: "" # ouvistes
+  3p: "" # ouviram
+weqatal:
+  1s: "" # ouvirei
+  2s: "" # ouvirás
+  3s: "" # ouvirá
+  1p: "" # ouviremos
+  2p: "" # ouvireis
+  3p: "" # ouvirão
+imperfect:
+  1s: "" # ouvirei
+  2s: "" # ouvirás
+  3s: "" # ouvirá
+  1p: "" # ouviremos
+  2p: "" # ouvireis
+  3p: "" # ouvirão
+wayyiqtol:
+  1s: "" # ouvi
+  2s: "" # ouviste
+  3s: "" # ouviu
+  1p: "" # ouvimos
+  2p: "" # ouvistes
+  3p: "" # ouviram
+cohortative:
+  1s: "que ouça" # que ouva
+  1p: "que ouçamos" # que ouvamos
+jussive:
+  2s: "que ouças" # que ouvas
+  3s: "que ouça" # que ouva
+  2p: "que ouçais" # que ouvais
+  3p: "que ouçam" # que ouvam
+imperative:
+  2s: "" # ouve
+  2p: "" # ouvi
+participle_active: "" # ouvindo
+participle_passive:
+  ms: "" # ouvido
+  fs: "" # ouvida
+  mp: "" # ouvidos
+  fp: "" # ouvidas
+infinitive_construct: "" # ouvir
+infinitive_absolute: "" # ouvir

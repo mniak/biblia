@@ -1,0 +1,50 @@
+present:
+  3s: "" # perde
+  3p: "" # perdem
+perfect:
+  1s: "" # perdi
+  2s: "" # perdeste
+  3s: "" # perdeu
+  1p: "" # perdemos
+  2p: "" # perdestes
+  3p: "" # perderam
+weqatal:
+  1s: "" # perderei
+  2s: "" # perderás
+  3s: "" # perderá
+  1p: "" # perderemos
+  2p: "" # perdereis
+  3p: "" # perderão
+imperfect:
+  1s: "" # perderei
+  2s: "" # perderás
+  3s: "" # perderá
+  1p: "" # perderemos
+  2p: "" # perdereis
+  3p: "" # perderão
+wayyiqtol:
+  1s: "" # perdi
+  2s: "" # perdeste
+  3s: "" # perdeu
+  1p: "" # perdemos
+  2p: "" # perdestes
+  3p: "" # perderam
+cohortative:
+  1s: "que perca" # que perda
+  1p: "que percamos" # que perdamos
+jussive:
+  2s: "que percas" # que perdas
+  3s: "que perca" # que perda
+  2p: "que percais" # que perdais
+  3p: "que percam" # que perdam
+imperative:
+  2s: "" # perde
+  2p: "" # perdei
+participle_active: "" # perdendo
+participle_passive:
+  ms: "" # perdido
+  fs: "" # perdida
+  mp: "" # perdidos
+  fp: "" # perdidas
+infinitive_construct: "" # perder
+infinitive_absolute: "" # perder

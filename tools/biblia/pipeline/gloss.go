@@ -1,28 +1,27 @@
 package pipeline
 
 import (
+	"strconv"
 	"strings"
 	"unicode"
 	"unicode/utf8"
+
+	"github.com/mniak/biblia/tools/biblia/bible"
 )
 
 // Conjugator inflects a verb of the translation as asked by the morphology of the original one.
 type Conjugator interface {
 	Conjugate(base, morph string) (string, bool)
 	Passive(base, morph string) (string, bool)
+	Relative(base, morph string) (string, bool)
+	Agree(segments []bible.Segment)
 }
 
 var passiveStems = map[string]bool{"niphal": true, "pual": true, "hophal": true}
 
-type Glossed struct {
-	Ref         string
-	Lemma       string
-	Morph       string
-	Text        string
-	Translation string
-}
+type Glossed = bible.Segment
 
-var glossedHeader = []string{"ref", "lemma", "morph", "text", "translation"}
+var glossedHeader = []string{"ref", "lemma", "morph", "text", "translation", "pause"}
 
 // Gloss translates each token with the glossary of its language.
 func Gloss(tokens []Token, glossaries map[string][]GlossaryEntry, conjugator Conjugator) []Glossed {
@@ -30,6 +29,7 @@ func Gloss(tokens []Token, glossaries map[string][]GlossaryEntry, conjugator Con
 	for language, glossary := range glossaries {
 		byLanguage[language] = translationsByKey(glossary)
 	}
+	names := nameForms(tokens)
 	glossed := make([]Glossed, len(tokens))
 	for i, t := range tokens {
 		key := t.key()
@@ -42,19 +42,26 @@ func Gloss(tokens []Token, glossaries map[string][]GlossaryEntry, conjugator Con
 			}
 		} else if key.class == ClassVerb && translation != "" && translation != Omit {
 			// what is not an infinitive is written as it was filled
-			if conjugated, ok := conjugator.Conjugate(translation, t.Morph); ok {
+			conjugate := conjugator.Conjugate
+			if i > 0 && tokens[i-1].Morph == "Td" {
+				if relative, ok := conjugator.Relative(translation, t.Morph); ok {
+					conjugate = func(string, string) (string, bool) { return relative, true }
+				}
+			}
+			if conjugated, ok := conjugate(translation, t.Morph); ok {
 				translation = conjugated
 			}
 		}
-		glossed[i] = Glossed{Ref: t.Ref, Lemma: t.Lemma, Morph: t.Morph, Text: t.Text, Translation: translation}
+		glossed[i] = Glossed{Ref: t.Ref, Lemma: t.Lemma, Morph: t.Morph, Text: names.text(t), Translation: translation, Pause: strings.Contains(t.Text, atnah)}
 	}
+	conjugator.Agree(glossed)
 	return glossed
 }
 
 func WriteGlossed(path string, glossed []Glossed) error {
 	rows := make([][]string, len(glossed))
 	for i, g := range glossed {
-		rows[i] = []string{g.Ref, g.Lemma, g.Morph, g.Text, g.Translation}
+		rows[i] = []string{g.Ref, g.Lemma, g.Morph, g.Text, g.Translation, strconv.FormatBool(g.Pause)}
 	}
 	return writeTSV(path, glossedHeader, rows)
 }
@@ -66,12 +73,14 @@ func ReadGlossed(path string) ([]Glossed, error) {
 	}
 	glossed := make([]Glossed, len(rows))
 	for i, r := range rows {
-		glossed[i] = Glossed{r[0], r[1], r[2], r[3], r[4]}
+		glossed[i] = Glossed{
+			Ref: r[0], Lemma: r[1], Morph: r[2], Text: r[3], Translation: r[4], Pause: r[5] == "true",
+		}
 	}
 	return glossed, nil
 }
 
-func (g Glossed) properName() bool { return strings.HasPrefix(g.Morph, "Np") }
+func properName(g Glossed) bool { return strings.HasPrefix(g.Morph, "Np") }
 
 func capitalize(s string) string {
 	first, size := utf8.DecodeRuneInString(s)

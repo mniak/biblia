@@ -1,10 +1,13 @@
+present:
+  3s: "é" # se
+  3p: "são" # sem
 perfect:
-  1s: "fui" # fui
-  2s: "foste" # foste
-  3s: "foi" # foi
-  1p: "fomos" # fomos
-  2p: "fostes" # fostes
-  3p: "foram" # foram
+  1s: "fui" # si
+  2s: "foste" # seste
+  3s: "foi" # seu
+  1p: "fomos" # semos
+  2p: "fostes" # sestes
+  3p: "foram" # seram
 weqatal:
   1s: "" # serei
   2s: "" # serás
@@ -20,23 +23,23 @@ imperfect:
   2p: "" # sereis
   3p: "" # serão
 wayyiqtol:
-  1s: "" # fui
-  2s: "" # foste
-  3s: "" # foi
-  1p: "" # fomos
-  2p: "" # fostes
-  3p: "" # foram
+  1s: "" # si
+  2s: "" # seste
+  3s: "" # seu
+  1p: "" # semos
+  2p: "" # sestes
+  3p: "" # seram
 cohortative:
-  1s: "que seja" # que seja
-  1p: "que sejamos" # que sejamos
+  1s: "que seja" # que sa
+  1p: "que sejamos" # que samos
 jussive:
-  2s: "que sejas" # que sejas
-  3s: "que seja" # que seja
-  2p: "que sejais" # que sejais
-  3p: "que sejam" # que sejam
+  2s: "que sejas" # que sas
+  3s: "que seja" # que sa
+  2p: "que sejais" # que sais
+  3p: "que sejam" # que sam
 imperative:
-  2s: "sê" # sê
-  2p: "sede" # sede
+  2s: "sê" # se
+  2p: "sede" # sei
 participle_active: "" # sendo
 participle_passive:
   ms: "" # sido

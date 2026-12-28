@@ -23,15 +23,16 @@ func TestSuggester(t *testing.T) {
 	english := lexicon([2]string{"Ruth", "00000001"}, [2]string{"ruth", "00000002"}, [2]string{"house", "00000003"})
 	target := lexicon([2]string{"Babe Rute", "00000001"}, [2]string{"Rute", "00000001"}, [2]string{"compaixão", "00000002"}, [2]string{"casa", "00000003"})
 
-	name := pipeline.GlossaryEntry{Class: pipeline.ClassName, English: "Ruth"}
-	noun := pipeline.GlossaryEntry{Class: pipeline.ClassNoun, English: "house"}
-	onlyCommon := pipeline.GlossaryEntry{Class: pipeline.ClassName, English: "house"}
+	name := pipeline.GlossaryEntry{Lemma: "Ruth", Class: pipeline.ClassName}
+	noun := pipeline.GlossaryEntry{Lemma: "house", Class: pipeline.ClassNoun}
+	onlyCommon := pipeline.GlossaryEntry{Lemma: "house", Class: pipeline.ClassName}
+	glosses := func(e pipeline.GlossaryEntry) []string { return []string{e.Lemma} }
 
-	words := suggester(english, target, false)
+	words := suggester(english, target, glosses, false)
 	assert.Empty(t, words(name))
 	assert.Equal(t, "casa", words(noun))
 
-	names := suggester(english, target, true)
+	names := suggester(english, target, glosses, true)
 	assert.Equal(t, "Rute", names(name))
 	assert.Empty(t, names(noun))
 	assert.Empty(t, names(onlyCommon))

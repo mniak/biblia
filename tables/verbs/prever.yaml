@@ -1,0 +1,51 @@
+template: ver
+present:
+  3s: "" # prevê
+  3p: "" # preveem
+perfect:
+  1s: "" # previ
+  2s: "" # previste
+  3s: "" # previu
+  1p: "" # previmos
+  2p: "" # previstes
+  3p: "" # previram
+weqatal:
+  1s: "" # preverei
+  2s: "" # preverás
+  3s: "" # preverá
+  1p: "" # preveremos
+  2p: "" # prevereis
+  3p: "" # preverão
+imperfect:
+  1s: "" # preverei
+  2s: "" # preverás
+  3s: "" # preverá
+  1p: "" # preveremos
+  2p: "" # prevereis
+  3p: "" # preverão
+wayyiqtol:
+  1s: "" # previ
+  2s: "" # preveste
+  3s: "" # preveu
+  1p: "" # prevemos
+  2p: "" # prevestes
+  3p: "" # preveram
+cohortative:
+  1s: "" # que preveja
+  1p: "" # que prevejamos
+jussive:
+  2s: "" # que prevejas
+  3s: "" # que preveja
+  2p: "" # que prevejais
+  3p: "" # que prevejam
+imperative:
+  2s: "" # prevê
+  2p: "" # prevede
+participle_active: "" # prevendo
+participle_passive:
+  ms: "" # previsto
+  fs: "" # previda
+  mp: "" # previdos
+  fp: "" # previdas
+infinitive_construct: "" # prever
+infinitive_absolute: "" # prever

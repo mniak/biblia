@@ -1,0 +1,51 @@
+template: dizer
+present:
+  3s: "" # maldiz
+  3p: "" # maldizem
+perfect:
+  1s: "" # maldisse
+  2s: "" # maldisseste
+  3s: "" # maldisse
+  1p: "" # maldissemos
+  2p: "" # maldissestes
+  3p: "" # maldisseram
+weqatal:
+  1s: "" # maldizerei
+  2s: "" # maldizerás
+  3s: "" # maldizerá
+  1p: "" # maldizeremos
+  2p: "" # maldizereis
+  3p: "" # maldizerão
+imperfect:
+  1s: "" # maldirei
+  2s: "" # maldirás
+  3s: "" # maldirá
+  1p: "" # maldiremos
+  2p: "" # maldireis
+  3p: "" # maldirão
+wayyiqtol:
+  1s: "" # maldizi
+  2s: "" # maldizeste
+  3s: "" # maldizeu
+  1p: "" # maldizemos
+  2p: "" # maldizestes
+  3p: "" # maldizeram
+cohortative:
+  1s: "" # que maldiga
+  1p: "" # que maldigamos
+jussive:
+  2s: "" # que maldigas
+  3s: "" # que maldiga
+  2p: "" # que maldigais
+  3p: "" # que maldigam
+imperative:
+  2s: "" # maldiz
+  2p: "" # maldizei
+participle_active: "" # maldizendo
+participle_passive:
+  ms: "" # maldito
+  fs: "" # maldizida
+  mp: "" # maldizidos
+  fp: "" # maldizidas
+infinitive_construct: "" # maldizer
+infinitive_absolute: "" # maldizer

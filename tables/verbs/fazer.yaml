@@ -1,0 +1,50 @@
+present:
+  3s: "faz" # faze
+  3p: "fazem" # fazem
+perfect:
+  1s: "fiz" # fazi
+  2s: "fizeste" # fazeste
+  3s: "fez" # fazeu
+  1p: "fizemos" # fazemos
+  2p: "fizestes" # fazestes
+  3p: "fizeram" # fazeram
+weqatal:
+  1s: "" # fazerei
+  2s: "" # fazerás
+  3s: "" # fazerá
+  1p: "" # fazeremos
+  2p: "" # fazereis
+  3p: "" # fazerão
+imperfect:
+  1s: "farei" # fazerei
+  2s: "farás" # fazerás
+  3s: "fará" # fazerá
+  1p: "faremos" # fazeremos
+  2p: "fareis" # fazereis
+  3p: "farão" # fazerão
+wayyiqtol:
+  1s: "" # fazi
+  2s: "" # fazeste
+  3s: "" # fazeu
+  1p: "" # fazemos
+  2p: "" # fazestes
+  3p: "" # fazeram
+cohortative:
+  1s: "que faça" # que faza
+  1p: "que façamos" # que fazamos
+jussive:
+  2s: "que faças" # que fazas
+  3s: "que faça" # que faza
+  2p: "que façais" # que fazais
+  3p: "que façam" # que fazam
+imperative:
+  2s: "faz" # faze
+  2p: "fazei" # fazei
+participle_active: "" # fazendo
+participle_passive:
+  ms: "feito" # fazido
+  fs: "" # fazida
+  mp: "" # fazidos
+  fp: "" # fazidas
+infinitive_construct: "" # fazer
+infinitive_absolute: "" # fazer

@@ -1,0 +1,50 @@
+present:
+  3s: "põe" # po
+  3p: "põem" # poem
+perfect:
+  1s: "pus" # poi
+  2s: "puseste" # poste
+  3s: "pôs" # poou
+  1p: "pusemos" # pomos
+  2p: "pusestes" # postes
+  3p: "puseram" # poram
+weqatal:
+  1s: "" # porei
+  2s: "" # porás
+  3s: "" # porá
+  1p: "" # poremos
+  2p: "" # poreis
+  3p: "" # porão
+imperfect:
+  1s: "" # porei
+  2s: "" # porás
+  3s: "" # porá
+  1p: "" # poremos
+  2p: "" # poreis
+  3p: "" # porão
+wayyiqtol:
+  1s: "" # poi
+  2s: "" # poste
+  3s: "" # poou
+  1p: "" # pomos
+  2p: "" # postes
+  3p: "" # poram
+cohortative:
+  1s: "" # que poa
+  1p: "" # que poamos
+jussive:
+  2s: "" # que poas
+  3s: "" # que poa
+  2p: "" # que poais
+  3p: "" # que poam
+imperative:
+  2s: "" # po
+  2p: "" # poi
+participle_active: "" # pondo
+participle_passive:
+  ms: "posto" # poido
+  fs: "" # poida
+  mp: "" # poidos
+  fp: "" # poidas
+infinitive_construct: "" # pôr
+infinitive_absolute: "" # pôr

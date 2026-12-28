@@ -1,0 +1,51 @@
+template: pôr
+present:
+  3s: "" # compõe
+  3p: "" # compõem
+perfect:
+  1s: "" # compus
+  2s: "" # compuseste
+  3s: "" # compôs
+  1p: "" # compusemos
+  2p: "" # compusestes
+  3p: "" # compuseram
+weqatal:
+  1s: "" # comporei
+  2s: "" # comporás
+  3s: "" # comporá
+  1p: "" # comporemos
+  2p: "" # comporeis
+  3p: "" # comporão
+imperfect:
+  1s: "" # comporei
+  2s: "" # comporás
+  3s: "" # comporá
+  1p: "" # comporemos
+  2p: "" # comporeis
+  3p: "" # comporão
+wayyiqtol:
+  1s: "" # compoi
+  2s: "" # composte
+  3s: "" # compoou
+  1p: "" # compomos
+  2p: "" # compostes
+  3p: "" # comporam
+cohortative:
+  1s: "" # que compoa
+  1p: "" # que compoamos
+jussive:
+  2s: "" # que compoas
+  3s: "" # que compoa
+  2p: "" # que compoais
+  3p: "" # que compoam
+imperative:
+  2s: "" # compo
+  2p: "" # compoi
+participle_active: "" # compondo
+participle_passive:
+  ms: "" # composto
+  fs: "" # compoida
+  mp: "" # compoidos
+  fp: "" # compoidas
+infinitive_construct: "" # compor
+infinitive_absolute: "" # compor

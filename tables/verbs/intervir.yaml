@@ -1,0 +1,51 @@
+template: vir
+present:
+  3s: "intervém" # intervem
+  3p: "intervêm" # intervêm
+perfect:
+  1s: "" # intervim
+  2s: "" # intervieste
+  3s: "" # interveio
+  1p: "" # interviemos
+  2p: "" # interviestes
+  3p: "" # intervieram
+weqatal:
+  1s: "" # intervirei
+  2s: "" # intervirás
+  3s: "" # intervirá
+  1p: "" # interviremos
+  2p: "" # intervireis
+  3p: "" # intervirão
+imperfect:
+  1s: "" # intervirei
+  2s: "" # intervirás
+  3s: "" # intervirá
+  1p: "" # interviremos
+  2p: "" # intervireis
+  3p: "" # intervirão
+wayyiqtol:
+  1s: "" # intervi
+  2s: "" # interviste
+  3s: "" # interviu
+  1p: "" # intervimos
+  2p: "" # intervistes
+  3p: "" # interviram
+cohortative:
+  1s: "" # que intervenha
+  1p: "" # que intervenhamos
+jussive:
+  2s: "" # que intervenhas
+  3s: "" # que intervenha
+  2p: "" # que intervenhais
+  3p: "" # que intervenham
+imperative:
+  2s: "" # intervem
+  2p: "" # intervinde
+participle_active: "" # intervindo
+participle_passive:
+  ms: "" # intervindo
+  fs: "" # intervida
+  mp: "" # intervidos
+  fp: "" # intervidas
+infinitive_construct: "" # intervir
+infinitive_absolute: "" # intervir

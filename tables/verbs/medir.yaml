@@ -1,0 +1,50 @@
+present:
+  3s: "" # mede
+  3p: "" # medem
+perfect:
+  1s: "" # medi
+  2s: "" # mediste
+  3s: "" # mediu
+  1p: "" # medimos
+  2p: "" # medistes
+  3p: "" # mediram
+weqatal:
+  1s: "" # medirei
+  2s: "" # medirás
+  3s: "" # medirá
+  1p: "" # mediremos
+  2p: "" # medireis
+  3p: "" # medirão
+imperfect:
+  1s: "" # medirei
+  2s: "" # medirás
+  3s: "" # medirá
+  1p: "" # mediremos
+  2p: "" # medireis
+  3p: "" # medirão
+wayyiqtol:
+  1s: "" # medi
+  2s: "" # mediste
+  3s: "" # mediu
+  1p: "" # medimos
+  2p: "" # medistes
+  3p: "" # mediram
+cohortative:
+  1s: "que meça" # que meda
+  1p: "que meçamos" # que medamos
+jussive:
+  2s: "que meças" # que medas
+  3s: "que meça" # que meda
+  2p: "que meçais" # que medais
+  3p: "que meçam" # que medam
+imperative:
+  2s: "" # mede
+  2p: "" # medi
+participle_active: "" # medindo
+participle_passive:
+  ms: "" # medido
+  fs: "" # medida
+  mp: "" # medidos
+  fp: "" # medidas
+infinitive_construct: "" # medir
+infinitive_absolute: "" # medir

@@ -1,0 +1,51 @@
+template: pôr
+present:
+  3s: "" # dispõe
+  3p: "" # dispõem
+perfect:
+  1s: "" # dispus
+  2s: "" # dispuseste
+  3s: "" # dispôs
+  1p: "" # dispusemos
+  2p: "" # dispusestes
+  3p: "" # dispuseram
+weqatal:
+  1s: "" # disporei
+  2s: "" # disporás
+  3s: "" # disporá
+  1p: "" # disporemos
+  2p: "" # disporeis
+  3p: "" # disporão
+imperfect:
+  1s: "" # disporei
+  2s: "" # disporás
+  3s: "" # disporá
+  1p: "" # disporemos
+  2p: "" # disporeis
+  3p: "" # disporão
+wayyiqtol:
+  1s: "" # dispoi
+  2s: "" # disposte
+  3s: "" # dispoou
+  1p: "" # dispomos
+  2p: "" # dispostes
+  3p: "" # disporam
+cohortative:
+  1s: "" # que dispoa
+  1p: "" # que dispoamos
+jussive:
+  2s: "" # que dispoas
+  3s: "" # que dispoa
+  2p: "" # que dispoais
+  3p: "" # que dispoam
+imperative:
+  2s: "" # dispo
+  2p: "" # dispoi
+participle_active: "" # dispondo
+participle_passive:
+  ms: "" # disposto
+  fs: "" # dispoida
+  mp: "" # dispoidos
+  fp: "" # dispoidas
+infinitive_construct: "" # dispor
+infinitive_absolute: "" # dispor

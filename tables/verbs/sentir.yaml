@@ -1,0 +1,50 @@
+present:
+  3s: "" # sente
+  3p: "" # sentem
+perfect:
+  1s: "" # senti
+  2s: "" # sentiste
+  3s: "" # sentiu
+  1p: "" # sentimos
+  2p: "" # sentistes
+  3p: "" # sentiram
+weqatal:
+  1s: "" # sentirei
+  2s: "" # sentirás
+  3s: "" # sentirá
+  1p: "" # sentiremos
+  2p: "" # sentireis
+  3p: "" # sentirão
+imperfect:
+  1s: "" # sentirei
+  2s: "" # sentirás
+  3s: "" # sentirá
+  1p: "" # sentiremos
+  2p: "" # sentireis
+  3p: "" # sentirão
+wayyiqtol:
+  1s: "" # senti
+  2s: "" # sentiste
+  3s: "" # sentiu
+  1p: "" # sentimos
+  2p: "" # sentistes
+  3p: "" # sentiram
+cohortative:
+  1s: "que sinta" # que senta
+  1p: "que sintamos" # que sentamos
+jussive:
+  2s: "que sintas" # que sentas
+  3s: "que sinta" # que senta
+  2p: "que sintais" # que sentais
+  3p: "que sintam" # que sentam
+imperative:
+  2s: "" # sente
+  2p: "" # senti
+participle_active: "" # sentindo
+participle_passive:
+  ms: "" # sentido
+  fs: "" # sentida
+  mp: "" # sentidos
+  fp: "" # sentidas
+infinitive_construct: "" # sentir
+infinitive_absolute: "" # sentir

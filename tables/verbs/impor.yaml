@@ -1,0 +1,51 @@
+template: pôr
+present:
+  3s: "" # impõe
+  3p: "" # impõem
+perfect:
+  1s: "" # impus
+  2s: "" # impuseste
+  3s: "" # impôs
+  1p: "" # impusemos
+  2p: "" # impusestes
+  3p: "" # impuseram
+weqatal:
+  1s: "" # imporei
+  2s: "" # imporás
+  3s: "" # imporá
+  1p: "" # imporemos
+  2p: "" # imporeis
+  3p: "" # imporão
+imperfect:
+  1s: "" # imporei
+  2s: "" # imporás
+  3s: "" # imporá
+  1p: "" # imporemos
+  2p: "" # imporeis
+  3p: "" # imporão
+wayyiqtol:
+  1s: "" # impoi
+  2s: "" # imposte
+  3s: "" # impoou
+  1p: "" # impomos
+  2p: "" # impostes
+  3p: "" # imporam
+cohortative:
+  1s: "" # que impoa
+  1p: "" # que impoamos
+jussive:
+  2s: "" # que impoas
+  3s: "" # que impoa
+  2p: "" # que impoais
+  3p: "" # que impoam
+imperative:
+  2s: "" # impo
+  2p: "" # impoi
+participle_active: "" # impondo
+participle_passive:
+  ms: "" # imposto
+  fs: "" # impoida
+  mp: "" # impoidos
+  fp: "" # impoidas
+infinitive_construct: "" # impor
+infinitive_absolute: "" # impor

@@ -1,0 +1,50 @@
+present:
+  3s: "" # pede
+  3p: "" # pedem
+perfect:
+  1s: "" # pedi
+  2s: "" # pediste
+  3s: "" # pediu
+  1p: "" # pedimos
+  2p: "" # pedistes
+  3p: "" # pediram
+weqatal:
+  1s: "" # pedirei
+  2s: "" # pedirás
+  3s: "" # pedirá
+  1p: "" # pediremos
+  2p: "" # pedireis
+  3p: "" # pedirão
+imperfect:
+  1s: "" # pedirei
+  2s: "" # pedirás
+  3s: "" # pedirá
+  1p: "" # pediremos
+  2p: "" # pedireis
+  3p: "" # pedirão
+wayyiqtol:
+  1s: "" # pedi
+  2s: "" # pediste
+  3s: "" # pediu
+  1p: "" # pedimos
+  2p: "" # pedistes
+  3p: "" # pediram
+cohortative:
+  1s: "que peça" # que peda
+  1p: "que peçamos" # que pedamos
+jussive:
+  2s: "que peças" # que pedas
+  3s: "que peça" # que peda
+  2p: "que peçais" # que pedais
+  3p: "que peçam" # que pedam
+imperative:
+  2s: "" # pede
+  2p: "" # pedi
+participle_active: "" # pedindo
+participle_passive:
+  ms: "" # pedido
+  fs: "" # pedida
+  mp: "" # pedidos
+  fp: "" # pedidas
+infinitive_construct: "" # pedir
+infinitive_absolute: "" # pedir

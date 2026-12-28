@@ -1,0 +1,51 @@
+template: ver
+present:
+  3s: "" # revê
+  3p: "" # reveem
+perfect:
+  1s: "" # revi
+  2s: "" # reviste
+  3s: "" # reviu
+  1p: "" # revimos
+  2p: "" # revistes
+  3p: "" # reviram
+weqatal:
+  1s: "" # reverei
+  2s: "" # reverás
+  3s: "" # reverá
+  1p: "" # reveremos
+  2p: "" # revereis
+  3p: "" # reverão
+imperfect:
+  1s: "" # reverei
+  2s: "" # reverás
+  3s: "" # reverá
+  1p: "" # reveremos
+  2p: "" # revereis
+  3p: "" # reverão
+wayyiqtol:
+  1s: "" # revi
+  2s: "" # reveste
+  3s: "" # reveu
+  1p: "" # revemos
+  2p: "" # revestes
+  3p: "" # reveram
+cohortative:
+  1s: "" # que reveja
+  1p: "" # que revejamos
+jussive:
+  2s: "" # que revejas
+  3s: "" # que reveja
+  2p: "" # que revejais
+  3p: "" # que revejam
+imperative:
+  2s: "" # revê
+  2p: "" # revede
+participle_active: "" # revendo
+participle_passive:
+  ms: "" # revisto
+  fs: "" # revida
+  mp: "" # revidos
+  fp: "" # revidas
+infinitive_construct: "" # rever
+infinitive_absolute: "" # rever

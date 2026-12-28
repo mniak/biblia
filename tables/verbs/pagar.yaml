@@ -1,0 +1,50 @@
+present:
+  3s: "" # paga
+  3p: "" # pagam
+perfect:
+  1s: "" # paguei
+  2s: "" # pagaste
+  3s: "" # pagou
+  1p: "" # pagamos
+  2p: "" # pagastes
+  3p: "" # pagaram
+weqatal:
+  1s: "" # pagarei
+  2s: "" # pagarás
+  3s: "" # pagará
+  1p: "" # pagaremos
+  2p: "" # pagareis
+  3p: "" # pagarão
+imperfect:
+  1s: "" # pagarei
+  2s: "" # pagarás
+  3s: "" # pagará
+  1p: "" # pagaremos
+  2p: "" # pagareis
+  3p: "" # pagarão
+wayyiqtol:
+  1s: "" # paguei
+  2s: "" # pagaste
+  3s: "" # pagou
+  1p: "" # pagamos
+  2p: "" # pagastes
+  3p: "" # pagaram
+cohortative:
+  1s: "" # que pague
+  1p: "" # que paguemos
+jussive:
+  2s: "" # que pagues
+  3s: "" # que pague
+  2p: "" # que pagueis
+  3p: "" # que paguem
+imperative:
+  2s: "" # paga
+  2p: "" # pagai
+participle_active: "" # pagando
+participle_passive:
+  ms: "pago" # pagado
+  fs: "" # pagada
+  mp: "" # pagados
+  fp: "" # pagadas
+infinitive_construct: "" # pagar
+infinitive_absolute: "" # pagar

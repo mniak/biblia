@@ -1,0 +1,50 @@
+present:
+  3s: "constrói" # construe
+  3p: "constroem" # construem
+perfect:
+  1s: "construí" # construi
+  2s: "construíste" # construiste
+  3s: "construiu" # construiu
+  1p: "construímos" # construimos
+  2p: "construístes" # construistes
+  3p: "construíram" # construiram
+weqatal:
+  1s: "" # construirei
+  2s: "" # construirás
+  3s: "" # construirá
+  1p: "" # construiremos
+  2p: "" # construireis
+  3p: "" # construirão
+imperfect:
+  1s: "" # construirei
+  2s: "" # construirás
+  3s: "" # construirá
+  1p: "" # construiremos
+  2p: "" # construireis
+  3p: "" # construirão
+wayyiqtol:
+  1s: "" # construi
+  2s: "" # construiste
+  3s: "" # construiu
+  1p: "" # construimos
+  2p: "" # construistes
+  3p: "" # construiram
+cohortative:
+  1s: "" # que construa
+  1p: "" # que construamos
+jussive:
+  2s: "" # que construas
+  3s: "" # que construa
+  2p: "" # que construais
+  3p: "" # que construam
+imperative:
+  2s: "" # construe
+  2p: "" # construi
+participle_active: "" # construindo
+participle_passive:
+  ms: "construído" # construido
+  fs: "" # construida
+  mp: "" # construidos
+  fp: "" # construidas
+infinitive_construct: "" # construir
+infinitive_absolute: "" # construir

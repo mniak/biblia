@@ -10,7 +10,6 @@ import (
 	"github.com/mniak/biblia/tools/biblia/macula"
 	"github.com/mniak/biblia/tools/biblia/pipeline"
 	"github.com/mniak/biblia/tools/biblia/portuguese"
-	"github.com/mniak/biblia/tools/biblia/strong"
 	"github.com/mniak/biblia/tools/biblia/verbtable"
 	"github.com/spf13/cobra"
 )
@@ -18,7 +17,6 @@ import (
 const (
 	maculaPath    = "assets/macula-hebrew/macula-hebrew.tsv"
 	maculaGreek   = "assets/macula-greek/macula-greek.tsv"
-	lexiconPath   = "assets/hebrew-lexicon/HebrewStrong.xml"
 	tokensDir     = "gen/intermediate/1-tokens"
 	booknamesPath = "tables/booknames.tsv"
 	verbsDir      = "tables/verbs"
@@ -75,39 +73,42 @@ func glossaryCmd() *cobra.Command {
 }
 
 func updateGlossary(cmd *cobra.Command) error {
-	dictionary, err := readDictionary(cmd)
+	byLanguage, err := readSources(cmd)
 	if err != nil {
 		return err
-	}
-	file, err := os.Open(maculaPath)
-	if err != nil {
-		return err
-	}
-	defer file.Close()
-	old, err := macula.Parse(file, macula.Books...)
-	if err != nil {
-		return err
-	}
-	greek, err := readGreek()
-	if err != nil {
-		return err
-	}
-	byLanguage := map[string][]pipeline.Token{}
-	for _, t := range append(old, greek...) {
-		byLanguage[t.Language()] = append(byLanguage[t.Language()], t)
 	}
 	for _, language := range pipeline.Languages {
-		define := dictionary.Define
-		// the dictionary is only of Hebrew and Aramaic
-		if language == pipeline.Greek {
-			define = func(string, string) string { return "" }
-		}
-		if err := pipeline.UpdateGlossary(glossaryPath(language), byLanguage[language], define); err != nil {
+		if err := pipeline.UpdateGlossary(glossaryPath(language), byLanguage[language]); err != nil {
 			return err
 		}
 		cmd.Println(glossaryPath(language))
 	}
 	return nil
+}
+
+// readSources reads every book of the sources, grouped by original language.
+func readSources(cmd *cobra.Command) (map[string][]pipeline.Token, error) {
+	if err := SetupSources(cmd); err != nil {
+		return nil, err
+	}
+	file, err := os.Open(maculaPath)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
+	old, err := macula.Parse(file, macula.Books...)
+	if err != nil {
+		return nil, err
+	}
+	greek, err := readGreek()
+	if err != nil {
+		return nil, err
+	}
+	byLanguage := map[string][]pipeline.Token{}
+	for _, t := range append(old, greek...) {
+		byLanguage[t.Language()] = append(byLanguage[t.Language()], t)
+	}
+	return byLanguage, nil
 }
 
 func readGreek() ([]pipeline.Token, error) {
@@ -137,18 +138,6 @@ func importBook(book bible.BookCode) error {
 	return pipeline.WriteTokens(tokensPath(book), tokens)
 }
 
-func readDictionary(cmd *cobra.Command) (strong.Dictionary, error) {
-	if err := SetupSources(cmd); err != nil {
-		return nil, err
-	}
-	file, err := os.Open(lexiconPath)
-	if err != nil {
-		return nil, err
-	}
-	defer file.Close()
-	return strong.Parse(file)
-}
-
 func glossBook(book bible.BookCode) error {
 	tokens, err := pipeline.ReadTokens(tokensPath(book))
 	if err != nil {
@@ -166,7 +155,11 @@ func glossBook(book bible.BookCode) error {
 	if err != nil {
 		return err
 	}
-	conjugator, err := portuguese.Conjugator(forms...)
+	tables, err := portuguese.ReadTables(tablesDir)
+	if err != nil {
+		return err
+	}
+	conjugator, err := portuguese.Conjugator(tables, forms...)
 	if err != nil {
 		return fmt.Errorf("%s: %w", verbsDir, err)
 	}

@@ -13,15 +13,16 @@ import (
 type slot struct{ verb, form, person string }
 
 type conjugator struct {
-	table map[slot]string
+	table  map[slot]string
+	tables Tables
 }
 
 var personNames = [6]string{"1s", "2s", "3s", "1p", "2p", "3p"}
 
-// Conjugator inflects a Portuguese infinitive following the morphology of a Hebrew verb, by regular rules
-// unless the form is filled in the table of the verb. What is filled is written as it is.
-func Conjugator(forms ...bible.VerbForm) (*conjugator, error) {
-	c := &conjugator{table: map[slot]string{}}
+// Conjugator inflects a Portuguese infinitive following the morphology of a Hebrew verb, by the rules of the
+// language, which know no particular verb, unless the form is filled in the table of the verb. What is filled is written as it is.
+func Conjugator(tables Tables, forms ...bible.VerbForm) (*conjugator, error) {
+	c := &conjugator{table: map[slot]string{}, tables: tables}
 	for _, f := range forms {
 		if !verbtable.Valid(f.Form, f.Person) {
 			return nil, fmt.Errorf("verb %q: unknown form: %s %s", f.Verb, f.Form, f.Person)
@@ -42,6 +43,8 @@ var tenses = map[string]string{
 	"cohortative": "subjunctive", "jussive": "subjunctive", "imperative": "imperative",
 	"participle_active": "gerund", "participle_passive": "participle",
 	"infinitive_construct": "infinitive", "infinitive_absolute": "infinitive",
+	// not a Hebrew form: the translation needs it for participles used as nouns
+	"present": "present",
 }
 
 // equivalents are the forms written the same way in Portuguese, so that filling one of them is enough.
@@ -70,22 +73,15 @@ type form struct {
 	agreement string
 }
 
-func (v verb) infinitive() string {
-	// "pôr" is split into "p" and the class of "or", without its accent
-	if v.stem+v.class == "por" {
-		return "pôr"
-	}
-	return v.stem + v.class
-}
-
 // VerbTable returns the regular forms of a verb and the name that its table must have, which is the infinitive
 // without the complements.
-func VerbTable(text string) (string, []bible.VerbForm, error) {
-	b, ok := parseBase(text)
+func VerbTable(text string, tables Tables) (string, []bible.VerbForm, error) {
+	b, ok := tables.parseBase(text)
 	if !ok {
 		return "", nil, fmt.Errorf("not a Portuguese infinitive: %q", text)
 	}
 	name := b.tableName()
+	c := &conjugator{tables: tables}
 	var forms []bible.VerbForm
 	for _, tableForm := range verbtable.Forms {
 		for _, person := range tableForm.Persons {
@@ -93,7 +89,7 @@ func VerbTable(text string) (string, []bible.VerbForm, error) {
 			f.person = max(slices.Index(personNames[:], person), 0)
 			word := name
 			if f.tense != "infinitive" {
-				word = byRule(b, f)
+				word = c.byRule(b, f)
 			}
 			forms = append(forms, bible.VerbForm{Verb: name, Form: tableForm.Name, Person: person, Translated: word})
 		}
@@ -138,33 +134,44 @@ func parseForm(morph string) (form, bool) {
 	return f, true
 }
 
-var pronouns = [6]string{"me", "te", "se", "nos", "vos", "se"}
-
 type base struct {
-	verb      verb
+	verb verb
+	// pronoun is the one written with the infinitive of a pronominal verb, such as the "-se" of "levantar-se"
+	pronoun   string
 	reflexive bool
 }
 
-func parseBase(text string) (base, bool) {
+// pronominalSuffix is how a pronominal verb ends, from the reflexive pronoun of the third person.
+func (t Tables) pronominalSuffix() string {
+	if pronoun := t.pronouns[personNames[2]].reflexive; pronoun != "" {
+		return "-" + pronoun
+	}
+	return ""
+}
+
+func (t Tables) parseBase(text string) (base, bool) {
 	first, rest, hasRest := strings.Cut(text, " ")
 	if hasRest {
 		rest = " " + rest
 	}
-	infinitive, reflexive := strings.CutSuffix(first, "-se")
+	infinitive, reflexive := first, false
+	if suffix := t.pronominalSuffix(); suffix != "" {
+		infinitive, reflexive = strings.CutSuffix(first, suffix)
+	}
 	v, err := parse(infinitive)
 	if err != nil {
 		return base{}, false
 	}
 	v.rest = rest
-	return base{verb: v, reflexive: reflexive}, true
+	return base{verb: v, pronoun: t.pronominalSuffix(), reflexive: reflexive}, true
 }
 
 // tableName is the verb as it names its table: the pronoun is part of it, the complements are not.
 func (b base) tableName() string {
 	if b.reflexive {
-		return b.verb.infinitive() + "-se"
+		return b.verb.infinitive + b.pronoun
 	}
-	return b.verb.infinitive()
+	return b.verb.infinitive
 }
 
 // Conjugate returns false when the base is not an infinitive or the morphology is not of a verb.
@@ -173,7 +180,7 @@ func (c *conjugator) Conjugate(text, morph string) (string, bool) {
 	if !ok {
 		return "", false
 	}
-	b, ok := parseBase(text)
+	b, ok := c.tables.parseBase(text)
 	if !ok {
 		return "", false
 	}
@@ -190,35 +197,65 @@ func (c *conjugator) Conjugate(text, morph string) (string, bool) {
 	if f.tense == "infinitive" {
 		return text, true
 	}
-	return byRule(b, f) + b.verb.rest, true
+	return c.byRule(b, f) + b.verb.rest, true
 }
 
 // byRule is the verb, with its pronoun, as the rules write it.
-func byRule(b base, f form) string {
+func (c *conjugator) byRule(b base, f form) string {
 	word := inflect(b.verb, f)
 	if b.reflexive {
+		pronoun := c.tables.pronouns[personNames[f.person]].reflexive
+		// the gerund has no person of its own
+		gerund := c.tables.pronouns[personNames[2]].reflexive
 		switch f.tense {
-		case "preterite", "future", "subjunctive":
-			word = pronouns[f.person] + " " + word
+		case "present", "preterite", "future", "subjunctive":
+			word = pronoun + " " + word
 		case "imperative":
-			word += "-" + pronouns[f.person]
+			word += "-" + pronoun
 		case "gerund":
-			word += "-se"
+			word += "-" + gerund
 		}
 	}
 	if f.tense == "subjunctive" {
-		word = "que " + word
+		if particle := c.tables.particles[particleSubjunctive]; particle != "" {
+			word = particle + " " + word
+		}
 	}
 	return word
 }
 
-// Passive is "ser" in the asked form followed by the participle, which agrees with the subject.
+// Relative is a participle that works as a noun, such as "que julga".
+func (c *conjugator) Relative(text, morph string) (string, bool) {
+	f, ok := parseForm(morph)
+	if !ok || f.name != "participle_active" {
+		return "", false
+	}
+	b, ok := c.tables.parseBase(text)
+	if !ok {
+		return "", false
+	}
+	person := 2
+	if strings.HasSuffix(f.agreement, "p") {
+		person = 5
+	}
+	word, ok := c.filled(b.tableName(), "present", personNames[person])
+	if !ok {
+		word = c.byRule(b, form{tense: "present", person: person})
+	}
+	relative := c.tables.particles[particleRelative]
+	if relative != "" {
+		relative += " "
+	}
+	return relative + word + b.verb.rest, true
+}
+
+// Passive is the auxiliary of the tables in the asked form followed by the participle, which agrees with the subject.
 func (c *conjugator) Passive(text, morph string) (string, bool) {
 	f, ok := parseForm(morph)
 	if !ok {
 		return "", false
 	}
-	b, ok := parseBase(text)
+	b, ok := c.tables.parseBase(text)
 	if !ok {
 		return "", false
 	}
@@ -242,7 +279,7 @@ func (c *conjugator) Passive(text, morph string) (string, bool) {
 	if f.tense == "participle" {
 		return participle, true
 	}
-	auxiliary, _ := c.Conjugate("ser", morph)
+	auxiliary, _ := c.Conjugate(c.tables.particles[particlePassive], morph)
 	return auxiliary + " " + participle, true
 }
 
@@ -260,6 +297,8 @@ func (c *conjugator) participle(b base, agreement string) string {
 func inflect(v verb, f form) string {
 	class := classes[v.class]
 	switch f.tense {
+	case "present":
+		return spell(v, class.present[f.person/3])
 	case "preterite":
 		return spell(v, class.preterite[f.person])
 	case "future":

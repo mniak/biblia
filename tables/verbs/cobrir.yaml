@@ -1,0 +1,50 @@
+present:
+  3s: "" # cobre
+  3p: "" # cobrem
+perfect:
+  1s: "" # cobri
+  2s: "" # cobriste
+  3s: "" # cobriu
+  1p: "" # cobrimos
+  2p: "" # cobristes
+  3p: "" # cobriram
+weqatal:
+  1s: "" # cobrirei
+  2s: "" # cobrirás
+  3s: "" # cobrirá
+  1p: "" # cobriremos
+  2p: "" # cobrireis
+  3p: "" # cobrirão
+imperfect:
+  1s: "" # cobrirei
+  2s: "" # cobrirás
+  3s: "" # cobrirá
+  1p: "" # cobriremos
+  2p: "" # cobrireis
+  3p: "" # cobrirão
+wayyiqtol:
+  1s: "" # cobri
+  2s: "" # cobriste
+  3s: "" # cobriu
+  1p: "" # cobrimos
+  2p: "" # cobristes
+  3p: "" # cobriram
+cohortative:
+  1s: "que cubra" # que cobra
+  1p: "que cubramos" # que cobramos
+jussive:
+  2s: "que cubras" # que cobras
+  3s: "que cubra" # que cobra
+  2p: "que cubrais" # que cobrais
+  3p: "que cubram" # que cobram
+imperative:
+  2s: "" # cobre
+  2p: "" # cobri
+participle_active: "" # cobrindo
+participle_passive:
+  ms: "coberto" # cobrido
+  fs: "" # cobrida
+  mp: "" # cobridos
+  fp: "" # cobridas
+infinitive_construct: "" # cobrir
+infinitive_absolute: "" # cobrir

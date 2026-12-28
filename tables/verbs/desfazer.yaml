@@ -1,0 +1,51 @@
+template: fazer
+present:
+  3s: "" # desfaz
+  3p: "" # desfazem
+perfect:
+  1s: "" # desfiz
+  2s: "" # desfizeste
+  3s: "" # desfez
+  1p: "" # desfizemos
+  2p: "" # desfizestes
+  3p: "" # desfizeram
+weqatal:
+  1s: "" # desfazerei
+  2s: "" # desfazerás
+  3s: "" # desfazerá
+  1p: "" # desfazeremos
+  2p: "" # desfazereis
+  3p: "" # desfazerão
+imperfect:
+  1s: "" # desfarei
+  2s: "" # desfarás
+  3s: "" # desfará
+  1p: "" # desfaremos
+  2p: "" # desfareis
+  3p: "" # desfarão
+wayyiqtol:
+  1s: "" # desfazi
+  2s: "" # desfazeste
+  3s: "" # desfazeu
+  1p: "" # desfazemos
+  2p: "" # desfazestes
+  3p: "" # desfazeram
+cohortative:
+  1s: "" # que desfaça
+  1p: "" # que desfaçamos
+jussive:
+  2s: "" # que desfaças
+  3s: "" # que desfaça
+  2p: "" # que desfaçais
+  3p: "" # que desfaçam
+imperative:
+  2s: "" # desfaz
+  2p: "" # desfazei
+participle_active: "" # desfazendo
+participle_passive:
+  ms: "" # desfeito
+  fs: "" # desfazida
+  mp: "" # desfazidos
+  fp: "" # desfazidas
+infinitive_construct: "" # desfazer
+infinitive_absolute: "" # desfazer

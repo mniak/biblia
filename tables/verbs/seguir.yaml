@@ -1,0 +1,50 @@
+present:
+  3s: "segue" # segue
+  3p: "seguem" # seguem
+perfect:
+  1s: "" # segui
+  2s: "" # seguiste
+  3s: "" # seguiu
+  1p: "" # seguimos
+  2p: "" # seguistes
+  3p: "" # seguiram
+weqatal:
+  1s: "" # seguirei
+  2s: "" # seguirás
+  3s: "" # seguirá
+  1p: "" # seguiremos
+  2p: "" # seguireis
+  3p: "" # seguirão
+imperfect:
+  1s: "" # seguirei
+  2s: "" # seguirás
+  3s: "" # seguirá
+  1p: "" # seguiremos
+  2p: "" # seguireis
+  3p: "" # seguirão
+wayyiqtol:
+  1s: "" # segui
+  2s: "" # seguiste
+  3s: "" # seguiu
+  1p: "" # seguimos
+  2p: "" # seguistes
+  3p: "" # seguiram
+cohortative:
+  1s: "que siga" # que sega
+  1p: "que sigamos" # que segamos
+jussive:
+  2s: "que sigas" # que segas
+  3s: "que siga" # que sega
+  2p: "que sigais" # que segais
+  3p: "que sigam" # que segam
+imperative:
+  2s: "" # segue
+  2p: "" # segui
+participle_active: "" # seguindo
+participle_passive:
+  ms: "" # seguido
+  fs: "" # seguida
+  mp: "" # seguidos
+  fp: "" # seguidas
+infinitive_construct: "" # seguir
+infinitive_absolute: "" # seguir

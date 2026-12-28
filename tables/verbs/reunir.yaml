@@ -1,0 +1,50 @@
+present:
+  3s: "reúne" # reune
+  3p: "reúnem" # reunem
+perfect:
+  1s: "" # reuni
+  2s: "" # reuniste
+  3s: "" # reuniu
+  1p: "" # reunimos
+  2p: "" # reunistes
+  3p: "" # reuniram
+weqatal:
+  1s: "" # reunirei
+  2s: "" # reunirás
+  3s: "" # reunirá
+  1p: "" # reuniremos
+  2p: "" # reunireis
+  3p: "" # reunirão
+imperfect:
+  1s: "" # reunirei
+  2s: "" # reunirás
+  3s: "" # reunirá
+  1p: "" # reuniremos
+  2p: "" # reunireis
+  3p: "" # reunirão
+wayyiqtol:
+  1s: "" # reuni
+  2s: "" # reuniste
+  3s: "" # reuniu
+  1p: "" # reunimos
+  2p: "" # reunistes
+  3p: "" # reuniram
+cohortative:
+  1s: "que reúna" # que reuna
+  1p: "que reunamos" # que reunamos
+jussive:
+  2s: "que reúnas" # que reunas
+  3s: "que reúna" # que reuna
+  2p: "que reunais" # que reunais
+  3p: "que reúnam" # que reunam
+imperative:
+  2s: "reúne" # reune
+  2p: "reuni" # reuni
+participle_active: "" # reunindo
+participle_passive:
+  ms: "" # reunido
+  fs: "" # reunida
+  mp: "" # reunidos
+  fp: "" # reunidas
+infinitive_construct: "" # reunir
+infinitive_absolute: "" # reunir

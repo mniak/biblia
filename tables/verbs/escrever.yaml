@@ -1,0 +1,50 @@
+present:
+  3s: "" # escreve
+  3p: "" # escrevem
+perfect:
+  1s: "" # escrevi
+  2s: "" # escreveste
+  3s: "" # escreveu
+  1p: "" # escrevemos
+  2p: "" # escrevestes
+  3p: "" # escreveram
+weqatal:
+  1s: "" # escreverei
+  2s: "" # escreverás
+  3s: "" # escreverá
+  1p: "" # escreveremos
+  2p: "" # escrevereis
+  3p: "" # escreverão
+imperfect:
+  1s: "" # escreverei
+  2s: "" # escreverás
+  3s: "" # escreverá
+  1p: "" # escreveremos
+  2p: "" # escrevereis
+  3p: "" # escreverão
+wayyiqtol:
+  1s: "" # escrevi
+  2s: "" # escreveste
+  3s: "" # escreveu
+  1p: "" # escrevemos
+  2p: "" # escrevestes
+  3p: "" # escreveram
+cohortative:
+  1s: "" # que escreva
+  1p: "" # que escrevamos
+jussive:
+  2s: "" # que escrevas
+  3s: "" # que escreva
+  2p: "" # que escrevais
+  3p: "" # que escrevam
+imperative:
+  2s: "" # escreve
+  2p: "" # escrevei
+participle_active: "" # escrevendo
+participle_passive:
+  ms: "escrito" # escrevido
+  fs: "" # escrevida
+  mp: "" # escrevidos
+  fp: "" # escrevidas
+infinitive_construct: "" # escrever
+infinitive_absolute: "" # escrever

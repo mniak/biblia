@@ -1,0 +1,51 @@
+template: ter
+present:
+  3s: "obtém" # obtem
+  3p: "obtêm" # obtêm
+perfect:
+  1s: "" # obtive
+  2s: "" # obtiveste
+  3s: "" # obteve
+  1p: "" # obtivemos
+  2p: "" # obtivestes
+  3p: "" # obtiveram
+weqatal:
+  1s: "" # obterei
+  2s: "" # obterás
+  3s: "" # obterá
+  1p: "" # obteremos
+  2p: "" # obtereis
+  3p: "" # obterão
+imperfect:
+  1s: "" # obterei
+  2s: "" # obterás
+  3s: "" # obterá
+  1p: "" # obteremos
+  2p: "" # obtereis
+  3p: "" # obterão
+wayyiqtol:
+  1s: "" # obti
+  2s: "" # obteste
+  3s: "" # obteu
+  1p: "" # obtemos
+  2p: "" # obtestes
+  3p: "" # obteram
+cohortative:
+  1s: "" # que obtenha
+  1p: "" # que obtenhamos
+jussive:
+  2s: "" # que obtenhas
+  3s: "" # que obtenha
+  2p: "" # que obtenhais
+  3p: "" # que obtenham
+imperative:
+  2s: "" # obtem
+  2p: "" # obtende
+participle_active: "" # obtendo
+participle_passive:
+  ms: "" # obtido
+  fs: "" # obtida
+  mp: "" # obtidos
+  fp: "" # obtidas
+infinitive_construct: "" # obter
+infinitive_absolute: "" # obter

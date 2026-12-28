@@ -1,0 +1,50 @@
+present:
+  3s: "diz" # dize
+  3p: "dizem" # dizem
+perfect:
+  1s: "disse" # dizi
+  2s: "disseste" # dizeste
+  3s: "disse" # dizeu
+  1p: "dissemos" # dizemos
+  2p: "dissestes" # dizestes
+  3p: "disseram" # dizeram
+weqatal:
+  1s: "" # dizerei
+  2s: "" # dizerás
+  3s: "" # dizerá
+  1p: "" # dizeremos
+  2p: "" # dizereis
+  3p: "" # dizerão
+imperfect:
+  1s: "direi" # dizerei
+  2s: "dirás" # dizerás
+  3s: "dirá" # dizerá
+  1p: "diremos" # dizeremos
+  2p: "direis" # dizereis
+  3p: "dirão" # dizerão
+wayyiqtol:
+  1s: "" # dizi
+  2s: "" # dizeste
+  3s: "" # dizeu
+  1p: "" # dizemos
+  2p: "" # dizestes
+  3p: "" # dizeram
+cohortative:
+  1s: "que diga" # que diza
+  1p: "que digamos" # que dizamos
+jussive:
+  2s: "que digas" # que dizas
+  3s: "que diga" # que diza
+  2p: "que digais" # que dizais
+  3p: "que digam" # que dizam
+imperative:
+  2s: "diz" # dize
+  2p: "dizei" # dizei
+participle_active: "" # dizendo
+participle_passive:
+  ms: "dito" # dizido
+  fs: "" # dizida
+  mp: "" # dizidos
+  fp: "" # dizidas
+infinitive_construct: "" # dizer
+infinitive_absolute: "" # dizer

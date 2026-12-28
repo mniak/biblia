@@ -1,0 +1,51 @@
+template: cobrir
+present:
+  3s: "" # descobre
+  3p: "" # descobrem
+perfect:
+  1s: "" # descobri
+  2s: "" # descobriste
+  3s: "" # descobriu
+  1p: "" # descobrimos
+  2p: "" # descobristes
+  3p: "" # descobriram
+weqatal:
+  1s: "" # descobrirei
+  2s: "" # descobrirás
+  3s: "" # descobrirá
+  1p: "" # descobriremos
+  2p: "" # descobrireis
+  3p: "" # descobrirão
+imperfect:
+  1s: "" # descobrirei
+  2s: "" # descobrirás
+  3s: "" # descobrirá
+  1p: "" # descobriremos
+  2p: "" # descobrireis
+  3p: "" # descobrirão
+wayyiqtol:
+  1s: "" # descobri
+  2s: "" # descobriste
+  3s: "" # descobriu
+  1p: "" # descobrimos
+  2p: "" # descobristes
+  3p: "" # descobriram
+cohortative:
+  1s: "" # que descubra
+  1p: "" # que descubramos
+jussive:
+  2s: "" # que descubras
+  3s: "" # que descubra
+  2p: "" # que descubrais
+  3p: "" # que descubram
+imperative:
+  2s: "" # descobre
+  2p: "" # descobri
+participle_active: "" # descobrindo
+participle_passive:
+  ms: "" # descoberto
+  fs: "" # descobrida
+  mp: "" # descobridos
+  fp: "" # descobridas
+infinitive_construct: "" # descobrir
+infinitive_absolute: "" # descobrir

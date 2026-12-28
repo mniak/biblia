@@ -1,0 +1,50 @@
+present:
+  3s: "tem" # te
+  3p: "têm" # tem
+perfect:
+  1s: "tive" # ti
+  2s: "tiveste" # teste
+  3s: "teve" # teu
+  1p: "tivemos" # temos
+  2p: "tivestes" # testes
+  3p: "tiveram" # teram
+weqatal:
+  1s: "" # terei
+  2s: "" # terás
+  3s: "" # terá
+  1p: "" # teremos
+  2p: "" # tereis
+  3p: "" # terão
+imperfect:
+  1s: "" # terei
+  2s: "" # terás
+  3s: "" # terá
+  1p: "" # teremos
+  2p: "" # tereis
+  3p: "" # terão
+wayyiqtol:
+  1s: "" # ti
+  2s: "" # teste
+  3s: "" # teu
+  1p: "" # temos
+  2p: "" # testes
+  3p: "" # teram
+cohortative:
+  1s: "que tenha" # que ta
+  1p: "que tenhamos" # que tamos
+jussive:
+  2s: "que tenhas" # que tas
+  3s: "que tenha" # que ta
+  2p: "que tenhais" # que tais
+  3p: "que tenham" # que tam
+imperative:
+  2s: "tem" # te
+  2p: "tende" # tei
+participle_active: "" # tendo
+participle_passive:
+  ms: "" # tido
+  fs: "" # tida
+  mp: "" # tidos
+  fp: "" # tidas
+infinitive_construct: "" # ter
+infinitive_absolute: "" # ter

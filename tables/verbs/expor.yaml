@@ -1,0 +1,51 @@
+template: pôr
+present:
+  3s: "" # expõe
+  3p: "" # expõem
+perfect:
+  1s: "" # expus
+  2s: "" # expuseste
+  3s: "" # expôs
+  1p: "" # expusemos
+  2p: "" # expusestes
+  3p: "" # expuseram
+weqatal:
+  1s: "" # exporei
+  2s: "" # exporás
+  3s: "" # exporá
+  1p: "" # exporemos
+  2p: "" # exporeis
+  3p: "" # exporão
+imperfect:
+  1s: "" # exporei
+  2s: "" # exporás
+  3s: "" # exporá
+  1p: "" # exporemos
+  2p: "" # exporeis
+  3p: "" # exporão
+wayyiqtol:
+  1s: "" # expoi
+  2s: "" # exposte
+  3s: "" # expoou
+  1p: "" # expomos
+  2p: "" # expostes
+  3p: "" # exporam
+cohortative:
+  1s: "" # que expoa
+  1p: "" # que expoamos
+jussive:
+  2s: "" # que expoas
+  3s: "" # que expoa
+  2p: "" # que expoais
+  3p: "" # que expoam
+imperative:
+  2s: "" # expo
+  2p: "" # expoi
+participle_active: "" # expondo
+participle_passive:
+  ms: "" # exposto
+  fs: "" # expoida
+  mp: "" # expoidos
+  fp: "" # expoidas
+infinitive_construct: "" # expor
+infinitive_absolute: "" # expor

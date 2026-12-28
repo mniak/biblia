@@ -1,0 +1,51 @@
+template: fazer
+present:
+  3s: "" # satisfaz
+  3p: "" # satisfazem
+perfect:
+  1s: "" # satisfiz
+  2s: "" # satisfizeste
+  3s: "" # satisfez
+  1p: "" # satisfizemos
+  2p: "" # satisfizestes
+  3p: "" # satisfizeram
+weqatal:
+  1s: "" # satisfazerei
+  2s: "" # satisfazerás
+  3s: "" # satisfazerá
+  1p: "" # satisfazeremos
+  2p: "" # satisfazereis
+  3p: "" # satisfazerão
+imperfect:
+  1s: "" # satisfarei
+  2s: "" # satisfarás
+  3s: "" # satisfará
+  1p: "" # satisfaremos
+  2p: "" # satisfareis
+  3p: "" # satisfarão
+wayyiqtol:
+  1s: "" # satisfazi
+  2s: "" # satisfazeste
+  3s: "" # satisfazeu
+  1p: "" # satisfazemos
+  2p: "" # satisfazestes
+  3p: "" # satisfazeram
+cohortative:
+  1s: "" # que satisfaça
+  1p: "" # que satisfaçamos
+jussive:
+  2s: "" # que satisfaças
+  3s: "" # que satisfaça
+  2p: "" # que satisfaçais
+  3p: "" # que satisfaçam
+imperative:
+  2s: "" # satisfaz
+  2p: "" # satisfazei
+participle_active: "" # satisfazendo
+participle_passive:
+  ms: "" # satisfeito
+  fs: "" # satisfazida
+  mp: "" # satisfazidos
+  fp: "" # satisfazidas
+infinitive_construct: "" # satisfazer
+infinitive_absolute: "" # satisfazer

@@ -15,19 +15,16 @@ import (
 )
 
 type GlossaryEntry struct {
-	Lemma    string
-	Class    string
-	Stem     string
-	Freq     int
-	Form     string
-	Academic string
-	// English lists the most common glosses of the word, and Strong its dictionary definition.
-	English     string
-	Strong      string
+	Lemma       string
+	Class       string
+	Stem        string
+	Freq        int
+	Form        string
+	Academic    string
 	Translation string
 }
 
-var glossaryHeader = []string{"lemma", "class", "stem", "freq", "original", "academic", "english", "strong", "translated"}
+var glossaryHeader = []string{"lemma", "class", "stem", "freq", "original", "academic", "translated"}
 
 func ReadGlossary(path string) ([]GlossaryEntry, error) {
 	rows, err := readTSV(path, glossaryHeader)
@@ -43,7 +40,7 @@ func ReadGlossary(path string) ([]GlossaryEntry, error) {
 		}
 		e := GlossaryEntry{
 			Lemma: r[0], Class: r[1], Stem: r[2], Freq: freq,
-			Form: r[4], Academic: r[5], English: r[6], Strong: r[7], Translation: r[8],
+			Form: r[4], Academic: r[5], Translation: r[6],
 		}
 		if e.Translation != "" {
 			if previous := filled[e.key()]; previous != "" && previous != e.Translation {
@@ -57,18 +54,15 @@ func ReadGlossary(path string) ([]GlossaryEntry, error) {
 	return entries, nil
 }
 
-// Definer returns the dictionary definition of a lemma, or nothing.
-type Definer func(lemma, hebrew string) string
-
 // UpdateGlossary adds new words and refreshes the computed columns, never discarding translations.
-func UpdateGlossary(path string, tokens []Token, define Definer) error {
+func UpdateGlossary(path string, tokens []Token) error {
 	existing, err := ReadGlossary(path)
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return err
 	}
 	translations := translationsByKey(existing)
 
-	entries := buildEntries(tokens, define)
+	entries := buildEntries(tokens)
 	for i := range entries {
 		entries[i].Translation = translations[entries[i].key()]
 		delete(translations, entries[i].key())
@@ -100,7 +94,7 @@ func writeGlossary(path string, entries []GlossaryEntry) error {
 	for i, e := range entries {
 		rows[i] = []string{
 			e.Lemma, e.Class, e.Stem, strconv.Itoa(e.Freq),
-			e.Form, e.Academic, e.English, e.Strong, e.Translation,
+			e.Form, e.Academic, e.Translation,
 		}
 	}
 	return writeTSV(path, glossaryHeader, rows)
@@ -141,19 +135,10 @@ func translationsByKey(entries []GlossaryEntry) map[glossaryKey]string {
 	return translations
 }
 
-func buildEntries(tokens []Token, define Definer) []GlossaryEntry {
+func buildEntries(tokens []Token) []GlossaryEntry {
 	type form struct{ text, academic string }
 	forms := map[glossaryKey]map[form]int{}
-	english := map[glossaryKey]map[string]int{}
-	lemmas := map[glossaryKey]string{}
 	for _, t := range tokens {
-		lemmas[t.key()] = t.LemmaHebrew
-		if english[t.key()] == nil {
-			english[t.key()] = map[string]int{}
-		}
-		if t.English != "" {
-			english[t.key()][t.English]++
-		}
 		if forms[t.key()] == nil {
 			forms[t.key()] = map[form]int{}
 		}
@@ -173,7 +158,6 @@ func buildEntries(tokens []Token, define Definer) []GlossaryEntry {
 		entries = append(entries, GlossaryEntry{
 			Lemma: key.lemma, Class: key.class, Stem: key.stem, Freq: total,
 			Form: best.text, Academic: best.academic,
-			English: mostCommon(english[key], 3), Strong: define(key.lemma, lemmas[key]),
 		})
 	}
 	return entries
@@ -188,10 +172,25 @@ func preferred(text, academic string, n int, bestText, bestAcademic string, best
 	return cmp.Or(cmp.Compare(bestN, n), cmp.Compare(text, bestText), cmp.Compare(academic, bestAcademic)) < 0
 }
 
-func mostCommon(counts map[string]int, limit int) string {
+// EnglishGlosses returns the most common glosses of each word in the sources, which must be of a single language.
+func EnglishGlosses(tokens []Token) func(GlossaryEntry) []string {
+	counts := map[glossaryKey]map[string]int{}
+	for _, t := range tokens {
+		if t.English == "" {
+			continue
+		}
+		if counts[t.key()] == nil {
+			counts[t.key()] = map[string]int{}
+		}
+		counts[t.key()][t.English]++
+	}
+	return func(e GlossaryEntry) []string { return mostCommon(counts[e.key()], 3) }
+}
+
+func mostCommon(counts map[string]int, limit int) []string {
 	words := slices.Sorted(maps.Keys(counts))
 	slices.SortStableFunc(words, func(a, b string) int { return cmp.Compare(counts[b], counts[a]) })
-	return strings.Join(words[:min(limit, len(words))], "; ")
+	return words[:min(limit, len(words))]
 }
 
 var finalLetters = strings.NewReplacer("ך", "כ", "ם", "מ", "ן", "נ", "ף", "פ", "ץ", "צ")

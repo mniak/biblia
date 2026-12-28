@@ -1,0 +1,50 @@
+present:
+  3s: "" # pode
+  3p: "" # podem
+perfect:
+  1s: "pude" # podi
+  2s: "pudeste" # podeste
+  3s: "pôde" # podeu
+  1p: "pudemos" # podemos
+  2p: "pudestes" # podestes
+  3p: "puderam" # poderam
+weqatal:
+  1s: "" # poderei
+  2s: "" # poderás
+  3s: "" # poderá
+  1p: "" # poderemos
+  2p: "" # podereis
+  3p: "" # poderão
+imperfect:
+  1s: "" # poderei
+  2s: "" # poderás
+  3s: "" # poderá
+  1p: "" # poderemos
+  2p: "" # podereis
+  3p: "" # poderão
+wayyiqtol:
+  1s: "" # podi
+  2s: "" # podeste
+  3s: "" # podeu
+  1p: "" # podemos
+  2p: "" # podestes
+  3p: "" # poderam
+cohortative:
+  1s: "que possa" # que poda
+  1p: "que possamos" # que podamos
+jussive:
+  2s: "que possas" # que podas
+  3s: "que possa" # que poda
+  2p: "que possais" # que podais
+  3p: "que possam" # que podam
+imperative:
+  2s: "" # pode
+  2p: "" # podei
+participle_active: "" # podendo
+participle_passive:
+  ms: "" # podido
+  fs: "" # podida
+  mp: "" # podidos
+  fp: "" # podidas
+infinitive_construct: "" # poder
+infinitive_absolute: "" # poder

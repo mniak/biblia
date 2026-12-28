@@ -1,0 +1,50 @@
+present:
+  3s: "traz" # traze
+  3p: "trazem" # trazem
+perfect:
+  1s: "trouxe" # trazi
+  2s: "trouxeste" # trazeste
+  3s: "trouxe" # trazeu
+  1p: "trouxemos" # trazemos
+  2p: "trouxestes" # trazestes
+  3p: "trouxeram" # trazeram
+weqatal:
+  1s: "" # trazerei
+  2s: "" # trazerás
+  3s: "" # trazerá
+  1p: "" # trazeremos
+  2p: "" # trazereis
+  3p: "" # trazerão
+imperfect:
+  1s: "trarei" # trazerei
+  2s: "trarás" # trazerás
+  3s: "trará" # trazerá
+  1p: "traremos" # trazeremos
+  2p: "trareis" # trazereis
+  3p: "trarão" # trazerão
+wayyiqtol:
+  1s: "" # trazi
+  2s: "" # trazeste
+  3s: "" # trazeu
+  1p: "" # trazemos
+  2p: "" # trazestes
+  3p: "" # trazeram
+cohortative:
+  1s: "que traga" # que traza
+  1p: "que tragamos" # que trazamos
+jussive:
+  2s: "que tragas" # que trazas
+  3s: "que traga" # que traza
+  2p: "que tragais" # que trazais
+  3p: "que tragam" # que trazam
+imperative:
+  2s: "traz" # traze
+  2p: "trazei" # trazei
+participle_active: "" # trazendo
+participle_passive:
+  ms: "" # trazido
+  fs: "" # trazida
+  mp: "" # trazidos
+  fp: "" # trazidas
+infinitive_construct: "" # trazer
+infinitive_absolute: "" # trazer

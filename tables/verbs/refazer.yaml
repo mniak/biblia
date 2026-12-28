@@ -1,0 +1,51 @@
+template: fazer
+present:
+  3s: "" # refaz
+  3p: "" # refazem
+perfect:
+  1s: "" # refiz
+  2s: "" # refizeste
+  3s: "" # refez
+  1p: "" # refizemos
+  2p: "" # refizestes
+  3p: "" # refizeram
+weqatal:
+  1s: "" # refazerei
+  2s: "" # refazerás
+  3s: "" # refazerá
+  1p: "" # refazeremos
+  2p: "" # refazereis
+  3p: "" # refazerão
+imperfect:
+  1s: "" # refarei
+  2s: "" # refarás
+  3s: "" # refará
+  1p: "" # refaremos
+  2p: "" # refareis
+  3p: "" # refarão
+wayyiqtol:
+  1s: "" # refazi
+  2s: "" # refazeste
+  3s: "" # refazeu
+  1p: "" # refazemos
+  2p: "" # refazestes
+  3p: "" # refazeram
+cohortative:
+  1s: "" # que refaça
+  1p: "" # que refaçamos
+jussive:
+  2s: "" # que refaças
+  3s: "" # que refaça
+  2p: "" # que refaçais
+  3p: "" # que refaçam
+imperative:
+  2s: "" # refaz
+  2p: "" # refazei
+participle_active: "" # refazendo
+participle_passive:
+  ms: "" # refeito
+  fs: "" # refazida
+  mp: "" # refazidos
+  fp: "" # refazidas
+infinitive_construct: "" # refazer
+infinitive_absolute: "" # refazer

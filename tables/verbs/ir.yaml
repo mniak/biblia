@@ -1,10 +1,13 @@
+present:
+  3s: "vai" # e
+  3p: "vão" # em
 perfect:
-  1s: "" # fui
-  2s: "" # foste
-  3s: "" # foi
-  1p: "" # fomos
-  2p: "" # fostes
-  3p: "" # foram
+  1s: "fui" # i
+  2s: "foste" # iste
+  3s: "foi" # iu
+  1p: "fomos" # imos
+  2p: "fostes" # istes
+  3p: "foram" # iram
 weqatal:
   1s: "" # irei
   2s: "" # irás
@@ -20,23 +23,23 @@ imperfect:
   2p: "" # ireis
   3p: "" # irão
 wayyiqtol:
-  1s: "" # fui
-  2s: "" # foste
-  3s: "" # foi
-  1p: "" # fomos
-  2p: "" # fostes
-  3p: "" # foram
+  1s: "" # i
+  2s: "" # iste
+  3s: "" # iu
+  1p: "" # imos
+  2p: "" # istes
+  3p: "" # iram
 cohortative:
-  1s: "" # que vá
-  1p: "" # que vamos
+  1s: "que vá" # que a
+  1p: "que vamos" # que amos
 jussive:
-  2s: "" # que vás
-  3s: "" # que vá
-  2p: "" # que vades
-  3p: "" # que vão
+  2s: "que vás" # que as
+  3s: "que vá" # que a
+  2p: "que vades" # que ais
+  3p: "que vão" # que am
 imperative:
-  2s: "vá" # vai
-  2p: "vão" # ide
+  2s: "vá" # e
+  2p: "vão" # i
 participle_active: "indo" # indo
 participle_passive:
   ms: "ido" # ido

@@ -2,8 +2,10 @@ package pipeline
 
 import (
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
+	"unicode"
 
 	"github.com/mniak/biblia/tools/biblia/bible"
 )
@@ -65,7 +67,7 @@ func Assemble(glossed []Glossed, transliterator bible.ChunkTransliterator) (Book
 			}
 			// untranslated prefixes are hyphenated to a proper name, which starts with a capital
 			name := start
-			for name < end && !segments[name].properName() {
+			for name < end && !properName(segments[name]) {
 				name++
 			}
 			var parts []string
@@ -90,7 +92,7 @@ func Assemble(glossed []Glossed, transliterator bible.ChunkTransliterator) (Book
 			start = i + 1
 			if g.Translation != Omit {
 				translation := g.Translation
-				if g.properName() {
+				if properName(g) {
 					translation = capitalize(translation)
 				}
 				addWord(translation, translation)
@@ -99,10 +101,29 @@ func Assemble(glossed []Glossed, transliterator bible.ChunkTransliterator) (Book
 		}
 		transliterate(len(segments))
 		coverage.Total += len(segments)
+		if len(words) > 0 && slices.ContainsFunc(segments, func(g Glossed) bool { return g.Pause }) {
+			words[len(words)-1] += ";"
+			debug[len(debug)-1] += ";"
+		}
 		segments = nil
 	}
+	hebrew := false
 	flushVerse := func() {
 		flushWord()
+		if hebrew && len(words) > 0 {
+			last := len(words) - 1
+			words[last] = strings.TrimSuffix(words[last], ";") + "."
+			debug[last] = strings.TrimSuffix(debug[last], ";") + "."
+		}
+		if len(words) > 0 {
+			words[0] = capitalize(words[0])
+			if rest, ok := strings.CutPrefix(debug[0], "`"); ok {
+				debug[0] = "`" + capitalize(rest)
+			} else {
+				debug[0] = capitalize(debug[0])
+			}
+		}
+		hebrew = false
 		if len(book.Chapters) > 0 {
 			verses := book.Chapters[len(book.Chapters)-1].Verses
 			verses[len(verses)-1].Text = strings.Join(words, " ")
@@ -141,6 +162,7 @@ func Assemble(glossed []Glossed, transliterator bible.ChunkTransliterator) (Book
 			word = w
 		}
 		segments = append(segments, g)
+		hebrew = hebrew || strings.ContainsFunc(g.Text, func(r rune) bool { return unicode.Is(unicode.Hebrew, r) })
 	}
 	flushVerse()
 	book.Name = book.Code

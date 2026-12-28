@@ -1,0 +1,50 @@
+present:
+  3s: "dá" # da
+  3p: "dão" # dam
+perfect:
+  1s: "dei" # dei
+  2s: "deste" # daste
+  3s: "deu" # dou
+  1p: "demos" # damos
+  2p: "destes" # dastes
+  3p: "deram" # daram
+weqatal:
+  1s: "" # darei
+  2s: "" # darás
+  3s: "" # dará
+  1p: "" # daremos
+  2p: "" # dareis
+  3p: "" # darão
+imperfect:
+  1s: "" # darei
+  2s: "" # darás
+  3s: "" # dará
+  1p: "" # daremos
+  2p: "" # dareis
+  3p: "" # darão
+wayyiqtol:
+  1s: "" # dei
+  2s: "" # daste
+  3s: "" # dou
+  1p: "" # damos
+  2p: "" # dastes
+  3p: "" # daram
+cohortative:
+  1s: "que dê" # que de
+  1p: "que demos" # que demos
+jussive:
+  2s: "que dês" # que des
+  3s: "que dê" # que de
+  2p: "que deis" # que deis
+  3p: "que deem" # que dem
+imperative:
+  2s: "dá" # da
+  2p: "dai" # dai
+participle_active: "" # dando
+participle_passive:
+  ms: "" # dado
+  fs: "" # dada
+  mp: "" # dados
+  fp: "" # dadas
+infinitive_construct: "" # dar
+infinitive_absolute: "" # dar

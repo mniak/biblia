@@ -1,0 +1,51 @@
+template: ter
+present:
+  3s: "retém" # retem
+  3p: "retêm" # retêm
+perfect:
+  1s: "" # retive
+  2s: "" # retiveste
+  3s: "" # reteve
+  1p: "" # retivemos
+  2p: "" # retivestes
+  3p: "" # retiveram
+weqatal:
+  1s: "" # reterei
+  2s: "" # reterás
+  3s: "" # reterá
+  1p: "" # reteremos
+  2p: "" # retereis
+  3p: "" # reterão
+imperfect:
+  1s: "" # reterei
+  2s: "" # reterás
+  3s: "" # reterá
+  1p: "" # reteremos
+  2p: "" # retereis
+  3p: "" # reterão
+wayyiqtol:
+  1s: "" # reti
+  2s: "" # reteste
+  3s: "" # reteu
+  1p: "" # retemos
+  2p: "" # retestes
+  3p: "" # reteram
+cohortative:
+  1s: "" # que retenha
+  1p: "" # que retenhamos
+jussive:
+  2s: "" # que retenhas
+  3s: "" # que retenha
+  2p: "" # que retenhais
+  3p: "" # que retenham
+imperative:
+  2s: "" # retem
+  2p: "" # retende
+participle_active: "" # retendo
+participle_passive:
+  ms: "" # retido
+  fs: "" # retida
+  mp: "" # retidos
+  fp: "" # retidas
+infinitive_construct: "" # reter
+infinitive_absolute: "" # reter

@@ -47,16 +47,20 @@ func fill(cmd *cobra.Command, dryRun, names bool) error {
 	if err != nil {
 		return err
 	}
-	suggest := suggester(english, target, names)
+	sources, err := readSources(cmd)
+	if err != nil {
+		return err
+	}
 
 	total := 0
 	for _, language := range pipeline.Languages {
-		filled, err := fillGlossary(glossaryPath(language), dryRun, suggest)
+		glosses := pipeline.EnglishGlosses(sources[language])
+		filled, err := fillGlossary(glossaryPath(language), dryRun, suggester(english, target, glosses, names))
 		if err != nil {
 			return err
 		}
 		for _, e := range filled {
-			cmd.Printf("%s\t%s\t%s\t%s\t%s\n", language, e.Class, e.Stem, e.English, e.Translation)
+			cmd.Printf("%s\t%s\t%s\t%s\t%s\n", language, e.Class, e.Stem, strings.Join(glosses(e), "; "), e.Translation)
 		}
 		total += len(filled)
 	}
@@ -76,7 +80,9 @@ func fillGlossary(path string, dryRun bool, suggest func(pipeline.GlossaryEntry)
 }
 
 // suggester fills either the proper names or the other words, never both.
-func suggester(english, target wordnet.Lexicon, names bool) func(pipeline.GlossaryEntry) string {
+func suggester(
+	english, target wordnet.Lexicon, glosses func(pipeline.GlossaryEntry) []string, names bool,
+) func(pipeline.GlossaryEntry) string {
 	return func(e pipeline.GlossaryEntry) string {
 		pos, ok := partsOfSpeech[e.Class]
 		accept := portuguese.DictionaryForm
@@ -92,7 +98,7 @@ func suggester(english, target wordnet.Lexicon, names bool) func(pipeline.Glossa
 		if !ok || pipeline.Passive(e.Stem) {
 			return ""
 		}
-		return wordnet.Suggest(english, target, strings.Split(e.English, "; "), pos, accept)
+		return wordnet.Suggest(english, target, glosses(e), pos, accept)
 	}
 }
 

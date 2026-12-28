@@ -1,0 +1,51 @@
+template: dizer
+present:
+  3s: "" # bendiz
+  3p: "" # bendizem
+perfect:
+  1s: "" # bendisse
+  2s: "" # bendisseste
+  3s: "" # bendisse
+  1p: "" # bendissemos
+  2p: "" # bendissestes
+  3p: "" # bendisseram
+weqatal:
+  1s: "" # bendizerei
+  2s: "" # bendizerás
+  3s: "" # bendizerá
+  1p: "" # bendizeremos
+  2p: "" # bendizereis
+  3p: "" # bendizerão
+imperfect:
+  1s: "" # bendirei
+  2s: "" # bendirás
+  3s: "" # bendirá
+  1p: "" # bendiremos
+  2p: "" # bendireis
+  3p: "" # bendirão
+wayyiqtol:
+  1s: "" # bendizi
+  2s: "" # bendizeste
+  3s: "" # bendizeu
+  1p: "" # bendizemos
+  2p: "" # bendizestes
+  3p: "" # bendizeram
+cohortative:
+  1s: "" # que bendiga
+  1p: "" # que bendigamos
+jussive:
+  2s: "" # que bendigas
+  3s: "" # que bendiga
+  2p: "" # que bendigais
+  3p: "" # que bendigam
+imperative:
+  2s: "" # bendiz
+  2p: "" # bendizei
+participle_active: "" # bendizendo
+participle_passive:
+  ms: "" # bendito
+  fs: "" # bendizida
+  mp: "" # bendizidos
+  fp: "" # bendizidas
+infinitive_construct: "" # bendizer
+infinitive_absolute: "" # bendizer

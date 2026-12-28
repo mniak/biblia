@@ -1,0 +1,50 @@
+present:
+  3s: "está" # esta
+  3p: "estão" # estam
+perfect:
+  1s: "estive" # estei
+  2s: "estiveste" # estaste
+  3s: "esteve" # estou
+  1p: "estivemos" # estamos
+  2p: "estivestes" # estastes
+  3p: "estiveram" # estaram
+weqatal:
+  1s: "" # estarei
+  2s: "" # estarás
+  3s: "" # estará
+  1p: "" # estaremos
+  2p: "" # estareis
+  3p: "" # estarão
+imperfect:
+  1s: "" # estarei
+  2s: "" # estarás
+  3s: "" # estará
+  1p: "" # estaremos
+  2p: "" # estareis
+  3p: "" # estarão
+wayyiqtol:
+  1s: "" # estei
+  2s: "" # estaste
+  3s: "" # estou
+  1p: "" # estamos
+  2p: "" # estastes
+  3p: "" # estaram
+cohortative:
+  1s: "que esteja" # que este
+  1p: "que estejamos" # que estemos
+jussive:
+  2s: "que estejas" # que estes
+  3s: "que esteja" # que este
+  2p: "que estejais" # que esteis
+  3p: "que estejam" # que estem
+imperative:
+  2s: "está" # esta
+  2p: "estai" # estai
+participle_active: "" # estando
+participle_passive:
+  ms: "" # estado
+  fs: "" # estada
+  mp: "" # estados
+  fp: "" # estadas
+infinitive_construct: "" # estar
+infinitive_absolute: "" # estar

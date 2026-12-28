@@ -1,0 +1,50 @@
+present:
+  3s: "" # serve
+  3p: "" # servem
+perfect:
+  1s: "" # servi
+  2s: "" # serviste
+  3s: "" # serviu
+  1p: "" # servimos
+  2p: "" # servistes
+  3p: "" # serviram
+weqatal:
+  1s: "" # servirei
+  2s: "" # servirás
+  3s: "" # servirá
+  1p: "" # serviremos
+  2p: "" # servireis
+  3p: "" # servirão
+imperfect:
+  1s: "" # servirei
+  2s: "" # servirás
+  3s: "" # servirá
+  1p: "" # serviremos
+  2p: "" # servireis
+  3p: "" # servirão
+wayyiqtol:
+  1s: "" # servi
+  2s: "" # serviste
+  3s: "" # serviu
+  1p: "" # servimos
+  2p: "" # servistes
+  3p: "" # serviram
+cohortative:
+  1s: "que sirva" # que serva
+  1p: "que sirvamos" # que servamos
+jussive:
+  2s: "que sirvas" # que servas
+  3s: "que sirva" # que serva
+  2p: "que sirvais" # que servais
+  3p: "que sirvam" # que servam
+imperative:
+  2s: "" # serve
+  2p: "" # servi
+participle_active: "" # servindo
+participle_passive:
+  ms: "" # servido
+  fs: "" # servida
+  mp: "" # servidos
+  fp: "" # servidas
+infinitive_construct: "" # servir
+infinitive_absolute: "" # servir

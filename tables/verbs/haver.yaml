@@ -1,0 +1,50 @@
+present:
+  3s: "há" # have
+  3p: "hão" # havem
+perfect:
+  1s: "houve" # havi
+  2s: "houveste" # haveste
+  3s: "houve" # haveu
+  1p: "houvemos" # havemos
+  2p: "houvestes" # havestes
+  3p: "houveram" # haveram
+weqatal:
+  1s: "" # haverei
+  2s: "" # haverás
+  3s: "" # haverá
+  1p: "" # haveremos
+  2p: "" # havereis
+  3p: "" # haverão
+imperfect:
+  1s: "" # haverei
+  2s: "" # haverás
+  3s: "" # haverá
+  1p: "" # haveremos
+  2p: "" # havereis
+  3p: "" # haverão
+wayyiqtol:
+  1s: "" # havi
+  2s: "" # haveste
+  3s: "" # haveu
+  1p: "" # havemos
+  2p: "" # havestes
+  3p: "" # haveram
+cohortative:
+  1s: "que haja" # que hava
+  1p: "que hajamos" # que havamos
+jussive:
+  2s: "que hajas" # que havas
+  3s: "que haja" # que hava
+  2p: "que hajais" # que havais
+  3p: "que hajam" # que havam
+imperative:
+  2s: "" # have
+  2p: "" # havei
+participle_active: "" # havendo
+participle_passive:
+  ms: "" # havido
+  fs: "" # havida
+  mp: "" # havidos
+  fp: "" # havidas
+infinitive_construct: "" # haver
+infinitive_absolute: "" # haver

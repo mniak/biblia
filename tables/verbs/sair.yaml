@@ -1,0 +1,50 @@
+present:
+  3s: "sai" # sae
+  3p: "saem" # saem
+perfect:
+  1s: "saí" # sai
+  2s: "saíste" # saiste
+  3s: "saiu" # saiu
+  1p: "saímos" # saimos
+  2p: "saístes" # saistes
+  3p: "saíram" # sairam
+weqatal:
+  1s: "" # sairei
+  2s: "" # sairás
+  3s: "" # sairá
+  1p: "" # sairemos
+  2p: "" # saireis
+  3p: "" # sairão
+imperfect:
+  1s: "" # sairei
+  2s: "" # sairás
+  3s: "" # sairá
+  1p: "" # sairemos
+  2p: "" # saireis
+  3p: "" # sairão
+wayyiqtol:
+  1s: "" # sai
+  2s: "" # saiste
+  3s: "" # saiu
+  1p: "" # saimos
+  2p: "" # saistes
+  3p: "" # sairam
+cohortative:
+  1s: "que saia" # que saa
+  1p: "que saiamos" # que saamos
+jussive:
+  2s: "que saias" # que saas
+  3s: "que saia" # que saa
+  2p: "que saiais" # que saais
+  3p: "que saiam" # que saam
+imperative:
+  2s: "sai" # sae
+  2p: "saí" # sai
+participle_active: "" # saindo
+participle_passive:
+  ms: "saído" # saido
+  fs: "" # saida
+  mp: "" # saidos
+  fp: "" # saidas
+infinitive_construct: "" # sair
+infinitive_absolute: "" # sair

@@ -1,0 +1,50 @@
+present:
+  3s: "cai" # cae
+  3p: "caem" # caem
+perfect:
+  1s: "caí" # cai
+  2s: "caíste" # caiste
+  3s: "caiu" # caiu
+  1p: "caímos" # caimos
+  2p: "caístes" # caistes
+  3p: "caíram" # cairam
+weqatal:
+  1s: "" # cairei
+  2s: "" # cairás
+  3s: "" # cairá
+  1p: "" # cairemos
+  2p: "" # caireis
+  3p: "" # cairão
+imperfect:
+  1s: "" # cairei
+  2s: "" # cairás
+  3s: "" # cairá
+  1p: "" # cairemos
+  2p: "" # caireis
+  3p: "" # cairão
+wayyiqtol:
+  1s: "" # cai
+  2s: "" # caiste
+  3s: "" # caiu
+  1p: "" # caimos
+  2p: "" # caistes
+  3p: "" # cairam
+cohortative:
+  1s: "que caia" # que caa
+  1p: "que caiamos" # que caamos
+jussive:
+  2s: "que caias" # que caas
+  3s: "que caia" # que caa
+  2p: "que caiais" # que caais
+  3p: "que caiam" # que caam
+imperative:
+  2s: "cai" # cae
+  2p: "caí" # cai
+participle_active: "" # caindo
+participle_passive:
+  ms: "caído" # caido
+  fs: "" # caida
+  mp: "" # caidos
+  fp: "" # caidas
+infinitive_construct: "" # cair
+infinitive_absolute: "" # cair

@@ -1,0 +1,50 @@
+present:
+  3s: "provê" # prove
+  3p: "proveem" # provem
+perfect:
+  1s: "" # provi
+  2s: "" # proveste
+  3s: "" # proveu
+  1p: "" # provemos
+  2p: "" # provestes
+  3p: "" # proveram
+weqatal:
+  1s: "" # proverei
+  2s: "" # proverás
+  3s: "" # proverá
+  1p: "" # proveremos
+  2p: "" # provereis
+  3p: "" # proverão
+imperfect:
+  1s: "" # proverei
+  2s: "" # proverás
+  3s: "" # proverá
+  1p: "" # proveremos
+  2p: "" # provereis
+  3p: "" # proverão
+wayyiqtol:
+  1s: "" # provi
+  2s: "" # proveste
+  3s: "" # proveu
+  1p: "" # provemos
+  2p: "" # provestes
+  3p: "" # proveram
+cohortative:
+  1s: "que proveja" # que prova
+  1p: "que provejamos" # que provamos
+jussive:
+  2s: "que provejas" # que provas
+  3s: "que proveja" # que prova
+  2p: "que provejais" # que provais
+  3p: "que provejam" # que provam
+imperative:
+  2s: "" # prove
+  2p: "" # provei
+participle_active: "" # provendo
+participle_passive:
+  ms: "" # provido
+  fs: "" # provida
+  mp: "" # providos
+  fp: "" # providas
+infinitive_construct: "" # prover
+infinitive_absolute: "" # prover

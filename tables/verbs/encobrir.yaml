@@ -1,0 +1,51 @@
+template: cobrir
+present:
+  3s: "" # encobre
+  3p: "" # encobrem
+perfect:
+  1s: "" # encobri
+  2s: "" # encobriste
+  3s: "" # encobriu
+  1p: "" # encobrimos
+  2p: "" # encobristes
+  3p: "" # encobriram
+weqatal:
+  1s: "" # encobrirei
+  2s: "" # encobrirás
+  3s: "" # encobrirá
+  1p: "" # encobriremos
+  2p: "" # encobrireis
+  3p: "" # encobrirão
+imperfect:
+  1s: "" # encobrirei
+  2s: "" # encobrirás
+  3s: "" # encobrirá
+  1p: "" # encobriremos
+  2p: "" # encobrireis
+  3p: "" # encobrirão
+wayyiqtol:
+  1s: "" # encobri
+  2s: "" # encobriste
+  3s: "" # encobriu
+  1p: "" # encobrimos
+  2p: "" # encobristes
+  3p: "" # encobriram
+cohortative:
+  1s: "" # que encubra
+  1p: "" # que encubramos
+jussive:
+  2s: "" # que encubras
+  3s: "" # que encubra
+  2p: "" # que encubrais
+  3p: "" # que encubram
+imperative:
+  2s: "" # encobre
+  2p: "" # encobri
+participle_active: "" # encobrindo
+participle_passive:
+  ms: "" # encoberto
+  fs: "" # encobrida
+  mp: "" # encobridos
+  fp: "" # encobridas
+infinitive_construct: "" # encobrir
+infinitive_absolute: "" # encobrir

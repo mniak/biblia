@@ -1,0 +1,50 @@
+present:
+  3s: "" # dorme
+  3p: "" # dormem
+perfect:
+  1s: "" # dormi
+  2s: "" # dormiste
+  3s: "" # dormiu
+  1p: "" # dormimos
+  2p: "" # dormistes
+  3p: "" # dormiram
+weqatal:
+  1s: "" # dormirei
+  2s: "" # dormirás
+  3s: "" # dormirá
+  1p: "" # dormiremos
+  2p: "" # dormireis
+  3p: "" # dormirão
+imperfect:
+  1s: "" # dormirei
+  2s: "" # dormirás
+  3s: "" # dormirá
+  1p: "" # dormiremos
+  2p: "" # dormireis
+  3p: "" # dormirão
+wayyiqtol:
+  1s: "" # dormi
+  2s: "" # dormiste
+  3s: "" # dormiu
+  1p: "" # dormimos
+  2p: "" # dormistes
+  3p: "" # dormiram
+cohortative:
+  1s: "que durma" # que dorma
+  1p: "que durmamos" # que dormamos
+jussive:
+  2s: "que durmas" # que dormas
+  3s: "que durma" # que dorma
+  2p: "que durmais" # que dormais
+  3p: "que durmam" # que dormam
+imperative:
+  2s: "" # dorme
+  2p: "" # dormi
+participle_active: "" # dormindo
+participle_passive:
+  ms: "" # dormido
+  fs: "" # dormida
+  mp: "" # dormidos
+  fp: "" # dormidas
+infinitive_construct: "" # dormir
+infinitive_absolute: "" # dormir

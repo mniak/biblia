@@ -1,0 +1,50 @@
+present:
+  3s: "quer" # quere
+  3p: "querem" # querem
+perfect:
+  1s: "quis" # queri
+  2s: "quiseste" # quereste
+  3s: "quis" # quereu
+  1p: "quisemos" # queremos
+  2p: "quisestes" # querestes
+  3p: "quiseram" # quereram
+weqatal:
+  1s: "" # quererei
+  2s: "" # quererás
+  3s: "" # quererá
+  1p: "" # quereremos
+  2p: "" # querereis
+  3p: "" # quererão
+imperfect:
+  1s: "" # quererei
+  2s: "" # quererás
+  3s: "" # quererá
+  1p: "" # quereremos
+  2p: "" # querereis
+  3p: "" # quererão
+wayyiqtol:
+  1s: "" # queri
+  2s: "" # quereste
+  3s: "" # quereu
+  1p: "" # queremos
+  2p: "" # querestes
+  3p: "" # quereram
+cohortative:
+  1s: "que queira" # que quera
+  1p: "que queiramos" # que queramos
+jussive:
+  2s: "que queiras" # que queras
+  3s: "que queira" # que quera
+  2p: "que queirais" # que querais
+  3p: "que queiram" # que queram
+imperative:
+  2s: "" # quere
+  2p: "" # querei
+participle_active: "" # querendo
+participle_passive:
+  ms: "" # querido
+  fs: "" # querida
+  mp: "" # queridos
+  fp: "" # queridas
+infinitive_construct: "" # querer
+infinitive_absolute: "" # querer

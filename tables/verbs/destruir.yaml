@@ -1,0 +1,50 @@
+present:
+  3s: "destrói" # destrue
+  3p: "destroem" # destruem
+perfect:
+  1s: "destruí" # destrui
+  2s: "destruíste" # destruiste
+  3s: "destruiu" # destruiu
+  1p: "destruímos" # destruimos
+  2p: "destruístes" # destruistes
+  3p: "destruíram" # destruiram
+weqatal:
+  1s: "" # destruirei
+  2s: "" # destruirás
+  3s: "" # destruirá
+  1p: "" # destruiremos
+  2p: "" # destruireis
+  3p: "" # destruirão
+imperfect:
+  1s: "" # destruirei
+  2s: "" # destruirás
+  3s: "" # destruirá
+  1p: "" # destruiremos
+  2p: "" # destruireis
+  3p: "" # destruirão
+wayyiqtol:
+  1s: "" # destrui
+  2s: "" # destruiste
+  3s: "" # destruiu
+  1p: "" # destruimos
+  2p: "" # destruistes
+  3p: "" # destruiram
+cohortative:
+  1s: "" # que destrua
+  1p: "" # que destruamos
+jussive:
+  2s: "" # que destruas
+  3s: "" # que destrua
+  2p: "" # que destruais
+  3p: "" # que destruam
+imperative:
+  2s: "" # destrue
+  2p: "" # destrui
+participle_active: "" # destruindo
+participle_passive:
+  ms: "destruído" # destruido
+  fs: "" # destruida
+  mp: "" # destruidos
+  fp: "" # destruidas
+infinitive_construct: "" # destruir
+infinitive_absolute: "" # destruir

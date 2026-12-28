@@ -1,0 +1,50 @@
+present:
+  3s: "vem" # ve
+  3p: "vêm" # vem
+perfect:
+  1s: "vim" # vi
+  2s: "vieste" # viste
+  3s: "veio" # viu
+  1p: "viemos" # vimos
+  2p: "viestes" # vistes
+  3p: "vieram" # viram
+weqatal:
+  1s: "" # virei
+  2s: "" # virás
+  3s: "" # virá
+  1p: "" # viremos
+  2p: "" # vireis
+  3p: "" # virão
+imperfect:
+  1s: "" # virei
+  2s: "" # virás
+  3s: "" # virá
+  1p: "" # viremos
+  2p: "" # vireis
+  3p: "" # virão
+wayyiqtol:
+  1s: "" # vi
+  2s: "" # viste
+  3s: "" # viu
+  1p: "" # vimos
+  2p: "" # vistes
+  3p: "" # viram
+cohortative:
+  1s: "que venha" # que va
+  1p: "que venhamos" # que vamos
+jussive:
+  2s: "que venhas" # que vas
+  3s: "que venha" # que va
+  2p: "que venhais" # que vais
+  3p: "que venham" # que vam
+imperative:
+  2s: "vem" # ve
+  2p: "vinde" # vi
+participle_active: "" # vindo
+participle_passive:
+  ms: "vindo" # vido
+  fs: "" # vida
+  mp: "" # vidos
+  fp: "" # vidas
+infinitive_construct: "" # vir
+infinitive_absolute: "" # vir

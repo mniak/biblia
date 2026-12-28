@@ -1,0 +1,51 @@
+template: pôr
+present:
+  3s: "" # repõe
+  3p: "" # repõem
+perfect:
+  1s: "" # repus
+  2s: "" # repuseste
+  3s: "" # repôs
+  1p: "" # repusemos
+  2p: "" # repusestes
+  3p: "" # repuseram
+weqatal:
+  1s: "" # reporei
+  2s: "" # reporás
+  3s: "" # reporá
+  1p: "" # reporemos
+  2p: "" # reporeis
+  3p: "" # reporão
+imperfect:
+  1s: "" # reporei
+  2s: "" # reporás
+  3s: "" # reporá
+  1p: "" # reporemos
+  2p: "" # reporeis
+  3p: "" # reporão
+wayyiqtol:
+  1s: "" # repoi
+  2s: "" # reposte
+  3s: "" # repoou
+  1p: "" # repomos
+  2p: "" # repostes
+  3p: "" # reporam
+cohortative:
+  1s: "" # que repoa
+  1p: "" # que repoamos
+jussive:
+  2s: "" # que repoas
+  3s: "" # que repoa
+  2p: "" # que repoais
+  3p: "" # que repoam
+imperative:
+  2s: "" # repo
+  2p: "" # repoi
+participle_active: "" # repondo
+participle_passive:
+  ms: "" # reposto
+  fs: "" # repoida
+  mp: "" # repoidos
+  fp: "" # repoidas
+infinitive_construct: "" # repor
+infinitive_absolute: "" # repor

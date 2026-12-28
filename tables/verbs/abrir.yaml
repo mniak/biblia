@@ -1,0 +1,50 @@
+present:
+  3s: "" # abre
+  3p: "" # abrem
+perfect:
+  1s: "" # abri
+  2s: "" # abriste
+  3s: "" # abriu
+  1p: "" # abrimos
+  2p: "" # abristes
+  3p: "" # abriram
+weqatal:
+  1s: "" # abrirei
+  2s: "" # abrirás
+  3s: "" # abrirá
+  1p: "" # abriremos
+  2p: "" # abrireis
+  3p: "" # abrirão
+imperfect:
+  1s: "" # abrirei
+  2s: "" # abrirás
+  3s: "" # abrirá
+  1p: "" # abriremos
+  2p: "" # abrireis
+  3p: "" # abrirão
+wayyiqtol:
+  1s: "" # abri
+  2s: "" # abriste
+  3s: "" # abriu
+  1p: "" # abrimos
+  2p: "" # abristes
+  3p: "" # abriram
+cohortative:
+  1s: "" # que abra
+  1p: "" # que abramos
+jussive:
+  2s: "" # que abras
+  3s: "" # que abra
+  2p: "" # que abrais
+  3p: "" # que abram
+imperative:
+  2s: "" # abre
+  2p: "" # abri
+participle_active: "" # abrindo
+participle_passive:
+  ms: "aberto" # abrido
+  fs: "" # abrida
+  mp: "" # abridos
+  fp: "" # abridas
+infinitive_construct: "" # abrir
+infinitive_absolute: "" # abrir

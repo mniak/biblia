@@ -7,13 +7,20 @@ import (
 )
 
 func verbCmd() *cobra.Command {
+	var tables portuguese.Tables
 	return &cobra.Command{
 		Use:   "verb INFINITIVE...",
 		Short: "Create the table of a verb, to fill the forms that do not follow the regular rules",
-		Args:  cobra.MatchAll(cobra.MinimumNArgs(1), infinitives),
+		Args: cobra.MatchAll(cobra.MinimumNArgs(1), func(_ *cobra.Command, args []string) error {
+			// the tables say how a pronominal verb is written, so they are read before validating the arguments
+			read, err := portuguese.ReadTables(tablesDir)
+			cobra.CheckErr(err)
+			tables = read
+			return infinitives(tables, args)
+		}),
 		Run: func(cmd *cobra.Command, args []string) {
 			for _, arg := range args {
-				name, forms, err := portuguese.VerbTable(arg)
+				name, forms, err := portuguese.VerbTable(arg, tables)
 				cobra.CheckErr(err)
 				path := verbtable.Path(verbsDir, name)
 				cobra.CheckErr(verbtable.Update(path, forms))
@@ -23,9 +30,9 @@ func verbCmd() *cobra.Command {
 	}
 }
 
-func infinitives(_ *cobra.Command, args []string) error {
+func infinitives(tables portuguese.Tables, args []string) error {
 	for _, arg := range args {
-		if _, _, err := portuguese.VerbTable(arg); err != nil {
+		if _, _, err := portuguese.VerbTable(arg, tables); err != nil {
 			return err
 		}
 	}

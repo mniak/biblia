@@ -1,0 +1,51 @@
+template: ter
+present:
+  3s: "detém" # detem
+  3p: "detêm" # detêm
+perfect:
+  1s: "" # detive
+  2s: "" # detiveste
+  3s: "" # deteve
+  1p: "" # detivemos
+  2p: "" # detivestes
+  3p: "" # detiveram
+weqatal:
+  1s: "" # deterei
+  2s: "" # deterás
+  3s: "" # deterá
+  1p: "" # deteremos
+  2p: "" # detereis
+  3p: "" # deterão
+imperfect:
+  1s: "" # deterei
+  2s: "" # deterás
+  3s: "" # deterá
+  1p: "" # deteremos
+  2p: "" # detereis
+  3p: "" # deterão
+wayyiqtol:
+  1s: "" # deti
+  2s: "" # deteste
+  3s: "" # deteu
+  1p: "" # detemos
+  2p: "" # detestes
+  3p: "" # deteram
+cohortative:
+  1s: "" # que detenha
+  1p: "" # que detenhamos
+jussive:
+  2s: "" # que detenhas
+  3s: "" # que detenha
+  2p: "" # que detenhais
+  3p: "" # que detenham
+imperative:
+  2s: "" # detem
+  2p: "" # detende
+participle_active: "" # detendo
+participle_passive:
+  ms: "" # detido
+  fs: "" # detida
+  mp: "" # detidos
+  fp: "" # detidas
+infinitive_construct: "" # deter
+infinitive_absolute: "" # deter

@@ -1,0 +1,51 @@
+template: dizer
+present:
+  3s: "" # prediz
+  3p: "" # predizem
+perfect:
+  1s: "" # predisse
+  2s: "" # predisseste
+  3s: "" # predisse
+  1p: "" # predissemos
+  2p: "" # predissestes
+  3p: "" # predisseram
+weqatal:
+  1s: "" # predizerei
+  2s: "" # predizerás
+  3s: "" # predizerá
+  1p: "" # predizeremos
+  2p: "" # predizereis
+  3p: "" # predizerão
+imperfect:
+  1s: "" # predirei
+  2s: "" # predirás
+  3s: "" # predirá
+  1p: "" # prediremos
+  2p: "" # predireis
+  3p: "" # predirão
+wayyiqtol:
+  1s: "" # predizi
+  2s: "" # predizeste
+  3s: "" # predizeu
+  1p: "" # predizemos
+  2p: "" # predizestes
+  3p: "" # predizeram
+cohortative:
+  1s: "" # que prediga
+  1p: "" # que predigamos
+jussive:
+  2s: "" # que predigas
+  3s: "" # que prediga
+  2p: "" # que predigais
+  3p: "" # que predigam
+imperative:
+  2s: "" # prediz
+  2p: "" # predizei
+participle_active: "" # predizendo
+participle_passive:
+  ms: "" # predito
+  fs: "" # predizida
+  mp: "" # predizidos
+  fp: "" # predizidas
+infinitive_construct: "" # predizer
+infinitive_absolute: "" # predizer

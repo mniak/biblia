@@ -1,0 +1,51 @@
+template: vir
+present:
+  3s: "convém" # convem
+  3p: "convêm" # convêm
+perfect:
+  1s: "" # convim
+  2s: "" # convieste
+  3s: "" # conveio
+  1p: "" # conviemos
+  2p: "" # conviestes
+  3p: "" # convieram
+weqatal:
+  1s: "" # convirei
+  2s: "" # convirás
+  3s: "" # convirá
+  1p: "" # conviremos
+  2p: "" # convireis
+  3p: "" # convirão
+imperfect:
+  1s: "" # convirei
+  2s: "" # convirás
+  3s: "" # convirá
+  1p: "" # conviremos
+  2p: "" # convireis
+  3p: "" # convirão
+wayyiqtol:
+  1s: "" # convi
+  2s: "" # conviste
+  3s: "" # conviu
+  1p: "" # convimos
+  2p: "" # convistes
+  3p: "" # conviram
+cohortative:
+  1s: "" # que convenha
+  1p: "" # que convenhamos
+jussive:
+  2s: "" # que convenhas
+  3s: "" # que convenha
+  2p: "" # que convenhais
+  3p: "" # que convenham
+imperative:
+  2s: "" # convem
+  2p: "" # convinde
+participle_active: "" # convindo
+participle_passive:
+  ms: "" # convindo
+  fs: "" # convida
+  mp: "" # convidos
+  fp: "" # convidas
+infinitive_construct: "" # convir
+infinitive_absolute: "" # convir

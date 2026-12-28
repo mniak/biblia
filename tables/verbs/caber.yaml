@@ -1,0 +1,50 @@
+present:
+  3s: "" # cabe
+  3p: "" # cabem
+perfect:
+  1s: "coube" # cabi
+  2s: "coubeste" # cabeste
+  3s: "coube" # cabeu
+  1p: "coubemos" # cabemos
+  2p: "coubestes" # cabestes
+  3p: "couberam" # caberam
+weqatal:
+  1s: "" # caberei
+  2s: "" # caberás
+  3s: "" # caberá
+  1p: "" # caberemos
+  2p: "" # cabereis
+  3p: "" # caberão
+imperfect:
+  1s: "" # caberei
+  2s: "" # caberás
+  3s: "" # caberá
+  1p: "" # caberemos
+  2p: "" # cabereis
+  3p: "" # caberão
+wayyiqtol:
+  1s: "" # cabi
+  2s: "" # cabeste
+  3s: "" # cabeu
+  1p: "" # cabemos
+  2p: "" # cabestes
+  3p: "" # caberam
+cohortative:
+  1s: "que caiba" # que caba
+  1p: "que caibamos" # que cabamos
+jussive:
+  2s: "que caibas" # que cabas
+  3s: "que caiba" # que caba
+  2p: "que caibais" # que cabais
+  3p: "que caibam" # que cabam
+imperative:
+  2s: "" # cabe
+  2p: "" # cabei
+participle_active: "" # cabendo
+participle_passive:
+  ms: "" # cabido
+  fs: "" # cabida
+  mp: "" # cabidos
+  fp: "" # cabidas
+infinitive_construct: "" # caber
+infinitive_absolute: "" # caber

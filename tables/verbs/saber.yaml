@@ -1,0 +1,50 @@
+present:
+  3s: "" # sabe
+  3p: "" # sabem
+perfect:
+  1s: "soube" # sabi
+  2s: "soubeste" # sabeste
+  3s: "soube" # sabeu
+  1p: "soubemos" # sabemos
+  2p: "soubestes" # sabestes
+  3p: "souberam" # saberam
+weqatal:
+  1s: "" # saberei
+  2s: "" # saberás
+  3s: "" # saberá
+  1p: "" # saberemos
+  2p: "" # sabereis
+  3p: "" # saberão
+imperfect:
+  1s: "" # saberei
+  2s: "" # saberás
+  3s: "" # saberá
+  1p: "" # saberemos
+  2p: "" # sabereis
+  3p: "" # saberão
+wayyiqtol:
+  1s: "" # sabi
+  2s: "" # sabeste
+  3s: "" # sabeu
+  1p: "" # sabemos
+  2p: "" # sabestes
+  3p: "" # saberam
+cohortative:
+  1s: "que saiba" # que saba
+  1p: "que saibamos" # que sabamos
+jussive:
+  2s: "que saibas" # que sabas
+  3s: "que saiba" # que saba
+  2p: "que saibais" # que sabais
+  3p: "que saibam" # que sabam
+imperative:
+  2s: "" # sabe
+  2p: "" # sabei
+participle_active: "" # sabendo
+participle_passive:
+  ms: "" # sabido
+  fs: "" # sabida
+  mp: "" # sabidos
+  fp: "" # sabidas
+infinitive_construct: "" # saber
+infinitive_absolute: "" # saber

@@ -1,0 +1,50 @@
+present:
+  3s: "crê" # cre
+  3p: "creem" # crem
+perfect:
+  1s: "" # cri
+  2s: "" # creste
+  3s: "" # creu
+  1p: "" # cremos
+  2p: "" # crestes
+  3p: "" # creram
+weqatal:
+  1s: "" # crerei
+  2s: "" # crerás
+  3s: "" # crerá
+  1p: "" # creremos
+  2p: "" # crereis
+  3p: "" # crerão
+imperfect:
+  1s: "" # crerei
+  2s: "" # crerás
+  3s: "" # crerá
+  1p: "" # creremos
+  2p: "" # crereis
+  3p: "" # crerão
+wayyiqtol:
+  1s: "" # cri
+  2s: "" # creste
+  3s: "" # creu
+  1p: "" # cremos
+  2p: "" # crestes
+  3p: "" # creram
+cohortative:
+  1s: "que creia" # que cra
+  1p: "que creiamos" # que cramos
+jussive:
+  2s: "que creias" # que cras
+  3s: "que creia" # que cra
+  2p: "que creiais" # que crais
+  3p: "que creiam" # que cram
+imperative:
+  2s: "" # cre
+  2p: "" # crei
+participle_active: "" # crendo
+participle_passive:
+  ms: "" # crido
+  fs: "" # crida
+  mp: "" # cridos
+  fp: "" # cridas
+infinitive_construct: "" # crer
+infinitive_absolute: "" # crer

@@ -1,0 +1,51 @@
+template: ter
+present:
+  3s: "contém" # contem
+  3p: "contêm" # contêm
+perfect:
+  1s: "" # contive
+  2s: "" # contiveste
+  3s: "" # conteve
+  1p: "" # contivemos
+  2p: "" # contivestes
+  3p: "" # contiveram
+weqatal:
+  1s: "" # conterei
+  2s: "" # conterás
+  3s: "" # conterá
+  1p: "" # conteremos
+  2p: "" # contereis
+  3p: "" # conterão
+imperfect:
+  1s: "" # conterei
+  2s: "" # conterás
+  3s: "" # conterá
+  1p: "" # conteremos
+  2p: "" # contereis
+  3p: "" # conterão
+wayyiqtol:
+  1s: "" # conti
+  2s: "" # conteste
+  3s: "" # conteu
+  1p: "" # contemos
+  2p: "" # contestes
+  3p: "" # conteram
+cohortative:
+  1s: "" # que contenha
+  1p: "" # que contenhamos
+jussive:
+  2s: "" # que contenhas
+  3s: "" # que contenha
+  2p: "" # que contenhais
+  3p: "" # que contenham
+imperative:
+  2s: "" # contem
+  2p: "" # contende
+participle_active: "" # contendo
+participle_passive:
+  ms: "" # contido
+  fs: "" # contida
+  mp: "" # contidos
+  fp: "" # contidas
+infinitive_construct: "" # conter
+infinitive_absolute: "" # conter

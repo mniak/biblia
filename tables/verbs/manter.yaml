@@ -1,0 +1,51 @@
+template: ter
+present:
+  3s: "mantém" # mantem
+  3p: "mantêm" # mantêm
+perfect:
+  1s: "" # mantive
+  2s: "" # mantiveste
+  3s: "" # manteve
+  1p: "" # mantivemos
+  2p: "" # mantivestes
+  3p: "" # mantiveram
+weqatal:
+  1s: "" # manterei
+  2s: "" # manterás
+  3s: "" # manterá
+  1p: "" # manteremos
+  2p: "" # mantereis
+  3p: "" # manterão
+imperfect:
+  1s: "" # manterei
+  2s: "" # manterás
+  3s: "" # manterá
+  1p: "" # manteremos
+  2p: "" # mantereis
+  3p: "" # manterão
+wayyiqtol:
+  1s: "" # manti
+  2s: "" # manteste
+  3s: "" # manteu
+  1p: "" # mantemos
+  2p: "" # mantestes
+  3p: "" # manteram
+cohortative:
+  1s: "" # que mantenha
+  1p: "" # que mantenhamos
+jussive:
+  2s: "" # que mantenhas
+  3s: "" # que mantenha
+  2p: "" # que mantenhais
+  3p: "" # que mantenham
+imperative:
+  2s: "" # mantem
+  2p: "" # mantende
+participle_active: "" # mantendo
+participle_passive:
+  ms: "" # mantido
+  fs: "" # mantida
+  mp: "" # mantidos
+  fp: "" # mantidas
+infinitive_construct: "" # manter
+infinitive_absolute: "" # manter

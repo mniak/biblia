@@ -1,0 +1,50 @@
+present:
+  3s: "lê" # le
+  3p: "leem" # lem
+perfect:
+  1s: "" # li
+  2s: "" # leste
+  3s: "" # leu
+  1p: "" # lemos
+  2p: "" # lestes
+  3p: "" # leram
+weqatal:
+  1s: "" # lerei
+  2s: "" # lerás
+  3s: "" # lerá
+  1p: "" # leremos
+  2p: "" # lereis
+  3p: "" # lerão
+imperfect:
+  1s: "" # lerei
+  2s: "" # lerás
+  3s: "" # lerá
+  1p: "" # leremos
+  2p: "" # lereis
+  3p: "" # lerão
+wayyiqtol:
+  1s: "" # li
+  2s: "" # leste
+  3s: "" # leu
+  1p: "" # lemos
+  2p: "" # lestes
+  3p: "" # leram
+cohortative:
+  1s: "que leia" # que la
+  1p: "que leiamos" # que lamos
+jussive:
+  2s: "que leias" # que las
+  3s: "que leia" # que la
+  2p: "que leiais" # que lais
+  3p: "que leiam" # que lam
+imperative:
+  2s: "" # le
+  2p: "" # lei
+participle_active: "" # lendo
+participle_passive:
+  ms: "" # lido
+  fs: "" # lida
+  mp: "" # lidos
+  fp: "" # lidas
+infinitive_construct: "" # ler
+infinitive_absolute: "" # ler
