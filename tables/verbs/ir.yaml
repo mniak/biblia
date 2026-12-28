@@ -1,47 +1,47 @@
 perfect:
-  1s: "perfect_i" # i
-  2s: "perfect_iste" # iste
-  3s: "perfect_iu" # iu
-  1p: "perfect_imos" # imos
-  2p: "perfect_istes" # istes
-  3p: "perfect_iram" # iram
+  1s: "" # fui
+  2s: "" # foste
+  3s: "" # foi
+  1p: "" # fomos
+  2p: "" # fostes
+  3p: "" # foram
 weqatal:
-  1s: "wqtl_irei" # irei
-  2s: "wqtl_irás" # irás
-  3s: "wqtl_irá" # irá
-  1p: "wqtl_iremos" # iremos
-  2p: "wqtl_ireis" # ireis
-  3p: "wqtl_irão" # irão
+  1s: "" # irei
+  2s: "" # irás
+  3s: "" # irá
+  1p: "" # iremos
+  2p: "" # ireis
+  3p: "" # irão
 imperfect:
-  1s: "impr_irei" # irei
-  2s: "impr_irás" # irás
-  3s: "impr_irá" # irá
-  1p: "impr_iremos" # iremos
-  2p: "impr_ireis" # ireis
-  3p: "impr_irão" # irão
+  1s: "" # irei
+  2s: "" # irás
+  3s: "" # irá
+  1p: "" # iremos
+  2p: "" # ireis
+  3p: "" # irão
 wayyiqtol:
-  1s: "wayyiqtol_i" # i
-  2s: "wayyiqtol_iste" # iste
-  3s: "wayyiqtol_iu" # iu
-  1p: "wayyiqtol_imos" # imos
-  2p: "wayyiqtol_istes" # istes
-  3p: "wayyiqtol_iram" # iram
+  1s: "" # fui
+  2s: "" # foste
+  3s: "" # foi
+  1p: "" # fomos
+  2p: "" # fostes
+  3p: "" # foram
 cohortative:
-  1s: "cohort_que_a" # que a
-  1p: "cohort_que_amos" # que amos
+  1s: "" # que vá
+  1p: "" # que vamos
 jussive:
-  2s: "jussive_que_as" # que as
-  3s: "jussive_que_a" # que a
-  2p: "jussive_que_ais" # que ais
-  3p: "jussive_que_am" # que am
+  2s: "" # que vás
+  3s: "" # que vá
+  2p: "" # que vades
+  3p: "" # que vão
 imperative:
-  2s: "vá" # e
-  2p: "vão" # i
+  2s: "vá" # vai
+  2p: "vão" # ide
 participle_active: "indo" # indo
 participle_passive:
   ms: "ido" # ido
   fs: "ida" # ida
   mp: "idos" # idos
   fp: "idas" # idas
-infinitive_construct: "construct_ir" # ir
-infinitive_absolute: "absolute_ir" # ir
+infinitive_construct: "" # ir
+infinitive_absolute: "" # ir
