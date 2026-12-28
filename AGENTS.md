@@ -16,6 +16,8 @@ qualquer língua; o que depender do português fica isolado em `tools/biblia/por
 
 - `tables/` é para editar. O programa cria e acrescenta, mas nunca apaga o que foi preenchido.
 - `gen/` é gerado. Nunca edite; pode apagar. Nada dele vai para o git.
+- O agente nunca altera arquivos em `gen/` diretamente. Para mudar um resultado, altera o código-fonte ou as tabelas
+  e gera de novo, para que a mudança se reflita em todas as partes de forma reproduzível.
 
 ## Tradução
 
