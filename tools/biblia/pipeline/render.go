@@ -24,6 +24,8 @@ type Chapter struct {
 type Verse struct {
 	Number int
 	Text   string
+	// Debug is the text as Markdown, with the transliterated words as code.
+	Debug string
 }
 
 type Coverage struct {
@@ -44,7 +46,11 @@ func Assemble(glossed []Glossed, transliterator bible.ChunkTransliterator) (Book
 	var coverage Coverage
 	var word string
 	var segments []Glossed
-	var words []string
+	var words, debug []string
+	addWord := func(plain, marked string) {
+		words = append(words, plain)
+		debug = append(debug, marked)
+	}
 
 	flushWord := func() {
 		texts := make([]string, len(segments))
@@ -72,7 +78,8 @@ func Assemble(glossed []Glossed, transliterator bible.ChunkTransliterator) (Book
 				}
 			}
 			if len(parts) > 0 {
-				words = append(words, strings.Join(parts, "-"))
+				joined := strings.Join(parts, "-")
+				addWord(joined, "`"+joined+"`")
 			}
 		}
 		for i, g := range segments {
@@ -86,7 +93,7 @@ func Assemble(glossed []Glossed, transliterator bible.ChunkTransliterator) (Book
 				if g.properName() {
 					translation = capitalize(translation)
 				}
-				words = append(words, translation)
+				addWord(translation, translation)
 			}
 			coverage.Translated++
 		}
@@ -99,8 +106,9 @@ func Assemble(glossed []Glossed, transliterator bible.ChunkTransliterator) (Book
 		if len(book.Chapters) > 0 {
 			verses := book.Chapters[len(book.Chapters)-1].Verses
 			verses[len(verses)-1].Text = strings.Join(words, " ")
+			verses[len(verses)-1].Debug = strings.Join(debug, " ")
 		}
-		words = nil
+		words, debug = nil, nil
 	}
 
 	for _, g := range glossed {

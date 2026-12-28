@@ -8,7 +8,7 @@ você escreveu. O que está em `gen/` é o contrário: gerado, e não deve ser e
 | Arquivo | O programa |
 |---|---|
 | `booknames.tsv`, `constants.tsv` | só lê |
-| `verb-exceptions.tsv` | só lê |
+| `verbs/` | o comando `verb` cria e atualiza, preservando o que foi preenchido |
 | `hebrew/`, `aramaic/`, `greek/glossary.tsv` | `glossary` preserva `translated`, acrescenta lemas e **recalcula** as outras colunas e a ordem; `glossary fill` preenche só os `translated` vazios |
 
 ## `glossary.tsv`
@@ -31,7 +31,7 @@ pelas glosas da coluna `english`. Com `--dry-run`, apenas mostra o que escreveri
 Preenche substantivos, adjetivos e verbos. Ficam em branco as partículas, os troncos passivos e os nomes próprios.
 Com `--names`, preenche **somente** os nomes próprios que o dicionário conhece.
 As palavras são **rascunho e precisam de revisão**. Depois de gravadas, não se distinguem das suas: use o `git diff`.
-Verbos irregulares precisam ter as formas em `verb-exceptions.tsv`.
+Verbos irregulares precisam ter as formas na tabela do verbo, em `verbs/`.
 
 ### Verbos
 
@@ -55,18 +55,35 @@ infinitivo aparece exatamente como foi escrito.
 Cada tronco tem a sua linha. Um tronco ativo em branco sai transliterado. Um passivo em branco (nifal, pual ou hofal)
 vira *ser* + particípio do verbo do qal (*foi guardado*).
 
-## `verb-exceptions.tsv`
+## `verbs/`
 
-As formas que fogem da regra. O programa só lê. Vale para o verbo em português, seja qual for a palavra hebraica.
+Um arquivo por verbo da tradução (`dizer.yaml`), para as formas que fogem da regra. Sem arquivo, o verbo é conjugado
+só por regra. Crie-o com:
 
-| Coluna | Valores |
-|---|---|
-| `verb` | o infinitivo, sem `-se` |
-| `tense` | `preterite`, `future`, `subjunctive`, `imperative`, `gerund` ou `participle` |
-| `person` | `1s` a `3p`; no imperativo, `2s` e `2p`; no particípio, `ms`, `fs`, `mp` e `fp`; no gerúndio, vazio |
-| `translated` | a forma |
+```
+go run ./tools/biblia verb dizer ir
+```
 
-No particípio basta o `ms`: as outras são derivadas. A tabela já traz as formas de *ser*, usadas nos passivos.
+A estrutura segue as formas do verbo hebraico. O comentário ao lado de cada campo é o que a regra produz:
+
+```yaml
+perfect:
+  1s: "disse" # dizi
+  3s: "disse" # dizeu
+participle_active: "" # dizendo
+participle_passive:
+  ms: "dito" # dizido
+```
+
+- **Campo vazio ou ausente:** vale a forma equivalente, se preenchida; senão, a regra.
+- **Equivalentes:** `perfect` e `wayyiqtol`; `imperfect` e `weqatal`; `cohortative` e `jussive`, na mesma pessoa.
+- **Pessoas:** `1s` a `3p`; o gênero do hebraico é ignorado. No `participle_passive`, `ms`, `fs`, `mp` e `fp`, e basta
+  o `ms`.
+- **Texto literal:** o que for preenchido aparece como está, inclusive *que* e pronomes. Só os complementos são
+  acrescentados (*dar à luz* usa `dar.yaml`).
+- **Verbos pronominais** têm arquivo próprio (`levantar-se.yaml`).
+
+Rodar o comando de novo não apaga o preenchido. O `ser.yaml` já vem preenchido, pois é usado nos passivos.
 
 ## `booknames.tsv`
 

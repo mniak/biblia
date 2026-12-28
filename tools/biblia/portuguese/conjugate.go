@@ -7,51 +7,62 @@ import (
 	"strings"
 
 	"github.com/mniak/biblia/tools/biblia/bible"
+	"github.com/mniak/biblia/tools/biblia/verbtable"
 )
 
-type slot struct{ verb, tense, person string }
+type slot struct{ verb, form, person string }
 
 type conjugator struct {
-	exceptions map[slot]string
+	table map[slot]string
 }
 
 var personNames = [6]string{"1s", "2s", "3s", "1p", "2p", "3p"}
 
-var exceptionPersons = map[string][]string{
-	"preterite": personNames[:], "future": personNames[:], "subjunctive": personNames[:],
-	"imperative": {"2s", "2p"}, "gerund": {""}, "participle": {"ms", "fs", "mp", "fp"},
-}
-
 // Conjugator inflects a Portuguese infinitive following the morphology of a Hebrew verb, by regular rules
-// unless there is an exception for the form.
-func Conjugator(exceptions ...bible.VerbException) (*conjugator, error) {
-	c := &conjugator{exceptions: map[slot]string{}}
-	for _, e := range exceptions {
-		persons, ok := exceptionPersons[e.Tense]
-		switch {
-		case !ok:
-			return nil, fmt.Errorf("verb %q: unknown tense %q", e.Verb, e.Tense)
-		case !slices.Contains(persons, e.Person):
-			return nil, fmt.Errorf("verb %q: invalid person %q for the tense %q", e.Verb, e.Person, e.Tense)
+// unless the form is filled in the table of the verb. What is filled is written as it is.
+func Conjugator(forms ...bible.VerbForm) (*conjugator, error) {
+	c := &conjugator{table: map[slot]string{}}
+	for _, f := range forms {
+		if !verbtable.Valid(f.Form, f.Person) {
+			return nil, fmt.Errorf("verb %q: unknown form: %s %s", f.Verb, f.Form, f.Person)
 		}
-		key := slot{e.Verb, e.Tense, e.Person}
-		if _, duplicated := c.exceptions[key]; duplicated {
-			return nil, fmt.Errorf("verb %q: %s %s is filled twice", e.Verb, e.Tense, e.Person)
-		}
-		if e.Translated != "" {
-			c.exceptions[key] = e.Translated
-		}
+		c.table[slot{f.Verb, f.Form, f.Person}] = f.Translated
 	}
 	return c, nil
 }
 
-var tenses = map[byte]string{
-	'p': "preterite", 'w': "preterite", 'i': "future", 'q': "future", 'h': "subjunctive", 'j': "subjunctive",
-	'v': "imperative", 'r': "gerund", 's': "participle", 'a': "infinitive", 'c': "infinitive",
+var hebrewForms = map[byte]string{
+	'p': "perfect", 'q': "weqatal", 'i': "imperfect", 'w': "wayyiqtol", 'h': "cohortative", 'j': "jussive",
+	'v': "imperative", 'r': "participle_active", 's': "participle_passive", 'c': "infinitive_construct",
+	'a': "infinitive_absolute",
+}
+
+var tenses = map[string]string{
+	"perfect": "preterite", "wayyiqtol": "preterite", "imperfect": "future", "weqatal": "future",
+	"cohortative": "subjunctive", "jussive": "subjunctive", "imperative": "imperative",
+	"participle_active": "gerund", "participle_passive": "participle",
+	"infinitive_construct": "infinitive", "infinitive_absolute": "infinitive",
+}
+
+// equivalents are the forms written the same way in Portuguese, so that filling one of them is enough.
+var equivalents = map[string]string{
+	"perfect": "wayyiqtol", "wayyiqtol": "perfect", "imperfect": "weqatal", "weqatal": "imperfect",
+	"cohortative": "jussive", "jussive": "cohortative",
+}
+
+func (c *conjugator) filled(verb, name, person string) (string, bool) {
+	for _, n := range []string{name, equivalents[name]} {
+		if word, ok := c.table[slot{verb, n, person}]; ok && word != "" {
+			return word, true
+		}
+	}
+	return "", false
 }
 
 // form is what a morphology code asks of the Portuguese verb.
 type form struct {
+	// name is that of the Hebrew form
+	name  string
 	tense string
 	// person goes from 0 ("I") to 5 ("they")
 	person int
@@ -59,11 +70,43 @@ type form struct {
 	agreement string
 }
 
+func (v verb) infinitive() string {
+	// "pôr" is split into "p" and the class of "or", without its accent
+	if v.stem+v.class == "por" {
+		return "pôr"
+	}
+	return v.stem + v.class
+}
+
+// VerbTable returns the regular forms of a verb and the name that its table must have, which is the infinitive
+// without the complements.
+func VerbTable(text string) (string, []bible.VerbForm, error) {
+	b, ok := parseBase(text)
+	if !ok {
+		return "", nil, fmt.Errorf("not a Portuguese infinitive: %q", text)
+	}
+	name := b.tableName()
+	var forms []bible.VerbForm
+	for _, tableForm := range verbtable.Forms {
+		for _, person := range tableForm.Persons {
+			f := form{name: tableForm.Name, tense: tenses[tableForm.Name], agreement: person}
+			f.person = max(slices.Index(personNames[:], person), 0)
+			word := name
+			if f.tense != "infinitive" {
+				word = byRule(b, f)
+			}
+			forms = append(forms, bible.VerbForm{Verb: name, Form: tableForm.Name, Person: person, Translated: word})
+		}
+	}
+	return name, forms, nil
+}
+
 func parseForm(morph string) (form, bool) {
 	if len(morph) < 3 || morph[0] != 'V' {
 		return form{}, false
 	}
-	f := form{tense: tenses[morph[2]]}
+	name := hebrewForms[morph[2]]
+	f := form{name: name, tense: tenses[name]}
 	rest := morph[3:]
 	switch f.tense {
 	case "":
@@ -116,6 +159,14 @@ func parseBase(text string) (base, bool) {
 	return base{verb: v, reflexive: reflexive}, true
 }
 
+// tableName is the verb as it names its table: the pronoun is part of it, the complements are not.
+func (b base) tableName() string {
+	if b.reflexive {
+		return b.verb.infinitive() + "-se"
+	}
+	return b.verb.infinitive()
+}
+
 // Conjugate returns false when the base is not an infinitive or the morphology is not of a verb.
 func (c *conjugator) Conjugate(text, morph string) (string, bool) {
 	f, ok := parseForm(morph)
@@ -126,11 +177,25 @@ func (c *conjugator) Conjugate(text, morph string) (string, bool) {
 	if !ok {
 		return "", false
 	}
+	person := ""
+	switch f.tense {
+	case "preterite", "future", "subjunctive", "imperative":
+		person = personNames[f.person]
+	case "participle":
+		return c.participle(b, f.agreement) + b.verb.rest, true
+	}
+	if word, ok := c.filled(b.tableName(), f.name, person); ok {
+		return word + b.verb.rest, true
+	}
 	if f.tense == "infinitive" {
 		return text, true
 	}
+	return byRule(b, f) + b.verb.rest, true
+}
 
-	word := c.word(b.verb, f)
+// byRule is the verb, with its pronoun, as the rules write it.
+func byRule(b base, f form) string {
+	word := inflect(b.verb, f)
 	if b.reflexive {
 		switch f.tense {
 		case "preterite", "future", "subjunctive":
@@ -144,7 +209,7 @@ func (c *conjugator) Conjugate(text, morph string) (string, bool) {
 	if f.tense == "subjunctive" {
 		word = "que " + word
 	}
-	return word + b.verb.rest, true
+	return word
 }
 
 // Passive is "ser" in the asked form followed by the participle, which agrees with the subject.
@@ -172,7 +237,7 @@ func (c *conjugator) Passive(text, morph string) (string, bool) {
 	case "infinitive":
 		agreement = "ms"
 	}
-	participle := c.word(b.verb, form{tense: "participle", agreement: agreement}) + b.verb.rest
+	participle := c.participle(b, agreement) + b.verb.rest
 	// the passive participle of a passive stem is already passive
 	if f.tense == "participle" {
 		return participle, true
@@ -181,28 +246,18 @@ func (c *conjugator) Passive(text, morph string) (string, bool) {
 	return auxiliary + " " + participle, true
 }
 
-func (c *conjugator) word(v verb, f form) string {
-	// "pôr" is split into "p" and the class of "or", without its accent
-	infinitive := v.stem + v.class
-	if infinitive == "por" {
-		infinitive = "pôr"
-	}
-	person := ""
-	switch f.tense {
-	case "preterite", "future", "subjunctive", "imperative":
-		person = personNames[f.person]
-	case "participle":
-		person = f.agreement
-	}
-	if word, ok := c.exceptions[slot{infinitive, f.tense, person}]; ok {
+// participle agrees with the gender and number; filling the masculine singular is enough.
+func (c *conjugator) participle(b base, agreement string) string {
+	if word, ok := c.filled(b.tableName(), "participle_passive", agreement); ok {
 		return word
 	}
-	if f.tense == "participle" {
-		if masculine, ok := c.exceptions[slot{infinitive, f.tense, "ms"}]; ok {
-			return agree(masculine, f.agreement)
-		}
+	if masculine, ok := c.filled(b.tableName(), "participle_passive", "ms"); ok {
+		return agree(masculine, agreement)
 	}
+	return inflect(b.verb, form{tense: "participle", agreement: agreement})
+}
 
+func inflect(v verb, f form) string {
 	class := classes[v.class]
 	switch f.tense {
 	case "preterite":

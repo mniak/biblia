@@ -28,3 +28,15 @@ func PlainText(book Book, chapterLabel string) string {
 	}
 	return b.String()
 }
+
+func DebugMarkdown(book Book, chapterLabel string) string {
+	var b strings.Builder
+	fmt.Fprintf(&b, "# %s\n", book.Name)
+	for _, chapter := range book.Chapters {
+		fmt.Fprintf(&b, "\n## %s %d\n\n", chapterLabel, chapter.Number)
+		for _, verse := range chapter.Verses {
+			fmt.Fprintf(&b, "%d. %s\n", verse.Number, verse.Debug)
+		}
+	}
+	return b.String()
+}

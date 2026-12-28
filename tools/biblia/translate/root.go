@@ -11,21 +11,22 @@ import (
 	"github.com/mniak/biblia/tools/biblia/pipeline"
 	"github.com/mniak/biblia/tools/biblia/portuguese"
 	"github.com/mniak/biblia/tools/biblia/strong"
+	"github.com/mniak/biblia/tools/biblia/verbtable"
 	"github.com/spf13/cobra"
 )
 
 const (
-	maculaPath     = "assets/macula-hebrew/macula-hebrew.tsv"
-	maculaGreek    = "assets/macula-greek/macula-greek.tsv"
-	lexiconPath    = "assets/hebrew-lexicon/HebrewStrong.xml"
-	tokensDir      = "gen/intermediate/1-tokens"
-	booknamesPath  = "tables/booknames.tsv"
-	exceptionsPath = "tables/verb-exceptions.tsv"
-	constantsPath  = "tables/constants.tsv"
+	maculaPath    = "assets/macula-hebrew/macula-hebrew.tsv"
+	maculaGreek   = "assets/macula-greek/macula-greek.tsv"
+	lexiconPath   = "assets/hebrew-lexicon/HebrewStrong.xml"
+	tokensDir     = "gen/intermediate/1-tokens"
+	booknamesPath = "tables/booknames.tsv"
+	verbsDir      = "tables/verbs"
+	constantsPath = "tables/constants.tsv"
 )
 
 func Commands() []*cobra.Command {
-	return []*cobra.Command{buildCmd(), glossaryCmd(), serveCmd()}
+	return []*cobra.Command{buildCmd(), glossaryCmd(), verbCmd(), serveCmd()}
 }
 
 func buildCmd() *cobra.Command {
@@ -161,13 +162,13 @@ func glossBook(book bible.BookCode) error {
 		}
 		glossaries[language] = glossary
 	}
-	exceptions, err := pipeline.ReadVerbExceptions(exceptionsPath)
+	forms, err := verbtable.ReadDir(verbsDir)
 	if err != nil {
 		return err
 	}
-	conjugator, err := portuguese.Conjugator(exceptions...)
+	conjugator, err := portuguese.Conjugator(forms...)
 	if err != nil {
-		return fmt.Errorf("%s: %w", exceptionsPath, err)
+		return fmt.Errorf("%s: %w", verbsDir, err)
 	}
 	return pipeline.WriteGlossed(glossedPath(book), pipeline.Gloss(tokens, glossaries, conjugator))
 }
@@ -187,6 +188,10 @@ func renderBook(cmd *cobra.Command, code bible.BookCode) error {
 	}
 	plaintext := filepath.Join("gen/output/plaintext", book.Code+".txt")
 	if err := pipeline.WriteText(plaintext, pipeline.PlainText(book, constants["chapter"])); err != nil {
+		return err
+	}
+	debug := filepath.Join("gen/output/debug", book.Code+".md")
+	if err := pipeline.WriteText(debug, pipeline.DebugMarkdown(book, constants["chapter"])); err != nil {
 		return err
 	}
 	cmd.Printf("%s: %d/%d segments translated (%.1f%%)\n", book.Code, coverage.Translated, coverage.Total, coverage.Percent())

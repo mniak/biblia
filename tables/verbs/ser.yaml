@@ -1,0 +1,47 @@
+perfect:
+  1s: "fui" # si
+  2s: "foste" # seste
+  3s: "foi" # seu
+  1p: "fomos" # semos
+  2p: "fostes" # sestes
+  3p: "foram" # seram
+weqatal:
+  1s: "" # serei
+  2s: "" # serás
+  3s: "" # será
+  1p: "" # seremos
+  2p: "" # sereis
+  3p: "" # serão
+imperfect:
+  1s: "" # serei
+  2s: "" # serás
+  3s: "" # será
+  1p: "" # seremos
+  2p: "" # sereis
+  3p: "" # serão
+wayyiqtol:
+  1s: "" # si
+  2s: "" # seste
+  3s: "" # seu
+  1p: "" # semos
+  2p: "" # sestes
+  3p: "" # seram
+cohortative:
+  1s: "que seja" # que sa
+  1p: "que sejamos" # que samos
+jussive:
+  2s: "que sejas" # que sas
+  3s: "que seja" # que sa
+  2p: "que sejais" # que sais
+  3p: "que sejam" # que sam
+imperative:
+  2s: "sê" # se
+  2p: "sede" # sei
+participle_active: "" # sendo
+participle_passive:
+  ms: "" # sido
+  fs: "" # sida
+  mp: "" # sidos
+  fp: "" # sidas
+infinitive_construct: "" # ser
+infinitive_absolute: "" # ser

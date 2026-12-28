@@ -8,6 +8,7 @@ import (
 
 	"github.com/mniak/biblia/tools/biblia/hebrew"
 	"github.com/mniak/biblia/tools/biblia/portuguese"
+	"github.com/mniak/biblia/tools/biblia/verbtable"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -66,7 +67,7 @@ func TestGlossAndAssemble(t *testing.T) {
 
 	book, coverage := assemble(t, Gloss(tokens, map[string][]GlossaryEntry{Hebrew: glossary}, conjugator(t)))
 
-	assert.Equal(t, []Chapter{{Number: 1, Verses: []Verse{{1, "e raav"}, {2, "e"}}}}, book.Chapters)
+	assert.Equal(t, []Chapter{{Number: 1, Verses: []Verse{{1, "e raav", "e `raav`"}, {2, "e", "e"}}}}, book.Chapters)
 	assert.Equal(t, Coverage{Translated: 3, Total: 4}, coverage)
 }
 
@@ -77,8 +78,8 @@ func TestAssemble_Chapters(t *testing.T) {
 	})
 
 	assert.Equal(t, []Chapter{
-		{Number: 1, Verses: []Verse{{1, "a"}}},
-		{Number: 2, Verses: []Verse{{1, "b"}}},
+		{Number: 1, Verses: []Verse{{1, "a", "a"}}},
+		{Number: 2, Verses: []Verse{{1, "b", "b"}}},
 	}, book.Chapters)
 }
 
@@ -95,10 +96,11 @@ func TestAssemble_UntranslatedSegmentsRebuildTheWord(t *testing.T) {
 }
 
 func TestFormats(t *testing.T) {
-	book := Book{Code: "RUT", Name: "Rute", Chapters: []Chapter{{Number: 2, Verses: []Verse{{1, "a"}, {2, "b"}}}}}
+	book := Book{Code: "RUT", Name: "Rute", Chapters: []Chapter{{Number: 2, Verses: []Verse{{1, "a", "a"}, {2, "b", "`b`"}}}}}
 
 	assert.Equal(t, "\\id RUT\n\\usfm 3.0\n\\h Rute\n\\mt1 Rute\n\\c 2\n\\p\n\\v 1 a\n\\v 2 b\n", USFM(book))
 	assert.Equal(t, "Rute\n\nCapítulo 2\n\n1. a\n2. b\n", PlainText(book, "Capítulo"))
+	assert.Equal(t, "# Rute\n\n## Capítulo 2\n\n1. a\n2. `b`\n", DebugMarkdown(book, "Capítulo"))
 }
 
 func TestUpdateGlossary_DuplicatedLemmasNeverLoseTranslations(t *testing.T) {
@@ -147,6 +149,7 @@ func TestAssemble_ProperNamesAreCapitalized(t *testing.T) {
 
 	require.NoError(t, err)
 	assert.Equal(t, "ve-Noomí Ṙut e Ṙut Noemi sadê", book.Chapters[0].Verses[0].Text)
+	assert.Equal(t, "`ve-Noomí` `Ṙut` e `Ṙut` Noemi `sadê`", book.Chapters[0].Verses[0].Debug)
 }
 
 func TestUpdateGlossary_OneRowPerClassAndStem(t *testing.T) {
@@ -199,7 +202,7 @@ func TestGloss_Verbs(t *testing.T) {
 }
 
 func conjugator(t *testing.T) Conjugator {
-	exceptions, err := ReadVerbExceptions("../../../tables/verb-exceptions.tsv")
+	exceptions, err := verbtable.ReadDir("../../../tables/verbs")
 	require.NoError(t, err)
 	c, err := portuguese.Conjugator(exceptions...)
 	require.NoError(t, err)

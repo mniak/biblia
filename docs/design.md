@@ -11,11 +11,11 @@ assets/macula ─ import ─▶ gen/intermediate/1-tokens ─┬─ glossary ─
                                                        │               │
                                                      render           site
                                                        ▼               ▼
-                                          gen/output/{plaintext,usfm}  gen/output/site
+                                          gen/output/{plaintext,usfm,debug}  gen/output/site
 ```
 
 `tables/booknames.tsv` define os livros gerados.
-`tables/verb-exceptions.tsv` traz as formas verbais que fogem da regra.
+`tables/verbs/` traz, em um arquivo por verbo, as formas que fogem da regra.
 
 ## Pastas
 
@@ -54,10 +54,10 @@ Um por língua original (`hebrew`, `aramaic`, `greek`), com todos os livros das 
 `lemma`, `class` (`noun`, `name`, `adjective`, `verb` ou `particle`), `stem` (o tronco, nos verbos hebraicos), `freq` (total nas fontes), `original` (forma mais frequente, sem acentos), `academic`, `english` (as três glosas mais frequentes), `strong` (a definição do dicionário) e `translated`, a única que
 você preenche. Ordenado por `freq` e, no empate, pelo alfabeto da língua.
 
-### `tables/verb-exceptions.tsv`
+### `tables/verbs/<verbo>.yaml`
 
-`verb`, `tense`, `person` e `translated`. Os verbos são conjugados por regra regular; só o que está nesta tabela foge
-dela.
+Um arquivo por verbo da tradução, organizado pelas formas do verbo hebraico. Criado pelo comando `verb`. Campo vazio
+usa a forma equivalente e, sem ela, a regra. Detalhes em `tables/README.md`.
 
 ### `gen/intermediate/2-glossed/<LIVRO>.tsv`
 
@@ -74,6 +74,10 @@ por último, `translated`. O glossário só tem a `academic`.
 ### `gen/output/plaintext/<LIVRO>.txt`
 
 Nome do livro; para cada capítulo, o rótulo com o número e uma linha `<versículo>. <texto>` por versículo.
+
+### `gen/output/debug/<LIVRO>.md`
+
+O mesmo texto corrido em Markdown, para revisão. As palavras sem tradução, só transliteradas, aparecem como `código`.
 
 ### `gen/output/usfm/<LIVRO>.usfm`
 

@@ -10,7 +10,7 @@ a partir dos originais, e cada decisão de tradução fica registrada e versiona
 
 1. O texto hebraico, com lema e morfologia de cada palavra, vem de `assets/`.
 2. Você preenche as tabelas em `tables/`.
-3. O programa gera texto corrido, USFM e um site em `gen/`.
+3. O programa gera texto corrido, USFM, um texto de revisão e um site em `gen/`.
 
 Nada em `gen/` é versionado: tudo pode ser gerado de novo.
 
@@ -30,6 +30,7 @@ Os submódulos que faltarem são baixados automaticamente. O resultado:
 | `gen/output/plaintext/RUT.txt` | texto corrido |
 | `gen/output/usfm/RUT.usfm` | [USFM](https://docs.usfm.bible/) |
 | `gen/output/site/` | site estático |
+| `gen/output/debug/RUT.md` | texto de revisão: o que aparece como `código` ainda não tem tradução |
 
 Para ver o site enquanto trabalha:
 
@@ -46,7 +47,7 @@ Abra <http://localhost:8080>. Ao salvar uma tabela, o programa gera tudo de novo
 | `tables/<língua>/glossary.tsv` | a tradução de cada lema, por língua original |
 | `tables/booknames.tsv` | nomes dos livros, e quais livros são gerados |
 | `tables/constants.tsv` | textos fixos, como "Capítulo" |
-| `tables/verb-exceptions.tsv` | formas verbais que fogem da regra |
+| `tables/verbs/` | formas verbais que fogem da regra |
 
 Detalhes em [`tables/README.md`](tables/README.md).
 

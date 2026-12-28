@@ -5,6 +5,7 @@ import (
 
 	"github.com/mniak/biblia/tools/biblia/bible"
 	"github.com/mniak/biblia/tools/biblia/pipeline"
+	"github.com/mniak/biblia/tools/biblia/verbtable"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -12,8 +13,8 @@ import (
 var _ pipeline.Conjugator = &conjugator{}
 
 // withTable reads the exceptions of the translation itself, which teach the forms of "ser".
-func withTable(t *testing.T, extra ...bible.VerbException) *conjugator {
-	exceptions, err := pipeline.ReadVerbExceptions("../../../tables/verb-exceptions.tsv")
+func withTable(t *testing.T, extra ...bible.VerbForm) *conjugator {
+	exceptions, err := verbtable.ReadDir("../../../tables/verbs")
 	require.NoError(t, err)
 	c, err := Conjugator(append(exceptions, extra...)...)
 	require.NoError(t, err)
@@ -84,19 +85,33 @@ func TestPassive(t *testing.T) {
 	assert.False(t, ok)
 }
 
-func TestConjugate_Exceptions(t *testing.T) {
+func TestConjugate_Tables(t *testing.T) {
+	filled := func(verb, form, person, word string) bible.VerbForm {
+		return bible.VerbForm{Verb: verb, Form: form, Person: person, Translated: word}
+	}
 	c := withTable(t,
-		bible.VerbException{Verb: "dizer", Tense: "preterite", Person: "3s", Translated: "disse"},
-		bible.VerbException{Verb: "abrir", Tense: "participle", Person: "ms", Translated: "aberto"},
-		bible.VerbException{Verb: "ir", Tense: "gerund", Translated: "indo"},
-		bible.VerbException{Verb: "pôr", Tense: "preterite", Person: "3s", Translated: "pôs"},
-		bible.VerbException{Verb: "ver", Tense: "participle", Person: "ms", Translated: "visto"},
+		filled("dizer", "perfect", "3s", "disse"),
+		filled("dizer", "weqatal", "3s", "dirá"),
+		filled("dizer", "cohortative", "1s", "que eu diga"),
+		filled("dizer", "jussive", "3s", "que diga"),
+		filled("dizer", "participle_active", "", "dizente"),
+		filled("dizer", "infinitive_construct", "", "o dizer"),
+		filled("abrir", "participle_passive", "ms", "aberto"),
+		filled("ver", "participle_passive", "ms", "visto"),
+		filled("levantar-se", "perfect", "3s", "ergueu-se"),
+		filled("ir", "wayyiqtol", "3s", "foi"),
+		filled("ir", "perfect", "3s", "ia"),
 	)
 	tests := []struct{ base, morph, expected string }{
-		{"dizer", "Vqw3fs", "disse"}, {"dizer", "Vqp3cp", "dizeram"},
-		{"abrir", "Vqsmsa", "aberto"}, {"abrir", "Vqsfpa", "abertas"}, {"ir", "Vqrmsa", "indo"},
-		{"pôr", "Vqp3ms", "pôs"}, {"ser", "Vqw3ms", "foi"}, {"ser", "Vqi3ms", "será"}, {"ser", "Vqj3ms", "que seja"},
-		{"dizer a verdade", "Vqp3ms", "disse a verdade"},
+		{"dizer", "Vqp3ms", "disse"}, {"dizer", "Vqp3fs", "disse"}, {"dizer", "Vqw3ms", "disse"},
+		{"dizer", "Vqp3cp", "dizeram"}, {"dizer", "Vqi3ms", "dirá"}, {"dizer", "Vqq3fs", "dirá"},
+		{"dizer", "Vqj3ms", "que diga"}, {"dizer", "Vqh1cs", "que eu diga"}, {"dizer", "Vqrmpa", "dizente"},
+		{"dizer", "Vqc", "o dizer"}, {"dizer", "Vqa", "dizer"}, {"dizer a verdade", "Vqp3ms", "disse a verdade"},
+		{"abrir", "Vqsmsa", "aberto"}, {"abrir", "Vqsfpa", "abertas"},
+		{"levantar-se", "Vqp3ms", "ergueu-se"}, {"levantar", "Vqp3ms", "levantou"},
+		{"ir", "Vqw3ms", "foi"}, {"ir", "Vqp3ms", "ia"},
+		{"ser", "Vqw3ms", "foi"}, {"ser", "Vqi3ms", "será"}, {"ser", "Vqj3ms", "que seja"},
+		{"ser", "Vqh1cp", "que sejamos"}, {"ser", "Vqv2fs", "sê"},
 	}
 	for _, test := range tests {
 		actual, ok := c.Conjugate(test.base, test.morph)
@@ -107,13 +122,30 @@ func TestConjugate_Exceptions(t *testing.T) {
 	assert.Equal(t, "foi vista", passive)
 }
 
-func TestConjugator_InvalidExceptions(t *testing.T) {
-	for name, exceptions := range map[string][]bible.VerbException{
-		"tense":      {{Verb: "ser", Tense: "present", Person: "1s", Translated: "sou"}},
-		"person":     {{Verb: "ser", Tense: "imperative", Person: "1s", Translated: "x"}},
-		"duplicated": {{Verb: "ser", Tense: "gerund", Translated: "a"}, {Verb: "ser", Tense: "gerund", Translated: "b"}},
-	} {
-		_, err := Conjugator(exceptions...)
-		assert.Error(t, err, name)
+func TestConjugator_InvalidForm(t *testing.T) {
+	_, err := Conjugator(bible.VerbForm{Verb: "ser", Form: "present", Person: "1s", Translated: "sou"})
+	assert.Error(t, err)
+}
+
+func TestVerbTable(t *testing.T) {
+	name, forms, err := VerbTable("levantar-se cedo")
+	require.NoError(t, err)
+	assert.Equal(t, "levantar-se", name)
+	got := map[string]string{}
+	for _, f := range forms {
+		got[f.Form+" "+f.Person] = f.Translated
 	}
+	for slot, want := range map[string]string{
+		"perfect 1s": "me levantei", "imperfect 3p": "se levantarão", "jussive 2p": "que vos levanteis",
+		"imperative 2s": "levanta-te", "participle_active ": "levantando-se", "participle_passive fp": "levantadas",
+		"infinitive_construct ": "levantar-se",
+	} {
+		assert.Equal(t, want, got[slot], slot)
+	}
+
+	name, _, err = VerbTable("pôr")
+	require.NoError(t, err)
+	assert.Equal(t, "pôr", name)
+	_, _, err = VerbTable("casa")
+	assert.Error(t, err)
 }
