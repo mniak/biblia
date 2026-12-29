@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<chapter lang="he" id="RUT 3">
+<sentence>
+  <w xml:id="o080030030081" ref="RUT 3:3!8" lang="H" strongnumberx="2050b" morph="C">וְ</w>
+  <wg class="cl" rule="V-ADV">
+    <w role="v" xml:id="o080030030082" ref="RUT 3:3!8" lang="H" strongnumberx="3381" morph="Vqq2fs">יָרַ֣דְתְּ</w>
+    <wg role="adv" class="np" rule="DetNP">
+      <w xml:id="o080030030091" ref="RUT 3:3!9" lang="H" strongnumberx="1886a" morph="Td">הַ</w>
+      <w xml:id="o080030030092" ref="RUT 3:3!9" lang="H" strongnumberx="1637" morph="Ncbsa">גֹּ֑רֶן</w>
+    </wg>
+  </wg>
+</sentence>
+</chapter>

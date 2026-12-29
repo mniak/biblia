@@ -246,6 +246,40 @@ ponto e vírgula final. Os nomes próprios sem tradução são transliterados se
 Cada tronco tem a sua linha. Um tronco ativo em branco sai transliterado. Um passivo em branco (nifal, pual ou hofal)
 vira *ser* + particípio do verbo do qal (*foi guardado*).
 
+## Construção de deslocamento descendente — C9
+
+As tabelas seguintes são dados reutilizáveis, não frases nem traduções por versículo:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `hebrew/motion_constructions.tsv` | Chaves de verbo/complemento, sentido e relação: H, 3381/verb/qal, 1637/noun, descend/destination |
+| `portuguese/verb_senses.tsv` | Base infinitiva do sentido e base anterior aceita: descend, descer, cair |
+| `portuguese/relations.tsv` | Preposição da relação: destination, para |
+| `portuguese/nouns.tsv` | Lexema português e traços nominais: eira, feminino singular |
+| `portuguese/articles.tsv` | Artigo definido por gênero/número: feminino singular, a |
+
+Arquivos são obrigatórios nesse fluxo, com cabeçalhos/colunas exatos, campos preenchidos e sem espaços nas
+extremidades. Chaves repetidas, referências de sentido/relação ausentes, infinitivo não reconhecido e valores
+fora do domínio suportado produzem erro. As linhas novas podem ser revisadas com auditoria de seus consumidores.
+
+A seleção exige a árvore MACULA versionada e alinhada: oração V-ADV com verbo direto e grupo adverbial DetNP
+de artigo/nome. Adjacência e coocorrência lexical sozinhas não autorizam destino. A interpretação decorre da
+construção lexical auditada em BDB `j.dh.aa`, qal 1c; não de toda etiqueta adv ou de todo nome de lugar.
+
+Somente com base verbal exatamente cair/descer, nome eira e artigo o/a/para a a construção é realizada em
+conjunto: descer é selecionado antes da conjugação, e o artigo recebe a preposição da relação mais o artigo
+feminino, `para a`. Eira e conjunção permanecem independentes. Qualquer lacuna, omissão ou valor personalizado
+fora dessas guardas preserva o conjunto. Não se armazena `descer para a eira` nem suas formas flexionadas.
+
+A entrada global 3381/qal=cair e suas passivas derivadas continuam intactas; a seleção de descer é por ocorrência.
+Não se inferem gênero português de Ncbsa, sujeito humano, referente ou propósito da visita. Formas verbais
+explícitas de descer, quando fornecidas, mantêm sua precedência normal; não foi necessário criar descer.yaml.
+
+Verbo e artigo são alvos conjuntos reservados no lote, inclusive quando estáveis. C1 também reserva suas omissões
+no lote final. Conflitos são erro antes das atribuições; dados/fonte/alinhamento inválidos impedem nova glosa e
+saídas do livro. Tokens já importados e livros anteriores não sofrem rollback. Artefatos antigos não atestam
+nova correção bem-sucedida. A aprovação final exige ganho perceptível em ação e destino, com três revisores.
+
 ## `verbs/`
 
 Um arquivo por verbo da tradução (`dizer.yaml`), para as formas que fogem da regra. Sem arquivo, o verbo é conjugado

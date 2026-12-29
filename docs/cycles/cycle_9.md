@@ -120,3 +120,28 @@ ARQUITETO confirmou os dois nós oficiais V-ADV/DetNP, alinhamento de todos os 4
 global dos consumidores. Design liberado em `docs/designs/cycle_9_resumption.md`: recurso de revisão fixa com
 hash também verificado offline, adaptador sintático mínimo, seleção lexical por ocorrência e aplicação conjunta
 de verbo/artigo. Dados novos separam sentido, destino e morfologia nominal, sem armazenar a expressão pronta.
+
+Design commitado em `3da5057`; DESENVOLVEDOR iniciou a implementação integral. DESENVOLVEDOR_2 preparou critérios
+para fonte/cache, alinhamento completo, sintaxe obrigatória, dados e consumidores, decisão conjunta de verbo/destino,
+preservação da base global, conflitos incluindo C1 e proteção de persistência por livro. A aprovação textual
+continua condicionada aos três pareceres finais independentes, não às contagens de alterações.
+
+## Implementação da retomada entregue para revisão
+
+DESENVOLVEDOR concluiu o pacote: dados reutilizáveis, loader lowfat, alinhamento, reconhecimento e realização
+conjunta, incluindo omissões C1 no lote de conflitos. Relatório em `cycle_9_resumption_implementation.md`.
+Testes focais, suíte completa e `git diff --check` passaram; coordenação executou `go vet ./tools/biblia/...`
+com sucesso. ARQUITETO e DESENVOLVEDOR_2 iniciaram revisões técnicas independentes. O texto do corpus ainda não
+foi regenerado; comparação técnica e avaliações finais permanecem pendentes.
+
+ARQUITETO encontrou o bloqueador ARQ-C9-01: o parser aceitava raiz XML diferente de `chapter`, demonstrado em teste
+focal. DESENVOLVEDOR recebeu a correção de envelope/identificador e os controles negativos requeridos. A aprovação
+inicial de DESENVOLVEDOR_2 não encerra esse achado; integração aguarda correção e revalidação explícita.
+
+DESENVOLVEDOR corrigiu ARQ-C9-01: raiz única `chapter`, identificador exato e rejeição de envelopes ausentes,
+arbitrários, aninhados ou múltiplos. Fixture ajustada e testes negativos adicionados. A coordenação executou
+novamente `go test ./tools/biblia/...` após a mudança: aprovado. Os dois revisores revalidam o achado.
+
+ARQUITETO e DESENVOLVEDOR_2 revalidaram independentemente o envelope e encerraram ARQ-C9-01. Aprovação técnica
+restabelecida, sem bloqueadores remanescentes; o histórico da falha e os testes de reprodução foram preservados
+nos pareceres. Integração liberada para commit, geração e revisão narrativa independente.

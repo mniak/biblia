@@ -155,6 +155,36 @@ O [design do ciclo 8](designs/cycle_8.md) prevê quatro campos em quatro versíc
 ganho local de separação em `entre mim` da autorização apenas formal dos três `em mim`, cujas preposições e
 verbos ainda podem sugerir relações concorrentes. Não há nova análise de comparação, valor adverso ou regência.
 
+## Seleção construcional de movimento — retomada C9
+
+O pacote `macula` carrega lowfat por catálogo embutido de revisão/path/SHA-256, validando o hash inclusive do
+cache existente. A seleção de capítulos usa apenas coocorrência das chaves lexicais dos dados no mesmo versículo;
+não decide tradução. Um capítulo necessário sem recurso auditado é erro. Com cache correto, nenhuma rede é usada.
+
+O adaptador XML preserva todos os filhos de elemento, inclusive desconhecidos, e retorna somente evidências
+V-ADV/DetNP com três IDs. Todos os w do capítulo são alinhados bijetivamente a WordID, com comparação exata após
+TrimSpace dos campos fonte e remoção de zeros iniciais do lema. Não há normalização Unicode ou reparação de ID.
+Capítulo, referência, idioma, morfologia e texto divergentes impedem a glosa. Ordem de emissão vem dos tokens.
+
+`hebrew.MotionMatches` valida domínio finito qal, artigo/nome, palavras inteiras e posições contíguas ligadas
+pela evidência XML. Os dados fonte selecionam sentido/relação; `portuguese.MotionTables` valida e realiza base,
+preposição e artigo a partir das cinco tabelas novas. As guardas dos três componentes são aprovadas em conjunto.
+
+`pipeline.GlossWithBaseSelection` faz o lookup bruto uma vez e permite selecionar bases por ocorrência antes
+de conjugar. Gloss e GlossWithConjugator delegam com seleção identidade. O fallback de passivas consulta o mapa
+global original: um sentido contextual não modifica o qal de outras ocorrências. Não há parser de português
+nem duplicação do lookup na composição.
+
+`translate.prepareMotion` lê/valida dados e recursos necessários antes da nova glosa. O plano seleciona a base
+e guarda o artigo calculado; a conjugação usa o mesmo mecanismo e suas formas explícitas. O lote reserva verbo
+e artigo mesmo estáveis. As omissões C1 foram movidas para esse mesmo lote final, incluindo índices já omitidos,
+para que sobreposições não escapem da validação. Todos os reconhecimentos continuam usando os tokens completos.
+
+Falhas retornam antes de WriteGlossed e do render do livro. A importação de 1-tokens pode já ter ocorrido;
+não existe transação global ou rollback do cache e de livros anteriores. Build/serve preservam o fluxo de erro
+existente, sem apresentar saída antiga como atualização bem-sucedida. A validação textual e os três pareceres
+independentes permanecem posteriores ao commit/build coordenados.
+
 ## Testes
 
 Cobrem a leitura do MACULA e de todo o AT, o download, o dicionário, preservação do glossário, classes e troncos, conjugação,

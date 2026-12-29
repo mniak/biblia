@@ -2,6 +2,7 @@ package translate
 
 import (
 	"fmt"
+	"slices"
 
 	"github.com/mniak/biblia/tools/biblia/hebrew"
 	"github.com/mniak/biblia/tools/biblia/pipeline"
@@ -31,8 +32,13 @@ func applyTranslationChanges(glossed []pipeline.Glossed, changes []translationCh
 }
 
 func glossTokens(tokens []pipeline.Token, glossaries map[string][]pipeline.GlossaryEntry, conjugator pipeline.Conjugator,
-	negativeConjugator func(string) pipeline.Conjugator) ([]pipeline.Glossed, error) {
-	glossed := pipeline.GlossWithConjugator(tokens, glossaries, func(i int, previous pipeline.Glossed) pipeline.Conjugator {
+	negativeConjugator func(string) pipeline.Conjugator, plans ...*motionPlan) ([]pipeline.Glossed, error) {
+	if len(plans) > 1 {
+		return nil, fmt.Errorf("multiple motion plans")
+	}
+	var motionChanges []translationChange
+	var verbs []int
+	glossed, err := pipeline.GlossWithBaseSelection(tokens, glossaries, func(i int, previous pipeline.Glossed) pipeline.Conjugator {
 		if i == 0 {
 			return conjugator
 		}
@@ -45,12 +51,47 @@ func glossTokens(tokens []pipeline.Token, glossaries map[string][]pipeline.Gloss
 			return negativeConjugator(previous.Translation)
 		}
 		return conjugator
+	}, func(bases []string) ([]string, error) {
+		selected := slices.Clone(bases)
+		if len(plans) == 0 || plans[0] == nil {
+			return selected, nil
+		}
+		seen := map[int]bool{}
+		for _, m := range plans[0].matches {
+			if m.Verb < 0 || m.Article < 0 || m.Noun < 0 || m.Verb >= len(tokens) || m.Article >= len(tokens) || m.Noun >= len(tokens) {
+				return nil, fmt.Errorf("motion plan index out of range")
+			}
+			base, article, ok := plans[0].tables.Realize(m.Sense, m.Relation, bases[m.Verb], bases[m.Article], bases[m.Noun])
+			if !ok {
+				continue
+			}
+			for _, i := range []int{m.Verb, m.Article} {
+				if seen[i] {
+					return nil, fmt.Errorf("conflicting motion targets at segment %d", i)
+				}
+				seen[i] = true
+			}
+			if _, ok := conjugator.Conjugate(base, tokens[m.Verb].Morph); !ok {
+				return nil, fmt.Errorf("cannot realize selected motion verb at %s", tokens[m.Verb].Ref)
+			}
+			selected[m.Verb] = base
+			verbs = append(verbs, m.Verb)
+			motionChanges = append(motionChanges, translationChange{m.Article, article})
+		}
+		return selected, nil
 	})
+	if err != nil {
+		return nil, err
+	}
+	changes := motionChanges
+	for _, i := range verbs {
+		changes = append(changes, translationChange{i, glossed[i].Translation})
+	}
 	var previous hebrew.SourceSegment
 	for i, token := range tokens {
 		current := sourceSegment(token)
 		if portuguese.OmitMarker(hebrew.MarkerOf(current, previous)) {
-			glossed[i].Translation = pipeline.Omit
+			changes = append(changes, translationChange{i, pipeline.Omit})
 		}
 		previous = current
 	}
@@ -58,7 +99,6 @@ func glossTokens(tokens []pipeline.Token, glossaries map[string][]pipeline.Gloss
 	for i, token := range tokens {
 		source[i] = sourceSegment(token)
 	}
-	var changes []translationChange
 	for _, candidate := range hebrew.NominalSuffixes(source) {
 		i := candidate.Index
 		translation := portuguese.NominalPossessive(candidate.Referent, glossed[i-1].Translation, glossed[i].Translation)

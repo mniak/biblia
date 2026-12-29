@@ -1,6 +1,8 @@
 package pipeline
 
 import (
+	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode"
@@ -28,11 +30,28 @@ func Gloss(tokens []Token, glossaries map[string][]GlossaryEntry, conjugator Con
 }
 
 func GlossWithConjugator(tokens []Token, glossaries map[string][]GlossaryEntry, selectConjugator func(index int, previous Glossed) Conjugator) []Glossed {
+	glossed, _ := GlossWithBaseSelection(tokens, glossaries, selectConjugator, func(bases []string) ([]string, error) { return bases, nil })
+	return glossed
+}
+
+func GlossWithBaseSelection(tokens []Token, glossaries map[string][]GlossaryEntry, selectConjugator func(int, Glossed) Conjugator,
+	selectBases func([]string) ([]string, error)) ([]Glossed, error) {
 	byLanguage := map[string]map[glossaryKey]string{}
 	for language, glossary := range glossaries {
 		byLanguage[language] = translationsByKey(glossary)
 	}
 	names := nameForms(tokens)
+	bases := make([]string, len(tokens))
+	for i, t := range tokens {
+		bases[i] = byLanguage[t.Language()][t.key()]
+	}
+	selected, err := selectBases(slices.Clone(bases))
+	if err != nil {
+		return nil, err
+	}
+	if len(selected) != len(tokens) {
+		return nil, fmt.Errorf("base selection returned %d entries for %d tokens", len(selected), len(tokens))
+	}
 	glossed := make([]Glossed, len(tokens))
 	for i, t := range tokens {
 		var previous Glossed
@@ -42,7 +61,7 @@ func GlossWithConjugator(tokens []Token, glossaries map[string][]GlossaryEntry, 
 		conjugator := selectConjugator(i, previous)
 		key := t.key()
 		translations := byLanguage[t.Language()]
-		translation := translations[key]
+		translation := selected[i]
 		if translation == "" && passiveStems[key.stem] {
 			// a passive left blank is built from the qal of the same verb
 			if qal := translations[glossaryKey{t.Lemma, ClassVerb, "qal"}]; qal != "" && qal != Omit {
@@ -62,7 +81,7 @@ func GlossWithConjugator(tokens []Token, glossaries map[string][]GlossaryEntry, 
 		}
 		glossed[i] = Glossed{Ref: t.Ref, Lemma: t.Lemma, Morph: t.Morph, Text: names.text(t), Translation: translation, Pause: strings.Contains(t.Text, atnah)}
 	}
-	return glossed
+	return glossed, nil
 }
 
 func WriteGlossed(path string, glossed []Glossed) error {

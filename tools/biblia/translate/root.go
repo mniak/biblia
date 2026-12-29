@@ -49,7 +49,7 @@ func build(cmd *cobra.Command) error {
 		if err := importBook(book); err != nil {
 			return err
 		}
-		if err := glossBook(book); err != nil {
+		if err := glossBook(cmd, book); err != nil {
 			return err
 		}
 		if err := renderBook(cmd, book); err != nil {
@@ -138,7 +138,7 @@ func importBook(book bible.BookCode) error {
 	return pipeline.WriteTokens(tokensPath(book), tokens)
 }
 
-func glossBook(book bible.BookCode) error {
+func glossBook(cmd *cobra.Command, book bible.BookCode) error {
 	tokens, err := pipeline.ReadTokens(tokensPath(book))
 	if err != nil {
 		return err
@@ -166,11 +166,11 @@ func glossBook(book bible.BookCode) error {
 	negativeConjugator := func(translation string) pipeline.Conjugator {
 		return conjugator.WithNegativeJussive(translation)
 	}
-	glossed, err := glossTokens(tokens, glossaries, conjugator, negativeConjugator)
+	loader, err := macula.NewLowfatLoader("assets/macula-hebrew/lowfat", cmd.ErrOrStderr())
 	if err != nil {
 		return err
 	}
-	return pipeline.WriteGlossed(glossedPath(book), glossed)
+	return glossBookData(tokens, glossaries, conjugator, negativeConjugator, tablesDir, glossedPath(book), loader.Load)
 }
 
 func renderBook(cmd *cobra.Command, code bible.BookCode) error {
