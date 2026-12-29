@@ -24,3 +24,17 @@ do hook de menos 12 horas integra o encerramento.
   construção. Controles C1–C7 preservados.
 - Especificador recebeu todas as entregas. Baselines e manifestos de hashes preservados no diretório temporário
   aprovado com prefixo `biblia-cycle-8-`.
+
+## Especificação e desenvolvimento
+
+- Revisão commitada em `b5a35a3`.
+- C8-OBLIQUE especificada: três `em mim` e um `entre mim`, com 4480/de comparativo excluído.
+- Design aprovado e commitado em `3b192db`; implementação em andamento.
+- DESENVOLVEDOR_2 preparou critérios de guardas inseparáveis, helpers intactos, baseline conjunta e conflitos
+  globais C7, com preservação dos demais domínios.
+
+## Revisão e verificações
+
+Implementação e suíte completa aprovadas. ARQUITETO e DESENVOLVEDOR_2 aprovaram sem bloqueadores ou correções.
+D2 executou testes focais C8, conflitos e regressões C1–C7; coordenação executou `go vet ./tools/biblia/...`:
+tudo aprovado. Ajustes de expectativas anteriores limitados às combinações agora autorizadas.

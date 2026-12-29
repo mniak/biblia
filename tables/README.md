@@ -138,7 +138,7 @@ continua omissão. Combinações cruzadas de lema/preposição, caixa/espaços d
 ou remoção de `de` de texto pronto. O hospedeiro e os dados em disco permanecem intactos; a exceção altera apenas
 valores preenchidos expressamente autorizados na saída, não estabelece preservação literal irrestrita.
 
-C3, C4, primeira pessoa C5/C6 e fusão C7 calculam suas decisões sobre as mesmas glosas anteriores às realizações e só então as aplicam.
+C3, C4, primeira pessoa C5/C6, fusão C7 e oblíquos C8 calculam suas decisões sobre as mesmas glosas anteriores às realizações e só então as aplicam.
 `R Nc Sp` continua nominal (`para sogra dela`), enquanto `R Sp` pode realizar `para ele`; objetos verbais,
 infinitivos, numerais, primeira/segunda pessoa e `854/To` ficam fora de C4. As formas já corretas são estáveis.
 O [domínio completo do ciclo 4](../docs/specifications/cycle_4.md) não resolve regência nem identifica referentes.
@@ -201,13 +201,40 @@ de participante. Ambos os registros e todos os metadados permanecem. A omissão 
 ambos continuam contando como traduzidos, embora o par emita um vocábulo a menos. A conjunção não é absorvida.
 
 Pausas em qualquer componente, inclusive na preposição omitida, permanecem nas posições originais e pontuam a
-palavra inteira. Maqaf não decide elegibilidade. As alterações C3–C7 são calculadas sobre a mesma visão; antes de
+palavra inteira. Maqaf não decide elegibilidade. As alterações C3–C8 são calculadas sobre a mesma visão; antes de
 aplicar o lote, qualquer índice duplicado ou inválido provoca erro de execução, sem atribuição parcial e sem
 persistência dessa glosa. Isso não promete rollback de outros livros já processados.
 
 A [especificação C7](../docs/specifications/cycle_7.md) mantém entre/mim, outras fusões e pessoas adiadas.
 Não se declara resolução da nomeação de Mará, existência ou pertencimento C6: os resultados desses contextos
 permanecem controles, com a aprovação anterior restrita à forma pessoal local.
+
+**C8-OBLIQUE** autoriza uma nova exceção local para palavra inteira de exatamente dois segmentos H: preposição
+`871a/R` ou `996/R`, seguida de `2967a/Sp1cs`. Exige bloco único, referências válidas e índices 1/2, sem prefixos,
+interpostos ou sufixo posterior. Nenhum registro omitido, vazio ou malformado é descartado para formar candidato.
+Pausas são permitidas e preservadas em ambos; maqaf não decide elegibilidade.
+
+| Lema do hospedeiro | Tradução efetiva exata | Sufixo aceito | Realização do sufixo |
+|---|---|---|---|
+| `871a` | `em` | `meu`, `mim` | `mim` |
+| `996` | `entre` | `meu`, `mim` | `mim` |
+
+Lema e tradução são guardas inseparáveis: 871a/entre, 996/em, novos lemas com para/com/de e lemas antigos com
+em/entre não habilitam C8. Vazio/ausente, `-`, caixa/espaços, locuções, textos personalizados e formas como
+`eu`, `me`, `minha`, `meus`, `nós`, `de mim`, `comigo`, `Meu` ou `Mim` permanecem literais. Não há trim,
+normalização ou análise da última palavra. Só `Translation` do sufixo autorizado muda; hospedeiro, demais
+segmentos, metadados e pontuação permanecem. Nenhuma lacuna é preenchida, omissão desfeita ou fusão produzida.
+
+O `meu` é preenchimento armazenado, não material automático: esta é uma nova autorização restrita de saída,
+com dados em disco intactos. C5/C6 continuam para/mim e C7 mantém -/comigo; C8 não torna com/mim elegível à fusão.
+O lema **4480 fica integralmente excluído**, inclusive de/meu em comparação. Não inserir mim, eu, mais ou do que eu
+nessa construção. Sufixos nominais/verbais, plural, outras pessoas e a contraparte entre/seu continuam preservados.
+
+O [ciclo 8](../docs/specifications/cycle_8.md) distingue ganho de relação local em `entre mim` de aprovação apenas
+formal dos três `em mim`. A forma pessoal não resolve atuação adversa, insistência ou testemunho: `não toques em mim`
+pode favorecer leitura física e `respondeu em mim`, leitura interior. Essas leituras devem ser registradas na
+validação, sem declarar quatro orações recuperadas ou corrigir preposição/verbo por referência específica.
+As dívidas de nomeação e pertencimento dos ciclos anteriores permanecem.
 
 Não há ajuste geral de concordância, resolução dos demais pronomes sufixos ou contrações além da fusão C7 restrita. No texto, o *atnach* vira ponto e vírgula quando há
 texto já emitido no versículo; em palavra inteiramente omitida no início do versículo, a pausa permanece no intermediário,

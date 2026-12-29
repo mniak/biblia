@@ -271,7 +271,7 @@ func TestFirstPersonGlossVerseEdges(t *testing.T) {
 	}
 }
 
-func TestFirstPersonGlossOtherLemmasRespectComitative(t *testing.T) {
+func TestFirstPersonGlossOtherLemmasRespectContextualRules(t *testing.T) {
 	c, contextual := markerConjugator(t)
 	for _, lemma := range []string{"5973", "854", "871a", "996", "4480", "unknown"} {
 		for _, prep := range []string{"para", "com", "entre", "de", "em"} {
@@ -281,6 +281,9 @@ func TestFirstPersonGlossOtherLemmasRespectComitative(t *testing.T) {
 			want := pipeline.Gloss(tokens, glossaries, c)
 			if lemma == "5973" && prep == "com" {
 				want[0].Translation, want[1].Translation = pipeline.Omit, "comigo"
+			}
+			if (lemma == "871a" && prep == "em") || (lemma == "996" && prep == "entre") {
+				want[1].Translation = "mim"
 			}
 			assert.Equal(t, want, requireGlossTokens(t, tokens, glossaries, c, contextual))
 		}

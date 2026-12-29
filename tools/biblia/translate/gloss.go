@@ -84,6 +84,12 @@ func glossTokens(tokens []pipeline.Token, glossaries map[string][]pipeline.Gloss
 			changes = append(changes, translationChange{i - 1, pipeline.Omit}, translationChange{i, translation})
 		}
 	}
+	for _, i := range hebrew.ObliqueSuffixes(source) {
+		translation := portuguese.ObliquePronoun(source[i-1].Lemma, glossed[i-1].Translation, glossed[i].Translation)
+		if translation != glossed[i].Translation {
+			changes = append(changes, translationChange{i, translation})
+		}
+	}
 	if err := applyTranslationChanges(glossed, changes); err != nil {
 		return nil, err
 	}

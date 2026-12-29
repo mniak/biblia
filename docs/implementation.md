@@ -98,7 +98,7 @@ continuam aceitos apenas no domínio nominal C3. Nenhum prefixo é admitido em C
 `5973/854` com `com`) e valor do sufixo por referente. Retorna o sufixo intacto quando qualquer guarda falha, sem
 contração, preenchimento de lacuna ou remoção textual de prefixo. A preposição nunca é reescrita.
 
-Na composição, C3, C4, primeira pessoa C5/C6 e fusão C7 consultam a mesma visão de glosas anterior às realizações.
+Na composição, C3, C4, primeira pessoa C5/C6, fusão C7 e oblíquos C8 consultam a mesma visão de glosas anterior às realizações.
 As diferenças ficam em uma lista privada, validada antes de qualquer atribuição e aplicada após todos os cálculos.
 Os domínios são disjuntos por hospedeiro, lema e pessoa do sufixo, com teste de todos os índices escritos,
 inclusive hospedeiros C7. O [design do ciclo 4](designs/cycle_4.md) prevê nove mudanças em oito
@@ -139,6 +139,21 @@ O [design do ciclo 7](designs/cycle_7.md) prevê dois pares, quatro campos e doi
 registros continuam traduzidos para cobertura; `comigo` representa preposição e pessoa conjuntamente, embora
 armazenado no sufixo. A pausa da preposição omitida permanece e pontua a palavra inteira pelo montador vigente.
 Nomeação, pertencimento e demais riscos C6 continuam pendentes, sem revisão dessa política dentro de C7.
+
+## Primeira pessoa após em/entre
+
+`hebrew.ObliqueSuffixes` reconhece exclusivamente palavras de dois segmentos `H/871a/R` ou `H/996/R` seguidas de
+`H/2967a/Sp1cs`, reutilizando os helpers intactos de palavra inteira. Nenhum prefixo ou filtro de regente é admitido.
+`portuguese.ObliquePronoun` exige o par exato lema/tradução: 871a com `em`, 996 com `entre`. Só `meu/mim` passam
+a `mim`; qualquer outra combinação conserva o sufixo literalmente. O lema explícito impede cruzamentos entre as linhas.
+
+O cálculo C8 acumula somente diferenças do sufixo no lote contextual antes da aplicação única. O contrato vigente
+de conflitos, retorno de erro e verificação antes de persistir permanece intacto. C5/C6 continuam somente sob
+`para`, C7 mantém a matriz conjunta `com/meu` e 4480/de permanece excluído, inclusive sob traduções em/entre.
+
+O [design do ciclo 8](designs/cycle_8.md) prevê quatro campos em quatro versículos. A validação deve separar o
+ganho local de separação em `entre mim` da autorização apenas formal dos três `em mim`, cujas preposições e
+verbos ainda podem sugerir relações concorrentes. Não há nova análise de comparação, valor adverso ou regência.
 
 ## Testes
 
