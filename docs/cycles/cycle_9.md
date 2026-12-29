@@ -28,3 +28,14 @@ Publicação seletiva com verificação do hook de menos 12 horas integra o ence
 - Todos os registros foram entregues. Especificador decide a viabilidade e os requisitos de informação antes
   de autorizar qualquer implementação; nenhum candidato alternativo foi auditado nesta rodada.
 - Baselines e manifestos de hashes preservados no diretório temporário aprovado com prefixo `biblia-cycle-9-`.
+
+## Decisão linguística e investigação necessária
+
+- Revisão commitada em `d5d6bdd`.
+- LINGUISTA_ESPECIFICADOR não autorizou implementação: a adjacência não distingue produto, pessoa e ação,
+  e não há candidato alternativo suficientemente auditado nesta rodada.
+- Decisão e critérios de retomada em `docs/specifications/cycle_9.md`. C1–C8 permanecem intactos.
+- A coordenação inicia auditoria focal dos recursos sintáticos MACULA, conforme encaminhamento do linguista,
+  para verificar disponibilidade, significado e alinhamento de evidência real. Nenhum esquema ou dependência
+  será inventado. A auditoria pode concluir insuficiência; não constitui implementação ou melhoria publicada.
+- C9 permanece aberto na investigação. Não há novo texto aprovado para publicar nem início de C10.
