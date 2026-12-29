@@ -48,3 +48,13 @@ tudo aprovado. A alteração de produção é exclusivamente a extensão lexical
 - Avaliação linguística aprovada estritamente como realização pessoal local, mantendo explícitos os limites de
   existência, nomeação e pertencimento, sem aprovação semântica completa dessas orações.
   Detalhes em `cycle_6_validation.md`.
+
+## Publicação
+
+- Validação commitada em `ba790ca`.
+- Texto publicado em `../biblia_ptbr`: `d86d08a0175dcb8955482e83689245d520c784ca`.
+- Commit seletivo dos textos e `publications/cycle_6.md`, com as ressalvas semânticas explícitas.
+- Cópias e blobs conferidos byte a byte; demais arquivos e índice preservados; destino limpo.
+- Hook confirmado: execução real em 29/12/2026, 11:24:28 UTC; autor e committer em 28/12/2026, 23:24:28 UTC.
+- Texto SHA-256: `35331d9d263aa5cdce9fda2ba3e91e18d3e4cff34106daa59385b8c3a9b766c8`.
+- USFM SHA-256: `249481cdf874b5184b14edc8a4e08993db301da178a58afe140a2a920f1fa768`.
