@@ -50,9 +50,25 @@ particípio ativo vira *que* + presente (*o que julga*).
 
 ### Montagem do texto
 
-As palavras do glossário aparecem como preenchidas, exceto pela conjugação dos verbos. Não há ajuste de concordância,
-pronomes sufixos ou contrações. No texto, o *atnach* vira ponto e vírgula e o fim do versículo, ponto. Os nomes próprios
-sem tradução são transliterados sempre da mesma forma em cada livro.
+As palavras do glossário aparecem como preenchidas, exceto pela conjugação dos verbos e por duas omissões gramaticais
+da realização portuguesa, reconhecidas exclusivamente na fonte hebraica:
+
+- **C1-OBJ:** lema `853`, morfologia exatamente `To` e idioma explícito `H`.
+- **C1-PAR:** lema `1886j`, morfologia exatamente `Sh` e idioma explícito `H`, imediatamente após um verbo hebraico
+  imperativo na mesma palavra, com referências válidas e índices de segmento consecutivos. O imperativo exige o código
+  completo de seis caracteres: `V`, tronco conhecido, `v` e uma das terminações `2ms`, `2fs`, `2mp`, `2fp`, conforme o
+  [domínio definido no ciclo 1](../docs/specifications/cycle_1.md#domínio-morfológico-fechado-do-hospedeiro--decisão-para-o-design).
+
+Nesses dois casos, somente o marcador recebe `-` no intermediário, mesmo que tenha sido preenchido com `com`, `para`
+ou qualquer outro texto. O preenchimento do glossário não é alterado. `-` é omissão explícita; campo vazio é lacuna e
+normalmente produz transliteração. Um marcador reconhecido vazio também recebe `-`, enquanto um já omitido permanece
+assim. `854/To`, `854/R`, `1886c/Sd`, idiomas ausentes ou diferentes e contextos incompletos seguem o comportamento
+anterior. Hospedeiros, complementos e sufixos pessoais não são substituídos por essas regras.
+
+Não há ajuste geral de concordância, pronomes sufixos ou contrações. No texto, o *atnach* vira ponto e vírgula quando há
+texto já emitido no versículo; em palavra inteiramente omitida no início do versículo, a pausa permanece no intermediário,
+sem sinal isolado nem transferência para texto futuro. O fim do versículo hebraico recebe ponto, substituindo eventual
+ponto e vírgula final. Os nomes próprios sem tradução são transliterados sempre da mesma forma em cada livro.
 
 ### Troncos
 

@@ -30,11 +30,25 @@ os 513 segmentos do capítulo 1 e uma amostra dos demais capítulos; LINGUISTA_A
 grafos. Os registros usam o identificador `cycle_1_2026-12-29_07-07`.
 
 O LINGUISTA_ESPECIFICADOR selecionou C1-OBJ (32 marcadores de objeto) e C1-PAR (3 extensões paragógicas de
-imperativos), conforme `docs/specifications/cycle_1.md`. O ARQUITETO prepara o design.
+imperativos), conforme `docs/specifications/cycle_1.md`. O ARQUITETO liberou o design e o DESENVOLVEDOR iniciou
+a implementação após o commit da fase. Código e testes foram concluídos; ARQUITETO e DESENVOLVEDOR_2 aprovaram
+as mudanças independentemente, sem bloqueadores ou correções obrigatórias.
 
 ## Commits
 
 - Revisão: `c224c27` — papéis, plano, pareceres e grafos.
+- Design: `cebd82c` — especificação linguística, arquitetura e decisões negociadas.
+
+## Identificação reprodutível da linha de base
+
+Código-base: `424185f`. SHA-256 antes da implementação:
+
+| Arquivo | SHA-256 |
+|---|---|
+| `assets/macula-hebrew/macula-hebrew.tsv` | `965cb0599beed2fe31283b615bcc369178141c0e718a66d97518d94309cfc124` |
+| `gen/intermediate/1-tokens/RUT.tsv` | `984f300334f5878b189d52cf67bbefd32b0df020b6b611e32558d58359b77872` |
+| `gen/intermediate/2-glossed/RUT.tsv` | `7064fade3eb938655a5ee85e294bdfa091ed5ec4879505d27cab8a19d6208957` |
+| `gen/output/debug/RUT.md` | `2f8dad476f4ac5962c2aca178efb5ea79f7ec78583c568d82fff11cc08fe0ec0` |
 
 ## Restrições observadas na base
 
@@ -55,4 +69,13 @@ precedente, não emitir pontuação isolada nem deslocar a pausa para texto futu
 
 Também definiu reconhecimento imperativo estrutural: seis bytes, tronco hebraico conhecido, modo `v`, segunda pessoa,
 gênero `m/f` e número `s/p`. Gênero comum fica fora do recorte conservador, apoiado na inspeção de 4.273 registros
-imperativos locais. O ARQUITETO incorpora essa decisão no design antes de liberá-lo.
+imperativos locais. O ARQUITETO incorporou essa decisão no design e liberou a implementação.
+
+## Verificação da implementação
+
+- DESENVOLVEDOR: testes dos quatro pacotes afetados e `go test ./tools/biblia/...` aprovados.
+- Coordenação: `go vet ./tools/biblia/...` aprovado.
+- Coordenação: todos os hashes dos dados `.tsv` e `.yaml` em `tables/` conferem com a baseline.
+- A comparação de corpus será feita depois do commit de implementação, conforme o plano.
+- DESENVOLVEDOR_2 executou os testes novos dos quatro pacotes sem cache: aprovados.
+- Revisões arquitetural e de código: aprovadas; pareceres completos em `docs/reviews/`.

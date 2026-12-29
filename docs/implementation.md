@@ -4,7 +4,7 @@
 
 | Pacote | Responsabilidade |
 |---|---|
-| `translate` | Comandos `build`, `serve`, `glossary` |
+| `translate` | Comandos `build`, `serve`, `glossary` e composição da realização dos marcadores |
 | `site` | Gerador do site estático (modelos embutidos) |
 | `serve` | Servidor local com recarga automática |
 | `macula` | Baixa a tabela do MACULA e a divide em tokens |
@@ -12,7 +12,8 @@
 | `wordnet` | Sugere palavras para as glosas, cruzando dois wordnets |
 | `download` | Baixa dados de terceiros em versão fixa |
 | `pipeline` | Tokens, glossário, glosa, texto e USFM |
-| `portuguese` | Tudo o que depende do português: conjugação por regra e transliteração fonética |
+| `hebrew` | Análise e transliteração hebraica; reconhecimento dos marcadores C1-OBJ e C1-PAR |
+| `portuguese` | Tudo o que depende do português: conjugação, transliteração fonética e política de omissão dos marcadores |
 
 ## Uso
 
@@ -46,7 +47,14 @@ Na Vercel, o `vercel.json` roda `tools/vercel-build.sh`, que instala o Go se pre
 - A definição de Strong só é usada quando as consoantes do verbete batem com as do lema, porque os números de prefixos e
   sufixos coincidem com números de Strong de outras palavras.
 
+## Realização dos marcadores
+
+Na glosa, `translate.glossTokens` aplica a política portuguesa sobre o resultado de `pipeline.Gloss`, antes de gravar
+o TSV. `hebrew.MarkerOf` reconhece a função com idioma, lema, morfologia e contexto da fonte;
+`portuguese.OmitMarker` decide sua omissão. Somente `Translation` dos marcadores reconhecidos recebe `-`.
+O [design do ciclo 1](designs/cycle_1.md) define os limites e os controles de preservação.
+
 ## Testes
 
 Cobrem a leitura do MACULA e de todo o AT, o download, o dicionário, preservação do glossário, classes e troncos, conjugação,
-passivos, exceções, transliteração e o servidor local.
+passivos, exceções, transliteração, marcadores gramaticais, suas omissões e pausas, e o servidor local.

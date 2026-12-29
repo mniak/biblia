@@ -163,7 +163,7 @@ func glossBook(book bible.BookCode) error {
 	if err != nil {
 		return fmt.Errorf("%s: %w", verbsDir, err)
 	}
-	return pipeline.WriteGlossed(glossedPath(book), pipeline.Gloss(tokens, glossaries, conjugator))
+	return pipeline.WriteGlossed(glossedPath(book), glossTokens(tokens, glossaries, conjugator))
 }
 
 func renderBook(cmd *cobra.Command, code bible.BookCode) error {
