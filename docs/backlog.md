@@ -182,6 +182,10 @@ inclusive questões não selecionadas. Os pareceres posteriores refinam esses de
 
 ## CAP-004 — Seleção lexical e valência em lote
 
+- **Seleção atual:** triagem C11, coordenação com REVISOR_BILINGUE. [Registro](cycles/cycle_11.md). Pergunta delimitada:
+  quais eventos distorcidos podem ser corrigidos em lote por dados já suportados? Reusar evidências abaixo; separar
+  entradas seguras de seleção contextual pendente. Não há autorização de um lote específico antes da triagem.
+
 - **Evidência ampla:** [BILINGUE C1, desvios lexicais](reviews/REVISOR_BILINGUE/cycle_1_2026-12-29_07-07.md),
   [LETRAS C1, R18](reviews/REVISOR_LETRAS/cycle_1_2026-12-29_07-07.md),
   [prioridades narrativas LEIGO C9](reviews/REVISOR_LEIGO/cycle_9_2026-12-29_09-19.md).
