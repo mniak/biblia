@@ -53,6 +53,12 @@ func glossTokens(tokens []pipeline.Token, glossaries map[string][]pipeline.Gloss
 			suffixTranslations = append(suffixTranslations, suffixTranslation{i, translation})
 		}
 	}
+	for _, i := range hebrew.FirstPersonPrepositionalSuffixes(source) {
+		translation := portuguese.FirstPersonPrepositionalPronoun(glossed[i-1].Translation, glossed[i].Translation)
+		if translation != glossed[i].Translation {
+			suffixTranslations = append(suffixTranslations, suffixTranslation{i, translation})
+		}
+	}
 	for _, translation := range suffixTranslations {
 		glossed[translation.index].Translation = translation.text
 	}

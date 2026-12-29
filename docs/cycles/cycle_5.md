@@ -27,3 +27,20 @@ permanecem parte do encerramento de cada ciclo.
 - Todos os registros entregues; LINGUISTA_ESPECIFICADOR fecha o recorte e a precedência.
 - Baselines de debug e intermediário, além de manifestos SHA-256 de fonte e tabelas, preservadas no diretório
   temporário aprovado com prefixo `biblia-cycle-5-`.
+
+## Especificação e desenvolvimento
+
+- Revisão commitada em `ed9ba5a`.
+- C5-FIRST especificada: somente 413/R + 2967a/Sp1cs, `para/meu → para/mim`, com três mudanças previstas.
+- DESENVOLVEDOR identificou errata de caixa na especificação; linguista corrigiu `mim → mim`, mantendo `Mim`
+  literalmente por abstenção. ARQUITETO confirmou a mesma guarda no design.
+- Design aprovado e commitado em `638ccdb`; implementação em andamento.
+- DESENVOLVEDOR_2 preparou critérios de revisão de domínio dedicado, helpers intactos, matriz exata e ausência
+  de cascata entre C3/C4/C5.
+
+## Revisões e verificações
+
+Implementação e suíte completa aprovadas. ARQUITETO e DESENVOLVEDOR_2 aprovaram sem bloqueadores, com a mesma
+observação documental: esclarecer disjunção por hospedeiro e pessoa do sufixo. DESENVOLVEDOR recebeu o ajuste.
+D2 executou testes focais C5 e controles C1–C4; coordenação executou `go vet ./tools/biblia/...` e conferiu hashes
+dos dados `.tsv`/`.yaml`: tudo aprovado.

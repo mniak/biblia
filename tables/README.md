@@ -138,10 +138,33 @@ continua omissão. Combinações cruzadas de lema/preposição, caixa/espaços d
 ou remoção de `de` de texto pronto. O hospedeiro e os dados em disco permanecem intactos; a exceção altera apenas
 valores preenchidos expressamente autorizados na saída, não estabelece preservação literal irrestrita.
 
-C3 e C4 calculam suas decisões sobre as mesmas glosas anteriores às duas regras e só então as aplicam.
+C3, C4 e C5 calculam suas decisões sobre as mesmas glosas anteriores às três regras e só então as aplicam.
 `R Nc Sp` continua nominal (`para sogra dela`), enquanto `R Sp` pode realizar `para ele`; objetos verbais,
 infinitivos, numerais, primeira/segunda pessoa e `854/To` ficam fora de C4. As formas já corretas são estáveis.
 O [domínio completo do ciclo 4](../docs/specifications/cycle_4.md) não resolve regência nem identifica referentes.
+
+**C5-FIRST** autoriza uma exceção específica de primeira pessoa singular: somente a palavra inteira formada por
+`H/413/R + H/2967a/Sp1cs`, exatamente dois segmentos de índices 1 e 2, com referência válida, bloco único e nenhum
+prefixo ou segmento adicional. Registros malformados, omissões ou lacunas não são descartados para criar um par.
+Pausas nos dois segmentos são preservadas e maqaf não decide o reconhecimento. A matriz portuguesa é exata:
+
+| Preposição efetiva | Sufixo preenchido | Realização do sufixo |
+|---|---|---|
+| `para` | `meu` | `mim` |
+| `para` | `mim` | `mim` |
+
+Qualquer outra combinação mantém ambos os valores literalmente, inclusive vazio/ausente, `-`, `Para`, `Meu`,
+`Mim`, espaços extras, `eu`, `me`, `minha`, `meus`, `nosso`, `nós`, `de mim`, nomes e locuções. `Com`, `entre`,
+`a`, `contra`, `até`, `junto de`, `para com` e `para mim` não habilitam a regra; não se fabrica preposição nem se
+produz contração. A comparação é sensível a caixa e não faz trim ou normalização.
+
+O `meu` substituído é preenchimento armazenado: C5 autoriza essa mudança restrita na saída, sem alterar o glossário
+em disco, preencher lacunas ou desfazer omissões. Só `Translation` do sufixo muda; preposição, verbo, metadados,
+ordem e pontuação permanecem. O lema `3807a` fica integralmente excluído mesmo com `para/meu`, assim como outras
+preposições, primeira pessoa plural, segunda pessoa, sufixos nominais/verbais e o alomorfe `5204a`. Isso não classifica
+todos os casos de 3807a como posse: é o limite lexical deliberado do [ciclo 5](../docs/specifications/cycle_5.md).
+413 com terceira pessoa continua sob C4. C5 reconhece complemento pessoal, sem exigir verbo de fala ou identificar
+locutor, destinatário ou função semântica universal.
 
 Não há ajuste geral de concordância, resolução dos demais pronomes sufixos ou contrações. No texto, o *atnach* vira ponto e vírgula quando há
 texto já emitido no versículo; em palavra inteiramente omitida no início do versículo, a pausa permanece no intermediário,

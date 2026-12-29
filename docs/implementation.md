@@ -75,7 +75,7 @@ formas explícitas de `ir`, `vir` e do auxiliar `ser`; a confirmação depende d
 `hebrew.NominalSuffixes` analisa o vetor original inteiro em duas passagens: agrupa blocos pelas chaves textuais
 das palavras e conta reaparecimentos, depois valida cada palavra única e reconhece nome construto e sufixo final.
 Registros malformados com a mesma chave invalidam o bloco; não são descartados para criar adjacência artificial.
-A infraestrutura privada em `hebrew/word.go` é compartilhada por C3/C4: `uniqueWordBlocks` agrupa e elimina chaves
+A infraestrutura privada em `hebrew/word.go` é compartilhada por C3/C4/C5: `uniqueWordBlocks` agrupa e elimina chaves
 reaparecidas; `validHebrewWord` verifica idioma, referências, chave comum e índices consecutivos. A restrição de
 espaços no livro se aplica a essas palavras, sem alterar o parser compartilhado de C1/C2.
 
@@ -98,10 +98,24 @@ continuam aceitos apenas no domínio nominal C3. Nenhum prefixo é admitido em C
 `5973/854` com `com`) e valor do sufixo por referente. Retorna o sufixo intacto quando qualquer guarda falha, sem
 contração, preenchimento de lacuna ou remoção textual de prefixo. A preposição nunca é reescrita.
 
-Na composição, C3 e C4 consultam a mesma visão de glosas anterior às duas realizações. As diferenças ficam em uma
-lista privada, aplicada por um único laço depois dos dois cálculos. Os reconhecedores têm domínios disjuntos por
-hospedeiro, testados sem interseção de índices. O [design do ciclo 4](designs/cycle_4.md) prevê nove mudanças em oito
+Na composição, C3, C4 e C5 consultam a mesma visão de glosas anterior às três realizações. As diferenças ficam em uma
+lista privada, aplicada por um único laço depois dos três cálculos. Os reconhecedores têm domínios disjuntos por
+hospedeiro e pessoa do sufixo, testados sem interseção de índices. O [design do ciclo 4](designs/cycle_4.md) prevê nove mudanças em oito
 versículos sobre a baseline C3; a validação do corpus cabe à fase coordenada posterior.
+
+## Primeira pessoa singular após 413
+
+`hebrew.FirstPersonPrepositionalSuffixes` reconhece exclusivamente palavras de dois segmentos `H/413/R` e
+`H/2967a/Sp1cs`, usando os helpers privados de palavra inteira sem alterá-los. Retorna índices, sem ampliar
+`Referent` ou o reconhecedor C4. Não exige verbo de fala nem resolve função discursiva.
+
+`portuguese.FirstPersonPrepositionalPronoun` realiza `meu → mim` somente quando a preposição efetiva é exatamente
+`para`; `mim` já preenchido permanece estável. Todas as demais combinações são literais, incluindo `Mim`, lacunas
+e omissões. A composição acrescenta diferenças à mesma lista diferida de C3/C4 antes do único laço de aplicação.
+
+O [design do ciclo 5](designs/cycle_5.md) mantém 3807a integralmente fora desse incremento, mesmo traduzido por
+`para`, e preserva 413 com terceira pessoa em C4. Prevê três mudanças em três versículos, sujeitas à validação
+coordenada sobre a baseline C4. Não há contração, fusão, paradigma pronominal geral ou mudança do montador.
 
 ## Testes
 
