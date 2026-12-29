@@ -48,3 +48,11 @@ nominal contextual. Nenhuma alteração de dados ou preenchimento do glossário 
 ARQUITETO e DESENVOLVEDOR_2 aprovaram o código sem bloqueadores ou correções obrigatórias. O segundo revisor
 executou testes focais C3 e controles C1/C2 com sucesso. Coordenação executou `go vet ./tools/biblia/...` com sucesso e
 conferiu os hashes de todos os dados `.tsv` e `.yaml` contra a baseline, sem alterações.
+
+## Implementação e validação
+
+- Implementação commitada em `c8b2b00` após aceite dos dois revisores.
+- Texto regenerado e comparação técnica aprovada: 28 traduções em 21 versículos, 2.013 segmentos e 64 versículos
+  preservados; todos os metadados, tokens e dados de tabelas intactos. Formatos consistentes.
+- Avaliação linguística local aprovada, incluindo 56 elegíveis e 49 sufixos não nominais preservados;
+  detalhes em `cycle_3_validation.md`.

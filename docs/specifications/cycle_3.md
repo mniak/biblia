@@ -2,7 +2,7 @@
 
 - **Papel:** LINGUISTA_ESPECIFICADOR.
 - **Registro:** 2026-12-29_07-35.
-- **Estado:** especificação concluída para design; resultado ainda não implementado nem validado.
+- **Estado:** aprovação linguística local após implementação `c8b2b00` e comparação independente com a baseline do ciclo 3. Confirmadas 28 mudanças em 21 versículos, com controles preservados; evidência e limites no [parecer de validação](../reviews/LINGUISTA_ESPECIFICADOR/cycle_3_2026-12-29_07-35.md#validação-linguística-independente-após-c8b2b00).
 - **Pacote:** uma regra, **C3-NOM**, para dependência nominal pronominal de terceira pessoa.
 
 ## 1. Fundamentação e alcance
@@ -11,7 +11,7 @@ Lidos [LEIGO](../reviews/REVISOR_LEIGO/cycle_3_2026-12-29_07-35.md), [LETRAS](..
 
 O candidato nominal tem função intrapalavra verificável e dispensa escolher tratamento pessoal, resolver valência verbal ou identificar antecedentes no discurso. Escolho realizar essa dependência como `dele/dela/deles/delas`, preservando o nome. “Posse” não significa necessariamente propriedade: inclui filiação, afinidade, voz, saciedade e associação.
 
-Conferência independente somente de leitura confirmou **56 pares**, com **28 `dele` já adequados**, **26 `ela`** e **dois `eles` com Sp3fp**. Todos atendem ao recorte abaixo; os hospedeiros atuais são palavras portuguesas únicas. Previsão: **28 alterações em 21 versículos**, sem preenchimento de arquivos de dados.
+Na baseline anterior à implementação, conferência independente somente de leitura confirmou **56 pares**, com **28 `dele` já adequados**, **26 `ela`** e **dois `eles` com Sp3fp**. Todos atendem ao recorte abaixo; os hospedeiros são palavras portuguesas únicas. A previsão de **28 alterações em 21 versículos** foi confirmada na validação posterior.
 
 ## 2. Reconhecimento hebraico: domínio fechado
 
@@ -147,3 +147,9 @@ A aprovação linguística dependerá de reler os 21 versículos e controles. Ve
 Continuam adiados pronomes preposicionais/verbais, primeira/segunda pessoa, numerais, particípios, infinitivos, locuções nominais, outros lemas/prefixos e concordância geral. As quatro proibições explícitas permanecem protegidas: a recomendação de LETRAS para completá-las não revoga o contrato C2 nem autoriza preencher verbos. Relativas de 2:18 e delimitação de 3:11 permanecem problemas independentes.
 
 Domínio, precedência, fronteiras e localização das formas estão decididos. Cabe ao ARQUITETO definir as funções e integração mínima, sem restaurar `Agree`, alterar persistência ou ampliar o pacote. Eventual inviabilidade concreta deve voltar ao especificador; não flexibilizar guardas silenciosamente.
+
+## 9. Resultado da validação
+
+C3-NOM aprovada localmente após leitura comparativa dos 21 versículos afetados e controles não nominais. Confirmados o manifesto exato, 56 pares elegíveis, 28 `dele` já corretos preservados e 49 Sp3 não nominais intactos. Permanecem idênticos os 2.013 demais segmentos, 64 versículos e todos os campos não autorizados; cobertura 1.883/2.041 inalterada. Não foi identificada regressão atribuível à regra na amostra. Não se solicita correção adicional para este pacote.
+
+A aprovação é da relação nominal realizada: não certifica concordância do nome, antecedente discursivo, escolha lexical ou estrutura das relativas. Os controles sintéticos de domínio e precedência continuam pertencendo à verificação de implementação, não são demonstrados integralmente pelo corpus de Rute.
