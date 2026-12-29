@@ -21,6 +21,7 @@ O identificador dos registros desta rodada é `cycle_2_2026-12-29_07-21`.
 - Especificação entregue: C2-NEG, supressão apenas de partícula automática em contexto negativo estritamente
   reconhecido. Três mudanças previstas; quatro formas explícitas e todas as melhorias do ciclo 1 preservadas.
 - Design: `5fd4c43` — especificação C2-NEG e seleção de conjugador por ocorrência aprovadas.
+- Implementação: `ad14a61` — código, testes e revisões aprovadas.
 - DESENVOLVEDOR concluiu o pacote e os testes. ARQUITETO e DESENVOLVEDOR_2 aprovaram sem bloqueadores ou correções.
 
 ## Verificações da implementação
@@ -30,6 +31,8 @@ O identificador dos registros desta rodada é `cycle_2_2026-12-29_07-21`.
 - Hashes de todos os arquivos de dados `.tsv` e `.yaml` conferem com a baseline do ciclo 2.
 - DESENVOLVEDOR_2 executou testes focais C2 e controles C1 nos quatro pacotes: aprovados.
 - O novo arquivo local `docs/biblia.code-workspace` é trabalho do usuário e permanece fora dos commits do ciclo.
+- Build e comparação técnica concluídos: somente as três traduções previstas e seus versículos mudaram;
+  2.038 segmentos e 82 versículos preservados. Avaliação linguística local aprovada sem correções adicionais.
 
 ## Evidência inicial e preservação
 

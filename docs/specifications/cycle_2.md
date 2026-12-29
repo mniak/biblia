@@ -2,7 +2,7 @@
 
 - **Papel:** LINGUISTA_ESPECIFICADOR.
 - **Registro:** 2026-12-29_07-21.
-- **Estado:** pronta para design; implementação e resultado regenerado ainda não avaliados.
+- **Estado:** aprovação linguística local após implementação `ad14a61` e comparação independente do resultado regenerado com a baseline do ciclo 2. Três ganhos confirmados, quatro formas explícitas preservadas; evidência e limites no [parecer de validação](../reviews/LINGUISTA_ESPECIFICADOR/cycle_2_2026-12-29_07-21.md#validação-linguística-independente-após-ad14a61).
 - **Pacote:** uma regra, **C2-NEG**, restrita à partícula volitiva acrescentada automaticamente.
 
 ## 1. Fundamento e escolha
@@ -109,3 +109,7 @@ Reler os trechos, confirmando pedido/proibição/encorajamento, negação, pesso
 Adiar formas contextuais para os quatro casos explícitos, decisões de tratamento, pronomes, relativas nominais, conteúdo versus causa, concordância, léxico e pontuação. A ambiguidade de 2:18 entre produto colhido e conteúdo proposicional fica registrada como problema a investigar, sem regressão de fidelidade comprovada e sem ampliação deste pacote.
 
 Os predicados e precedências acima estão decididos. Cabe ao ARQUITETO escolher o transporte de contexto antes da conjugação, separando análise hebraica, política portuguesa e composição; não é exigida proveniência persistida nem novo parser geral. Uma eventual impossibilidade técnica deve voltar ao especificador, sem flexibilização silenciosa das guardas. Publicação em outro repositório e hook de encerramento pertencem à coordenação, sem participação nesta regra linguística.
+
+## 9. Resultado da validação
+
+A comparação posterior confirmou o manifesto: somente os três campos e versículos previstos mudaram; os 2.038 demais segmentos, 82 demais versículos, metadados e controles examinados foram preservados. C2-NEG recebe aprovação linguística local, sem correção adicional solicitada neste pacote. Permanecem os quatro casos explícitos e as pendências da seção 8. A validação de corpus não substitui os testes sintéticos de generalidade, fronteiras e componentes passivos.
