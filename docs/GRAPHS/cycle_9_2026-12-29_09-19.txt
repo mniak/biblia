@@ -1,0 +1,339 @@
+GRAFOS SEMÂNTICOS — CICLO 9, RETOMADA — 2026-12-29_09-19
+Papel: LINGUISTA_AUXILIAR
+Destinatário: LINGUISTA_ESPECIFICADOR
+
+1. BASE, ESCOPO E CERTEZA
+
+Lidos AGENTS.md, docs/agents/README.md e docs/agents/auxiliary_linguist.md
+atuais. Evidência: gen/intermediate/1-tokens/RUT.tsv (fonte segmentada,
+morfologia e glosas), gen/intermediate/2-glossed/RUT.tsv (alinhamento da
+saída) e gen/output/debug/RUT.md (texto corrente). Consultados também
+tables/glossary.tsv e tables/hebrew/glossary.tsv, somente para identificar
+entradas compartilhadas. Não houve regeneração nesta auditoria.
+
+Amostra principal: 3:3, 3:6, 4:13, 4:17; contraste: 2:10; controle adicional:
+1:12–13. Contextos auxiliares: 4:12, 4:15–16 e genealogia 4:18–22.
+As citações portuguesas são evidência do estado observado, não propostas
+de versos. Os nomes semânticos dos predicados não impõem palavras de saída.
+
+O.* = nós da fonte; P.* = nós recuperáveis do português.
+A --relação [grau]--> B = aresta.
+[A] = evidência direta lexical, morfológica ou sintática local.
+[M] = inferência contextual fundamentada ou interpretação da construção.
+[?] = relação não recuperável com segurança ou nuance ainda aberta.
+Pessoa/gênero gramaticais e identidade contextual recebem graus separados.
+@RUT.* reproduz o campo ref, não uma numeração reconstruída das palavras.
+Em 3:3 há saltos de índices de palavras no TSV; eles são preservados.
+
+Separar certeza da análise e estatuto do evento: uma instrução ou hipótese
+pode ser identificada com boa segurança sem afirmar que o evento ocorreu.
+Os grafos portugueses não importam silenciosamente os predicados da fonte.
+
+2. RUT 3:3 — DESLOCAMENTO INSTRUÍDO, NÃO QUEDA ANUNCIADA
+
+Âncoras:
+- @RUT.3.3.8.2 יָרַדְתְּ, lema 3381 ירד, Vqq2fs, glosa go down;
+  saída alinhada: cairás. Destino: artigo @RUT.3.3.9.1 e eira
+  @RUT.3.3.9.2, lema 1637, Ncbsa.
+- Preparação: lavar @RUT.3.3.1.2, ungir @RUT.3.3.2.2 e colocar
+  @RUT.3.3.3.2, todos Vqq2fs; roupas @RUT.3.3.5.1–RUT.3.3.5.2;
+  sobre + interlocutora @RUT.3.3.6.1–RUT.3.3.6.2.
+- Proibição: @RUT.3.3.10.1 אל + @RUT.3.3.11.1, VNj2fs;
+  homem @RUT.3.3.12.3; limite até @RUT.3.3.13.1;
+  terminar @RUT.3.3.14.1 com sujeito sufixal @RUT.3.3.14.2;
+  comer @RUT.3.3.15.2 e beber @RUT.3.3.16.3.
+
+Fonte:
+O.instruction = orientação de Noomí no contexto de 3:1–5;
+O.ruth = interlocutora; O.down = deslocamento descendente;
+O.floor = eira; O.man = homem contextual, Bôaz;
+O.reveal = tornar-se conhecida/revelar presença; O.finish = término da refeição.
+O.instruction --destinatária [A para 2fs; M identidade]--> O.ruth
+O.instruction --ação prescrita [M pela sequência de orientação]--> O.down
+O.down --participante móvel [A para 2fs; M identidade]--> O.ruth
+O.down --destino [A/M construção de movimento + nome local]--> O.floor
+O.down --direção lexical [A]--> descendente
+preparação --precede na orientação [M]--> O.down
+O.reveal --participante cuja presença se torna conhecida [A/M]--> O.ruth
+O.reveal --pessoa perante quem se dá a revelação [A função; M identidade]--> O.man
+proibição --escopo [A]--> O.reveal
+proibição --limite temporal [A]--> O.finish
+O.finish --sujeito [A para 3ms; M identidade]--> O.man
+O.finish --atividades concluídas [A]--> comer e beber
+
+Português observado (debug, linha 58): “cairás o eira”; “não que sejas sabida”.
+P.fall = cairás; P.floor = o eira; P.known = sejas sabida.
+P.fall --participante [A para 2s; M identidade]--> Ṙut
+P.fall --tempo expresso [A]--> futuro
+P.fall --estatuto de instrução [M pelo contexto]--> ação orientada
+P.fall --destino [? sem ligação locativa regular]--> P.floor
+P.fall --queda corporal sugerida [M pelo verbo]--> evento de queda
+P.known --presença/revelação [?]--> Ṙut perante o homem
+
+Divergência central: a saída favorece queda, não percurso até um destino.
+A mesma personagem e a referência à eira sobrevivem, mas sua relação fica
+degradada; não há suporte para tratar a eira como objeto paciente de cair.
+O hebraico não informa acidente, lesão, percurso detalhado ou altitude.
+Uma escolha lexical melhor precisa preservar também o destino e a orientação
+prospectiva. A irregularidade da proibição é pendência independente: mudar
+o movimento não torna toda a sequência automaticamente compreensível.
+
+3. RUT 3:6 — REALIZAÇÃO NARRADA DA ORIENTAÇÃO
+
+Âncoras: @RUT.3.6.1.2 תֵּרֶד, 3381/ירד, Vqw3fs, went down → caiu;
+eira @RUT.3.6.2.1–RUT.3.6.2.2; fazer @RUT.3.6.3.2, Vqw3fs;
+conforme/totalidade @RUT.3.6.4.1–RUT.3.6.4.2; relativo @RUT.3.6.5.1;
+instruir @RUT.3.6.6.1, Vpp3fs; objeto sufixal @RUT.3.6.6.2;
+sogra e possessivo @RUT.3.6.7.1–RUT.3.6.7.2.
+
+Fonte:
+O.down --participante móvel [A para 3fs; M identidade]--> O.ruth
+O.down --destino [A/M]--> O.floor
+O.down --estatuto [A/M narrativa]--> evento realizado
+O.do --agente [A para 3fs; M identidade]--> O.ruth
+O.do --conformidade [A]--> totalidade relevante das instruções
+O.command --emissora [A sujeito sogra; M identidade]--> O.naomi
+O.command --destinatária [A sufixo; M identidade]--> O.ruth
+O.down --corresponde à orientação de 3:3 [M]--> O.instruction
+
+Português (debug, linha 61): “caiu o eira”; “fez como todo que comandou ela sogra dela”.
+P.fall --participante [M]--> Ṙut
+P.fall --estatuto [A pretérito narrativo]--> evento realizado
+P.fall --destino [?]--> eira
+P.do --agente [M]--> Ṙut
+P.do --conformidade geral [M apesar da construção irregular]--> instruções
+P.command --emissora provável [M]--> sogra
+P.command --destinatária [? pela falta de ligação regular de ela]--> Ṙut
+
+O par 3:3/3:6 permite medir compreensão: ação orientada e cumprimento devem
+ser reconhecidos como o mesmo tipo de deslocamento, com estatutos diferentes.
+A mesma flexão feminina não identifica sozinha os sujeitos de fez/comandou.
+A sogra é sujeito de instruir, não participante que desceu neste relato.
+
+4. RUT 2:10 — CONTROLE NEGATIVO PARA UMA TROCA GLOBAL DE CAIR
+
+Âncoras: @RUT.2.10.1.2 תִּפֹּל, 5307/נפל, Vqw3fs, fell → caiu;
+sobre @RUT.2.10.2.1; face @RUT.2.10.3.1, 6440, Ncbpc;
+possessivo @RUT.2.10.3.2, Sp3fs; prostrar @RUT.2.10.4.2, Vvw3fs;
+terra @RUT.2.10.5.1 e sufixo direcional @RUT.2.10.5.2, Sd;
+dizer @RUT.2.10.6.2, destinatário @RUT.2.10.7.1–RUT.2.10.7.2.
+
+Fonte:
+O.fall --participante corporal [A para 3fs; M identidade]--> O.ruth
+O.fall --configuração corporal [A/M expressão sobre sua face]--> face voltada ao chão
+O.face --parte do corpo de [A sufixo; M identidade]--> O.ruth
+O.bow --participante [A para 3fs; M identidade]--> O.ruth
+O.bow --orientação espacial [A]--> chão
+O.fall --relação com prostração [M]--> gesto articulado ou descrição complementar
+O.say --locutora [A para 3fs; M identidade]--> O.ruth
+O.say --interlocutor [A para 3ms; M identidade]--> O.boaz
+
+Português (debug, linha 39): “caiu sobre presença dela e se prostrou solo para”.
+P.fall --participante [M]--> Ṙut
+P.fall --relação sobre [A forma; ? interpretação]--> presença dela
+P.bow --participante [M]--> mesma mulher
+P.bow --orientação ao chão [M, ordem irregular]--> solo
+P.fall --gesto de reverência [M pela prostração]--> postura corporal
+P.face --parte corporal [?]--> não lexicalizada como tal
+
+Aqui o tipo de evento é compatível com queda/prostração; não equivale ao
+deslocamento à eira. Não se infere acidente obrigatório nem dois episódios
+independentes de queda. Há perda adicional de face em presença, mas ela não
+autoriza substituir indiscriminadamente o verbo. O lema 5307 também ocorre
+em @RUT.3.18.8.1, Vqi3ms, com glosa turns out: controle de uso figurado,
+não outra prova de queda corporal. Esse último verso não recebeu grafo completo.
+
+5. RUT 4:13 — NASCIMENTO COM MÃE, CRIANÇA E CONCEPÇÃO DISTINTOS
+
+Âncoras: tomar @RUT.4.13.1.2, Vqw3ms; Bôaz @RUT.4.13.2.1;
+Ṙut @RUT.4.13.4.1; tornar-se @RUT.4.13.5.2, Vqw3fs, e esposa
+@RUT.4.13.7.2; vir @RUT.4.13.8.2, Vqw3ms, + a ela
+@RUT.4.13.9.1–RUT.4.13.9.2; dar @RUT.4.13.10.2, Vqw3ms;
+Yehvá @RUT.4.13.11.1; a ela @RUT.4.13.12.1–RUT.4.13.12.2;
+concepção @RUT.4.13.13.1, 2032a, Ncmsa;
+@RUT.4.13.14.2 תֵּלֶד, 3205/ילד, Vqw3fs, gave birth to → portou;
+filho @RUT.4.13.15.1, Ncmsa.
+
+Fonte:
+O.marriage --cônjuges [M construção tomar/tornar-se esposa]--> O.boaz, O.ruth
+O.come --participante [A para 3ms; M identidade]--> O.boaz
+O.come --complemento pessoal [A para 3fs; M identidade]--> O.ruth
+O.come --relação conjugal/sexual [M pelo contexto]--> união dos cônjuges
+O.give --agente [A sujeito expresso]--> O.god
+O.give --beneficiária [A para 3fs; M identidade]--> O.ruth
+O.give --conteúdo concedido [A]--> O.conception
+O.conception --participante que concebe [M]--> O.ruth
+O.birth --participante materna [A feminino e acepção; M identidade]--> O.ruth
+O.birth --criança nascida [A objeto בן]--> O.son
+O.conception --precede [M sequência e conhecimento do evento]--> O.birth
+O.birth --estatuto [A/M narrativa]--> realizado
+
+Português (debug, linha 89): “deu Yehvá para ela concepção e portou filho”.
+P.give --agente [A]--> Yehvá
+P.give --beneficiária [A forma; M identidade]--> ela = Ṙut
+P.give --conteúdo [A]--> concepção
+P.carry --agente [? sujeito não marcado por gênero no português]--> mulher contextual
+P.carry --objeto [A]--> filho
+P.birth --evento [? apenas inferível pela concepção e contexto]--> nascimento
+
+Portou não explicita parto/nascimento e permite imaginar carregar uma criança.
+Além disso, Yehvá é o sujeito nominal imediatamente anterior: o português
+não tem a alternância 3ms/3fs da fonte para sinalizar a troca de sujeito.
+Melhorar o predicado exige testar se o leitor identifica Ṙut como mãe, o
+menino como nascido e Yehvá como agente da concessão da concepção; não como
+mãe ou pessoa que porta a criança. A fonte distingue concepção e nascimento,
+sem indicar duração da gestação. A leitura conjugal de veio para ela é
+contextual; não se apresenta como significado invariável de בוא.
+
+6. RUT 4:17 — NASCIMENTO PASSIVO E RELAÇÃO SOCIAL COM NOOMÍ
+
+Âncoras: nomear @RUT.4.17.1.2, Vqw3fp; para ele
+@RUT.4.17.2.1–RUT.4.17.2.2; vizinhas @RUT.4.17.3.2, 7934, Aafpa;
+nome @RUT.4.17.4.1; dizer @RUT.4.17.5.2;
+@RUT.4.17.6.1 יֻלַּד, 3205/ילד, VPp3ms, born → foi portado;
+filho @RUT.4.17.7.1; para Noomí @RUT.4.17.8.1–RUT.4.17.8.2;
+nomear @RUT.4.17.9.2, Vqw3fp; nome dele
+@RUT.4.17.10.1–RUT.4.17.10.2; Ovêd @RUT.4.17.11.1;
+ele @RUT.4.17.12.1; pai @RUT.4.17.13.1 e @RUT.4.17.15.1;
+Yicháy @RUT.4.17.14.1; Davíd @RUT.4.17.16.1.
+
+Fonte:
+O.name --agentes [A feminino plural e sujeito]--> O.neighbors
+O.name --pessoa nomeada [A para masculino; M identidade]--> O.child
+O.say --locutoras [M controle pelo sujeito]--> O.neighbors
+O.say --conteúdo [A]--> O.birthClaim
+O.birthClaim --predicado [A]--> nascimento
+O.birthClaim --sujeito/criança nascida [A]--> O.child
+O.birthClaim --pessoa vinculada por ל [A função; M natureza do vínculo]--> O.naomi
+O.birthClaim --estatuto [A/M]--> nascimento afirmado na fala
+O.child --nome [A]--> Ovêd
+O.child --pai de [A]--> Yicháy
+Yicháy --pai de [A/M encadeamento nominal]--> Davíd
+
+A mãe não é expressa dentro da oração passiva. Sua identidade, Ṙut, depende
+de 4:13 e é reforçada em 4:15: nora @RUT.4.15.9.1, verbo de nascimento
+@RUT.4.15.12.1 e objeto masculino @RUT.4.15.12.2. Noomí é cuidadora em
+4:16, com @RUT.4.16.9.2, Vqrfsa. A função de ל em 4:17 não torna Noomí
+sujeito do parto, agente de uma passiva ou mãe biológica. Benefício/vínculo
+familiar é leitura contextual [M]; modalidade jurídica exata ou adoção formal
+permanecem [?]. A repetição de nomear não prova duas cerimônias distintas.
+
+Português (debug, linha 93): “o chehenot”; “foi portado filho para Noomí”.
+P.name --agentes [? identidade lexical não traduzida]--> chehenot
+P.say --conteúdo [M]--> oração com foi portado
+P.carryPassive --paciente [A]--> filho
+P.carryPassive --destinatária/destino possível [M]--> Noomí
+P.carryPassive --agente [? não expresso]--> desconhecido
+P.birth --evento [? não recuperável pelo verbo sozinho]--> nascimento
+P.child --nome [A]--> Ovêd
+P.child --pai de [A]--> Yicháy
+Yicháy --pai de [A/M]--> Davíd
+
+Divergência: a passiva portuguesa permite entrega/transporte de um menino
+até Noomí; o evento lexical é nascimento na fonte. Passiva bem flexionada não
+basta para preservar esse evento. A solução deverá preservar foco na criança
+e vínculo com Noomí, sem converter Noomí em parturiente. A identidade das
+locutoras continua opaca enquanto chehenot não for recuperável em português.
+
+7. RUT 1:12–13 — CONTROLE DE NASCIMENTO HIPOTÉTICO
+
+Âncoras: envelhecer @RUT.1.12.5.1, Vqp1cs; כי @RUT.1.12.8.1,
+glosa even if; dizer/pensar @RUT.1.12.9.1, Vqp1cs; esperança
+@RUT.1.12.12.1; גם @RUT.1.12.13.1; ser/ter relação conjugal
+@RUT.1.12.14.1–RUT.1.12.16.2; גם @RUT.1.12.17.2;
+@RUT.1.12.18.1 יָלַדְתִּי, 3205/ילד, Vqp1cs, bear → portei;
+filhos @RUT.1.12.19.1; pergunta @RUT.1.13.1.1; esperar
+@RUT.1.13.2.1; crescer @RUT.1.13.5.1.
+
+Fonte:
+O.naomi --locutora [M contexto]--> fala às noras
+O.hypothesis --conteúdo [M construção concessiva e continuação]--> esperança,
+  união conjugal nessa noite e nascimento de filhos
+O.birth --participante materna [A para 1cs; M identidade]--> O.naomi
+O.birth --crianças nascidas [A]--> O.sons
+O.birth --estatuto [M forte pelo argumento de 1:12–13]--> hipotético
+O.wait --participantes interrogadas [A para 2fp; M identidades]--> noras
+O.wait --limite projetado [A/M]--> crescimento de O.sons
+O.question --questiona viabilidade [M]--> espera pelas crianças hipotéticas
+
+Português (debug, linha 16): “porque disse há para mim esperança”; “também portei filho”.
+P.say --estatuto aparente [M pelo indicativo e porque]--> relato de afirmação
+P.carry --agente [A para 1s; M identidade]--> Noomí
+P.carry --objeto [A, número não preservado na forma]--> filho
+P.carry --estatuto aparente [M pretérito sem enquadramento concessivo claro]--> realizado
+P.hypothesis --recuperação [? depende da pergunta seguinte]--> cenário não factual
+
+Mudar portar para um predicado de nascimento pode tornar ainda mais nítida
+uma falsa notícia de parto se a hipótese permanecer perdida. A forma qatal
+não determina sozinha passado factual; כי/גם tampouco recebem valor fixo
+em todas as ocorrências. A análise hipotética usa a construção e a pergunta
+seguinte. Não se afirma parto nessa noite: a expressão temporal está junto
+da união conjugal, e a coordenação não demonstra simultaneidade biológica.
+
+8. DADOS COMPARTILHADOS E CONTROLES DE AVALIAÇÃO
+
+Fatos das tabelas consultadas:
+- tables/hebrew/glossary.tsv: 3381/verb/qal = cair (linha 175),
+  5307/verb/qal = cair (150), 3205/verb/qal = portar (214),
+  3205/verb/hiphil = gerar (269); 3205/verb/pual vazio (1319).
+- As entradas correspondentes em tables/glossary.tsv estão sem tradução.
+- O alinhamento gerado confirma cairás/caiu para 3381, portou para
+  3205/qal, foi portado para 3205/pual e gerou para 3205/hiphil.
+Não se deduz dessas linhas qual caminho interno de fallback produziu a
+passiva: a implementação não foi auditada.
+
+Inventário conferido no arquivo de tokens de RUT, não no corpus inteiro:
+- 3381: duas ocorrências, ambas qal, em 3:3 e 3:6.
+- 5307: duas ocorrências qal, em 2:10 e 3:18.
+- 3205: quatro qal (1:12; 4:12; 4:13; 4:15), uma pual (4:17) e nove
+  hiphil (4:18 uma; 4:19, 4:20, 4:21 e 4:22 duas em cada).
+- 5375, outro lema também vertido com portar, aparece quatro vezes:
+  1:4, 1:9, 1:14 e 2:18. Não se trata do mesmo predicado de nascimento.
+
+Benefício a demonstrar em leitura independente:
+1. 3:3/3:6: leitor recupera destino e deslocamento, distingue orientação de
+   realização e não imagina uma queda acidental como ação central.
+2. 2:10: leitor continua recuperando gesto corporal/prostração; não se perde
+   essa ação ao corrigir outro lema. 3:18 permanece controle de polissemia.
+3. 4:13: leitor identifica nascimento, mãe e criança, distingue concepção
+   de parto e não mantém Yehvá como sujeito materno por mera continuidade.
+4. 4:17: leitor identifica criança nascida e vínculo com Noomí, sem inferir
+   parto de Noomí ou simples transporte; preserva nome e parentescos finais.
+5. 4:12: Tamár é participante materna, Pêrets é o filho e Yehudá tem papel
+   distinto. 4:15: a nora dá origem ao menino, não Noomí. Esses controles
+   compartilham o qal e precisam de avaliação após qualquer mudança.
+6. 4:18–22: hiphil genealógico mantém progenitor e descendente; por exemplo,
+   @RUT.4.21.6.1 tem Bôaz como progenitor e Ovêd como descendente, não Bôaz
+   como criança nascida. Não se uniformizam todas as vozes de ילד.
+7. 1:12–13: nascimento continua cenário hipotético. Comparar a interpretação
+   antes/depois mesmo se a correção proposta for apenas lexical: a melhora
+   local pode fortalecer uma leitura factual errada já disponível.
+8. 5375: não substituir todas as formas portuguesas de portar por uma forma
+   de nascimento; levantar voz e transportar produto são controles distintos.
+
+Os controles são critérios semânticos, não equivalentes obrigatórios.
+Mudanças fundamentadas em léxico, valência, construção, voz e modalidade
+podem exigir dados reutilizáveis relacionados. Referências servem à auditoria,
+nunca como seletor para colar versos ou exceções por endereço.
+
+9. LIMITES E ENCAMINHAMENTO
+
+Prioridades de compreensão: (a) separar movimento descendente de queda e
+recuperar seu destino; (b) recuperar nascimento e distribuição de papéis nas
+construções ativa e passiva. A aceitação depende do texto composto, não só da
+presença de uma nova palavra ou da cobertura do glossário.
+
+Não há árvore sintática pronta no TSV. Glosas inglesas apoiam a leitura, mas
+não são autoridade suficiente para fechar valência, modalidade ou identidade.
+Não foram consultados léxicos externos, aparato textual ou traduções prontas;
+não se investigaram variantes textuais. Os graus [M]/[?] indicam esses limites,
+em especial para a nuance social de 4:17 e o enquadramento de 1:12.
+
+Seis versos têm grafos comparados; os controles adjacentes receberam somente
+checagem focal. O inventário de lemas é completo no TSV de RUT consultado,
+mas não certifica os efeitos em outros livros. Frequências globais do glossário
+não substituem levantamento das ocorrências afetadas fora deste livro.
+Não há comparação com saída futura nem certificação de uma implementação.
+Checagem mecânica final: as 92 referências distintas de tokens citadas existem
+no TSV; os inventários de 3381, 5307, 3205 e 5375 foram reconferidos. Essa
+checagem valida referências e contagens, não as interpretações semânticas.

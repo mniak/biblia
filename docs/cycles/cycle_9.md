@@ -66,3 +66,36 @@ foi alterado por C9, e não há melhoria textual nova para o PUBLICADOR. O últi
 
 Uma retomada exige novo recorte com evidência suficiente, investigação adicional fundamentada ou seleção e auditoria
 de outro candidato, preservando o histórico e sem apresentar a investigação como uma tradução melhorada.
+
+## Retomada com protocolo revisado — 29/12/2026, 09:19
+
+O usuário esclareceu que poucos problemas por ciclo não significam microalterações e autorizou correções de dados
+linguísticos reutilizáveis, sem bancos de versos ou frases traduzidas prontas. O protocolo foi atualizado e commitado
+em `83cf50e`, incluindo prioridade de compreensão/fidelidade e validação final independente pelos três revisores.
+
+A coordenação retoma o ciclo aberto por seleção e auditoria de outro candidato. A decisão anterior sobre relativas
+continua válida para aquele candidato; não impede o avanço da equipe em outras prioridades. Os registros históricos
+acima descrevem a suspensão anterior e não representam a situação da retomada.
+
+Nova rodada de pareceres: `cycle_9_2026-12-29_09-19`. Objetivo: escolher poucos problemas de alto impacto e resolver
+o conjunto necessário de regras e dados, com avaliação das ocorrências afetadas. Os revisores devem reler as novas
+instruções antes de atuar. A validação final reunirá LEIGO, LETRAS e BILINGUE antes da síntese do especificador.
+
+LEIGO e LETRAS concluíram a nova leitura integral, priorizando compreensão de participantes, ações, causalidade e
+negociação, sem reduzir o objetivo a quantidade de substituições. BILINGUE audita correções lexicais e ocorrências
+afetadas; AUXILIAR analisa eventos e participantes; ARQUITETO examina suporte técnico. Nenhum escopo foi aprovado
+antes dessas entregas. Os hashes dos artefatos de entrada conferem com C8, incluindo debug
+`a11ffbd4eece959f10ac34b48bb54425342c0e6685087a5cb89ee89a34afc4cc`.
+
+AUXILIAR entregou seis grafos e verificou 92 referências. Documentou a confusão entre descida e queda em 3:3/6,
+entre nascimento e transporte em 4:13/17, e o risco de reforçar leitura factual da hipótese de 1:12–13 com uma
+correção lexical isolada. Essas evidências e controles foram encaminhados ao especificador antes da seleção.
+
+Todos os pareceres da retomada foram entregues. BILINGUE confrontou os 16 tokens candidatos com a fonte:
+14 ocorrências de ילד (quatro qal, um pual e nove hiphil) e duas de ירד. Documentou polissemia externa, efeitos
+indiretos da alteração de qal nas passivas, o objeto verbal de 4:15 e a relação de destino na descida à eira.
+ARQUITETO confirmou os pontos de composição existentes e as dependências compartilhadas das tabelas.
+
+O especificador recebeu duas opções auditadas: nascimento/filiação com realização coerente de participantes,
+ou descida/destino com contraste frente à queda. A seleção deve incluir as mudanças relacionadas necessárias ao
+benefício escolhido, sem apresentar uma troca lexical isolada como solução da construção completa.
