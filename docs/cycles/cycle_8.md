@@ -47,3 +47,13 @@ tudo aprovado. Ajustes de expectativas anteriores limitados às combinações ag
 - Avaliação linguística local aprovada: ganho relacional em `entre mim` e somente formal nos três `em mim`,
   com ressalvas semânticas explícitas e comparativo 4480 preservado.
   Detalhes em `cycle_8_validation.md`.
+
+## Publicação
+
+- Validação commitada em `87d6ecb`.
+- Texto publicado em `../biblia_ptbr`: `fcf0ad61827b37f2dacf0a720c05ee1cba9d9c12`.
+- Commit seletivo dos textos e `publications/cycle_8.md`, mantendo ressalvas C6/C8 e demais arquivos intactos.
+- Cópias e blobs conferidos byte a byte; destino e índice limpos.
+- Hook confirmado: execução real em 29/12/2026, 11:50:49–50 UTC; autor e committer em 28/12/2026, 23:50:49 UTC.
+- Texto SHA-256: `d88ba3b6b86103ca99514402ac988cdea7031947b52ccd6abe6db17a5ab9c389`.
+- USFM SHA-256: `2f4745761e1ef5ed429334a2d2af2f338cb483362b606b50201e2e2b014c2b18`.
