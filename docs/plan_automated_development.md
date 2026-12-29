@@ -28,6 +28,10 @@ DESENVOLVEDOR_2 vai trabalhar revisando as mudanças que DESENVOLVEDOR propuser,
 - Deve haver testes unitarios
 - Linguagem apenas Go
 - Estilo de codigo elegante.
+
+PUBLICADOR deve criar e manter o repositório irmão `../biblia_ptbr`, com o git hook `time-shift` configurado com
+offset de `-12h`. Ao final de cada ciclo aprovado, deve publicar o texto gerado naquele ciclo e fazer um commit no
+repositório de publicação, identificando ciclo e fase. O papel e suas verificações estão em `docs/agents/publisher.md`.
 ----------
 
 O desenvolvimento deve ser feito em ciclos. primeiro os revisores fazem suas leituras e analises e criticas e apontamentos e passam para o LINGUISTA_ESPECIFICADOR. LINGUISTA_AUXILIAR tambem passa sua analise. Entao deve ser feito um commit.
@@ -38,7 +42,8 @@ Entao DESENVOLVEDOR vai fazer a implementacao e em seguida mandar para ARQUITETO
 
 Em seguida o texto traduzido deve ser gerado novamente e LINGUISTA_ESPECIFICADOR deve analisar se o texto trouxe as melhorias propostas. Caso nao, deve conversar com ARQUITETO e DESENVOLVEDOR para melhorarem.
 
-Ao final de tudo faça um push e inicie o proximo ciclo, fazendo tudo novamente.
+Ao final, PUBLICADOR publica e commita o texto em `../biblia_ptbr`; então faça um push do repositório do programa e
+inicie o próximo ciclo, fazendo tudo novamente.
 
 -------
 Todos os commits devem trazer o numero do ciclo e a que fase do ciclo pertence aquele commit.

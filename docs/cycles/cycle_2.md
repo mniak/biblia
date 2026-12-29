@@ -1,0 +1,35 @@
+# Ciclo 2
+
+## Execução
+
+- Início: 29/12/2026, 07:21 (horário local).
+- Branch: `experiment/agentic-development`, acompanhando o remoto de mesmo nome.
+- Base: `e823ed4`, publicada ao concluir o ciclo 1.
+- Texto de entrada: resultado gerado com implementação `ba61bd2`, validado no ciclo anterior.
+- Cobertura: 1.883/2.041 segmentos (92,3%).
+
+## Andamento
+
+Rodada de revisões independentes e grafos concluída. O ciclo anterior resolveu somente C1-OBJ e C1-PAR.
+O LINGUISTA_ESPECIFICADOR prepara o próximo recorte com os três pareceres, os grafos e o levantamento arquitetural.
+
+O identificador dos registros desta rodada é `cycle_2_2026-12-29_07-21`.
+
+## Evidência inicial e preservação
+
+- REVISOR_LEIGO releu os 85 versículos: confirmou melhora na genealogia e registrou nova possibilidade de leitura
+  ambígua em 2:18, sem qualificá-la como regressão comprovada.
+- REVISOR_BILINGUE e LINGUISTA_AUXILIAR examinam especialmente proibições e desejos afirmativos; o escopo final
+  depende da síntese do LINGUISTA_ESPECIFICADOR.
+- ARQUITETO levanta como distinguir partículas acrescentadas automaticamente de formas verbais preenchidas.
+- BILINGUE e ARQUITETO identificaram sete construções negativas candidatas: três com partícula automática e quatro
+  com texto preenchido em formas verbais. A distinção deve orientar o contrato de preservação do próximo incremento.
+- Baselines de debug e intermediário preservadas fora do repositório como `biblia-cycle-2-baseline.md` e
+  `biblia-cycle-2-baseline.tsv` no diretório temporário aprovado. Manifestos de hashes em
+  `biblia-cycle-2-baseline.sha256` e `biblia-cycle-2-tables.sha256`.
+
+## Atualização solicitada pelo usuário
+
+Adicionado o papel PUBLICADOR ao plano e à equipe. O repositório irmão `../biblia_ptbr` receberá texto simples e USFM
+validados, com commit por ciclo e hook `time-shift` de `-12h`. A primeira execução publica o ciclo 1 já aprovado;
+os próximos encerramentos passam a exigir essa etapa antes de iniciar nova rodada.

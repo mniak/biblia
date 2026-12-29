@@ -34,13 +34,15 @@ imperativos), conforme `docs/specifications/cycle_1.md`. O ARQUITETO liberou o d
 a implementação após o commit da fase. Código e testes foram concluídos; ARQUITETO e DESENVOLVEDOR_2 aprovaram
 as mudanças independentemente, sem bloqueadores ou correções obrigatórias.
 A implementação foi commitada e o texto regenerado. A validação técnica confirmou o manifesto completo; a avaliação
-linguística final aprovou localmente as duas regras, sem correções adicionais. Ciclo pronto para publicação.
+linguística final aprovou localmente as duas regras, sem correções adicionais. Push concluído para
+`origin/experiment/agentic-development` até `e823ed4`; ciclo 2 iniciado em seguida.
 
 ## Commits
 
 - Revisão: `c224c27` — papéis, plano, pareceres e grafos.
 - Design: `cebd82c` — especificação linguística, arquitetura e decisões negociadas.
 - Implementação: `ba61bd2` — regras, testes, documentação e revisões aprovadas.
+- Validação: `e823ed4` — comparação de corpus e aceitação linguística local.
 
 ## Identificação reprodutível da linha de base
 

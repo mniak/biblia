@@ -13,4 +13,7 @@ em `docs/GRAPHS/`, as especificações linguísticas em `docs/specifications/` e
 3. Continuar a fase pendente, sem repetir commits ou publicação já realizados.
 4. Só iniciar outro número de ciclo depois de validar e publicar o anterior.
 
+O PUBLICADOR mantém o texto aprovado em `../biblia_ptbr`, com um commit por ciclo e hook `time-shift` de `-12h`.
+O registro do ciclo identifica tanto o commit de validação do programa quanto o commit final do texto publicado.
+
 O loop é conduzido na sessão do agente. Estes documentos não instalam um serviço, agendamento ou processo autônomo.

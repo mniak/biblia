@@ -1,0 +1,424 @@
+GRAFOS SEMÂNTICOS — CICLO 2 — 2026-12-29_07-21
+Papel: LINGUISTA_AUXILIAR
+Destinatário: LINGUISTA_ESPECIFICADOR
+
+1. BASE, ESCOPO E CONVENÇÕES
+
+Leitura atual: gen/output/debug/RUT.md e gen/intermediate/1-tokens/RUT.tsv.
+Amostra principal: RUT 1:8, 1:16, 1:20, 3:11 e 3:14.
+Amostra complementar: RUT 2:18, sobre participantes e relativas nominais.
+O ciclo 1 e a publicação e823ed4 são antecedentes informados pelo coordenador;
+esta análise registra os arquivos atuais, sem auditar a publicação.
+
+O.* indica nó da fonte hebraica; P.* indica nó da superfície portuguesa.
+Uma seta A --relação [certeza]--> B liga participantes, eventos ou proposições.
+[A] = apoio direto na forma/construção local; [M] = inferência contextual ou
+idiomática; [?] = ligação indeterminada ou análise alternativa relevante.
+Os graus são qualitativos. Referências @RUT... são o campo ref do TSV.
+Intervalos referem-se à ordem do arquivo, não à existência de todos os números
+intermediários: a numeração tem lacunas em alguns versículos.
+
+Nos grafos, PROIBITIVO(E) representa uma orientação para que E não ocorra,
+não a afirmação de que E não ocorreu. DESIDERATIVO(E) representa um desejo,
+não uma previsão ou afirmação de que E ocorreu. Essas etiquetas descrevem
+funções da construção; não são traduções automáticas do código morfológico.
+Um pedido negativo pode ser súplica ou encorajamento, sem ordem coercitiva.
+
+Os fragmentos portugueses são evidência curta da saída, não propostas de
+versículos substitutos. O TSV não contém alinhamento fonte/português nem
+árvore de dependências. Cada grafo é uma análise, não saída de um parser.
+
+2. RUT 1:8 — CONTROLE AFIRMATIVO: DESEJO E DESTINATÁRIAS
+
+Evidência: debug, linha 12, "que faça `Yehvá` com seu amabilidade";
+"como que fizestes com o que morrem e com meu".
+
+Nós da fonte:
+O.naomi = Noomí (@RUT.1.8.2.1).
+O.daughters = duas noras (@RUT.1.8.3.2–RUT.1.8.4.2).
+O.go/O.return = ir/retornar (@RUT.1.8.5.1 e @RUT.1.8.6.1, Vqv2fp).
+O.do = fazer/tratar com (@RUT.1.8.11.1, Vqj3ms).
+O.yhwh = Yehvá (@RUT.1.8.12.1).
+O.kindness = amabilidade/bondade leal (@RUT.1.8.14.1).
+O.pastDo = ação anterior das interlocutoras (@RUT.1.8.16.1, Vqp2mp).
+O.dead = os mortos (@RUT.1.8.18.1–RUT.1.8.18.2).
+
+Grafo da fonte:
+O.naomi --locutora [A; verbo @RUT.1.8.1.2]--> discurso
+discurso --destinatárias [A]--> O.daughters
+O.daughters --noras de [A; sufixo @RUT.1.8.4.2]--> O.naomi
+IMPERATIVO(O.go, O.return) --agentes visadas [A]--> O.daughters
+O.return --distribuição por pessoa [M; אשה @RUT.1.8.7.1]--> cada nora
+O.return --meta individual [A/M]--> casa da mãe de cada uma
+  (casa, mãe e sufixo @RUT.1.8.8.2–RUT.1.8.9.2)
+DESIDERATIVO(O.do) --enunciadora [A no discurso]--> O.naomi
+O.do --agente [A]--> O.yhwh
+O.do --conteúdo/qualidade da ação [A]--> O.kindness
+O.do --destinatárias do trato [A para 2pl; M para identidade]--> O.daughters
+  (עם + sufixo @RUT.1.8.13.1–RUT.1.8.13.2)
+O.do --comparação [A; @RUT.1.8.15.1–RUT.1.8.15.2]--> O.pastDo
+O.pastDo --agentes [A para 2pl; M para identidade]--> O.daughters
+O.pastDo --pessoas com quem agiram [A]--> {O.dead, O.naomi}
+  (@RUT.1.8.17.1–RUT.1.8.19.3)
+
+Grafo português:
+P.wish = "que faça"; P.god = "Yehvá"; P.kindness = "amabilidade".
+P.yours = "seu" em "com seu"; P.mine = "meu" em "com meu".
+P.pastDo = "fizestes"; P.dying = "o que morrem".
+P.wish --agente [A]--> P.god
+P.wish --modalidade desiderativa afirmativa [A no contexto]--> fazer
+fazer --conteúdo provável [M; montagem nominal anômala]--> P.kindness
+fazer --destinatário [?; "com seu"]--> não resolvido
+P.yours --posse possível [?]--> P.kindness
+P.pastDo --agentes [A para 2pl; M para identidade]--> interlocutoras
+P.pastDo --alvos sugeridos [M/?]--> {P.dying, P.mine}
+P.wish --comparação reconhecível [M; "como que"]--> P.pastDo
+
+Constatação e limites:
+- O desejo afirmativo e seu agente estão reconhecíveis: é o controle que
+  impede eliminar indiscriminadamente "que" de todas as formas jussivas.
+- "Com seu amabilidade" pode ser lido como posse mal concordada da bondade;
+  na fonte, o sufixo em עם designa pessoas destinatárias, não seu possuidor.
+- "Com meu" não realiza regularmente a pessoa da locutora como complemento.
+- Sp2mp e Vqp2mp constam no TSV, embora o discurso se dirija às noras e os
+  imperativos anteriores sejam 2fp. Registrar a morfologia não autoriza criar
+  um novo grupo masculino de destinatários. A resolução exige contexto.
+- "Os mortos" é leitura substantivada contextual do particípio; "o que
+  morrem" pode sugerir processo atual. Identidades individuais não são
+  especificadas no sintagma e não são impostas ao grafo.
+
+3. RUT 1:16 — PEDIDO NEGATIVO E CONTROLE DOS INFINITIVOS
+
+Evidência: debug, linha 20, "não que toques em meu para abandonar seu
+para retornar de depois seu"; "irás irei"; "povo seu povo meu".
+
+Nós da fonte:
+O.ruth = Ṙut, locutora (@RUT.1.16.1.2–RUT.1.16.2.1).
+O.naomi = interlocutora, identificada pelo contexto de 1:15–16.
+O.press = instar/pressionar (@RUT.1.16.4.1, Vqj2fs; leitura contextual de פגע).
+O.leave = abandonar (@RUT.1.16.6.2, Vqc).
+O.turn = retornar/voltar atrás (@RUT.1.16.7.2, Vqc).
+O.goYou/O.goI = ir (@RUT.1.16.12.1, Vqi2fs; @RUT.1.16.13.1, Vqi1cs).
+O.lodgeYou/O.lodgeI = pernoitar (@RUT.1.16.15.1; @RUT.1.16.16.1).
+
+Grafo da fonte:
+PROIBITIVO(O.press) --marcador negativo [A]--> אל (@RUT.1.16.3.1)
+PROIBITIVO(O.press) --enunciadora [A]--> O.ruth
+O.press --agente interpelada [A para 2fs; M para identidade]--> O.naomi
+O.press --pessoa pressionada [A; ב + 1cs @RUT.1.16.5.1–RUT.1.16.5.2]-->
+  O.ruth
+O.press --conteúdo/finalidade da pressão [M]--> {O.leave, O.turn}
+O.leave --agente controlada [M; não explicitada no infinitivo]--> O.ruth
+O.leave --pessoa abandonada [A para 2fs; M para identidade]--> O.naomi
+  (@RUT.1.16.6.3)
+O.turn --agente controlada [M]--> O.ruth
+O.turn --afastamento de seguir [A/M; @RUT.1.16.8.1–RUT.1.16.8.3]--> O.naomi
+O.goYou --agente [A para pessoa]--> O.naomi
+O.goI --agente [A]--> O.ruth
+{O.goYou, O.goI} --meta compartilhada [A]--> lugar relativo
+  (@RUT.1.16.10.1–RUT.1.16.11.1)
+{O.lodgeYou, O.lodgeI} --local compartilhado [A]--> lugar relativo
+  (@RUT.1.16.14.2–RUT.1.16.14.3)
+compromisso de O.ruth --identificação de pertencimento [A/M]-->
+  povo de O.naomi = povo de O.ruth; Deus de O.naomi = Deus de O.ruth
+  (@RUT.1.16.17.1–RUT.1.16.20.2)
+
+Grafo português:
+P.ruth = "Ṙut"; P.touch = "toques"; P.me = "em meu".
+P.leave = "abandonar"; P.you = "seu"; P.turn = "retornar".
+"não" --associação negativa provável [M; "não que"]--> P.touch
+P.touch --sujeito [A para 2sg; M para identidade]--> interlocutora
+P.touch --alvo [?; possessivo sem núcleo]--> P.me
+P.touch --finalidade sugerida [M]--> P.leave
+P.leave --agente [?]--> não resolvida pela superfície
+P.leave --objeto [?; possessivo sem núcleo]--> P.you
+P.turn --relação com participante [?; "de depois seu"]--> não resolvida
+"irás"/"irei" --distinção de pessoas preservada [A]--> {2sg, 1sg}
+"povo seu"/"povo meu" --possessores [A para 1sg; M para 2sg]-->
+  {interlocutora, P.ruth}
+
+Constatação e limites:
+- A negação não desapareceu. "Não que" pode sugerir rejeição metalinguística
+  de uma hipótese ou construção elíptica; não codifica claramente o pedido
+  negativo independente. Não se afirma inversão automática de polaridade.
+- A forma de segunda pessoa deve conservar a interlocutora como sujeito;
+  a locutora é o alvo da pressão e a agente inferida dos infinitivos.
+- Trocar apenas a realização modal não recupera a acepção contextual de פגע
+  nem os participantes perdidos em "meu/seu". A leitura de pressão é apoiada
+  pelos infinitivos e pela glosa "urge", não por Vqj sozinho.
+- O alcance negativo é o evento de pressionar. O grafo não afirma que houve
+  abandono nem estende o "não" aos compromissos afirmativos posteriores.
+
+4. RUT 1:20 — PAR MÍNIMO DISCURSIVO: PROIBIÇÃO E ORDEM AFIRMATIVA
+
+Evidência: debug, linha 24, "não que chameis para meu `Noomí`";
+"chamai para meu `Mará`"; "disse para eles".
+
+Nós da fonte:
+O.speaker = Noomí, sujeito feminino de dizer (@RUT.1.20.1.2), por contexto.
+O.audience = destinatárias femininas plurais (@RUT.1.20.2.2, Sp3fp).
+O.callOld = chamar (@RUT.1.20.4.1, Vqj2fp).
+O.callNew = chamar (@RUT.1.20.7.1, Vqv2fp).
+O.oldName = Noomí (@RUT.1.20.6.1); O.newName = Mará (@RUT.1.20.9.1).
+O.bitter = causar amargura (@RUT.1.20.11.1, Vhp3ms).
+O.shaddai = Chadáy (@RUT.1.20.12.1).
+
+Grafo da fonte:
+O.speaker --dirige fala [A/M]--> O.audience
+PROIBITIVO(O.callOld) --negação [A]--> אל (@RUT.1.20.3.1)
+{O.callOld, O.callNew} --agentes interpeladas [A para 2fp]--> O.audience
+O.callOld --pessoa nomeada [A; @RUT.1.20.5.1–RUT.1.20.5.2]--> O.speaker
+O.callOld --nome atribuído [A]--> O.oldName
+IMPERATIVO(O.callNew) --polaridade [A]--> afirmativa
+O.callNew --pessoa nomeada [A; @RUT.1.20.8.1–RUT.1.20.8.2]--> O.speaker
+O.callNew --nome atribuído [A]--> O.newName
+O.bitter --causador [A]--> O.shaddai
+O.bitter --pessoa afetada [A; @RUT.1.20.13.1–RUT.1.20.13.2]--> O.speaker
+O.bitter --intensidade [A; @RUT.1.20.14.1]--> muito
+pedido de novo nome --justificação [A/M; כי @RUT.1.20.10.1]--> O.bitter
+
+Grafo português:
+P.callOld = "não que chameis"; P.callNew = "chamai".
+P.me = "para meu", repetido; P.audience = "eles".
+P.callOld --polaridade negativa sugerida [M]--> chamar
+P.callNew --diretiva afirmativa [A]--> chamar
+{P.callOld, P.callNew} --agentes [A para 2pl; M para identidade]--> ouvintes
+{P.callOld, P.callNew} --pessoa nomeada [?]--> P.me
+P.callOld --nome candidato [A]--> "Noomí"
+P.callNew --nome candidato [A]--> "Mará"
+fala --destinatários masculinos na forma [A; não na fonte]--> P.audience
+
+Constatação e limites:
+- Os dois nomes e a pessoa/número dos verbos portugueses permitem recuperar
+  parte da oposição. A força negativa é mais frágil que a ordem afirmativa.
+- As duas ocorrências de לי têm a mesma pessoa nomeada. Não devem virar
+  posses nem nomes de agentes distintos.
+- O português verbal não precisa marcar gênero das destinatárias; "eles"
+  é que introduz uma marca incompatível com Sp3fp da fonte.
+- Noomí é locutora por continuidade com 1:19; a forma 3fs sozinha não dá nome
+  a uma participante. Não se atribuem identidades individuais às ouvintes.
+- A construção afirmativa é imperativa, não desejo dirigido a terceiro como
+  em 1:8. Uma única política para todos os enunciados volitivos apagaria isso.
+
+5. RUT 3:11 — DIRETIVA NEGATIVA COM FUNÇÃO DE ENCORAJAMENTO
+
+Evidência: debug, linha 66, "filha meu não que temas";
+"todo que dirás farei para seu";
+"sabendo todo portão povo meu porque mulher exército você".
+
+Nós da fonte:
+O.boaz = locutor por continuidade do diálogo em 3:9–13.
+O.ruth = interlocutora, vocativo filha (@RUT.3.11.2.1–RUT.3.11.2.2).
+O.fear = temer (@RUT.3.11.4.1, Vqj2fs).
+O.say = dizer/pedir (@RUT.3.11.7.1, Vqi2fs).
+O.do = fazer (@RUT.3.11.8.1, Vqi1cs).
+O.content = tudo que a interlocutora disser (@RUT.3.11.5.1–RUT.3.11.7.1).
+O.know = saber (@RUT.3.11.11.1, particípio Vqrmsa).
+O.community = coletivo do portão/povo (@RUT.3.11.12.1–RUT.3.11.14.2).
+O.worth = atribuição de valor à interlocutora (@RUT.3.11.16.1–RUT.3.11.18.1).
+
+Grafo da fonte:
+PROIBITIVO(O.fear) --negação [A]--> אל (@RUT.3.11.3.1)
+PROIBITIVO(O.fear) --função pragmática [M]--> encorajamento/reasseguramento
+O.fear --experienciadora [A para 2fs; M para identidade]--> O.ruth
+O.fear --objeto/causa do medo [?]--> não expresso
+O.say --enunciadora [A para 2fs]--> O.ruth
+O.say --conteúdo [A]--> O.content
+O.do --agente [A para 1cs; M para identidade]--> O.boaz
+O.do --conteúdo da realização [A]--> O.content
+O.do --beneficiária [A; @RUT.3.11.9.1–RUT.3.11.9.2]--> O.ruth
+O.do --função discursiva [M]--> compromisso do locutor
+O.know --sujeito coletivo [A estrutural; M para metonímia]--> O.community
+O.know --conteúdo proposicional [A; כי @RUT.3.11.15.1]--> O.worth
+O.worth --pessoa qualificada [A; pronome 2fs]--> O.ruth
+
+Grafo português:
+P.fear = "não que temas"; P.say = "dirás"; P.do = "farei".
+P.content = "todo que dirás"; P.you = "para seu".
+P.know = "sabendo"; P.community = "todo portão povo meu".
+P.fear --polaridade negativa sugerida [M]--> temer
+temer --experienciadora [A para 2sg; M para identidade]--> interlocutora
+P.say --enunciadora [A para 2sg]--> interlocutora
+P.do --agente [A para 1sg]--> locutor
+P.do --conteúdo provável [M; nominalização truncada]--> P.content
+P.do --beneficiária [?; possessivo sem núcleo]--> P.you
+P.know --sujeito sugerido [?; gerúndio sem predicação clara]--> P.community
+"mulher exército você" --qualificação [?]--> interlocutora
+
+Constatação e limites:
+- A sintaxe volitiva negativa é comparável à de 1:16, mas tem aqui função
+  de tranquilizar. Não se deve impor um sentido de coerção a todas as formas.
+- O medo é estado experienciado, não ação voluntária; a interlocutora não
+  deve ser rotulada agente de temer apenas por ocupar a posição de sujeito.
+- "Filha" é tratamento neste contexto, não evidência de filiação biológica.
+- O beneficiário de fazer coincide com a interlocutora, não com um possuidor
+  de objeto omitido. Pessoa verbal e pessoa do complemento são independentes.
+- O conhecimento da comunidade tem conteúdo, introduzido por כי; o "porque"
+  português favorece causa. A identidade institucional exata de "portão"
+  e a nuance de חיל não são encerradas nesta análise.
+
+6. RUT 3:14 — JUSSIVO NEGATIVO PASSIVO E CONTEÚDO CONHECIDO
+
+Evidência: debug, linha 69, "disse não que seja sabido porque veio
+o mulher o eira"; "antes reconhecerá homem vizinho dele".
+
+Nós da fonte:
+O.ruth = sujeito contextual dos verbos femininos de deitar/levantar
+  (@RUT.3.14.1.2 e @RUT.3.14.6.2).
+O.boaz = locutor contextual de dizer (@RUT.3.14.13.2, Vqw3ms).
+O.recognize = reconhecer (@RUT.3.14.9.1).
+O.person = pessoa genérica (@RUT.3.14.10.1).
+O.other = seu próximo (@RUT.3.14.12.1–RUT.3.14.12.2).
+O.known = tornar-se/ser conhecido (@RUT.3.14.15.1, VNj3ms).
+O.arrive = chegar (@RUT.3.14.17.1, Vqp3fs).
+O.woman = a mulher (@RUT.3.14.18.1–RUT.3.14.18.2).
+O.floor = a eira (@RUT.3.14.19.1–RUT.3.14.19.2).
+O.proposition = proposição de chegada da mulher à eira.
+
+Grafo da fonte:
+levantar(O.ruth) --anterior ao limiar de reconhecimento [A/M]-->
+  O.recognize (@RUT.3.14.8.1–RUT.3.14.9.1)
+O.recognize --percebedor [A]--> O.person
+O.recognize --pessoa reconhecida [A; את @RUT.3.14.11.1]--> O.other
+PROIBITIVO(O.known) --negação [A]--> אל (@RUT.3.14.14.1)
+PROIBITIVO(O.known) --enunciador [M para identidade]--> O.boaz
+O.known --tema/conteúdo proposicional [A; כי @RUT.3.14.16.1]--> O.proposition
+O.known --pessoa que sabe [?]--> não expressa
+O.proposition --predicado [A]--> O.arrive
+O.arrive --participante que chega [A]--> O.woman
+O.woman --identidade contextual [M]--> O.ruth
+O.arrive --meta [A pela construção]--> O.floor
+
+Grafo português:
+P.known = "seja sabido"; P.arrive = "veio"; P.woman = "o mulher".
+P.floor = "o eira"; P.speaker = sujeito elíptico de "disse".
+"não" --associação negativa provável [M; "não que"]--> P.known
+P.known --voz passiva [A]--> saber
+P.known --conteúdo [?]--> não explicitado como complemento regular
+P.arrive --sujeito provável [M; ordem pós-verbal]--> P.woman
+P.arrive --meta provável [M; ligação truncada]--> P.floor
+P.arrive --causa superficial sugerida [M; "porque"]--> P.known
+P.speaker --identidade [? na frase isolada; M no diálogo]--> Bôaz
+
+Constatação e limites:
+- Diferentemente dos pedidos em segunda pessoa, o verbo jussivo é 3ms e
+  passivo. Seu tema é a informação sobre a chegada, não a mulher como
+  pessoa a quem se manda saber, nem Bôaz como sujeito de saber.
+- Não há destinatário expresso para essa fala nem conhecedor expresso para
+  a passiva. Não se deve inventar uma ordem dirigida a servos ou à cidade.
+- A forma masculina do verbo hebraico não torna masculino o conteúdo ou a
+  mulher; refere-se à construção de conhecimento, não à flexão de chegar.
+- O português pode manter uma construção volitiva de terceira pessoa com
+  "que" antes da negação. Portanto, eliminar "que" em todos os negativos
+  não é critério linguístico suficiente; preservar modalidade e escopo é.
+- A negação incide sobre tornar-se conhecida a proposição; não nega a
+  chegada. "Porque" perde a ligação de conteúdo ao favorecer causalidade.
+- A expressão temporal anterior usa pessoas genéricas, não relata que um
+  vizinho específico reconheceu Ṙut. O futuro português isolado não deve
+  converter o limiar temporal em evento afirmado.
+
+7. RUT 2:18 — COMPLEMENTO NOMINAL VERSUS PROPOSIÇÃO
+
+Evidência: debug, linha 47, "viu sogra ela que colheu";
+"`totsê` e deu para ela que sobrou de fartura ela".
+
+Nós da fonte:
+O.ruth = participante contextual de portar/entrar (@RUT.2.18.1.2–RUT.2.18.2.2).
+O.mother = sogra dela (@RUT.2.18.5.1–RUT.2.18.5.2), Noomí no contexto.
+O.see = ver (@RUT.2.18.4.2).
+O.glean = colher (@RUT.2.18.8.1, Vpp3fs).
+O.harvest = entidade recuperada pela relativa (@RUT.2.18.6.1–RUT.2.18.8.1).
+O.bringOut = trazer para fora (@RUT.2.18.9.2, Vhw3fs).
+O.give = dar (@RUT.2.18.10.2).
+O.leaveOver = deixar sobrar (@RUT.2.18.14.1, Vhp3fs).
+O.leftover = entidade recuperada pela relativa (@RUT.2.18.12.1–RUT.2.18.14.1).
+
+Grafo da fonte:
+O.mother --sogra de [A/M]--> O.ruth
+O.see --percebedora [A]--> O.mother
+O.see --objeto percebido [A]--> O.harvest
+O.glean --agente [M; 3fs não distingue as mulheres]--> O.ruth
+O.glean --objeto/resultante [A]--> O.harvest
+O.bringOut --agente [M; continuidade contextual]--> O.ruth
+O.bringOut --tema [M; compartilhado com dar]--> O.leftover
+O.give --agente [M]--> O.ruth
+O.give --destinatária [A para 3fs; M para identidade]--> O.mother
+  (@RUT.2.18.11.1–RUT.2.18.11.2)
+O.give --tema [A]--> O.leftover
+O.leaveOver --agente [M; verbo 3fs]--> O.ruth
+O.leaveOver --objeto/resultante [A]--> O.leftover
+O.leaveOver --circunstância [M; @RUT.2.18.15.1–RUT.2.18.15.3]-->
+  após a saciedade de O.ruth
+
+Grafo português:
+P.see = "viu"; P.mother = "sogra ela"; P.glean = "colheu".
+P.give = "deu"; P.her = "ela"; P.remain = "sobrou".
+P.see --percebedora provável [M]--> P.mother
+P.see --conteúdo proposicional possível [?; "que colheu"]--> P.glean
+P.see --objeto nominal pretendido [?]--> aquilo colhido, sem expressão regular
+P.glean --agente [?]--> Ṙut ou a sogra, conforme reparação contextual
+P.give --agente [? na superfície isolada]--> sujeito elíptico
+P.give --destinatária [A para feminino; M para identidade]--> P.her
+P.give --tema [?; "que sobrou"]--> resto não nominalizado regularmente
+P.remain --tema implícito [M]--> resto
+"totsê" --predicado recuperável [?]--> não traduzido na superfície
+
+Constatação e limites:
+- את é marcador de objeto, não preposição com conteúdo lexical. Sua ausência
+  como "com" na saída atual não basta para realizar a relativa nominal.
+- Ver aquilo que alguém colheu e perceber que alguém colheu não têm o mesmo
+  objeto semântico: entidade versus proposição. A frase atual admite a
+  segunda leitura, sem garantir nem essa leitura nem a primeira.
+- אשר não autoriza inserção universal de um artigo: 3:11 tem quantificador
+  antecedente e 1:16 tem relativas locativas. O contexto sintático diferencia
+  os tipos de ligação, mesmo quando a palavra de origem é a mesma.
+- A forma causativa de deixar sobrar permite agente feminino; "sobrou" muda
+  para construção intransitiva centrada no resto. Essa mudança pode ser
+  legítima em português se o tema e a origem contextual forem preservados.
+- O produto colhido e a sobra da refeição são nós distintos; o contexto de
+  2:14–17 apoia essa distinção. Não se colapsam os dois objetos de transferência.
+
+8. SÍNTESE PARA ESPECIFICAÇÃO E LIMITES
+
+Fatos observados:
+- Quatro ocorrências de אל + jussivo nesta amostra saem como "não que":
+  1:16 (2fs ativa), 1:20 (2fp ativa), 3:11 (2fs ativa), 3:14 (3ms passiva).
+- O controle 1:8 é jussivo afirmativo 3ms e conserva desejo com "que faça".
+- A ordem afirmativa de 1:20 é imperativo 2fp, não o mesmo ato de fala de 1:8.
+- Os participantes continuam frágeis em complementos "meu/seu", no pronome
+  "eles" por feminino plural e nos sujeitos inferidos dos infinitivos.
+- As orações de conteúdo em 3:11 e 3:14 não são relações causais; a superfície
+  "porque" favorece uma ligação diferente. Em 1:20, há função justificativa:
+  o problema também não se resolve trocando toda ocorrência de כי por "que".
+
+Critérios linguísticos propostos, sem texto pronto de versículo:
+1. Representar modalidade e polaridade no mesmo predicado-alvo. A negação
+   deve continuar sob a força volitiva, sem negar uma fala, uma causa ou o
+   conteúdo factual de outra oração por acidente.
+2. Conservar pessoa e número do sujeito ao realizar pedidos de segunda
+   pessoa; distinguir a passiva de terceira pessoa e o desejo afirmativo.
+3. Preservar a diferença entre agente, experienciador, beneficiário, pessoa
+   nomeada, destinatário da fala e conteúdo proposicional.
+4. Resolver complementos pessoais separadamente de posse nominal. Não usar
+   o gênero do referente ou a categoria jussiva para decidir essa diferença.
+5. Exigir que relativas nominais recuperem entidades como argumentos e que
+   complementos proposicionais recuperem conteúdo; evitar uma regra única
+   de inserção para אשר ou de substituição lexical para כי.
+
+Hipóteses de implementação ainda não verificadas:
+- A repetição de "não que" é compatível com composição independente de
+  negação e forma jussiva. Só a inspeção do gerador pode confirmar a causa.
+- A persistência de relativas truncadas é compatível com falta de realização
+  nominal após a supressão lexical de את. Não foi reconstruído o pipeline.
+
+Limitações:
+- Seis versículos, escolhidos pelo fenômeno; não há estimativa de frequência
+  nem garantia para todas as proibições, desejos, relativas ou formas verbais.
+- Morfologia e glosas do TSV são evidência auxiliar, não análise sintática
+  completa. Ausência de agente expresso não implica inexistência de agente.
+- Atribuições de Bôaz, Ṙut e Noomí em sujeitos elípticos dependem do diálogo;
+  não foram promovidas a identidades dadas pelo código morfológico sozinho.
+- Não foram consultados léxicos externos, variantes textuais ou aparato.
+  A precisão lexical de חסד, פגע e חיל merece avaliação própria.
+- Este registro não mede uma correção futura nem certifica a implementação.
+  Foram lidos os artefatos atuais, sem regeneração ou alteração das tabelas.
