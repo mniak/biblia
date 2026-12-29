@@ -31,3 +31,11 @@ do texto aprovado e verificação do hook de menos 12 horas.
 
 Todos os pareceres iniciais e grafos foram entregues; o LINGUISTA_ESPECIFICADOR prepara um recorte de realização
 nominal contextual. Nenhuma alteração de dados ou preenchimento do glossário foi autorizada.
+
+## Especificação
+
+- Revisão commitada em `e22bbae`.
+- LINGUISTA_ESPECIFICADOR definiu C3-NOM em `docs/specifications/cycle_3.md`: reconhecimento intrapalavra,
+  domínio morfológico fechado e matriz portuguesa exata, com 28 mudanças previstas em 21 versículos.
+- ARQUITETO prepara o design. DESENVOLVEDOR leu a especificação e não identificou dúvidas adicionais;
+  implementação aguarda design aprovado e commitado.
