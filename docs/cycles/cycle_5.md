@@ -1,0 +1,29 @@
+# Ciclo 5
+
+## Execução
+
+- Início: 29/12/2026, 08:00 (horário local).
+- Base: `36eddf2`, publicada em `origin/experiment/agentic-development`.
+- Implementação anterior: `c8f1545`; validação: `0229451`.
+- Texto anterior em `../biblia_ptbr`: `c845bb4`.
+- Cobertura inicial: 1.883/2.041 segmentos (92,3%).
+- Identificador: `cycle_5_2026-12-29_08-00`.
+
+## Andamento
+
+Revisores e linguista auxiliar iniciam nova leitura. C1–C4 são controles de preservação. Próximo recorte será
+selecionado após os pareceres, sem preenchimento de glossário/verbos. Publicação seletiva e hook de menos 12 horas
+permanecem parte do encerramento de cada ciclo.
+
+## Revisões recebidas
+
+- LEIGO e LETRAS releram os 85 versículos e confirmaram os ganhos C4, preservando pendências por referência.
+- ARQUITETO propõe extensão específica e conservadora para primeira pessoa com 413/R, reutilizando validação
+  de palavra inteira sem ampliar genericamente C4.
+- AUXILIAR entregou seis grafos, 79 referências e 15 pares verificados; documentou funções distintas de 3807a/R
+  e o papel de destinatária de fala em 413/R na amostra.
+- BILINGUE concluiu o inventário: três pares 413/R + 2967a/Sp1cs candidatos a `para meu → para mim`, em 2:21,
+  3:5 e 3:17. Os 16 casos com 3807a e outras funções foram separados como controles e pendências.
+- Todos os registros entregues; LINGUISTA_ESPECIFICADOR fecha o recorte e a precedência.
+- Baselines de debug e intermediário, além de manifestos SHA-256 de fonte e tabelas, preservadas no diretório
+  temporário aprovado com prefixo `biblia-cycle-5-`.

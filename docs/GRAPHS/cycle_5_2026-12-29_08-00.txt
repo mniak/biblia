@@ -1,0 +1,362 @@
+GRAFOS SEMÂNTICOS — CICLO 5 — 2026-12-29_08-00
+Papel: LINGUISTA_AUXILIAR
+Destinatário: LINGUISTA_ESPECIFICADOR
+
+1. BASE E ESCOPO
+
+Base informada pelo coordenador: 36eddf2. Fontes examinadas nesta rodada:
+gen/output/debug/RUT.md e gen/intermediate/1-tokens/RUT.tsv atuais.
+Amostra: RUT 1:8, 1:11, 1:12, 1:17, 2:13 e 3:17.
+Foco principal: hospedeiros 413/R e 3807a/R seguidos de Sp1cs na mesma
+palavra. Outros hospedeiros servem de contraste, não de equivalentes automáticos.
+
+O.* = nó da fonte; P.* = nó da superfície portuguesa.
+A --relação [grau]--> B = aresta semântica.
+[A] = evidência local direta de forma, segmentação ou construção.
+[M] = resolução contextual, interpretação idiomática ou pragmática.
+[?] = relação ou referente não recuperável com segurança.
+Papel gramatical e identidade contextual podem ter certezas diferentes.
+
+As referências usam o campo ref do TSV. Hospedeiro intrapalavra é o elemento
+ao qual o sufixo se liga, identificado pela segmentação e morfologia. Essa
+identificação não fornece, sozinha, uma árvore sintática ou a regência final
+em português. "1cs" marca primeira pessoa singular comum aos gêneros.
+Não se infere masculino da ausência de uma forma exclusiva de feminino.
+
+Os trechos citados são evidência curta, não versos corrigidos. O documento
+não escolhe regra ampla de substituição, tratamento de segunda pessoa ou
+uma única realização portuguesa para todos os usos de ל ou אל.
+
+2. RUT 1:8 — PRIMEIRA PESSOA COM PREPOSIÇÃO FORA DO FOCO LEXICAL
+
+Evidência portuguesa, debug linha 12: "nora dela"; "casa mãe dela";
+"como que fizestes com o que morrem e com meu".
+
+Hospedeiros:
+- @RUT.1.8.19.3 Sp1cs liga-se a @RUT.1.8.19.2 עִמָּדִ, lema 5978,
+  morfologia R. A conjunção @RUT.1.8.19.1 precede o conjunto na mesma
+  palavra. Não é uma ocorrência de 413 nem de 3807a.
+- @RUT.1.8.4.2 Sp3fs liga-se ao nome noras @RUT.1.8.4.1, Ncfpc.
+- @RUT.1.8.9.2 Sp3fs liga-se ao nome mãe @RUT.1.8.9.1, Ncfsc.
+
+Nós e grafo da fonte:
+O.naomi = Noomí, locutora (@RUT.1.8.2.1).
+O.daughters = interlocutoras, duas noras (@RUT.1.8.3.2–RUT.1.8.4.2).
+O.act = agir/fazer (@RUT.1.8.16.1, Vqp2mp).
+O.dead = os mortos (@RUT.1.8.18.1–RUT.1.8.18.2).
+O.daughters --noras de [A função; M identidade]--> O.naomi
+O.act --agentes [A para 2pl; M identidade]--> O.daughters
+O.act --pessoas com quem agiram [A]--> {O.dead, O.naomi}
+  (עם @RUT.1.8.17.1 e עמד + Sp1cs)
+
+Nós e grafo português:
+P.act = "fizestes"; P.dead = "o que morrem"; P.mine = "com meu".
+"nora dela" --parentesco recuperável [A função; M identidade]--> Noomí
+P.act --agentes [A para plural; M identidade]--> interlocutoras
+P.act --alvo pessoal final [?]--> P.mine
+P.mine --posse de núcleo omitido [?]--> nenhum núcleo fornecido pela fonte
+
+Certeza e limite:
+A pessoa final é Noomí como participante do trato, não algo pertencente a
+ela. O defeito de "com meu" é comparável superficialmente a "para meu", mas
+o hospedeiro lexical é outro. Este controle não demonstra cobertura de uma
+intervenção limitada a 413/R e 3807a/R. Os sufixos nominais de parentesco
+não devem ser confundidos com o complemento pessoal em primeira pessoa.
+
+3. RUT 1:11 — COMPANHIA, POSSE EXISTENCIAL E POSSE NOMINAL
+
+Evidência portuguesa, debug linha 15: "filha meu"; "ireis com meu";
+"se novamente para meu filho em corpo meu".
+
+Hospedeiros:
+- @RUT.1.11.4.2 Sp1cs liga-se a @RUT.1.11.4.1 בְנֹתַ, Ncfpc:
+  ligação nominal do vocativo filhas com Noomí.
+- @RUT.1.11.7.2 Sp1cs liga-se a @RUT.1.11.7.1 עִמִּ, 5973/R:
+  companhia da locutora, não ocorrência dos dois lemas-alvo.
+- @RUT.1.11.9.2 Sp1cs liga-se a @RUT.1.11.9.1 לִ, 3807a/R:
+  polo pessoal da construção possessiva/existencial interrogativa.
+- @RUT.1.11.11.3 Sp1cs liga-se a @RUT.1.11.11.2 מֵעַ, Ncmpc,
+  dentro de [ב @RUT.1.11.11.1 + nome + sufixo]. A preposição inicial
+  não é o hospedeiro direto do sufixo; a ligação nominal é corporal.
+
+Nós e grafo da fonte:
+O.naomi = Noomí (@RUT.1.11.2.1); O.daughters = interlocutoras contextuais.
+O.go = ir (@RUT.1.11.6.1, Vqi2fp).
+O.sons = filhos (@RUT.1.11.10.1, Ncmpa).
+O.womb = ventre/entranhas (@RUT.1.11.11.2).
+O.exist = situação de existência/disponibilidade interrogada, sem verbo
+  existencial finito expresso nessa oração.
+O.daughters --tratamento filial de [A forma; M função afetiva]--> O.naomi
+O.go --agentes [A para 2fp; M identidade]--> O.daughters
+O.go --acompanhante [A função; M identidade]--> O.naomi
+O.exist --entidades cuja existência se interroga [A]--> O.sons
+O.exist --polo pessoal/possuidora [A função; M identidade]--> O.naomi
+O.sons --localização no cenário interrogado [A]--> O.womb
+O.womb --relação corporal [A função; M identidade]--> O.naomi
+O.exist --estatuto discursivo [A/M]--> pergunta retórica
+  (interrogativo @RUT.1.11.8.1 e ainda @RUT.1.11.8.2)
+
+Nós e grafo português:
+P.daughters = "filha meu"; P.withMe = "com meu";
+P.forMe = "para meu"; P.sons = "filho"; P.body = "corpo meu".
+P.daughters --relação nominal sugerida [M; concordância anômala]--> locutora
+"ireis" --acompanhante [?]--> P.withMe
+"se novamente" --enquadramento interrogativo ou condicional [?]--> cenário
+cenário --entidade [M]--> P.sons
+cenário --polo pessoal [?]--> P.forMe
+P.body --relação corporal nominal [A função; M identidade]--> locutora
+P.forMe --ligação alternativa sugerida [?]--> "meu filho"
+
+Certeza e limite:
+לי tem hospedeiro preposicional, mas a construção maior expressa posse ou
+disponibilidade, não recebimento de um objeto transferido. Não há doador.
+O nome filhos não traz Sp1cs: é palavra distinta, em estado absoluto no TSV.
+A justaposição "para meu filho" pode transferir a primeira pessoa para
+um possessivo nominal que não corresponde ao encaixe morfológico da fonte.
+Isso não impede uma tradução idiomática possessiva da construção inteira;
+impede apenas confundir tal opção composicional com sufixo preso a filhos.
+O cenário não afirma gravidez nem filhos existentes. O vocativo filhas não
+estabelece filiação biológica das noras. Os dois tipos de posse não se
+reduzem à mesma relação semântica: vínculo corporal e existência associada.
+
+4. RUT 1:12 — EXISTÊNCIA DE ESPERANÇA E INFINITIVO SEM SUFIXO
+
+Evidência portuguesa, debug linha 16: "filha meu"; "de ser para homem";
+"disse há para meu esperança".
+
+Hospedeiros:
+- @RUT.1.12.2.2 Sp1cs liga-se a @RUT.1.12.2.1 בְנֹתַ, Ncfpc:
+  controle nominal, vocativo filhas.
+- @RUT.1.12.11.2 Sp1cs liga-se a @RUT.1.12.11.1 לִ, 3807a/R.
+  O existencial יש é @RUT.1.12.10.1, Tm, em palavra anterior; esperança
+  é @RUT.1.12.12.1, Ncfsa, em palavra posterior, sem sufixo.
+- @RUT.1.12.6.1 מִ, 4480/R, precede na mesma palavra o infinitivo
+  @RUT.1.12.6.2 הְיוֹת, Vqc. Não há Sp nessa palavra.
+- @RUT.1.12.7.1 לְ, 3807a/R, rege @RUT.1.12.7.2 אִישׁ, Ncmsa:
+  complemento nominal, não primeira pessoa. A construção reaparece em
+  @RUT.1.12.16.1–RUT.1.12.16.2.
+
+Nós e grafo da fonte:
+O.naomi = locutora contextual; O.old = envelhecer (@RUT.1.12.5.1, Vqp1cs).
+O.be = ser/estar na construção conjugal (infinitivo @RUT.1.12.6.2).
+O.husband = homem/marido (@RUT.1.12.7.2).
+O.say = dizer/pensar (@RUT.1.12.9.1, Vqp1cs).
+O.exist = existir (@RUT.1.12.10.1); O.hope = esperança (@RUT.1.12.12.1).
+O.old --participante [A para 1cs; M identidade]--> O.naomi
+O.old --limitação contextual [M; מן + infinitivo]--> O.be
+O.be --sujeito implícito controlado [M]--> O.naomi
+O.be --vínculo conjugal [M]--> O.husband
+O.say --locutora [A para 1cs; M identidade]--> O.naomi
+O.say --conteúdo [A/M]--> O.exist
+O.exist --entidade/estado cuja existência se considera [A]--> O.hope
+O.exist --pessoa para quem existe/possuidora experiencial [A função; M identidade]-->
+  O.naomi
+O.say e sua continuação --enquadramento hipotético/concessivo [M]-->
+  cenário argumentativo (כי @RUT.1.12.8.1, גם @RUT.1.12.13.1)
+
+Nós e grafo português:
+P.be = "ser"; P.husband = "para homem";
+P.exist = "há"; P.mine = "para meu"; P.hope = "esperança".
+P.be --sujeito implícito provável [M]--> locutora
+P.be --relação conjugal [?; construção truncada]--> P.husband
+P.exist --entidade [A]--> P.hope
+P.exist --pessoa associada [?]--> P.mine
+P.mine --posse nominal sugerida [?; discordância]--> P.hope
+"disse" --conteúdo reconhecível [M]--> P.exist
+
+Certeza e limite:
+A primeira pessoa de לי é complemento da preposição na construção de
+existência, não sufixo nominal de esperança. A análise pode ser descrita
+como posse existencial ou existência em favor/na perspectiva de alguém;
+não é necessário decidir aqui entre uma realização com haver e outra
+construção portuguesa. Nenhuma delas deve criar um evento de entrega.
+A fonte não exige atribuir confiança atual à locutora: o contexto discute
+uma hipótese extrema. A tradução atual enfraquece esse enquadramento.
+O infinitivo não tem Sp1cs: sua primeira pessoa é inferida pelo controle
+contextual. Aplicar a ele uma regra de R + Sp1cs seria uma classificação
+sem suporte nos subtokens. Não há nesta amostra um infinitivo com Sp1cs
+expresso; este controle cobre ausência de sufixo, não esse caso adicional.
+
+5. RUT 1:17 — PESSOA AFETADA NA FÓRMULA, NÃO BENEFICIÁRIA OBRIGATÓRIA
+
+Evidência portuguesa, debug linha 21: "assim fará Yehvá para meu";
+"separará entre meu e entre seu".
+
+Hospedeiros:
+- @RUT.1.17.9.2 Sp1cs liga-se a @RUT.1.17.9.1 לִ, 3807a/R.
+- @RUT.1.17.15.2 Sp1cs liga-se a @RUT.1.17.15.1 בֵּינִ, 996/R:
+  controle fora dos lemas-alvo.
+- @RUT.1.17.16.3 Sp2fs liga-se a @RUT.1.17.16.2 בֵינֵ, 996/R.
+
+Nós e grafo da fonte:
+O.ruth = locutora contextual; O.naomi = interlocutora contextual.
+O.do = fazer (@RUT.1.17.7.1); O.god = Yehvá (@RUT.1.17.8.1).
+O.separate = separar (@RUT.1.17.14.1); O.death = morte (@RUT.1.17.13.2).
+O.do --agente [A]--> O.god
+O.do --pessoa afetada [A função; M identidade]--> O.ruth
+O.do --conteúdo deítico [A; @RUT.1.17.6.1]--> assim, não detalhado
+O.do e acrescentar (@RUT.1.17.11.1) --função formular [M]--> juramento
+O.separate --causador [A]--> O.death
+O.separate --participantes separados [A função; M identidades]-->
+  {O.ruth, O.naomi}
+
+Nós e grafo português:
+P.do = "fará"; P.forMine = "para meu"; P.betweenMine = "entre meu".
+P.do --agente [A]--> Yehvá
+P.do --pessoa afetada [?]--> P.forMine
+"separará" --extremos pessoais [?]--> {P.betweenMine, "entre seu"}
+
+Certeza e limite:
+O complemento de fazer designa a locutora afetada, não necessariamente
+favorecida. A fórmula admite autoimprecação; rotular todo ל como benefício
+introduziria uma leitura que o trecho não assegura. O conteúdo da eventual
+sanção e o alcance de כי (@RUT.1.17.12.1) não são fixados neste grafo.
+A primeira pessoa dos verbos morrer/ser sepultado é flexional, não sufixo
+de ל: @RUT.1.17.3.1 Vqi1cs e @RUT.1.17.5.1 VNi1cs. Compartilhar pessoa
+gramatical não torna esses sujeitos instâncias do complemento analisado.
+
+6. RUT 2:13 — CONTROLE NOMINAL E OBJETO VERBAL EM PRIMEIRA PESSOA
+
+Evidência portuguesa, debug linha 42: "Senhor meu"; "aliviaste eu";
+"eu não serei como um servidor seu".
+
+Hospedeiros:
+- @RUT.2.13.5.2 Sp1cs liga-se a @RUT.2.13.5.1 אֲדֹנִ, Ncmsc:
+  ligação nominal de um título de tratamento, não complemento preposicional.
+- @RUT.2.13.7.2 Sp1cs liga-se a @RUT.2.13.7.1 נִחַמְתָּ, Vpp2ms:
+  objeto do verbo consolar/aliviar, não sujeito nem complemento de R.
+- @RUT.2.13.13.2 é pronome livre Pp1cs; @RUT.2.13.15.1 Vqi1cs
+  tem sujeito de primeira pessoa por flexão, não sufixo Sp.
+- Em @RUT.2.13.4.1–RUT.2.13.4.3 há [R + N + Sp2ms], não R + Sp1cs.
+  A referência aos olhos do interlocutor também não pertence à classe-alvo.
+
+Nós e grafo da fonte:
+O.ruth = locutora contextual; O.boaz = interlocutor contextual.
+O.lord = título Senhor; O.comfort = consolar (@RUT.2.13.7.1).
+O.self = pronome eu (@RUT.2.13.13.2).
+O.lord --pessoa a quem o título se aplica [M]--> O.boaz
+O.lord --relação de tratamento com [A função; M identidade]--> O.ruth
+O.comfort --agente [A para 2ms; M identidade]--> O.boaz
+O.comfort --pessoa consolada [A função; M identidade]--> O.ruth
+O.self --referente [A no discurso; M identidade contextual]--> O.ruth
+
+Nós e grafo português:
+P.lord = "Senhor meu"; P.comfort = "aliviaste"; P.object = "eu".
+P.lord --vínculo nominal de tratamento [A/M]--> locutora
+P.comfort --agente [A para segunda pessoa; M identidade]--> interlocutor
+P.comfort --objeto pretendido [M; pronome de sujeito na superfície]--> P.object
+"eu não serei" --sujeito [A]--> locutora
+
+Certeza e limite:
+"Meu" é função nominal reconhecível no título; não deve ser condenado
+apenas por também aparecer em "para meu". O título não demonstra propriedade
+literal nem, sozinho, vínculo jurídico de servidão.
+"Aliviaste eu" é problema de objeto verbal. Uma intervenção restrita aos
+hospedeiros 413/R e 3807a/R não o cobre. Não há ocorrência desses hospedeiros
+com Sp1cs neste verso. O grafo registra esse limite positivo de classificação,
+sem propor uma transformação geral de todas as primeiras pessoas.
+
+7. RUT 3:17 — PAR DIRETO 3807a/R E 413/R COM A MESMA PRIMEIRA PESSOA
+
+Evidência portuguesa, debug linha 72: "deu para meu"; "disse para meu";
+"para sogra seu".
+
+Hospedeiros:
+- @RUT.3.17.6.2 Sp1cs liga-se a @RUT.3.17.6.1 לִ, 3807a/R.
+- @RUT.3.17.9.2 Sp1cs liga-se a @RUT.3.17.9.1 אֵלַ, 413/R.
+- @RUT.3.17.14.2 Sp2fs liga-se a @RUT.3.17.14.1 חֲמוֹתֵ, Ncfsc.
+  A preposição אל @RUT.3.17.13.1, 413/R, está em palavra anterior e
+  rege o sintagma nominal completo; não hospeda esse sufixo.
+
+Nós e grafo da fonte:
+O.ruth = locutora do relato (@RUT.3.17.1.2, 3fs; identidade por 3:16).
+O.boaz = homem referido pelo relato, identificado no contexto.
+O.give = dar (@RUT.3.17.5.1, Vqp3ms).
+O.barley = porção de cevada com numeral seis (@RUT.3.17.2.1–RUT.3.17.4.2).
+O.say = dizer (@RUT.3.17.8.1, Vqp3ms).
+O.come = vir (@RUT.3.17.11.1, Vqj2fs); O.mother = sogra.
+O.give --agente [A para 3ms; M identidade]--> O.boaz
+O.give --tema [A]--> O.barley
+O.give --recebedora [A função; M identidade]--> O.ruth
+  (3807a/R + Sp1cs)
+O.say --locutor citado [A para 3ms; M identidade]--> O.boaz
+O.say --destinatária da fala [A função; M identidade]--> O.ruth
+  (413/R + Sp1cs)
+O.say --conteúdo [A]--> restrição a vir de mãos vazias
+O.come --participante interpelada [A para 2fs; M identidade]--> O.ruth
+O.come --meta pessoal [A função; M identidade]--> O.mother
+O.mother --sogra de [A função; M identidade]--> O.ruth
+O.mother --identidade contextual [M]--> Noomí
+
+Nós e grafo português:
+P.give = "deu"; P.say = "disse"; P.me1/P.me2 = os dois "para meu".
+P.mother = "sogra seu"; P.toMother = "para sogra seu".
+P.give --agente implícito [M]--> Bôaz contextual
+P.give --tema [A/M; expressão quantitativa truncada]--> cevada
+P.give --recebedora [?]--> P.me1
+P.say --locutor implícito [M]--> Bôaz contextual
+P.say --destinatária [?]--> P.me2
+"venhas" --participante [A para segunda pessoa; M identidade]--> Ṙut
+"venhas" --meta [M]--> P.mother
+P.mother --parentesco sugerido [M; concordância e referência frágeis]--> Ṙut
+
+Certeza e limite:
+As duas primeiras pessoas designam Ṙut, com papéis diferentes: recebedora
+da cevada e destinatária de fala. A igualdade de saída "para meu" não
+implica identidade lexical dos hospedeiros nem identidade dos eventos.
+O relato de Ṙut passa a citar Bôaz: a primeira pessoa do enquadramento
+torna-se segunda pessoa na fala citada, sem mudança da mulher referida.
+Noomí é meta da vinda, não recebedora gramatical direta de נתן nesta oração.
+Benefício indireto à sogra pode ser inferido, mas não substitui Ṙut nesse nó.
+O numeral seis não explicita uma unidade de medida neste verso; o grafo não
+inventa volume. A forma negativa atual continua problemática, mas não é
+objeto de uma correção nesta rodada.
+
+8. INVENTÁRIO FOCAL E LIMITES DA INFERÊNCIA
+
+Ocorrências 3807a/R + Sp1cs documentadas:
+- RUT 1:11, @RUT.1.11.9.1 + @RUT.1.11.9.2:
+  polo pessoal de existência/posse em pergunta retórica.
+- RUT 1:12, @RUT.1.12.11.1 + @RUT.1.12.11.2:
+  pessoa para quem há esperança, em cenário hipotético.
+- RUT 1:17, @RUT.1.17.9.1 + @RUT.1.17.9.2:
+  pessoa afetada pela ação evocada no juramento.
+- RUT 3:17, @RUT.3.17.6.1 + @RUT.3.17.6.2:
+  recebedora de um tema transferido.
+
+Ocorrência 413/R + Sp1cs documentada:
+- RUT 3:17, @RUT.3.17.9.1 + @RUT.3.17.9.2:
+  destinatária de fala.
+
+Contrastes que impedem equivalência indiscriminada:
+- R + Sp1cs fora desses lemas: 5978 em 1:8, 5973 em 1:11, 996 em 1:17.
+- N + Sp1cs: filhas em 1:11–12, ventre em 1:11, Senhor em 2:13.
+- V finito + Sp1cs objeto: consolar em 2:13.
+- Primeira pessoa flexional ou pronome livre: não constitui R + Sp1cs.
+- Infinitivo com sujeito controlado em 1:12: não contém sufixo pessoal.
+- Preposição com sintagma nominal em 3:17: não hospeda o sufixo do nome.
+
+O que a evidência permite concluir:
+A superfície "para meu" não assegura um complemento pessoal regular nos
+cinco casos focais. A classificação do sufixo como complemento de preposição
+é localmente forte; sua função semântica depende da construção. Existência,
+afetação, recebimento e destinação de fala não são intercambiáveis.
+Não se deduz uma regra única de tradução de ל, uma operação de inserção
+de verbo ter nem um rótulo universal de beneficiário. A escolha de realização
+deve ser avaliada pelo especificador sem alterar participantes ou modalidade.
+
+Limites:
+- Seis versos selecionados, com quatro ocorrências de 3807a/R + Sp1cs e uma
+  de 413/R + Sp1cs. Não é inventário exaustivo do livro ou de outros corpora.
+- Existência de referências, morfologia e agrupamento intrapalavra foram
+  conferidos; isso não prova automaticamente correferência ou leitura modal.
+- A anotação não fornece análise sintática completa. As glosas inglesas
+  são auxiliares; "have" em 1:11 não é comando para escolher um verbo-alvo.
+- Não houve consulta a léxicos externos, aparato textual ou implementação.
+  Diferenças editoriais e a precisão de todos os valores lexicais não foram
+  auditadas. A base de commit é informação recebida, não auditoria executada.
+- Não foi localizado nesta amostra um infinitivo com Sp1cs expresso; o caso
+  de controle de 1:12 não cobre sua eventual realização em outro trecho.
+- Corrigir complementos pessoais não basta para corrigir posse existencial,
+  perguntas retóricas, hipótese, juramento, concordância ou voz verbal.
+  Este registro oferece grafos e contrastes, não versos finais ou solução geral.
