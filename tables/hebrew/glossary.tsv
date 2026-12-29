@@ -381,7 +381,7 @@ lemma	class	stem	freq	original	academic	translated
 8267	noun		113	שֶׁקֶר	šeqer	mentira
 1115	particle		112	בִלְתִּי	ḇiltî	não
 7235	verb	hiphil	112	הִרְבֵּיתִי	hirbêṯî	multiplicar
-1058	verb	qal	112	יִּבְכּוּ	yiḇkû	choramingar
+1058	verb	qal	112	יִּבְכּוּ	yiḇkû	chorar
 2076	verb	qal	112	יִּזְבַּח	yizbaḥ	oferecer
 3327	name		112	יִצְחָק	yiṣḥāq	
 7993	verb	hiphil	112	יַּשְׁלֵךְ	yašlēḵ	jogar
@@ -436,7 +436,7 @@ lemma	class	stem	freq	original	academic	translated
 2889	adjective		95	טָהוֹר	ṭāhôr	limpo
 954	verb	qal	95	יֵבֹשׁוּ	yēḇōšû	fingir
 7126	verb	qal	94	יִקְרַב	yiqraḇ	chegar
-7604	verb	niphal	94	נִּשְׁאָרִים	nišʾārîm	
+7604	verb	niphal	94	נִּשְׁאָרִים	nišʾārîm	restar
 8057	noun		94	שִׂמְחָה	śimḥâ	alegria
 256	name		93	אַחְאָב	ʾaḥʾāḇ	
 7812a	verb	hishtaphel	93	הִשְׁתַּחֲווּ	hištaḥăwû	prostrar-se
@@ -602,7 +602,7 @@ lemma	class	stem	freq	original	academic	translated
 2388	verb	piel	64	חַזֵּק	ḥazzēq	fortificar
 995	verb	qal	64	יָבִין	yāḇîn	entender
 7378	verb	qal	64	יָרִיב	yārîḇ	afirmar
-3615	verb	qal	64	כָּלָה	kālâ	falhar
+3615	verb	qal	64	כָּלָה	kālâ	acabar
 5329	verb	piel	64	מְנַצֵּחַ	mnaṣṣēaḥ	conduzir
 4886	verb	qal	64	מָשַׁחְתָּ	māšaḥtā	ungir
 7585	name		64	שְׁאוֹל	šəʾôl	
@@ -719,7 +719,7 @@ lemma	class	stem	freq	original	academic	translated
 2319	adjective		53	חֲדָשָׁה	ḥăḏāšâ	novo
 2603	verb	qal	53	חָנֵּ	ḥonnē	favorecer
 2671	noun		53	חִצִּים	ḥiṣṣîm	flecha
-1431	verb	qal	53	יִגְדַּל	yiḡdal	mudar
+1431	verb	qal	53	יִגְדַּל	yiḡdal	crescer
 3373	adjective		53	יִרְאֵי	yirʾê	
 3807z	particle		53	לָ	lā	eles
 4082	noun		53	מְדִינָה	məḏînâ	estado
@@ -1316,7 +1316,7 @@ lemma	class	stem	freq	original	academic	translated
 5062	verb	qal	25	יִּגֹּף	yiggōp̄	bater
 1980	verb	piel	25	יְהַלֵּכוּ	yəhallēḵû	ir
 3176	verb	piel	25	יִחָלְתִּי	yiḥāltî	esperar
-3205	verb	pual	25	יֻלַּד	yullaḏ	
+3205	verb	pual	25	יֻלַּד	yullaḏ	nascer
 4775	verb	qal	25	יִּמְרֹד	yimrōḏ	revoltar
 7561	verb	hiphil	25	יַרְשִׁיעַ	yaršîaʿ	condenar
 3569	noun		25	כּוּשִׁי	kûšî	Abissínia
@@ -2009,7 +2009,7 @@ lemma	class	stem	freq	original	academic	translated
 3550	noun		14	כְּהֻנָּה	kəhunnâ	
 3759	noun		14	כַּרְמֶל	karmel	
 3884	particle		14	לוּלֵי	lûlê	se não
-3950	verb	qal	14	לְקֹט	lqōṭ	reunir
+3950	verb	qal	14	לְקֹט	lqōṭ	recolher
 4272	verb	qal	14	מָחַץ	māḥaṣ	estilhaçar
 4383	noun		14	מִכְשׁוֹל	miḵšôl	obstáculo
 4628	noun		14	מַּעֲרָב	maʿărāḇ	poente
