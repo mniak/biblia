@@ -16,6 +16,17 @@ Este experimento executa o [plano de desenvolvimento](../plan_automated_developm
   necessárias ao resultado. Não selecionar melhorias apenas por facilidade nem fragmentá-las artificialmente.
 - Definir benefício esperado, exemplos de avaliação, escopo, pendências e controles antes de implementar.
   Contagens e cobertura lexical não substituem avaliação da qualidade do texto.
+- Otimizar ganho por esforço: escolher poucas famílias recorrentes com alcance substancial, não ciclos textuais
+  para uma expressão em um ou dois versículos. Antes do design, estimar alcance efetivo e custo; rejeitar ou
+  reagrupar pacotes pontuais demais. Frequência do lema e generalidade futura não são alcance entregue.
+- A unidade do ciclo é uma capacidade linguística ampla, não uma expressão: poucas capacidades, não poucos lemas.
+  Entregar regras e dados suficientes para usá-la no conjunto inventariado; infraestrutura com uma única entrada
+  não basta. Casos pontuais servem de testes ou exemplos da capacidade, e a equipe revisa o conjunto em lote.
+- Seleção e encerramento devem responder quanto trabalho de tradução futura o programa passou a fazer sozinho,
+  com contextos demonstrados, intervenções manuais restantes e custo, sem confundir potencial com entrega.
+- Reutilizar evidências válidas, manter documentos concisos e evitar rodadas preparatórias ou auditorias repetidas
+  sem necessidade. Revisão humana final independente pode usar amostra representativa e casos de risco, com
+  cobertura declarada e comparação automática integral; não confundir ambas as verificações.
 - Cada revisor registra todos os apontamentos em `docs/reviews/<REVIEWER>/cycle_<numero>_<yyyy-mm-dd_hh-mm>.md`.
 - Subagentes não fazem commits nem push no repositório do programa. O coordenador integra, verifica e versiona cada
   fase. O PUBLICADOR pode commitar no repositório irmão de publicação, conforme seu papel.

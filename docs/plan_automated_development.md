@@ -75,6 +75,67 @@ Não é necessário resolver a passagem inteira. O ganho escolhido deve ser coer
 afetados. Quantidade de substituições, cobertura lexical e testes aprovados são controles técnicos, não medidas
 suficientes de qualidade da tradução.
 
+### Escala e produtividade da automação
+
+O objetivo do programa é acelerar a tradução em escala. A unidade de trabalho é uma **capacidade linguística com
+alcance amplo**, não uma expressão. Exemplos de capacidades a delimitar e priorizar:
+
+- realizar pronomes pessoais e possessivos conforme sua função;
+- fazer concordância de grupos nominais;
+- corrigir uma classe de realizações verbais;
+- revisar um conjunto relevante de escolhas lexicais e seus efeitos compartilhados.
+
+“Poucas melhorias” significa poucas dessas capacidades por ciclo, não poucos lemas ou ocorrências. Cada capacidade
+deve cobrir famílias recorrentes de problemas, com alcance substancial no texto. Uma correção restrita a um ou dois
+versículos não justifica um ciclo inteiro; esses casos podem ser testes ou exemplos de uma solução ampla. Agrupar
+correções relacionadas, em vez de repetir o ciclo para cada lema, combinação lexical ou pequena lista de ocorrências.
+
+Antes do design, fazer uma triagem curta dos candidatos e registrar:
+
+- quantas ocorrências, versículos e construções distintas podem ser beneficiados no corpus efetivamente gerado;
+- em quais contextos a capacidade funcionará e que decisões de tradução deixará de exigir individualmente;
+- quais classes de casos a solução cobre e quais exigem abstenção, com exemplos representativos e contraexemplos;
+- o ganho esperado de compreensão ou fidelidade e o esforço de código, dados, auditoria e revisão;
+- por que automatizar esse conjunto compensa em relação a corrigir manualmente as poucas ocorrências conhecidas.
+
+O especificador e o arquiteto devem rejeitar ou reagrupar candidatos de alcance ínfimo antes de investir em design
+detalhado. Frequência bruta de um lema, crescimento de infraestrutura e possibilidade abstrata de uso futuro não
+contam como alcance entregue. Uma regra restrita a uma combinação rara, mesmo sem referências de versículo no código,
+pode ser pontual demais. Não ampliar regras sem fundamento nem alterar texto desnecessariamente para aumentar números.
+
+Preferir regras aplicáveis a classes de construções e revisão em lote de dados linguísticos compartilhados, com
+tratamento dos casos regulares e limites explícitos para os ambíguos. Não exigir resolver todos os sentidos de uma
+palavra ou toda a sintaxe da língua para avançar, nem usar um caso difícil como motivo para reduzir o pacote inteiro
+a duas ocorrências. A seleção deve combinar alcance efetivo, qualidade e custo, não apenas segurança local.
+
+Entregar a capacidade **junto com os dados necessários para usá-la em escala**. Uma infraestrutura com uma única
+entrada que só corrige os exemplos iniciais não satisfaz essa entrega. O escopo deve incluir regras, dados e
+integração suficientes para o conjunto inventariado, com testes que demonstrem aplicação além dos exemplos de partida.
+Se uma grande investigação produzir pouquíssimo avanço, registrar a conclusão e selecionar outra prioridade antes
+de investir no ciclo inteiro. Não reduzir silenciosamente a meta até que reste apenas um caso fácil de demonstrar.
+
+Manter a coordenação proporcional à entrega: reutilizar inventários e evidências válidos, paralelizar análises
+independentes e produzir documentos concisos. Não repetir leitura integral, auditorias ou rodadas de preparação sem
+mudança ou dúvida que as justifique. Os três pareceres finais continuam independentes, mas podem avaliar uma amostra
+representativa das classes afetadas e dos casos de risco, apoiados por comparação automática de todas as ocorrências.
+Registrar a cobertura dessa amostra; não alegar revisão humana de casos apenas verificados automaticamente.
+Os agentes devem revisar o conjunto abrangente em lote, incluindo efeitos compartilhados e contraexemplos, sem
+repetir todo o processo para cada pequeno ajuste pertencente à mesma capacidade.
+
+Ao final, comparar alcance previsto e obtido e registrar se o ganho justificou o esforço. Um resultado correto mas
+pontual demais não deve ser apresentado como sucesso de produtividade. Infraestrutura preparatória só justifica
+ciclo próprio quando houver gargalo recorrente demonstrado e aplicações concretas inventariadas que a amortizem;
+não usar essa categoria para justificar retrospectivamente uma entrega textual ínfima.
+
+O critério central de produtividade é: **quanto trabalho de tradução futura o programa passou a fazer sozinho?**
+Responder com operações e classes efetivamente cobertas pelos dados entregues, alcance demonstrado, intervenções
+manuais ainda necessárias e custo da entrega. Não confundir potencial teórico da arquitetura com automação disponível.
+
+**Lição do ciclo 9:** a equipe construiu e revisou infraestrutura considerável para uma expressão restrita a dois
+versículos. Houve correção local validada, mas o retorno de automação foi insuficiente. A seleção deveria ter sido
+rejeitada ou ampliada de forma fundamentada antes da execução. Essa avaliação de produtividade não apaga as
+verificações históricas; muda o critério de seleção e de sucesso dos próximos ciclos.
+
 ### Informação linguística e infraestrutura
 
 Quando os dados atuais forem insuficientes, a equipe pode propor e implementar o suporte linguístico mínimo

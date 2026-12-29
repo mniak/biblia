@@ -26,6 +26,20 @@ A validação final reúne os três pareceres independentes e a síntese do espe
 afetadas por código e tabelas. Distinguir ganho de compreensão ou fidelidade de métricas técnicas e de trabalho
 preparatório. Não classificar como melhoria uma alteração que apenas torne mais convincente uma leitura incorreta.
 
+Antes de design, registrar triagem curta de famílias candidatas: alcance no corpus gerado, variedade de construções,
+benefício e esforço estimado. Não aceitar ciclo textual restrito a uma expressão em um ou dois versículos.
+Ao encerrar, comparar alcance previsto/obtido e ganho versus esforço. Separar cobertura automática integral de
+amostragem humana declarada. Não justificar entrega pontual por contagem global do lema ou promessa de uso futuro.
+
+Nomear a capacidade linguística que constitui a unidade de trabalho do ciclo e inventariar suas construções,
+ocorrências e contextos antes da implementação. A entrega inclui os dados necessários ao uso em escala, não só
+infraestrutura com um exemplo. Revisar o conjunto em lote; ocorrências pontuais são exemplos e testes, não ciclos
+individuais. Se o retorno previsto não justificar a investigação e implementação, selecionar outra prioridade.
+
+Responder no encerramento: **quanto trabalho de tradução futura o programa passou a fazer sozinho?** Relacionar
+operações automatizadas, alcance demonstrado com os dados entregues, intervenções manuais restantes e custo.
+Uma correção local validada pode ter retorno de automação insuficiente; registrar ambas as conclusões honestamente.
+
 Os registros históricos descrevem as decisões de cada execução; não os reescrever para simular verificações que
 não ocorreram. Aplicar o protocolo atualizado às próximas fases e registrar explicitamente mudanças de decisão.
 
