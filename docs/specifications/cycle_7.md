@@ -2,7 +2,7 @@
 
 - **Papel:** LINGUISTA_ESPECIFICADOR.
 - **Registro:** 2026-12-29_08-25.
-- **Estado:** concluída para design; resultado futuro ainda não validado.
+- **Estado:** aprovação linguística local após implementação `e3e637f` e comparação independente com a baseline C7. Confirmadas duas fusões em quatro campos, prefixo e pausa preservados, com controles C1–C6 intactos. Evidência no [parecer de validação](../reviews/LINGUISTA_ESPECIFICADOR/cycle_7_2026-12-29_08-25.md#validação-linguística-independente-após-e3e637f).
 - **Pacote:** uma regra, **C7-WITH**, realização conjunta de preposição e primeira pessoa singular como `comigo`.
 
 ## 1. Escolha e fundamento
@@ -128,3 +128,9 @@ Nomeação 1:20–21, existência/hipótese 1:11–12 e pertencimento/citação 
 ## 9. Encaminhamento
 
 Domínio, prefixo opcional, matriz conjunta, alocação, atomicidade, conflitos, pausas e manifesto estão decididos. O ARQUITETO pode definir a API mínima para essa única fusão; não há pendência linguística para iniciar o design. Entre/mim, outras fusões/pessoas/lemas e correções oracionais ficam adiadas. Código, dados e gen não são alterados nesta especificação; não preencher tabelas.
+
+## 10. Resultado da validação
+
+C7-WITH aprovada localmente, sem correção adicional solicitada. A comparação independente confirmou os dois pares na alocação preposição `-` / sufixo `comigo`, exatamente quatro campos alterados, 2.037 demais registros e 83 versículos idênticos. O prefixo `e` permanece em 1:8, que termina `e comigo.`; a pausa continua no hospedeiro original de 1:11, com emissão `ireis comigo;`. Cobertura 1.883/2.041 inalterada e controles C1–C6 preservados.
+
+O ganho é da expressão de trato/companhia com a primeira pessoa; não resolve a bênção, a pergunta ou a existência subsequente. Nomeação/pertencimento C6 continuam pendências sem aprovação semântica adicional. Casos sintéticos de entrada parcial, prefixos alternativos e conflitos não são demonstrados integralmente pelos dois exemplos reais.

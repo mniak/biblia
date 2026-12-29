@@ -37,3 +37,11 @@ Publicação seletiva com verificação do hook de menos 12 horas permanece no e
 Implementação e suíte completa aprovadas. ARQUITETO e DESENVOLVEDOR_2 aprovaram sem bloqueadores ou correções.
 D2 executou testes focais de fusão, conflitos e regressões C1–C6. Coordenação executou `go vet ./tools/biblia/...`
 com sucesso. O ajuste de expectativa C6 limita-se ao novo caso explicitamente autorizado por C7.
+
+## Implementação e validação
+
+- Implementação commitada em `e3e637f`.
+- Build e comparação técnica aprovados: quatro campos em dois versículos; 2.037 segmentos e 83 versículos
+  preservados; dados, tokens e metadados intactos; formatos consistentes.
+- Prefixo `e` e pausa após `comigo` preservados. Avaliação linguística local aprovada sem correções adicionais.
+  Detalhes em `cycle_7_validation.md`.
