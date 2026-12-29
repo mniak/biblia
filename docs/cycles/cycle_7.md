@@ -45,3 +45,13 @@ com sucesso. O ajuste de expectativa C6 limita-se ao novo caso explicitamente au
   preservados; dados, tokens e metadados intactos; formatos consistentes.
 - Prefixo `e` e pausa após `comigo` preservados. Avaliação linguística local aprovada sem correções adicionais.
   Detalhes em `cycle_7_validation.md`.
+
+## Publicação
+
+- Validação commitada em `3fbe0ae`.
+- Texto publicado em `../biblia_ptbr`: `fb47b3c4e8ffa276b9c100d79d1ec3adef7237bc`.
+- Commit seletivo dos textos e `publications/cycle_7.md`, preservando arquivos alheios e ressalvas C6.
+- Cópias e blobs conferidos byte a byte; destino e índice limpos.
+- Hook confirmado: execução real em 29/12/2026, 11:38:19 UTC; autor e committer em 28/12/2026, 23:38:19 UTC.
+- Texto SHA-256: `834d627f081d52a6c1b9f885ddbd96f10b151b6dfbd0d7bb145b57e93097d523`.
+- USFM SHA-256: `38cb088c91e5f9f3de6581e99726a2011a6df63f858cdc2427514d014fa6cd99`.
