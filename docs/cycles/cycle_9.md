@@ -145,3 +145,14 @@ novamente `go test ./tools/biblia/...` após a mudança: aprovado. Os dois revis
 ARQUITETO e DESENVOLVEDOR_2 revalidaram independentemente o envelope e encerraram ARQ-C9-01. Aprovação técnica
 restabelecida, sem bloqueadores remanescentes; o histórico da falha e os testes de reprodução foram preservados
 nos pareceres. Integração liberada para commit, geração e revisão narrativa independente.
+
+Implementação da retomada commitada em `d56cdf4`. Build coordenado aprovado com obtenção e verificação do lowfat
+de produção. Comparação confirmou o manifesto de quatro campos, dois versículos alterados e 83 preservados,
+sem mudança de tokens/metadados ou dados preexistentes. As cinco tabelas novas foram versionadas deliberadamente.
+LEIGO, LETRAS e BILINGUE iniciaram avaliações finais independentes sob identificador `cycle_9_2026-12-29_09-52`.
+Detalhes técnicos em `cycle_9_resumption_validation.md`; aprovação narrativa ainda pendente.
+
+Os três revisores finais concluíram avaliações independentes e aprovaram o ganho de ação e destino. O especificador
+consolidou a aprovação em `docs/reviews/LINGUISTA_ESPECIFICADOR/cycle_9_2026-12-29_09-52.md`, sem regressão impeditiva.
+A retomada entregou uma melhoria narrativa delimitada; não declara resolvidos a visita inteira, nascimento ou o
+candidato relativo bloqueado. Ciclo liberado para registrar a validação e publicar o texto.

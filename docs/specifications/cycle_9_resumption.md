@@ -2,7 +2,7 @@
 
 - **Rodada:** 2026-12-29_09-19; protocolo atualizado em `83cf50e`.
 - **Papel:** LINGUISTA_ESPECIFICADOR.
-- **Estado:** seleção linguística concluída; design deve confirmar o transporte mínimo da evidência sintática descrita abaixo antes de implementar.
+- **Estado:** **aprovada após validação final independente de LEIGO, LETRAS e BILINGUE**, consolidada em 2026-12-29_09-52, sobre implementação `d56cdf4`. Ganho demonstrado de ação + destino em RUT 3:3/6; [síntese final](../reviews/LINGUISTA_ESPECIFICADOR/cycle_9_2026-12-29_09-52.md). A aprovação não abrange a visita inteira, nascimento/filiação ou relativas gerais.
 - **Problema selecionado:** **deslocamento descendente até a eira, na orientação e no cumprimento**, incluindo verbo, ligação de destino e determinante português.
 - **Identificador:** `C9-DESCENT`. Um problema narrativo, não dois microciclos de verbo e preposição.
 
@@ -145,3 +145,19 @@ Aceitar somente com ganho demonstrável em **ação e destino**, preservando con
 O bloqueio das relativas gerais permanece em `cycle_9.md`, preservado como decisão histórica específica, sem paralisar este candidato lexical/construcional. Esta retomada não aprova o pacote de nascimento nem promete resolver negociação, propósito da visita, proibições, sujeitos de outras orações ou todas as ocorrências de ירד.
 
 As tabelas autorizadas são revisáveis e devem ser auditadas; a restrição vigente é contra copiar frases/versos, não contra dados lexicais. Nenhuma implementação, dado, build, commit ou push é executado por esta entrega documental.
+
+## 10. Resultado da validação final — 09-52
+
+Recebidos e lidos os três pareceres independentes antes da consolidação:
+
+- [LEIGO](../reviews/REVISOR_LEIGO/cycle_9_2026-12-29_09-52.md): reconhece a orientação de Noomí a Rut para descer à eira e seu cumprimento; deixa de precisar reconstruir uma queda como deslocamento e não atribui a descida à sogra.
+- [LETRAS](../reviews/REVISOR_LETRAS/cycle_9_2026-12-29_09-52.md): confirma relação sintática de destino, determinante feminino, flexões de orientação/narrativa e continuidade contextual, sem aumento da leitura de sogra como executante.
+- [BILINGUE](../reviews/REVISOR_BILINGUE/cycle_9_2026-12-29_09-52.md): confirma direção, destino, participante e estatuto dos eventos pela fonte, árvore e valência lexical; verifica consumidores compartilhados e não identifica leitura incorreta nova no domínio examinado.
+
+**C9-DESCENT aprovado para o objetivo selecionado.** As perguntas sobre ação, executante contextual, destino e correspondência orientação–cumprimento receberam respostas convergentes. O ganho não é apenas formal: os dois trechos agora expressam o mesmo tipo de movimento com um destino sustentado pela fonte, em vez de queda/acidente ou objeto derrubado. Nenhuma divergência ou regressão impeditiva foi identificada pelos três revisores nesse recorte e nos controles examinados.
+
+A [validação técnica](../cycles/cycle_9_resumption_validation.md) e a comparação independente BILINGUE confirmam quatro campos alterados, dois versículos, 2.037 registros e 83 versículos restantes iguais, metadados preservados e cobertura 1.883/2.041. Esses números delimitam o efeito; não fundamentam por si o juízo de qualidade. O loader de produção utilizou a fonte oficial fixada; as 400 folhas de RUT 3 e o inventário global de 412 consumidores foram conferidos, com somente duas coocorrências que também satisfazem a estrutura.
+
+Os dados novos compõem verbo, relação, artigo e nome separadamente; não armazenam frase traduzida. O glossário global e os passivos derivados ficam fora da alteração, sem aprovação lexical tácita de suas saídas antigas. A não incidência externa foi sustentada pelo inventário/domínio e pela auditoria do fluxo, não por uma geração comparativa de todos os livros.
+
+Permanecem elipses de sujeito recuperadas pelo contexto, a continuação irregular de 3:6, a proibição de 3:3, o propósito da visita, a alternância de ações em 3:7–8 e a negociação posterior. Essas pendências já existiam; os revisores não encontraram reforço de uma leitura incorreta causado pela solução. Nascimento/filiação continua adiado e o bloqueio específico das relativas gerais permanece. A publicação e seus procedimentos pertencem à coordenação/PUBLICADOR; esta aprovação não executa nem certifica essa fase.
