@@ -24,14 +24,14 @@ func firstPersonGlossary(prep, suffix string) map[string][]pipeline.GlossaryEntr
 func TestFirstPersonGlossGuards(t *testing.T) {
 	c, contextual := markerConjugator(t)
 	for _, lemma := range []string{"413", "3807a"} {
-		for _, prep := range []string{"para", "", "-", "Para", " para", "para ", "a", "contra", "até", "com", "entre", "junto de", "para com", "para mim", "custom"} {
+		for _, prep := range []string{"para", "", "-", "Para", " para", "para ", "a", "contra", "até", "com", "entre", "de", "em", "junto de", "para com", "para mim", "custom"} {
 			for _, suffix := range []string{"meu", "mim", "", "-", "eu", "me", "minha", "meus", "nosso", "nós", "de mim", "Meu", "Mim", " meu", "mim ", "Ana", "custom phrase"} {
 				tokens := prepositionalTokens(lemma, "2967a", "Sp1cs")
 				glossaries := firstPersonGlossary(prep, suffix)
 				original := slices.Clone(tokens)
 				originalGlossary := slices.Clone(glossaries[pipeline.Hebrew])
 				want := pipeline.Gloss(tokens, glossaries, c)
-				if lemma == "413" && prep == "para" && suffix == "meu" {
+				if prep == "para" && suffix == "meu" {
 					want[1].Translation = "mim"
 				}
 				got := glossTokens(tokens, glossaries, c, contextual)
@@ -42,15 +42,23 @@ func TestFirstPersonGlossGuards(t *testing.T) {
 			}
 		}
 	}
-	for _, missing := range []string{"413", "2967a"} {
-		tokens := prepositionalTokens("413", "2967a", "Sp1cs")
-		glossaries := firstPersonGlossary("para", "meu")
-		glossaries[pipeline.Hebrew] = slices.DeleteFunc(glossaries[pipeline.Hebrew], func(e pipeline.GlossaryEntry) bool { return e.Lemma == missing })
-		assert.Equal(t, pipeline.Gloss(tokens, glossaries, c), glossTokens(tokens, glossaries, c, contextual))
+	for _, lemma := range []string{"413", "3807a"} {
+		for _, missing := range []string{lemma, "2967a"} {
+			tokens := prepositionalTokens(lemma, "2967a", "Sp1cs")
+			glossaries := firstPersonGlossary("para", "meu")
+			glossaries[pipeline.Hebrew] = slices.DeleteFunc(glossaries[pipeline.Hebrew], func(e pipeline.GlossaryEntry) bool { return e.Lemma == missing })
+			assert.Equal(t, pipeline.Gloss(tokens, glossaries, c), glossTokens(tokens, glossaries, c, contextual))
+		}
 	}
 }
 
 func TestFirstPersonGlossContextAndExclusions(t *testing.T) {
+	for _, lemma := range []string{"413", "3807a"} {
+		t.Run(lemma, func(t *testing.T) { testFirstPersonGlossContext(t, lemma) })
+	}
+}
+
+func testFirstPersonGlossContext(t *testing.T, hostLemma string) {
 	c, contextual := markerConjugator(t)
 	for _, morphs := range [][]string{
 		{"R", "Sp1cs"}, {"C", "R", "Sp1cs"}, {"R", "R", "Sp1cs"}, {"R", "Ncmsc", "Sp1cs"},
@@ -64,7 +72,7 @@ func TestFirstPersonGlossContextAndExclusions(t *testing.T) {
 				lemma := "host"
 				switch morph {
 				case "R":
-					lemma = "413"
+					lemma = hostLemma
 				case "Sp1cs":
 					lemma = "2967a"
 				case "Sp1cp", "Sp2ms", "Pp1cs":
@@ -131,9 +139,11 @@ func TestFirstPersonGlossCyclesRemainIndependent(t *testing.T) {
 	changes[add(prep, p("host", "Ncfsc"), p("1886d", "Sp3fs"))] = "dela"
 	changes[add(prep, p("2050c", "Sp3ms"))] = "ele"
 	firstIndex := add(prep, first)
-	add(p("3807a", "R"), first)
+	lamedIndex := add(p("3807a", "R"), first)
 	add(p("verb", "Vqp3ms"))
 	secondIndex := add(prep, first)
+	add(p("verb", "Vqi2ms"))
+	secondLamedIndex := add(p("3807a", "R"), first)
 	changes[add(p("853", "To"))] = pipeline.Omit
 	add(p("408", "Tn"))
 	changes[add(p("verb", "Vqj2fs"))] = "guardes"
@@ -155,8 +165,9 @@ func TestFirstPersonGlossCyclesRemainIndependent(t *testing.T) {
 	for i, translation := range changes {
 		baseline[i].Translation = translation
 	}
+	baseline[firstIndex].Translation, baseline[secondIndex].Translation = "mim", "mim"
 	want := slices.Clone(baseline)
-	want[firstIndex].Translation, want[secondIndex].Translation = "mim", "mim"
+	want[lamedIndex].Translation, want[secondLamedIndex].Translation = "mim", "mim"
 	got := glossTokens(tokens, glossaries, c, contextual)
 	assert.Equal(t, want, got)
 	assert.Equal(t, "que permaneça", got[filledIndex].Translation)
@@ -166,8 +177,14 @@ func TestFirstPersonGlossCyclesRemainIndependent(t *testing.T) {
 }
 
 func TestFirstPersonGlossBlocks(t *testing.T) {
+	for _, lemma := range []string{"413", "3807a"} {
+		t.Run(lemma, func(t *testing.T) { testFirstPersonGlossBlocks(t, lemma) })
+	}
+}
+
+func testFirstPersonGlossBlocks(t *testing.T, hostLemma string) {
 	c, contextual := markerConjugator(t)
-	first := prepositionalTokens("413", "2967a", "Sp1cs")
+	first := prepositionalTokens(hostLemma, "2967a", "Sp1cs")
 	second := slices.Clone(first)
 	for i := range second {
 		second[i].Ref = fmt.Sprintf("EXO.2.3.2.%d", i+1)
@@ -180,11 +197,17 @@ func TestFirstPersonGlossBlocks(t *testing.T) {
 }
 
 func TestFirstPersonGlossPausesAndFormats(t *testing.T) {
+	for _, lemma := range []string{"413", "3807a"} {
+		t.Run(lemma, func(t *testing.T) { testFirstPersonGlossPausesAndFormats(t, lemma) })
+	}
+}
+
+func testFirstPersonGlossPausesAndFormats(t *testing.T, hostLemma string) {
 	c, contextual := markerConjugator(t)
 	for _, pause := range []int{0, 1} {
 		for _, maqaf := range []bool{false, true} {
 			for _, suffix := range []string{"meu", "mim"} {
-				tokens := prepositionalTokens("413", "2967a", "Sp1cs")
+				tokens := prepositionalTokens(hostLemma, "2967a", "Sp1cs")
 				tokens[pause].Text += "֑"
 				if maqaf {
 					tokens[1].Text += "־"
@@ -210,6 +233,52 @@ func TestFirstPersonGlossPausesAndFormats(t *testing.T) {
 				assert.Equal(t, "# EXO\n\n## Capítulo 2\n\n3. Para mim; casa.\n", pipeline.DebugMarkdown(book, "Capítulo"))
 				assert.Equal(t, "\\id EXO\n\\usfm 3.0\n\\h EXO\n\\mt1 EXO\n\\c 2\n\\p\n\\v 3 Para mim; casa.\n", pipeline.USFM(book))
 			}
+		}
+	}
+}
+
+func TestFirstPersonGlossVerseEdges(t *testing.T) {
+	c, contextual := markerConjugator(t)
+	for _, lemma := range []string{"413", "3807a"} {
+		for _, pause := range []int{0, 1} {
+			for _, suffix := range []string{"meu", "mim"} {
+				for _, preceding := range []bool{false, true} {
+					tokens := prepositionalTokens(lemma, "2967a", "Sp1cs")
+					tokens[pause].Text += "֑"
+					wantText := "Para mim."
+					if preceding {
+						for i := range tokens {
+							tokens[i].Ref = fmt.Sprintf("EXO.2.3.2.%d", i+1)
+						}
+						tokens = append([]pipeline.Token{{Ref: "EXO.2.3.1.1", Lang: "H", Lemma: "host", Morph: "Ncmsa", Text: "אָב"}}, tokens...)
+						wantText = "Casa para mim."
+					}
+					glossaries := firstPersonGlossary("para", suffix)
+					glossaries[pipeline.Hebrew] = append(glossaries[pipeline.Hebrew], pipeline.GlossaryEntry{Lemma: "host", Class: pipeline.ClassNoun, Translation: "casa"})
+					got := glossTokens(tokens, glossaries, c, contextual)
+					want := pipeline.Gloss(tokens, glossaries, c)
+					want[len(want)-1].Translation = "mim"
+					assert.Equal(t, want, got)
+					book, coverage, err := pipeline.Assemble(got, portuguese.PhoneticTransliterator())
+					require.NoError(t, err)
+					assert.Equal(t, wantText, book.Chapters[0].Verses[0].Text)
+					assert.Equal(t, wantText, book.Chapters[0].Verses[0].Debug)
+					assert.Equal(t, pipeline.Coverage{Translated: len(tokens), Total: len(tokens)}, coverage)
+					assert.Contains(t, pipeline.USFM(book), "\\v 3 "+wantText+"\n")
+				}
+			}
+		}
+	}
+}
+
+func TestFirstPersonGlossOtherLemmasRemainLiteral(t *testing.T) {
+	c, contextual := markerConjugator(t)
+	for _, lemma := range []string{"5973", "854", "871a", "996", "4480", "unknown"} {
+		for _, prep := range []string{"para", "com", "entre", "de", "em"} {
+			tokens := prepositionalTokens(lemma, "2967a", "Sp1cs")
+			glossaries := firstPersonGlossary("para", "meu")
+			glossaries[pipeline.Hebrew] = append(glossaries[pipeline.Hebrew], pipeline.GlossaryEntry{Lemma: lemma, Class: pipeline.ClassParticle, Translation: prep})
+			assert.Equal(t, pipeline.Gloss(tokens, glossaries, c), glossTokens(tokens, glossaries, c, contextual))
 		}
 	}
 }

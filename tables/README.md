@@ -138,7 +138,7 @@ continua omissão. Combinações cruzadas de lema/preposição, caixa/espaços d
 ou remoção de `de` de texto pronto. O hospedeiro e os dados em disco permanecem intactos; a exceção altera apenas
 valores preenchidos expressamente autorizados na saída, não estabelece preservação literal irrestrita.
 
-C3, C4 e C5 calculam suas decisões sobre as mesmas glosas anteriores às três regras e só então as aplicam.
+C3, C4 e primeira pessoa C5/C6 calculam suas decisões sobre as mesmas glosas anteriores às três realizações e só então as aplicam.
 `R Nc Sp` continua nominal (`para sogra dela`), enquanto `R Sp` pode realizar `para ele`; objetos verbais,
 infinitivos, numerais, primeira/segunda pessoa e `854/To` ficam fora de C4. As formas já corretas são estáveis.
 O [domínio completo do ciclo 4](../docs/specifications/cycle_4.md) não resolve regência nem identifica referentes.
@@ -160,11 +160,26 @@ produz contração. A comparação é sensível a caixa e não faz trim ou norma
 
 O `meu` substituído é preenchimento armazenado: C5 autoriza essa mudança restrita na saída, sem alterar o glossário
 em disco, preencher lacunas ou desfazer omissões. Só `Translation` do sufixo muda; preposição, verbo, metadados,
-ordem e pontuação permanecem. O lema `3807a` fica integralmente excluído mesmo com `para/meu`, assim como outras
-preposições, primeira pessoa plural, segunda pessoa, sufixos nominais/verbais e o alomorfe `5204a`. Isso não classifica
-todos os casos de 3807a como posse: é o limite lexical deliberado do [ciclo 5](../docs/specifications/cycle_5.md).
+ordem e pontuação permanecem. O [ciclo 5](../docs/specifications/cycle_5.md) excluiu 3807a; a autorização C6 abaixo
+substitui somente esse adiamento lexical. Continuam excluídas outras preposições, primeira pessoa plural,
+segunda pessoa, sufixos nominais/verbais e o alomorfe `5204a`.
 413 com terceira pessoa continua sob C4. C5 reconhece complemento pessoal, sem exigir verbo de fala ou identificar
 locutor, destinatário ou função semântica universal.
+
+**C6-LAMED** amplia explicitamente o mesmo reconhecedor para `H/3807a/R + H/2967a/Sp1cs`, sob todas as guardas
+de palavra inteira e a mesma matriz exata `para/meu → para/mim`; `para/mim` permanece estável. Trata-se de uma
+nova exceção contextual sobre o preenchimento, não de autorização herdada de C5 ou material automático.
+Não há segundo reconhecedor nem etapa adicional: 413 identifica C5 e 3807a identifica C6 na análise da fonte.
+O hospedeiro continua `para`; somente o sufixo muda. Pausas são preservadas e pontuam a palavra inteira, inclusive
+quando o atnah está na preposição, sem separar `para` de `mim`.
+
+A política C6 vale também em existência, pertencimento e nomeação, como estágio formal intermediário aceito.
+Não distingue funções pelo verbo, relativo, personagem ou versículo. `Que para mim` não restaura uma construção
+de pertencimento; `chamar para mim` continua com regência problemática; `para mim filho` não resolve existência,
+número ou pergunta. Não inserir `ter`, `mesmo`, cópula ou identidade de locutor. A avaliação deve distinguir ganho
+de forma pessoal, leituras concorrentes e dívida de construção, conforme a [especificação C6](../docs/specifications/cycle_6.md).
+`Com/entre/de/em` e demais realizações alternativas, lacunas, omissões, caixa/espaços e textos personalizados
+permanecem sob abstenção, sem contração nem normalização. Os resultados anteriores 413/C5 ficam preservados.
 
 Não há ajuste geral de concordância, resolução dos demais pronomes sufixos ou contrações. No texto, o *atnach* vira ponto e vírgula quando há
 texto já emitido no versículo; em palavra inteiramente omitida no início do versículo, a pausa permanece no intermediário,

@@ -98,24 +98,29 @@ continuam aceitos apenas no domínio nominal C3. Nenhum prefixo é admitido em C
 `5973/854` com `com`) e valor do sufixo por referente. Retorna o sufixo intacto quando qualquer guarda falha, sem
 contração, preenchimento de lacuna ou remoção textual de prefixo. A preposição nunca é reescrita.
 
-Na composição, C3, C4 e C5 consultam a mesma visão de glosas anterior às três realizações. As diferenças ficam em uma
+Na composição, C3, C4 e primeira pessoa C5/C6 consultam a mesma visão de glosas anterior às três realizações. As diferenças ficam em uma
 lista privada, aplicada por um único laço depois dos três cálculos. Os reconhecedores têm domínios disjuntos por
 hospedeiro e pessoa do sufixo, testados sem interseção de índices. O [design do ciclo 4](designs/cycle_4.md) prevê nove mudanças em oito
 versículos sobre a baseline C3; a validação do corpus cabe à fase coordenada posterior.
 
-## Primeira pessoa singular após 413
+## Primeira pessoa singular após 413 e 3807a
 
-`hebrew.FirstPersonPrepositionalSuffixes` reconhece exclusivamente palavras de dois segmentos `H/413/R` e
-`H/2967a/Sp1cs`, usando os helpers privados de palavra inteira sem alterá-los. Retorna índices, sem ampliar
+`hebrew.FirstPersonPrepositionalSuffixes` reconhece exclusivamente palavras de dois segmentos: `H/413/R` ou
+`H/3807a/R`, seguido de `H/2967a/Sp1cs`, usando os helpers privados de palavra inteira sem alterá-los. Retorna índices, sem ampliar
 `Referent` ou o reconhecedor C4. Não exige verbo de fala nem resolve função discursiva.
 
 `portuguese.FirstPersonPrepositionalPronoun` realiza `meu → mim` somente quando a preposição efetiva é exatamente
 `para`; `mim` já preenchido permanece estável. Todas as demais combinações são literais, incluindo `Mim`, lacunas
 e omissões. A composição acrescenta diferenças à mesma lista diferida de C3/C4 antes do único laço de aplicação.
 
-O [design do ciclo 5](designs/cycle_5.md) mantém 3807a integralmente fora desse incremento, mesmo traduzido por
-`para`, e preserva 413 com terceira pessoa em C4. Prevê três mudanças em três versículos, sujeitas à validação
-coordenada sobre a baseline C4. Não há contração, fusão, paradigma pronominal geral ou mudança do montador.
+O [ciclo 5](designs/cycle_5.md) autorizou apenas 413. O [ciclo 6](designs/cycle_6.md) revoga exclusivamente a
+exclusão lexical de 3807a sob a mesma estrutura e matriz, sem segundo reconhecedor ou mudança da função portuguesa
+e da composição. Os registros históricos C5 permanecem como decisões daquele ciclo; seus três resultados 413
+continuam estáveis. C4 mantém terceira pessoa, inclusive para ambos os lemas.
+
+C6 prevê 16 alterações em 12 versículos sobre a baseline C5, ainda sujeitas à validação coordenada. A política
+formal aceita a forma pessoal local também em existência, pertencimento e nomeação; não detecta função semântica
+nem resolve a predicação. Não há contração, fusão, inserção de `ter`, paradigma pronominal geral ou mudança do montador.
 
 ## Testes
 

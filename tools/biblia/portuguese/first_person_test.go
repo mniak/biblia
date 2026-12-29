@@ -7,7 +7,7 @@ import (
 )
 
 func TestFirstPersonPrepositionalPronoun(t *testing.T) {
-	for _, prep := range []string{"para", "", "-", "Para", " para", "para ", "para\n", "a", "contra", "até", "com", "entre", "junto de", "para com", "para mim", "custom phrase"} {
+	for _, prep := range []string{"para", "", "-", "Para", " para", "para ", "para\n", "a", "contra", "até", "com", "entre", "de", "em", "junto de", "para com", "para mim", "custom phrase"} {
 		for _, suffix := range []string{"meu", "mim", "", "-", "eu", "me", "minha", "meus", "nosso", "nós", "de mim", "Meu", "Mim", " meu", "mim ", "meu\n", "Ana", "custom phrase"} {
 			want := suffix
 			if prep == "para" && suffix == "meu" {

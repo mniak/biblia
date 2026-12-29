@@ -25,3 +25,17 @@ de menos 12 horas integra o encerramento.
 - LINGUISTA_ESPECIFICADOR recebeu todas as entregas e seleciona o próximo recorte.
 - Baselines de debug/intermediário e manifestos SHA-256 preservados no diretório temporário aprovado com
   prefixo `biblia-cycle-6-`.
+
+## Especificação e desenvolvimento
+
+- Revisão commitada em `9be1e65`.
+- C6-LAMED especificada: extensão lexical `{413, 3807a}`, 16 novas mudanças em 12 versículos.
+- Design aprovado e commitado em `545307d`; implementação em andamento.
+- DESENVOLVEDOR_2 preparou controles de diferença mínima, guardas intactas e atualização restrita dos testes C5,
+  mantendo os documentos históricos e distinguindo ganho pronominal de solução sintática completa.
+
+## Revisão e verificações
+
+Implementação concluída e suíte completa aprovada. ARQUITETO e DESENVOLVEDOR_2 aprovaram sem bloqueadores ou
+correções obrigatórias. D2 executou testes focais e controles C1–C5; coordenação executou `go vet ./tools/biblia/...`:
+tudo aprovado. A alteração de produção é exclusivamente a extensão lexical agrupada.
