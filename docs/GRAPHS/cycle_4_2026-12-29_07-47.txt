@@ -1,0 +1,376 @@
+GRAFOS SEMÂNTICOS — CICLO 4 — 2026-12-29_07-47
+Papel: LINGUISTA_AUXILIAR
+Destinatário: LINGUISTA_ESPECIFICADOR
+
+1. BASE, AMOSTRA E NOTAÇÃO
+
+Base informada: b314e98, após publicação do ciclo 3. Fontes efetivamente lidas:
+gen/output/debug/RUT.md e gen/intermediate/1-tokens/RUT.tsv atuais.
+Amostra: RUT 1:8, 1:17, 2:4, 2:19, 3:3 e 4:13.
+Substituiu-se a sugestão 3:2 por 3:3 porque este último reúne hospedeiros
+nominal, preposicional e infinitivo, permitindo o contraste solicitado.
+
+O.* = nó da fonte; P.* = nó do português.
+A --relação [grau]--> B = aresta semântica.
+[A] = evidência direta da segmentação, morfologia ou construção local.
+[M] = resolução contextual ou leitura idiomática.
+[?] = análise não assegurada pela superfície ou identidade indeterminada.
+Papel gramatical e identidade podem ter graus diferentes.
+
+Uma referência ref tem formato livro.capítulo.versículo.palavra.subtoken.
+"Hospedeiro intrapalavra" indica o elemento ao qual o sufixo está ligado
+na palavra segmentada do TSV. Indicam-se os subtokens exatos, sem fundir
+tokens vizinhos que pertencem a palavras diferentes. Isso é evidência
+morfológica local, não uma árvore sintática fornecida pelo arquivo.
+N = nome; R = preposição; V = verbo, com forma especificada em cada caso.
+
+As citações curtas documentam a saída. Não são versões substitutas dos versos.
+Não se fixa tratamento português de segunda pessoa: distinguem-se referente,
+número e papel, mantendo em aberto sua realização pronominal e concordância
+conforme a política de tratamento que vier a ser escolhida.
+
+2. RUT 1:8 — PESSOAS COM QUEM SE AGE VERSUS PARENTESCO NOMINAL
+
+Evidência portuguesa, debug linha 12: "nora dela", "casa mãe dela",
+"que faça Yehvá com seu amabilidade", "com o que morrem e com meu".
+
+Hospedeiros verificados:
+- @RUT.1.8.4.2 Sp3fs liga-se a @RUT.1.8.4.1 כַלֹּתֶי, Ncfpc:
+  [nome noras + sufixo]; relação com Noomí [A função; M identidade].
+- @RUT.1.8.9.2 Sp3fs liga-se a @RUT.1.8.9.1 אִמָּ, Ncfsc:
+  [nome mãe + sufixo]; relação com cada nora [A função; M distribuição].
+- @RUT.1.8.13.2 Sp2mp liga-se a @RUT.1.8.13.1 עִמָּ, R:
+  [preposição עם + sufixo]; pessoas com quem Yehvá deve agir.
+- @RUT.1.8.19.3 Sp1cs liga-se a @RUT.1.8.19.2 עִמָּדִ, R:
+  [conjunção @RUT.1.8.19.1 + preposição עמד + sufixo]. A conjunção
+  não é hospedeiro do sufixo; a participante é a locutora Noomí.
+- @RUT.1.8.17.1 עם é outra palavra, sem sufixo; rege o grupo nominal
+  dos mortos (@RUT.1.8.18.1–RUT.1.8.18.2).
+
+Nós e grafo da fonte:
+O.naomi = locutora (@RUT.1.8.2.1); O.daughters = duas noras;
+O.god = Yehvá (@RUT.1.8.12.1); O.kindness = חסד (@RUT.1.8.14.1);
+O.do = fazer (@RUT.1.8.11.1, Vqj3ms); O.pastDo = ação anterior
+(@RUT.1.8.16.1, Vqp2mp); O.dead = os mortos.
+O.daughters --noras de [A/M]--> O.naomi
+mãe de cada nora --parentesco [A/M]--> cada membro de O.daughters
+O.do --agente [A]--> O.god
+O.do --modalidade [A no contexto]--> desejo afirmativo
+O.do --conteúdo/qualidade [A]--> O.kindness
+O.do --pessoas destinatárias do trato [A função; M identidade]--> O.daughters
+O.pastDo --agentes [A para 2pl; M identidade]--> O.daughters
+O.pastDo --pessoas com quem agiram [A]--> {O.dead, O.naomi}
+O.do --comparação [A; @RUT.1.8.15.1–RUT.1.8.15.2]--> O.pastDo
+
+Nós e grafo português:
+P.daughters = "nora dela"; P.kindness = "amabilidade";
+P.yours = "seu" em "com seu"; P.mine = "meu" em "com meu".
+P.daughters --parentesco [A relação; M referente]--> Noomí
+"mãe dela" --parentesco [A relação; M distribuição]--> cada nora
+"faça" --agente [A]--> Yehvá
+"faça" --pessoas destinatárias [?]--> P.yours
+P.yours --posse alternativa sugerida [?]--> P.kindness
+"fizestes" --agentes [A para plural; M identidade]--> noras
+"fizestes" --pessoa final do trato [?]--> P.mine
+
+Limites e contraste:
+O sufixo em "com seu" está na palavra preposicional anterior a חסד; não
+pertence ao nome bondade/amabilidade. "Com meu" tem complemento pessoal 1cs,
+não núcleo nominal omitido que a fonte obrigue a recuperar. Já "dela" nos
+parentescos realiza uma ligação nominal reconhecível e serve de controle.
+O TSV marca Sp2mp e Vqp2mp no trato, mas os imperativos anteriores são 2fp
+(@RUT.1.8.5.1–RUT.1.8.6.1). A identidade das noras vem do discurso, sem
+alterar a anotação nem criar destinatários masculinos novos.
+
+3. RUT 1:17 — PESSOA AFETADA E DOIS EXTREMOS DA SEPARAÇÃO
+
+Evidência portuguesa, debug linha 21: "fará Yehvá para meu";
+"separará entre meu e entre seu".
+
+Hospedeiros verificados:
+- @RUT.1.17.9.2 Sp1cs liga-se a @RUT.1.17.9.1 לִ, R.
+- @RUT.1.17.15.2 Sp1cs liga-se a @RUT.1.17.15.1 בֵּינִ, R.
+- @RUT.1.17.16.3 Sp2fs liga-se a @RUT.1.17.16.2 בֵינֵ, R,
+  precedido na mesma palavra por conjunção @RUT.1.17.16.1.
+Os três são complementos pessoais de preposição; nenhum tem N ou V como
+hospedeiro intrapalavra. A preposição בין é anotada R no TSV.
+
+Nós e grafo da fonte:
+O.ruth = locutora contextual; O.naomi = interlocutora contextual;
+O.do = fazer (@RUT.1.17.7.1); O.god = Yehvá (@RUT.1.17.8.1);
+O.separate = separar (@RUT.1.17.14.1); O.death = morte (@RUT.1.17.13.2).
+O.do --agente [A]--> O.god
+O.do --pessoa afetada [A para função/1cs; M identidade]--> O.ruth
+O.separate --causador [A]--> O.death
+O.separate --primeiro participante da separação [A função; M identidade]-->
+  O.ruth
+O.separate --segundo participante da separação [A função; M identidade]-->
+  O.naomi
+
+Nós e grafo português:
+P.do = "fará"; P.me1 = "para meu"; P.me2 = "entre meu";
+P.you = "entre seu"; P.separate = "separará".
+P.do --agente [A]--> Yehvá
+P.do --pessoa afetada [?]--> P.me1
+P.separate --causador [A]--> morte
+P.separate --extremos [?; possessivos sem núcleos]--> {P.me2, P.you}
+
+Limites e contraste:
+A estrutura relacional de separar permanece identificável, mas as pessoas
+viram formas possessivas sem núcleos. Não se introduzem bens pertencentes
+às mulheres como extremos da separação. A segunda pessoa continua sendo
+interlocutora singular; este documento não escolhe sua forma de tratamento.
+O alcance de כי e a interpretação final do juramento permanecem abertos:
+essa incerteza discursiva não apaga a função pessoal dos três sufixos.
+
+4. RUT 2:4 — COMPLEMENTO DA PREPOSIÇÃO VERSUS OBJETO DO VERBO
+
+Evidência portuguesa, debug linha 33: "Yehvá com seu";
+"disseram para dele abençoará seu Yehvá".
+
+Hospedeiros verificados:
+- @RUT.2.4.9.2 Sp2mp liga-se a @RUT.2.4.9.1 עִמָּ, R:
+  destinatários plurais da saudação, os ceifeiros.
+- @RUT.2.4.11.2 Sp3ms liga-se a @RUT.2.4.11.1 ל, R:
+  destinatário singular da resposta, Bôaz.
+- @RUT.2.4.12.2 Sp2ms liga-se a @RUT.2.4.12.1 יְבָרֶכְ, Vpi3ms:
+  pessoa abençoada, Bôaz. É sufixo verbal de objeto, não preposicional.
+- @RUT.2.4.7.1 לַ, Rd, rege o sintagma dos ceifeiros, que inclui artigo
+  @RUT.2.4.7.2 e particípio substantivado @RUT.2.4.7.3. Não há Sp aí.
+
+Nós e grafo da fonte:
+O.boaz = Bôaz (@RUT.2.4.2.1); O.reapers = ceifeiros;
+O.god = Yehvá (@RUT.2.4.8.1; @RUT.2.4.13.1);
+O.say1 = dizer (@RUT.2.4.6.2); O.say2 = responder (@RUT.2.4.10.2);
+O.bless = abençoar (@RUT.2.4.12.1).
+O.say1 --locutor [A]--> O.boaz
+O.say1 --destinatários [A]--> O.reapers
+saudação --presença/companhia divina evocada [M]--> {O.god, O.reapers}
+O.say2 --locutores [A/M]--> O.reapers
+O.say2 --destinatário [A função; M identidade]--> O.boaz
+O.bless --agente [A]--> O.god
+O.bless --pessoa abençoada [A função; M identidade]--> O.boaz
+
+Nós e grafo português:
+P.with = "com seu"; P.replyTo = "para dele"; P.bless = "abençoará";
+P.object = "seu" depois de abençoará.
+saudação --grupo associado a Yehvá [?]--> P.with
+"disseram" --destinatário [?; encadeamento anômalo]--> P.replyTo
+P.bless --agente [A]--> Yehvá
+P.bless --pessoa abençoada [?]--> P.object
+
+Limites e contraste:
+"Dele" não está isolado numa relação nominal: segue "para", correspondente
+a ל + Sp3ms na fonte. Recuperar a pessoa destinatária não requer inventar
+uma posse. A mudança de locutor torna o 3ms da narrativa o 2ms da resposta;
+os dois sufixos apontam Bôaz, mas têm hospedeiros e funções diferentes.
+Uma intervenção restrita a R + Sp pode recuperar o destinatário da resposta
+sem resolver "abençoará seu"; essa lacuna não deve ser declarada corrigida.
+A saudação inicial não contém verbo finito expresso. Sua leitura de bênção
+é contextual; não se acrescenta ao grafo uma previsão temporal obrigatória.
+
+5. RUT 2:19 — PREPOSIÇÃO + SUFIXO E PREPOSIÇÃO + NOME + SUFIXO
+
+Evidência portuguesa, debug linha 48: "disse para ela sogra dela";
+"contou para sogra dela que fez com dele"; "o homem que fiz com dele".
+
+Hospedeiros verificados:
+- @RUT.2.19.2.2 Sp3fs liga-se a @RUT.2.19.2.1 לָ, R: destinatária Ṙut.
+- @RUT.2.19.3.2 Sp3fs liga-se a @RUT.2.19.3.1 חֲמוֹתָ, Ncfsc:
+  pessoa em relação à qual Noomí é sogra, Ṙut.
+- @RUT.2.19.13.3 Sp3fs liga-se a @RUT.2.19.13.2 חֲמוֹתָ, Ncfsc,
+  não à preposição @RUT.2.19.13.1 לַ, R, na mesma palavra.
+  Estrutura: [R + [N + Sp]], destinatária Noomí, vínculo nominal com Ṙut.
+- @RUT.2.19.17.2 Sp3ms liga-se a @RUT.2.19.17.1 עִמּ, R.
+- @RUT.2.19.23.2 Sp3ms liga-se a @RUT.2.19.23.1 עִמּ, R.
+  Nas duas últimas ocorrências, o participante associado ao trabalho é Bôaz.
+- Controle verbal adicional: @RUT.2.19.10.2 Sp2fs liga-se a
+  @RUT.2.19.10.1 מַכִּירֵ, Vhrmsc, particípio: pessoa reconhecida/atendida.
+  A marca final de construto não transforma esse hospedeiro em nome comum.
+
+Nós e grafo da fonte:
+O.ruth = Ṙut contextual; O.naomi = sogra contextual;
+O.say = dizer (@RUT.2.19.1.2); O.tell = contar (@RUT.2.19.12.2);
+O.work1 = trabalhar/fazer (@RUT.2.19.16.1, Vqp3fs);
+O.work2 = trabalhar/fazer (@RUT.2.19.22.1, Vqp1cs);
+O.man = homem (@RUT.2.19.20.2), identificado como Bôaz (@RUT.2.19.25.1).
+O.say --locutora [A função; M identidade]--> O.naomi
+O.say --destinatária [A função; M identidade]--> O.ruth
+O.naomi --sogra de [A função; M identidade]--> O.ruth
+O.tell --locutora [M]--> O.ruth
+O.tell --destinatária [A função; M identidade]--> O.naomi
+O.work1 --agente [A para 3fs; M identidade]--> O.ruth
+O.work1 --pessoa com quem/no âmbito de quem trabalha [A/M]--> O.man
+O.work2 --agente [A para 1cs; M identidade]--> O.ruth
+O.work2 --pessoa com quem/no âmbito de quem trabalha [A/M]--> O.man
+O.man --nome [A]--> Bôaz
+
+Nós e grafo português:
+P.toHer = "para ela"; P.mother = "sogra dela";
+P.toMother = "para sogra dela"; P.withHim = "com dele", repetido.
+"disse" --destinatária [A função; M identidade]--> P.toHer
+P.mother --parentesco [A função; M identidade]--> Ṙut
+"contou" --destinatária [A função; M identidade]--> P.mother
+"fez"/"fiz" --associado pessoal [?; "com dele"]--> P.withHim
+"o homem" --identificação nominal [A]--> Bôaz
+
+Limites e contraste:
+As ligações "para ela" e "para sogra dela" já são estruturalmente distintas
+e recuperáveis. No segundo caso, substituir o sufixo nominal por complemento
+pessoal da preposição apagaria a sogra como destinatária. É indispensável
+inspecionar o hospedeiro interno, não apenas a presença de R na palavra.
+Os dois "com dele" não contêm nome hospedeiro e não exprimem posse na fonte.
+O trabalho com Bôaz não implica que ele executou pessoalmente a colheita
+ao lado de Ṙut: a natureza laboral exata da associação é contextual.
+As relativas usam o sufixo preposicional como retomada; a identificação do
+homem é mais clara na segunda. Melhorar o complemento não basta para resolver
+a primeira relativa truncada nem o particípio "reconhecendo seu".
+
+6. RUT 3:3 — TRÊS HOSPEDEIROS, INCLUINDO SUJEITO DE INFINITIVO
+
+Evidência portuguesa, debug linha 58: "roupa seu sobre seu";
+"para o homem até acabar dele para comer e para beber".
+
+Hospedeiros verificados:
+- @RUT.3.3.5.2 Sp2fs liga-se a @RUT.3.3.5.1 שִׂמְלֹתַיִ, Ncfpc:
+  [roupas + sufixo], associação nominal com a interlocutora Ṙut.
+- @RUT.3.3.6.2 Sp2fs liga-se a @RUT.3.3.6.1 עָלַיִ, R:
+  [sobre + sufixo], alvo pessoal da colocação das roupas, também Ṙut.
+- @RUT.3.3.14.2 Sp3ms liga-se a @RUT.3.3.14.1 כַּלֹּת, Vpc:
+  [infinitivo construto piel de acabar + sufixo sujeito], Bôaz.
+- @RUT.3.3.13.1 עד é preposição em palavra anterior, não hospedeiro do
+  sufixo .14.2. Estrutura externa: limite temporal [infinitivo + sujeito].
+- @RUT.3.3.15.1 לֶ + @RUT.3.3.15.2 אֱכֹל (Vqc) e
+  @RUT.3.3.16.2 לִ + @RUT.3.3.16.3 שְׁתּוֹת (Vqc):
+  preposições ligadas a infinitivos; não há Sp em nenhuma dessas palavras.
+- @RUT.3.3.12.1 לָ, Rd, rege artigo @RUT.3.3.12.2 e nome homem
+  @RUT.3.3.12.3. É complemento nominal explícito, não R + pronome.
+
+Nós e grafo da fonte:
+O.ruth = interlocutora contextual; O.clothes = roupas;
+O.put = colocar (@RUT.3.3.3.2); O.man = homem, Bôaz no contexto;
+O.finish = acabar (@RUT.3.3.14.1); O.eat/O.drink = comer/beber;
+O.known = tornar-se conhecida (@RUT.3.3.11.1, VNj2fs).
+O.clothes --associação nominal [A função; M identidade]--> O.ruth
+O.put --agente [A para 2fs; M identidade]--> O.ruth
+O.put --tema [A]--> O.clothes
+O.put --alvo sobre o qual se colocam [A função; M identidade]--> O.ruth
+O.known --pessoa que se torna conhecida [A para 2fs; M identidade]--> O.ruth
+O.known --pessoa a quem se dá a conhecer [A/M]--> O.man
+restrição negativa de O.known --limite temporal [A]--> O.finish
+O.finish --sujeito [A função; M identidade]--> O.man
+O.finish --atividades encerradas [A]--> {O.eat, O.drink}
+{O.eat, O.drink} --sujeito controlado [M]--> O.man
+
+Nós e grafo português:
+P.clothes = "roupa seu"; P.on = "sobre seu"; P.finish = "acabar dele".
+P.clothes --associação nominal [M; concordância e referente frágeis]-->
+  interlocutora
+"colocarás" --alvo pessoal [?]--> P.on
+"sejas sabida" --conhecedor/alvo pessoal [A/M]--> "o homem"
+"até" --limite temporal [A]--> P.finish
+P.finish --sujeito sugerido [?; realização ambígua]--> "dele"
+"comer"/"beber" --sujeito implícito provável [M]--> homem contextual
+
+Limites e contraste:
+Os dois Sp2fs têm o mesmo referente, mas roupa tem ligação nominal e sobre
+tem complemento pessoal. Não cabe converter ambos por uma tabela única.
+O 3ms em acabar é sujeito do infinitivo; uma intervenção em R + Sp não deve
+tratá-lo como complemento de עד nem como posse nominal comum. "Dele" pode
+permitir ao leitor inferir o sujeito de um evento nominalizado, mas a saída
+não assegura uma realização sintática regular dessa estrutura.
+Não há verbo nominal hospedeiro a inventar em comer/beber: os infinitivos
+têm controle contextual, distinto do sujeito expresso em acabar. Este caso
+não autoriza classificar todo sufixo de infinitivo como sujeito; é a valência
+e a construção presentes que sustentam a análise.
+
+7. RUT 4:13 — COMPLEMENTOS PESSOAIS EM CONSTRUÇÕES DIFERENTES
+
+Evidência portuguesa, debug linha 89: "foi para dele para mulher";
+"veio para ela"; "deu Yehvá para ela concepção".
+
+Hospedeiros verificados:
+- @RUT.4.13.6.2 Sp3ms liga-se a @RUT.4.13.6.1 ל, R: Bôaz.
+- @RUT.4.13.7.1 לְ + @RUT.4.13.7.2 אִשָּׁה, Ncfsa:
+  palavra distinta, sem Sp, que expressa o papel conjugal.
+- @RUT.4.13.9.2 Sp3fs liga-se a @RUT.4.13.9.1 אֵלֶי, R: Ṙut.
+- @RUT.4.13.12.2 Sp3fs liga-se a @RUT.4.13.12.1 לָ, R: Ṙut.
+
+Nós e grafo da fonte:
+O.boaz = Bôaz (@RUT.4.13.2.1); O.ruth = Ṙut (@RUT.4.13.4.1);
+O.become = tornar-se (@RUT.4.13.5.2, Vqw3fs);
+O.come = vir (@RUT.4.13.8.2, Vqw3ms);
+O.give = dar (@RUT.4.13.10.2); O.god = Yehvá (@RUT.4.13.11.1);
+O.conception = concepção (@RUT.4.13.13.1).
+O.become --participante que assume papel [A para 3fs; M identidade]--> O.ruth
+O.become --papel relacional [A contextual]--> esposa
+papel de esposa --cônjuge correspondente [A função; M identidade]--> O.boaz
+O.come --agente [A para 3ms; M identidade]--> O.boaz
+O.come --alvo pessoal [A função; M identidade]--> O.ruth
+O.give --agente [A]--> O.god
+O.give --destinatária [A função; M identidade]--> O.ruth
+O.give --tema [A]--> O.conception
+
+Nós e grafo português:
+P.be = "foi"; P.him = "para dele"; P.wife = "para mulher";
+P.come = "veio"; P.her1/P.her2 = as duas ocorrências de "para ela".
+P.be --participante [? na frase isolada]--> Ṙut contextual
+P.be --papel provável [M]--> P.wife
+P.wife --cônjuge correspondente [?; encadeamento anômalo]--> P.him
+P.come --alvo pessoal [A função; M identidade]--> P.her1
+"deu" --destinatária [A função; M identidade]--> P.her2
+"deu" --tema [A]--> concepção
+
+Limites e contraste:
+O sufixo masculino está ligado a ל, não a mulher, que pertence à palavra
+seguinte. A relação conjugal é composicional e não transforma o hospedeiro
+intrapalavra em nome. Um participante pessoal pode integrar uma relação
+de parentesco sem ser, morfologicamente, sufixo nominal possessivo.
+As duas realizações "para ela" já preservam complementos pessoais, mas
+uma é alvo de vir e outra destinatária de dar. Mesma forma portuguesa não
+significa mesmo papel. Vir a ela tem leitura sexual idiomática contextual;
+não é obrigatório reduzi-lo a um deslocamento espacial nem detalhar o ato.
+Reparar "para dele" não resolve automaticamente a construção de tornar-se
+esposa, a alternância de sujeitos ou a escolha lexical dos demais verbos.
+
+8. SÍNTESE, CRITÉRIOS E LIMITES
+
+Fatos observados:
+- R + Sp aparece com saídas irregulares de primeira pessoa ("com meu",
+  "para meu", "entre meu"), segunda pessoa ("com seu", "entre seu",
+  "sobre seu") e terceira masculina ("para dele", "com dele").
+- Terceira feminina em "para ela" já está regular em vários pontos.
+- N + Sp apresenta ligações reconhecíveis como "sogra dela". Em 2:19 há
+  [R + N + Sp] na mesma palavra: a preposição inicial não é o hospedeiro
+  direto do sufixo final. Esse é um controle central contra generalização.
+- Infinitivo + Sp em 3:3 tem sujeito expresso; V finito + Sp em 2:4 e
+  particípio + Sp em 2:19 têm objeto pessoal. Não pertencem à mesma classe
+  morfológica de complemento preposicional.
+
+Critérios para especificação, sem decisões de tratamento:
+1. Identificar a palavra, o sufixo e seu hospedeiro interno antes de realizar
+   a pessoa. A presença de uma preposição em qualquer posição não basta.
+2. Separar pessoa/número do referente, função gramatical e papel semântico.
+   Uma regra de forma não deve inventar posses ou alterar participantes.
+3. Preservar controles positivos nominais e preposicionais; a correção de
+   uma categoria não deve homogeneizar as categorias vizinhas.
+4. Tratar infinitivo com sujeito e verbo com objeto como construções próprias,
+   mesmo se compartilham a etiqueta Sp com os complementos de preposição.
+5. Manter explícita a distinção de segunda pessoa singular/plural, deixando
+   tratamento, formas oblíquas e concordância para uma política consistente.
+6. Não confundir hospedeiro morfológico com resultado semântico: ל + pessoa
+   participa de uma relação conjugal em 4:13, mas continua sendo R + Sp.
+
+Limitações:
+- Seis trechos escolhidos, sem estimativa de frequência nem cobertura total.
+- A existência e o agrupamento das referências foram verificados no TSV;
+  isso não valida automaticamente identidades, regência portuguesa ou leitura
+  idiomática. Os graus indicados registram essa diferença.
+- O texto atual permite observar os efeitos nominais do ciclo anterior,
+  mas não foi inspecionada a implementação ou auditado o commit informado.
+- Não foram consultados léxicos externos, variantes ou aparato textual.
+  A interpretação do juramento e certas relativas continuam abertas.
+- Consertar complementos pessoais não garante correção de modalidade,
+  concordância, relativas, acepções lexicais ou sujeitos elípticos.
+- Não há aqui versos prontos, política de segunda pessoa ou validação de
+  uma correção futura. Este documento serve de evidência para especificação.
