@@ -99,3 +99,24 @@ ARQUITETO confirmou os pontos de composição existentes e as dependências comp
 O especificador recebeu duas opções auditadas: nascimento/filiação com realização coerente de participantes,
 ou descida/destino com contraste frente à queda. A seleção deve incluir as mudanças relacionadas necessárias ao
 benefício escolhido, sem apresentar uma troca lexical isolada como solução da construção completa.
+
+## Seleção da retomada: ação e destino da descida
+
+Nova especificação em `docs/specifications/cycle_9_resumption.md`: C9-DESCENT, para compreender a orientação de
+descer à eira e seu cumprimento. O resultado esperado combina base verbal, relação de destino e determinante,
+sem armazenar a expressão inteira como tradução pronta. O alvo não é explicar toda a visita noturna.
+
+O reconhecimento exige valência lexical auditada e árvore MACULA V-ADV/DetNP alinhada, preservando os outros sentidos
+de ירד e as ocorrências de נפל. ARQUITETO confirma a disponibilidade e define o suporte mínimo antes de liberar
+design e implementação. Nascimento/filiação fica adiado por dependências de modalidade, valência e efeitos
+compartilhados ainda não fechadas. A decisão histórica sobre relativas continua específica daquele candidato.
+
+DESENVOLVEDOR levantou três contratos técnicos: compatibilidade textual das folhas, verificação do cache offline
+e limite de persistência. O linguista esclareceu este último: falha na evidência impede nova glosa e saídas do livro
+afetado, mas não exige desfazer tokens já importados nem transação de todo o build. Resultados antigos não podem
+ser apresentados como novo resultado validado. ARQUITETO incorpora essa decisão e define alinhamento/cache.
+
+ARQUITETO confirmou os dois nós oficiais V-ADV/DetNP, alinhamento de todos os 400 tokens de RUT 3 e inventário
+global dos consumidores. Design liberado em `docs/designs/cycle_9_resumption.md`: recurso de revisão fixa com
+hash também verificado offline, adaptador sintático mínimo, seleção lexical por ocorrência e aplicação conjunta
+de verbo/artigo. Dados novos separam sentido, destino e morfologia nominal, sem armazenar a expressão pronta.
