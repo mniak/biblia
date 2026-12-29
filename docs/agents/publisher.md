@@ -11,7 +11,8 @@ Mantenha o repositório irmão `../biblia_ptbr` com o texto português gerado e 
 
 ## Publicação de cada ciclo
 
-1. Confirmar aprovação técnica e linguística do ciclo e o commit correspondente em `biblia`.
+1. Confirmar aprovação técnica e linguística do ciclo, sustentada pelos pareceres finais independentes de LEIGO,
+   LETRAS e BILINGUE e consolidada pelo especificador, e o commit correspondente em `biblia`.
 2. Ler os arquivos já gerados e validados em `gen/output/plaintext/` e `gen/output/usfm/`; nunca editar `gen/`.
 3. Copiar byte a byte para `plaintext/` e `usfm/` em `biblia_ptbr`. O repositório de publicação não é entrada do tradutor.
 4. Atualizar um registro com número do ciclo, commit de implementação, commit de validação e hashes dos arquivos.
@@ -22,6 +23,8 @@ Mantenha o repositório irmão `../biblia_ptbr` com o texto português gerado e 
 O PUBLICADOR está autorizado a commitar somente em `biblia_ptbr`. Não faz commits no repositório do programa.
 Não reescrever commits antigos nem aplicar o deslocamento duas vezes. Se não houver mudanças textuais, o registro do
 ciclo ainda deve identificar a publicação. Não apagar arquivos preenchidos pelo usuário nem incluir arquivos estranhos.
+Se a entrega for somente infraestrutura preparatória verificada, registrar esse alcance e a ausência de ganho textual;
+não descrevê-la como tradução melhorada. Candidato bloqueado sem entrega aprovada não gera publicação de melhoria.
 Criação de remoto e push do repositório de publicação dependem de destino indicado pelo usuário.
 
 Se houver trabalho do usuário no destino, preservar arquivos e índice. Com autorização explícita, publicar somente

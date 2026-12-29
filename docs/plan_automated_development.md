@@ -16,6 +16,18 @@ LINGUISTA_AUXILIAR deve montar grafos semanticos do texto original e do texto tr
 
 LINGUISTA_ESPECIFICADOR eh tambem um especialista em linguistica vai considerar todos os apontamentos e criticas gerados pelos outros agentes e formular especificacoes de como a aplicacao deve se comportar. Caso seja necessario, vai dizer que a aplicacao precisa ter tabelas que auxiliarao na traduçao. Nao devem haver tabelas que contenham versos completos ou outro tipo de 'trapaça' que faça com que o codigo deixe de fazer uma traducao e passe a copiar textos de bancos de dados. LINGUISTA_ESPECIFICADOR deve tentar separar o que eh regra geral da aplicacao e o que eh regra de portugues. A intencao eh que seja possivel mais tarde implementar outras linguas, e portanto o que for regra que independe do portugues deve tentar ser feita separadamente. Caso ARQUITETO diga que algo eh inexequivel, devem ambos discutir algum meio termo ou LINGUISTA_ESPECIFICADOR deve escolher outros pontos para melhorar. Podendo continuar com pontos exequiveis no plano.
 
+As tabelas linguísticas podem ser criadas, preenchidas e corrigidas pela equipe, incluindo glossário, formas verbais,
+sentidos lexicais e regras de construção reutilizáveis. Preenchimentos existentes não têm proteção absoluta: são
+decisões revisáveis mediante justificativa linguística e avaliação das ocorrências afetadas.
+
+Correções lexicais e verbais devem ser fundamentadas e revisadas pelo REVISOR_BILINGUE. Para palavras polissêmicas,
+avaliar os diferentes contextos antes de trocar um equivalente global; quando necessário, representar sentidos e
+condições de seleção reutilizáveis. Não presumir que uma mesma tradução sirva para todas as ocorrências.
+
+A restrição é contra tabelas de versos ou frases traduzidas prontas que façam o programa copiar o resultado em vez
+de traduzir, inclusive fragmentos selecionados por referência ou correspondência com a frase original. Os dados
+devem auxiliar a análise e a composição do texto a partir da fonte, sem funcionar como banco de passagens prontas.
+
 ARQUITETO vai produzir documentos de design indicando como implementar as especificacoes do LINGUISTA_ESPECIFICADOR e transformar em documentos de design que vao orientar como deve ser implementada a especificacao. Ele tambem vai revisar mudanças feitas pelo DESENVOLVEDOR para ver se a implementacao adere aos documentos de design. ARQUITETO pode acabar vendo que algumas coisas que o LINGUISTA_ESPECIFICADOR sao inexequiveise justificar por que.
 
 DESENVOLVEDOR deve trabalhar para fazer a implementacao do codigo refletir os documentos de design conforme forem produzidos.
@@ -38,9 +50,81 @@ O desenvolvimento deve ser feito em ciclos. primeiro os revisores fazem suas lei
 
 Entao LINGUISTA_ESPECIFICADOR vai escolher algumas poucas melhorias as serem feitas e atualizar os documentos de design e inclusive criar novos se necessario. Estes documentos devem detalhar sob o ponto de vista linguistico como a aplicacao deve funcionar para resultar em melhorias. ARQUITETO entao vai atualizar seus documentos de especificacao, criando novos se necessario. Seus documentos devem detalhar do ponto de vista de codigo como fazer a aplicacao se comportar da maneira descrita pelas especificacaoes. Apos isto, faça um commit.
 
+“Algumas poucas melhorias” limita a quantidade de problemas abordados em cada ciclo, para que ele não fique gigante.
+Não significa escolher somente alterações mínimas ou de baixo impacto. A equipe deve selecionar poucos problemas
+relevantes e incluir as mudanças relacionadas necessárias para obter um ganho coerente e verificável no texto.
+Não é necessário resolver todos os problemas de uma passagem ou do livro no mesmo ciclo. Também não se deve dividir
+artificialmente uma mesma melhoria em microciclos apenas para reduzir o número de regras, arquivos ou segmentos alterados.
+
+### Seleção e resultado esperado
+
+Priorizar problemas que dificultem a compreensão ou alterem o significado. Considerar gravidade, recorrência e
+benefício esperado ao leitor. A facilidade de implementação serve para avaliar viabilidade, não como principal
+critério de escolha. Não escolher apenas o que é simples reconhecer nos dados atuais.
+
+Cada melhoria selecionada deve registrar:
+
+- a dificuldade concreta que o leitor enfrenta e o resultado que deve passar a compreender;
+- trechos representativos antes da mudança e exemplos do efeito esperado, usados para avaliação, nunca como
+  traduções prontas consultadas pelo programa;
+- as mudanças relacionadas necessárias em código e dados, com escopo delimitado;
+- as pendências que permanecerão fora do ciclo e os controles contra regressões;
+- perguntas ou critérios verificáveis pelos revisores, como quem age, sobre o quê, para quem e com qual relação.
+
+Não é necessário resolver a passagem inteira. O ganho escolhido deve ser coerente e perceptível nos contextos
+afetados. Quantidade de substituições, cobertura lexical e testes aprovados são controles técnicos, não medidas
+suficientes de qualidade da tradução.
+
+### Informação linguística e infraestrutura
+
+Quando os dados atuais forem insuficientes, a equipe pode propor e implementar o suporte linguístico mínimo
+necessário ao objetivo escolhido: por exemplo, constituintes, relações sintáticas ou distinções de sentido.
+Auditar a fonte, o significado dos campos, a cobertura, o alinhamento e as limitações antes de incorporá-los;
+distinguir dados fornecidos pela fonte de inferências do programa. Definir testes de integridade, contraexemplos
+e comportamento quando a evidência faltar. Não inventar dependências nem substituir informação ausente por listas
+de versículos ou heurísticas sem fundamento.
+
+Trabalho preparatório de infraestrutura deve ter entrega e verificação próprias, com o benefício esperado
+explicitado. Pode ser concluído como preparação, mas não deve ser anunciado como melhora textual antes de
+demonstrá-la no resultado gerado.
+
+### Candidatos bloqueados
+
+Se um candidato for inviável ou exigir investigação extensa, registrar o motivo, a evidência e as condições de
+retomada. O especificador e o arquiteto devem negociar um recorte viável ou selecionar outra prioridade, submetida
+à análise e especificação necessárias. Um candidato bloqueado não paralisa automaticamente o ciclo ou a equipe.
+
+O loop só deve parar quando um impedimento afetar a execução como um todo ou depender de uma decisão indispensável
+do usuário. A coordenação deve explicar o bloqueio e a decisão necessária. Não implementar atalhos sem evidência
+nem publicar uma melhoria inexistente para encerrar um ciclo.
+
+### Implementação e revisão técnica
+
 Entao DESENVOLVEDOR vai fazer a implementacao e em seguida mandar para ARQUITETO e DESENVOLVEDOR_2 revisarem e seus apontamentos devem ser discutidos entre os 3 para chegar em um acordo do que fazer. Quando o codigo estiver pronto, gerar um commit.
 
-Em seguida o texto traduzido deve ser gerado novamente e LINGUISTA_ESPECIFICADOR deve analisar se o texto trouxe as melhorias propostas. Caso nao, deve conversar com ARQUITETO e DESENVOLVEDOR para melhorarem.
+### Validação final independente
+
+Em seguida, gerar novamente o texto e submetê-lo aos três revisores, com comparação antes/depois nos trechos
+afetados e nos controles. Incluir as demais ocorrências afetadas por entradas compartilhadas de tabelas.
+
+- REVISOR_LEIGO verifica, apenas pelo português, se passou a compreender o resultado pretendido e quais leituras
+  concorrentes surgiram ou permaneceram.
+- REVISOR_LETRAS verifica gramática, regência, sintaxe e clareza das construções completas afetadas.
+- REVISOR_BILINGUE verifica fidelidade, participantes, relações e possíveis perdas ou acréscimos em relação à fonte.
+
+Os revisores registram conclusões independentes, antes da síntese do LINGUISTA_ESPECIFICADOR. O especificador
+consolida os pareceres e verifica os critérios definidos. Divergências e regressões devem ser resolvidas com
+ARQUITETO e DESENVOLVEDOR; mudanças de solução ou escopo exigem atualizar os documentos e repetir as verificações
+afetadas.
+
+Uma alteração não deve ser aprovada somente por regularizar a gramática ou soar mais fluente. Exigir ganho
+demonstrável de compreensão ou fidelidade no problema escolhido e verificar se a mudança torna alguma leitura
+incorreta mais provável. Se isso ocorrer, corrigir ou revisar o recorte antes da publicação; uma ressalva não
+substitui a solução de uma regressão introduzida. Pendências fora do escopo podem permanecer, mas não devem ser
+apresentadas como resolvidas. A aprovação final deve apontar as evidências dos três revisores, não apenas o
+cumprimento da regra proposta pelo especificador.
+
+### Publicação e continuidade
 
 Ao final, PUBLICADOR publica e commita o texto em `../biblia_ptbr`; então faça um push do repositório do programa e
 inicie o próximo ciclo, fazendo tudo novamente.

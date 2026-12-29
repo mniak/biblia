@@ -11,9 +11,22 @@ em `docs/GRAPHS/`, as especificações linguísticas em `docs/specifications/` e
 1. Conferir a branch, o estado de trabalho e o último registro; preservar alterações em andamento.
 2. Identificar a última fase realmente concluída pelo registro e pelo histórico Git.
 3. Continuar a fase pendente, sem repetir commits ou publicação já realizados.
+   Se apenas um candidato estiver bloqueado, manter seu registro e condições de retomada e selecionar outro recorte
+   ou prioridade, com a análise e especificação necessárias, dentro do ciclo aberto. Só pausar o loop por impedimento
+   da execução como um todo ou decisão indispensável do usuário.
 4. Só iniciar outro número de ciclo depois de validar e publicar o anterior.
 
 O PUBLICADOR mantém o texto aprovado em `../biblia_ptbr`, com um commit por ciclo e hook `time-shift` de `-12h`.
 O registro do ciclo identifica tanto o commit de validação do programa quanto o commit final do texto publicado.
+
+## Evidência de resultado
+
+Registrar o problema do leitor, o benefício escolhido, exemplos de avaliação antes/depois, alcance e pendências.
+A validação final reúne os três pareceres independentes e a síntese do especificador, com controles das ocorrências
+afetadas por código e tabelas. Distinguir ganho de compreensão ou fidelidade de métricas técnicas e de trabalho
+preparatório. Não classificar como melhoria uma alteração que apenas torne mais convincente uma leitura incorreta.
+
+Os registros históricos descrevem as decisões de cada execução; não os reescrever para simular verificações que
+não ocorreram. Aplicar o protocolo atualizado às próximas fases e registrar explicitamente mudanças de decisão.
 
 O loop é conduzido na sessão do agente. Estes documentos não instalam um serviço, agendamento ou processo autônomo.

@@ -24,6 +24,16 @@ qualquer língua; o que depender do português fica isolado em `tools/biblia/por
 Há uma única tradução, em português. O agente não preenche o glossário nem as tabelas de verbos, a menos que isso
 seja pedido.
 
+Nos ciclos de `docs/plan_automated_development.md`, está autorizado criar, preencher e corrigir glossário, tabelas
+verbais e outros dados linguísticos reutilizáveis, conforme as especificações e revisões da equipe. Preenchimentos
+existentes são decisões revisáveis, não traduções intocáveis. A preservação automática pelos comandos não impede
+correções deliberadas e revisadas nas tabelas.
+
+É proibido usar tabelas de versos ou frases traduzidas prontas, inclusive trechos selecionados por referência ou
+por correspondência com a frase original, para substituir a tradução pela cópia. As tabelas devem fornecer dados
+lexicais, morfológicos, sintáticos ou regras de construção reutilizáveis; o programa deve compor o texto a partir
+da fonte e desses dados. Corrigir uma entrada compartilhada exige avaliar as ocorrências afetadas.
+
 ## Linha de comando (cobra)
 
 A ajuda do comando só deve aparecer em erro de uso, como um erro 400 do HTTP: argumento ou flag inválidos. Os demais
