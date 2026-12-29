@@ -56,3 +56,14 @@ conferiu os hashes de todos os dados `.tsv` e `.yaml` contra a baseline, sem alt
   preservados; todos os metadados, tokens e dados de tabelas intactos. Formatos consistentes.
 - Avaliação linguística local aprovada, incluindo 56 elegíveis e 49 sufixos não nominais preservados;
   detalhes em `cycle_3_validation.md`.
+
+## Publicação
+
+- Validação commitada em `96f975b`.
+- Texto publicado em `../biblia_ptbr`: `d87ed2f176ad54711517f89d7d777fe8acc8836d`.
+- Commit seletivo contém somente texto simples, USFM e `publications/cycle_3.md`; arquivos alheios preservados.
+- Cópias e blobs commitados iguais byte a byte à saída validada.
+- Hook confirmado: execução real em 29/12/2026, 10:47:04 UTC; autor e committer em 28/12/2026, 22:47:04 UTC.
+- SHA-256 do texto: `69441dcef58510c6317cda16c648830ffaee11b211b7f6c10572f4275a226255`.
+- SHA-256 do USFM: `b60286ff2cb942b39686c839a6a647a3de06cd104e0b060b040957c3611d3da4`.
+- Destino e índice limpos após publicação.
