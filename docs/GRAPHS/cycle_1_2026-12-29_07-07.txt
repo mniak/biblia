@@ -1,0 +1,401 @@
+GRAFOS SEMÂNTICOS — CICLO 1 — 2026-12-29_07-07
+Papel: LINGUISTA_AUXILIAR
+Destinatário: LINGUISTA_ESPECIFICADOR
+
+1. ESCOPO, FONTES E NOTAÇÃO
+
+Fontes examinadas:
+- gen/output/debug/RUT.md, em particular linhas 5, 7, 11, 18 e 21.
+- gen/intermediate/1-tokens/RUT.tsv: texto hebraico, lema, morfologia e glosas.
+- RUT 1:2, 1:6, 1:8 e 1:16 servem de contexto para identificar participantes;
+  não constituem outros pares de grafos completos.
+
+Amostra: RUT 1:1, 1:3, 1:7, 1:14 e 1:17. Abrange enquadramento temporal,
+deslocamento, parentesco, sobrevivência, acompanhamento, expressão idiomática
+e discurso direto com juramento. Não representa estatisticamente o livro.
+
+Notação:
+- Cada seção define nós O.* do original e P.* da saída portuguesa.
+- A forma A --relação--> B representa uma aresta; eventos também são nós.
+- [A]: certeza alta, apoiada diretamente na forma e na construção local.
+- [M]: certeza média, dependente de contexto, elipse ou leitura idiomática.
+- [?]: leitura aberta; não constitui equivalência estabelecida.
+- As etiquetas qualificam a análise, não são probabilidades calculadas.
+- @RUT.1.1.3.1 identifica exatamente o campo ref do TSV. Intervalos incluem
+  os subtokens entre as duas referências, na ordem do arquivo.
+- Referências junto a fragmentos portugueses são âncoras comparativas no
+  original, não um alinhamento automático comprovado palavra a palavra.
+- Nós sem expressão nominal própria podem ser inferidos por flexão; isso
+  é indicado. Um participante de morrer é tema, não agente voluntário.
+
+Os grafos portugueses representam primeiro o que a saída permite ler.
+Identidades recuperadas apenas com o hebraico ou com o contexto não são
+apresentadas como propriedades explícitas daquela saída isolada.
+
+2. RUT 1:1 — TEMPO, ORIGEM, FINALIDADE E FAMÍLIA
+
+Evidência portuguesa (debug, linha 5):
+"em dia julgar o que julgam"; "foi fome em o solo";
+"foi homem de `Bêt` `Lêhem` `Yehudá` para morar em campo `Moáv`";
+"ele e mulher dele e dois filho dele".
+
+Nós do original:
+O.time = período/dias (@RUT.1.1.2.1–RUT.1.1.2.2).
+O.judging = julgar/governar, infinitivo (@RUT.1.1.3.1, Vqc).
+O.judges = os que julgam/juízes (@RUT.1.1.4.1–RUT.1.1.4.2, Vqrmpa).
+O.famine = fome (@RUT.1.1.6.1); O.land = terra (@RUT.1.1.7.3).
+O.go = deslocar-se (@RUT.1.1.8.2, Vqw3ms).
+O.man = homem (@RUT.1.1.9.1; retomada @RUT.1.1.16.1).
+O.bethlehem = Bêt Lêhem (@RUT.1.1.10.2–RUT.1.1.11.1).
+O.judah = Yehudá (@RUT.1.1.12.1).
+O.sojourn = residir como forasteiro (@RUT.1.1.13.2).
+O.moabFields = campos/território de Moáv (@RUT.1.1.14.2–RUT.1.1.15.1).
+O.wife = esposa (@RUT.1.1.17.2); O.sons = filhos (@RUT.1.1.19.1).
+
+Grafo do original:
+O.judging --participante que julga [A]--> O.judges
+O.time --caracterizado por [A]--> O.judging
+O.famine --ocorre no período [A]--> O.time
+O.famine --localização [A]--> O.land
+O.go --agente [A]--> O.man
+O.go --origem [A; מן @RUT.1.1.10.1]--> O.bethlehem
+O.bethlehem --localização regional [A]--> O.judah
+O.go --finalidade [A; ל @RUT.1.1.13.1]--> O.sojourn
+O.sojourn --participante principal [A]--> O.man
+O.sojourn --localização [A]--> O.moabFields
+O.wife --cônjuge de [A; sufixo @RUT.1.1.17.3]--> O.man
+O.sons --filhos de [A; sufixo @RUT.1.1.19.2]--> O.man
+O.sons --cardinalidade [A; @RUT.1.1.18.2]--> 2
+O.go --participantes acompanhantes [A; enumeração final]--> {O.wife, O.sons}
+
+Nós e grafo da saída:
+P.time = "dia"; P.judging = "julgar"; P.judges = "o que julgam".
+P.famine = "fome"; P.land = "solo"; P.go = "foi" anterior a "homem".
+P.man = "homem"/"ele"; P.origin = "Bêt Lêhem Yehudá".
+P.reside = "morar"; P.place = "campo Moáv".
+P.woman = "mulher dele"; P.children = "dois filho dele".
+P.judging --sujeito possível [?; discordância em "o que julgam"]--> P.judges
+P.time --ligação temporal provável [M; construção truncada]--> P.judging
+P.famine --localização [A]--> P.land
+P.go --agente provável [M; leitura de "foi" como ir]--> P.man
+P.go --origem provável [M; "de" também pode modificar "homem"]--> P.origin
+P.go --finalidade [A, sob leitura de deslocamento]--> P.reside
+P.reside --localização [A]--> P.place
+P.woman --associação possessiva [A]--> P.man
+P.woman --cônjuge provável [M; acepção de "mulher"]--> P.man
+P.children --filiação [A, apesar da concordância]--> P.man
+P.children --cardinalidade [A]--> 2
+{P.woman, P.children} --acompanham [M; enumeração final]--> P.man
+
+Diferenças e limites:
+- A finalidade e a cardinalidade permanecem reconhecíveis; "dois filho"
+  degrada a concordância sem apagar a quantidade.
+- A dependência entre o infinitivo e seu sujeito fica difícil de reconstruir
+  em "dia julgar o que julgam". O plural de dias e de juízes não é realizado
+  coerentemente na saída.
+- "Morar" preserva residência, mas não explicita a condição de forasteiro.
+- "Solo" pode induzir matéria/superfície; o domínio territorial de ארץ perde
+  nitidez. Não é possível afirmar que todo leitor perderá essa leitura.
+- Não há aresta explícita de causa entre fome e migração: a motivação é
+  plausível narrativamente, mas não é uma relação marcada neste versículo.
+- O original não nomeia o homem aqui; sua identificação por RUT 1:2 não
+  deve ser confundida com um nome expresso em RUT 1:1.
+
+3. RUT 1:3 — MORTE, RELAÇÃO CONJUGAL E REMANESCENTES
+
+Evidência portuguesa (debug, linha 7):
+"morreu `Elimêlerr` homem `Noomí`";
+"foi ficada aquele e dois filho ela".
+
+Nós do original:
+O.die = morrer (@RUT.1.3.1.2).
+O.elimelech = Elimêlerr (@RUT.1.3.2.1).
+O.naomi = Noomí (@RUT.1.3.4.1).
+O.remain = restar/ficar, nifal (@RUT.1.3.5.2, VNw3fs).
+O.she = pronome feminino singular (@RUT.1.3.6.1, Pp3fs).
+O.sons = filhos (@RUT.1.3.8.1), quantidade 2 (@RUT.1.3.7.2).
+
+Grafo do original:
+O.die --tema [A]--> O.elimelech
+O.elimelech --marido de [A; איש em estado construto @RUT.1.3.3.1]--> O.naomi
+O.she --retoma [A, no contexto local]--> O.naomi
+O.remain --participante principal [A]--> O.she
+O.remain --participantes coordenados [A]--> O.sons
+O.sons --filhos de [A; sufixo feminino @RUT.1.3.8.2]--> O.naomi
+O.sons --cardinalidade [A]--> 2
+O.remain --situação posterior à morte [M; sequência narrativa]--> O.die
+
+Nós e grafo da saída:
+P.die = "morreu"; P.elimelech = "Elimêlerr"; P.naomi = "Noomí".
+P.man = "homem"; P.remain = "foi ficada"; P.demonstrative = "aquele".
+P.sons = "dois filho"; P.her = "ela".
+P.die --tema [A]--> P.elimelech
+P.elimelech --aposição provável [M]--> P.man
+P.man --relação não expressa com [?]--> P.naomi
+P.remain --participante candidato [?; construção anômala]--> P.demonstrative
+P.demonstrative --referente [?]--> não determinado pela forma portuguesa
+P.sons --cardinalidade [A]--> 2
+P.sons --filiação sugerida [M; falta ligação possessiva]--> P.her
+P.her --retoma provavelmente [M]--> P.naomi
+
+Diferenças e limites:
+- A morte de Elimêlerr é preservada. A ligação conjugal não é codificada
+  claramente por "homem Noomí"; exige reparação do leitor.
+- "Aquele" não realiza o pronome pessoal feminino do original. O conflito
+  com "ficada" impede dar por recuperada a identidade do sobrevivente.
+- O nifal de שאר admite aqui restar/ficar; não autoriza a regra universal
+  "nifal = ser + particípio". Não há agente externo expresso que deixe
+  alguém para trás, nem se deve inventá-lo a partir de "foi ficada".
+- "Ela" isolado após "filho" enfraquece a aresta de filiação; não há perda
+  da informação numérica, mas há perda de uma construção possessiva regular.
+
+4. RUT 1:7 — ORIGEM, RELATIVA LOCATIVA, COMPANHIA E META
+
+Evidência portuguesa (debug, linha 11):
+"partiu de o região que foi ali para e dois nora ela com ela";
+"foram em o caminho para retornar para solo `Yehudá`".
+
+Nós do original:
+O.naomi = sujeito feminino elíptico de sair (@RUT.1.7.1.2, Vqw3fs),
+  identificado por continuidade com RUT 1:6 e com Noomí no contexto.
+O.leave = sair (@RUT.1.7.1.2); O.place = lugar (@RUT.1.7.3.2).
+O.be = estar (@RUT.1.7.5.1, Vqp3fs).
+O.there = ali (@RUT.1.7.6.1–RUT.1.7.6.2).
+O.daughters = noras (@RUT.1.7.8.1), duas (@RUT.1.7.7.2).
+O.go = ir (@RUT.1.7.10.2, Vqw3fp); O.path = caminho (@RUT.1.7.11.3).
+O.return = retornar (@RUT.1.7.12.2).
+O.judahLand = terra de Yehudá (@RUT.1.7.14.1–RUT.1.7.15.1).
+
+Grafo do original:
+O.leave --agente [A para feminino; M para identidade contextual]--> O.naomi
+O.leave --origem [A; מן @RUT.1.7.2.1]--> O.place
+O.place --modificado pela relativa [A; אשר @RUT.1.7.4.1]--> O.be
+O.be --participante [A para feminino; M para identidade]--> O.naomi
+O.be --localização [A]--> O.there
+O.there --retoma locativamente [A]--> O.place
+O.daughters --noras de [A; sufixo @RUT.1.7.8.2]--> O.naomi
+O.daughters --cardinalidade [A]--> 2
+O.daughters --acompanhamento [A; @RUT.1.7.9.1–RUT.1.7.9.2]--> O.naomi
+O.go --agentes [M para composição exata; A para plural feminino]-->
+  {O.naomi, O.daughters}
+O.go --percurso [A]--> O.path
+O.go --finalidade [A; @RUT.1.7.12.1]--> O.return
+O.return --meta [A; אל @RUT.1.7.13.1]--> O.judahLand
+
+Nós e grafo da saída:
+P.leave = "partiu"; P.subject = sujeito elíptico; P.place = "o região".
+P.was = "foi"; P.there = "ali"; P.stray = "para" após "ali".
+P.daughters = "dois nora ela"; P.her = "ela" em "com ela".
+P.go = "foram"; P.path = "o caminho"; P.return = "retornar".
+P.goal = "solo Yehudá".
+P.leave --agente [M; recuperável pelo discurso]--> P.subject
+P.leave --origem [A]--> P.place
+P.place --ligação relativa truncada [?; "que foi ali para"]--> P.was
+P.was --localização possível [M]--> P.there
+P.stray --complemento [?]--> ausente/não identificável
+P.daughters --cardinalidade [A]--> 2
+P.daughters --parentesco sugerido [M]--> referente de "ela"
+P.daughters --companhia [A para relação; M para referente]--> P.her
+P.go --agentes [M; plural sem marca de gênero]--> grupo contextual
+P.go --percurso [A]--> P.path
+P.go --finalidade [A]--> P.return
+P.return --meta [A]--> P.goal
+
+Diferenças e limites:
+- Origem, percurso, companhia e meta continuam parcialmente recuperáveis.
+- O par שם + ה (@RUT.1.7.6.1–RUT.1.7.6.2) recebe no TSV análise D + Sd;
+  a saída "ali para" é compatível com realização separada do sufixo.
+  Isso é hipótese de alinhamento, não diagnóstico comprovado do gerador.
+- Na relativa com היה, o sentido contextual é locativo: o lugar onde ela
+  estava. O sufixo não exige acrescentar uma preposição portuguesa solta.
+- "Retornar" descreve a finalidade do grupo; não prova que cada nora já
+  tivesse morado em Yehudá. A trajetória anterior de cada pessoa é externa
+  às relações explicitadas neste versículo.
+
+5. RUT 1:14 — VOZ, CHORO, BEIJO E ADESÃO
+
+Evidência portuguesa (debug, linha 18):
+"portaram voz eles e choramingaram novamente";
+"beijou `Orpá` para sogra ela e `Ṙut` colou em ela".
+
+Nós do original:
+O.women = sujeito plural feminino de @RUT.1.14.1.2 e @RUT.1.14.3.2.
+O.raise = erguer (@RUT.1.14.1.2); O.voice = voz (@RUT.1.14.2.1).
+O.cry = chorar (@RUT.1.14.3.2); O.again = novamente (@RUT.1.14.4.1).
+O.kiss = beijar (@RUT.1.14.5.2); O.orpah = Orpá (@RUT.1.14.6.1).
+O.motherInLaw = sogra (@RUT.1.14.7.2).
+O.ruth = Ṙut (@RUT.1.14.8.2); O.cling = apegar-se (@RUT.1.14.9.1).
+O.her = referente feminino (@RUT.1.14.10.2).
+
+Grafo do original:
+O.raise --agentes [A para plural feminino]--> O.women
+O.raise --tema [A]--> O.voice
+O.voice --pertence a [A; sufixo Sp3fp @RUT.1.14.2.2]--> O.women
+O.cry --participantes [A]--> O.women
+O.cry --repetição [A]--> O.again
+{O.raise, O.cry} --expressão conjunta provável [M]--> choro em voz alta
+O.kiss --agente [A]--> O.orpah
+O.kiss --alvo [A; ל @RUT.1.14.7.1]--> O.motherInLaw
+O.motherInLaw --sogra de [A; sufixo @RUT.1.14.7.3]--> O.orpah
+O.motherInLaw --identidade contextual [M]--> Noomí
+O.cling --participante que se apega [A]--> O.ruth
+O.cling --alvo [A; ב @RUT.1.14.10.1]--> O.her
+O.her --retoma [M; contexto]--> O.motherInLaw
+O.cling --contraste discursivo provável [M; @RUT.1.14.8.1]--> O.kiss
+
+Nós e grafo da saída:
+P.carry = "portaram"; P.voice = "voz"; P.they = "eles".
+P.cry = "choramingaram"; P.kiss = "beijou"; P.orpah = "Orpá".
+P.motherInLaw = "sogra ela"; P.ruth = "Ṙut"; P.stick = "colou".
+P.her = "ela" em "em ela".
+P.carry --agentes [M; leitura do plural verbal]--> grupo contextual
+P.carry --tema [A na leitura literal]--> P.voice
+P.voice --possuidor [?; "voz eles"]--> P.they
+P.cry --participantes [M]--> grupo contextual
+P.cry --repetição [A]--> novamente
+P.kiss --agente [A]--> P.orpah
+P.kiss --alvo provável [M; regência "beijou para"]--> P.motherInLaw
+P.motherInLaw --parentesco sugerido [M; "sogra ela"]--> P.orpah
+P.stick --sujeito [A]--> P.ruth
+P.stick --alvo [M; "em ela"]--> P.her
+P.her --referente provável [M]--> P.motherInLaw
+P.kiss --coordenação explícita [A; "e"]--> P.stick
+
+Diferenças e limites:
+- "Eles" perde a marca feminina explicitada pelo sufixo hebraico. Na saída
+  pode sugerir outro grupo, mas não comprova mudança efetiva de referente.
+- "Portar voz" não conserva uma expressão portuguesa regular para o choro
+  em voz alta; "choramingar" pode acrescentar atenuação ou avaliação que
+  בכה, por si só, não estabelece.
+- "Colou" permite imagem de contato físico, mas a permanência/adesão não
+  é tão diretamente recuperável quanto na leitura contextual de דבק.
+- A composição de O.women não é fixada só pelo feminino plural: as noras
+  são a leitura contextual mais provável, sem excluir por mera morfologia
+  a participação de Noomí no choro.
+- O contraste entre Orpá e Ṙut é contextual; ו não significa sempre "mas".
+  A saída conserva coordenação e permite inferência de contraste, sem
+  explicitá-lo. Beijo de despedida e compromisso duradouro também dependem
+  do contexto; não são novos predicados lexicais obrigatórios.
+
+6. RUT 1:17 — LOCAL COMUM, VOZ PASSIVA E JURAMENTO
+
+Evidência portuguesa (debug, linha 21):
+"Em que morrerás morrerei e ali serei enterrado";
+"assim fará `Yehvá` para meu e assim adicionará porque o morte separará
+entre meu e entre seu".
+
+Nós do original:
+O.speaker = Ṙut (nome e verbo de fala @RUT.1.16.1.2–RUT.1.16.2.1).
+O.addressee = interlocutora feminina, Noomí pelo contexto.
+O.place = lugar relativo (@RUT.1.17.1.1–RUT.1.17.1.2).
+O.dieYou = morrer, 2fs (@RUT.1.17.2.1).
+O.dieI = morrer, 1cs (@RUT.1.17.3.1).
+O.buryI = ser sepultado, nifal 1cs (@RUT.1.17.5.1).
+O.do = fazer (@RUT.1.17.7.1); O.yhwh = Yehvá (@RUT.1.17.8.1).
+O.add = acrescentar (@RUT.1.17.11.1).
+O.death = morte (@RUT.1.17.13.2).
+O.separate = separar (@RUT.1.17.14.1).
+
+Grafo do original:
+O.dieYou --tema [A para 2fs; M para identidade]--> O.addressee
+O.dieYou --localização [A]--> O.place
+O.dieI --tema [A por pessoa verbal]--> O.speaker
+O.dieI --mesma localização [A; relativa locativa]--> O.place
+O.buryI --paciente [A]--> O.speaker
+O.buryI --localização [A; שם @RUT.1.17.4.2]--> O.place
+O.buryI --agente [?]--> não expresso
+O.do --agente [A]--> O.yhwh
+O.do --pessoa afetada [A; @RUT.1.17.9.1–RUT.1.17.9.2]--> O.speaker
+O.do --modo/conteúdo deítico [A; @RUT.1.17.6.1]--> assim
+O.add --agente retomado [A]--> O.yhwh
+O.add --conteúdo [?]--> não especificado lexicalmente
+{O.do, O.add} --função discursiva [M; fórmula idiomática]--> juramento
+O.separate --causador [A]--> O.death
+O.separate --primeiro participante [A; @RUT.1.17.15.1–RUT.1.17.15.2]-->
+  O.speaker
+O.separate --segundo participante [A; @RUT.1.17.16.2–RUT.1.17.16.3]-->
+  O.addressee
+O.separate --ligação com juramento [?; כי @RUT.1.17.12.1]-->
+  condição ou asseveração, conforme interpretação da fórmula
+
+Nós e grafo da saída:
+P.dieYou = "morrerás"; P.dieI = "morrerei"; P.place = "Em que"/"ali".
+P.bury = "serei enterrado"; P.speaker = primeira pessoa implícita.
+P.do = "fará"; P.yhwh = "Yehvá"; P.add = "adicionará".
+P.mine = "meu"; P.yours = "seu"; P.death = "o morte".
+P.separate = "separará".
+P.dieYou --tema [A para segunda pessoa]--> interlocutor não nomeado
+P.dieI --tema [A]--> P.speaker
+{P.dieYou, P.dieI} --localização comum provável [M; "Em que"]--> P.place
+P.bury --paciente [A]--> P.speaker
+P.bury --localização [A; "ali"]--> P.place
+P.do --agente [A]--> P.yhwh
+P.do --destinatário não resolvido [?; "para meu"]--> P.mine
+P.add --agente provável [M]--> P.yhwh
+P.add --conteúdo [?]--> ausente
+P.separate --causador [A, apesar do artigo]--> P.death
+P.separate --extremos não resolvidos [?; "entre meu e entre seu"]-->
+  {P.mine, P.yours}
+P.separate --justificação causal superficial [M; "porque"]-->
+  oração anterior, com escopo não explicitado
+
+Diferenças e limites:
+- A oposição de segunda e primeira pessoas nos verbos é preservada; a
+  ligação locativa existe, mas "Em que" não expressa lugar com clareza.
+- A passiva de sepultar é semanticamente viável. O problema de "enterrado"
+  é a concordância com a locutora: 1cs não fornece gênero, que precisa vir
+  do contexto de fala. Não se deve inferir masculino por ausência de 1fs.
+- "Para meu" e "entre meu e entre seu" não são complementos pessoais
+  regulares. Podem suscitar posses elípticas; não asseguram os participantes
+  que o hebraico marca como primeira e segunda pessoas. "Seu" ainda admite
+  referentes de terceira pessoa no português.
+- A fórmula "assim faça... e assim acrescente..." admite leitura de
+  autoimprecação; seu conteúdo punitivo é convencional, não um objeto
+  lexical expresso que se possa reconstruir detalhadamente neste grafo.
+- A glosa inglesa de כי no TSV é "if". Isso é evidência auxiliar, não prova
+  de uma única interpretação. A função condicional/asseverativa da oração
+  final e seu alcance exigem avaliação especializada da fórmula inteira.
+- Não se acrescenta "somente", "senão" ou uma negação ao grafo como se
+  fossem tokens presentes. Também não se fixa separação após a morte nem
+  uma doutrina sobre ela. O diagnóstico seguro é que "porque" escolhe uma
+  relação causal e enfraquece a leitura de juramento; a substituição exata
+  permanece em aberto nesta análise.
+
+7. SÍNTESE PARA A ESPECIFICAÇÃO
+
+Fatos observados e relações afetadas:
+1. Pronomes pessoais e sufixos não conservam sistematicamente sua função:
+   "aquele" por Pp3fs (1:3), "eles" por Sp3fp (1:14), "meu/seu" em
+   posições de complemento pessoal (1:17). Afetam referência e participantes.
+2. Cadeias de parentesco ficam sem ligação portuguesa regular: "homem
+   Noomí", "filho ela", "nora ela", "sogra ela". Afetam relação conjugal
+   e posse/parentesco, ainda quando os substantivos sejam reconhecíveis.
+3. A expressão relativa de lugar é frágil em "que foi ali para" (1:7) e
+   "Em que" (1:17). Afeta a ligação entre lugar e evento.
+4. O tratamento de voz e concordância precisa distinguir restar no nifal
+   (1:3) de sepultar no nifal (1:17); concordância de primeira pessoa pede
+   contexto, enquanto a de terceira pessoa feminina já tem marca local.
+5. Expressões compostas e funções discursivas não se recuperam apenas por
+   equivalência lexical: erguer a voz (1:14) e juramento (1:17).
+
+Hipóteses de trabalho, não diagnósticos de implementação:
+- Separar complemento pessoal de posse nominal pode restaurar várias
+  arestas com uma regra reutilizável, condicionada pela estrutura local.
+- Reconhecer estado construto e sufixo possessivo pode restaurar relações
+  nominais sem reescrever versículos inteiros; a escolha homem/marido ainda
+  requer desambiguação lexical/contextual.
+- Compor locativos e seus morfemas antes de realizar preposições pode evitar
+  "ali para"; a causa exata deve ser verificada nos estágios do gerador.
+
+Limites de cobertura e certeza:
+- São cinco versículos de um capítulo; não foram medidos frequência, impacto
+  global, regressões ou cobertura em outros livros.
+- O TSV não fornece árvore sintática nem alinhamento com a saída. As arestas
+  são análises linguísticas documentadas, não dependências fornecidas pela
+  ferramenta. Morfologia e glosas podem conter escolhas editoriais.
+- Não foram consultados aparato textual, léxicos externos nem comentários.
+  Polissemia, idiomatismo e o alcance do juramento não ficam encerrados aqui.
+- O conteúdo com crases foi tratado como superfície textual; a marcação
+  tipográfica, sozinha, não prova a causa de nenhuma falha do programa.
+- Não se inspecionou a implementação, não se regenerou gen/ e não se
+  preencheram tabelas. Este registro é evidência para a fase de especificação.
