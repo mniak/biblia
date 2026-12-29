@@ -52,3 +52,13 @@ dos dados `.tsv`/`.yaml`: tudo aprovado.
   preservados; dados, tokens e metadados intactos; formatos consistentes.
 - Avaliação linguística local aprovada sem correções, com os 16 casos de 3807a e controles C1–C4 preservados.
   Detalhes em `cycle_5_validation.md`.
+
+## Publicação
+
+- Validação commitada em `3650634`.
+- Texto publicado em `../biblia_ptbr`: `00d07a5a5c70606ea267928d222703e5644e8c3b`.
+- Commit seletivo de texto simples, USFM e `publications/cycle_5.md`; demais arquivos e índice preservados.
+- Cópias e blobs conferidos byte a byte; destino limpo.
+- Hook confirmado: execução real em 29/12/2026, 11:11:38 UTC; autor e committer em 28/12/2026, 23:11:38 UTC.
+- Texto SHA-256: `cea475da090483ff1789cf829848e2102a0e355444853de11084035546affd77`.
+- USFM SHA-256: `7e9c18c8cb299642f21331e96f8664250d2b49deecd162f0b541b8b4852035c4`.
