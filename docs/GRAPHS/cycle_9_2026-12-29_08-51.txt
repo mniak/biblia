@@ -1,0 +1,412 @@
+GRAFOS SEMÂNTICOS — CICLO 9 — 2026-12-29_08-51
+Papel: LINGUISTA_AUXILIAR
+Destinatário: LINGUISTA_ESPECIFICADOR
+
+1. FONTES, ESCOPO E NOTAÇÃO
+
+Base informada: 6f0b979. Artefatos atuais examinados:
+gen/output/debug/RUT.md e gen/intermediate/1-tokens/RUT.tsv.
+Amostra: RUT 2:17, 2:18, 2:19, 3:4, 3:16 e 1:6 como controle.
+Foco: relativas nominais, relativas com antecedente e complemento de conteúdo;
+papéis externos e internos dos participantes, objetos materiais e ações.
+
+O.* = nó da fonte; P.* = nó da saída portuguesa.
+A --relação [grau]--> B = aresta semântica.
+[A] = apoio direto na forma, segmentação ou construção local.
+[M] = resolução contextual, leitura idiomática ou análise sintática plausível.
+[?] = relação ou referente não assegurado; alternativa relevante em aberto.
+Função gramatical e identidade contextual podem ter graus diferentes.
+@RUT... reproduz o campo ref do TSV; intervalos seguem a ordem do arquivo.
+
+Distinções operacionais:
+- Relativa nominal/sem antecedente lexical expresso: a construção permite
+  recuperar um referente para ocupar uma função na oração externa. Esse
+  referente pode ser coisa, pessoa ou ação; não equivale sempre a objeto físico.
+- Relativa com antecedente: modifica um nome ou expressão nominal já expresso;
+  seu papel interno pode diferir do papel desse sintagma na oração externa.
+- Complemento de conteúdo: apresenta uma proposição sob um predicado de saber,
+  ouvir, dizer etc. Não implica necessariamente um referente nominal ausente.
+- Conteúdo de relato é uma função semântica ampla: um conjunto de ações
+  recuperado por relativa também pode constituir conteúdo do verbo contar.
+  Portanto, conteúdo semântico e oração completiva não são categorias idênticas.
+
+את 853/To sinaliza objeto no hebraico; não contém artigo português nem decide
+a humanidade do referente, sua função interna ou a forma de uma relativa.
+אשר 834/Tr é evidência de ligação relativa, não uma solução de tradução pronta.
+Os grafos não pressupõem que a adjacência dos dois tokens baste para escolher
+uma realização. Citações curtas documentam a saída, não versos substitutos.
+
+2. RUT 2:17 — PRODUTO COLHIDO COMO OBJETO DE DUAS AÇÕES
+
+Evidência portuguesa: debug, linha 46, "bateu que colheu";
+"foi como medida cevada".
+
+Âncoras e estrutura:
+- Predicado externo bater/debulhar: @RUT.2.17.5.2, Vqw3fs.
+- Marcador de objeto: @RUT.2.17.6.1, 853/To.
+- Relativo: @RUT.2.17.7.1, 834/Tr.
+- Predicado interno colher: @RUT.2.17.8.1, Vpp3fs.
+- Não há nome antecedente entre o marcador e o relativo.
+- A referência ao campo @RUT.2.17.2.3 pertence à ação anterior e não é
+  antecedente nominal que obrigue identificar o objeto de bater como campo.
+
+Nós e grafo da fonte:
+O.ruth = sujeito contextual feminino; O.beat = bater/debulhar;
+O.glean = colher; O.crop = produto colhido recuperado pela relativa.
+O.beat --agente [A para 3fs; M identidade]--> O.ruth
+O.beat --objeto afetado [A na construção]--> O.crop
+O.glean --agente [A para 3fs; M identidade]--> O.ruth
+O.glean --objeto/resultante [A]--> O.crop
+O.crop --delimitado pela ação [A]--> O.glean
+resultado da debulha --quantidade aproximada [M ligação contextual]-->
+  efa de cevada (@RUT.2.17.10.1–RUT.2.17.11.1)
+
+Nós e grafo português:
+P.beat = "bateu"; P.glean = "colheu"; P.crop = objeto não nominalizado.
+P.beat --agente [M]--> Ṙut contextual
+P.beat --objeto [?; "que colheu"]--> P.crop
+P.glean --agente [M]--> Ṙut contextual
+P.glean --objeto [? sem recuperar a relativa]--> P.crop
+
+Certeza e limite:
+A valência de bater/debulhar e o produto agrícola favorecem objeto material,
+não uma proposição de que ocorreu colheita. As duas ações têm participante
+agente contextual comum, mas o objeto é definido pela relação interna com
+colher. A sequência portuguesa não oferece antecedente regular ao que.
+O tipo de grão tem apoio na continuação; a quantidade do resultado não
+autoriza identificar exatamente o mesmo estado material antes e depois da
+debulha. Não se acrescentam utensílio, método detalhado ou agente novo.
+
+3. RUT 2:18 — OBJETO PERCEBIDO, OBJETO TRANSFERIDO E TROCA DE SUJEITO
+
+Evidência portuguesa: debug, linha 47, "viu sogra dela que colheu";
+"totsê e deu para ela que sobrou de fartura dela".
+
+Âncoras e estrutura:
+- Ver @RUT.2.18.4.2, Vqw3fs; sujeito nominal sogra
+  @RUT.2.18.5.1–RUT.2.18.5.2.
+- Primeiro objeto: את @RUT.2.18.6.1 + אשר @RUT.2.18.7.1 +
+  colher @RUT.2.18.8.1, Vpp3fs; sem antecedente lexical nesse sintagma.
+- Trazer para fora @RUT.2.18.9.2, Vhw3fs; dar @RUT.2.18.10.2, Vqw3fs;
+  destinatária @RUT.2.18.11.1–RUT.2.18.11.2, ל + Sp3fs.
+- Segundo objeto: את @RUT.2.18.12.1 + אשר @RUT.2.18.13.1 +
+  deixar sobrar @RUT.2.18.14.1, Vhp3fs.
+- Saciedade @RUT.2.18.15.2 + sufixo @RUT.2.18.15.3, precedidos de מן.
+
+Nós e grafo da fonte:
+O.ruth = Ṙut contextual; O.naomi = sogra contextual; O.see = ver;
+O.glean = colher; O.crop = produto colhido; O.give = dar;
+O.bringOut = trazer para fora; O.leaveOver = deixar sobrar;
+O.rest = resto da refeição contextual, distinto de O.crop.
+O.naomi --sogra de [A função; M identidades]--> O.ruth
+O.see --percebedora [A sujeito expresso; M identidade]--> O.naomi
+O.see --objeto percebido [A construção; M identificação material]--> O.crop
+O.glean --agente [M; 3fs sozinha não distingue as mulheres]--> O.ruth
+O.glean --objeto/resultante [A]--> O.crop
+O.bringOut --agente [M]--> O.ruth
+O.bringOut --tema [M; compartilhado com dar]--> O.rest
+O.give --agente [M]--> O.ruth
+O.give --destinatária [A para função; M identidade]--> O.naomi
+O.give --tema [A]--> O.rest
+O.leaveOver --agente [M]--> O.ruth
+O.leaveOver --objeto/resultante [A]--> O.rest
+O.rest --circunstância de origem [M]--> após a saciedade de O.ruth
+
+Nós e grafo português:
+P.see = "viu"; P.mother = "sogra dela"; P.glean = "colheu";
+P.give = "deu"; P.her = "para ela"; P.remain = "sobrou".
+P.see --percebedora provável [M]--> P.mother
+P.see --conteúdo proposicional possível [?; "que colheu"]--> P.glean
+P.see --objeto material pretendido [?]--> aquilo colhido
+P.glean --agente [? na superfície]--> Ṙut ou a sogra
+P.give --destinatária [A forma; M identidade]--> P.her
+P.give --tema [?; "que sobrou"]--> resto
+P.remain --tema implícito [M]--> resto
+"totsê" --predicado recuperável [? sem a fonte]--> não traduzido
+
+Certeza e limite:
+Ver um produto e perceber que houve colheita têm objetos semânticos
+diferentes. O português atual admite a segunda leitura, mas não fixa seu
+sujeito nem garante recuperar a primeira. O verbo ver, sozinho, aceita
+percepção de entidade e compreensão de proposição: sua presença não basta
+como classificador. A sequência narrativa e o relativo sustentam a leitura
+material aqui. Dar também exige recuperar um tema, além da destinatária.
+Não se transferem automaticamente os sujeitos: a sogra vê; Ṙut colheu e dá.
+O controle de 3fs é insuficiente para identificar cada mulher. A mudança
+de deixar sobrar para sobrar pode alterar a valência legitimamente, desde
+que o tema e sua origem permaneçam recuperáveis. O contexto de 2:14–17
+apoia a distinção entre sobra alimentar e produto colhido; não se igualam
+os dois objetos apenas por compartilharem a forma את אשר.
+
+4. RUT 2:19 — REFERENTE HUMANO RETOMADO POR COMPLEMENTO PREPOSICIONAL
+
+Evidência portuguesa: debug, linha 48, "contou para sogra dela que fez
+com ele"; "nome o homem que fiz com ele o dia Bôaz".
+
+Âncoras e estrutura:
+- Contar @RUT.2.19.12.2, Vhw3fs; destinatária
+  @RUT.2.19.13.1–RUT.2.19.13.3, preposição + sogra + sufixo nominal.
+- את @RUT.2.19.14.1 + אשר @RUT.2.19.15.1 + fazer/trabalhar
+  @RUT.2.19.16.1, Vqp3fs + עם @RUT.2.19.17.1 + Sp3ms
+  @RUT.2.19.17.2. O relativo é glosado "whom" no TSV.
+- Segunda relativa: antecedente homem @RUT.2.19.20.1–RUT.2.19.20.2;
+  אשר @RUT.2.19.21.1; trabalhar @RUT.2.19.22.1, Vqp1cs;
+  עם + Sp3ms @RUT.2.19.23.1–RUT.2.19.23.2.
+- Nome do homem: @RUT.2.19.19.1; identificação Bôaz @RUT.2.19.25.1.
+
+Nós e grafo da fonte — leitura principal:
+O.ruth = locutora contextual do relato; O.naomi = destinatária contextual.
+O.tell = contar; O.work1 = trabalhar; O.work2 = trabalhar na fala direta;
+O.man = homem, identificado como Bôaz.
+O.tell --locutora [M]--> O.ruth
+O.tell --destinatária [A função; M identidade]--> O.naomi
+O.tell --pessoa identificada no relato [M]--> O.man
+primeira relativa --referente nominal humano [M]--> O.man
+O.work1 --agente [A para 3fs; M identidade]--> O.ruth
+O.work1 --pessoa com quem/no âmbito de quem trabalha [A função; M identidade]-->
+  O.man
+segunda relativa --modifica [A]--> O.man
+O.work2 --agente [A para 1cs; M identidade]--> O.ruth
+O.work2 --associado retomado pelo sufixo [A função; M identidade]--> O.man
+O.man --nome [A]--> Bôaz
+
+Análise alternativa explicitamente limitada:
+O.tell --conteúdo de ações realizadas [?, possível pelo verbo עשה e pelo
+  predicado de relato]--> trabalho de O.ruth com O.man
+Nessa leitura, o referente do complemento externo seria ação/conteúdo e
+"com ele" remeteria a um homem contextual. A leitura humana é favorecida
+pela retomada masculina, pela glosa "whom" e pela identificação nominal
+imediata, mas o TSV não fornece uma árvore que encerre a escolha.
+
+Nós e grafo português:
+P.tell = "contou"; P.work = "fez"; P.him = "com ele";
+P.man = "o homem"; P.workI = "fiz".
+P.tell --destinatária [A função; M identidade]--> sogra
+P.tell --conteúdo proposicional possível [M; "que fez"]--> P.work
+P.work --associado pessoal [A forma; M referente]--> P.him
+P.tell --pessoa identificada [? sem reconstruir relativa]--> Bôaz
+"que fiz com ele" --modificação provável [M]--> P.man
+P.workI --agente [A para 1cs; M identidade]--> Ṙut
+P.workI --associado retomado [M]--> P.man
+P.man --nome [A]--> Bôaz
+
+Certeza e limite:
+Este é o contraexemplo principal à equivalência automática de 853 + אשר
+com um objeto inanimado. O marcador governa a função externa do constituinte;
+internamente, o referente humano pode ocupar a posição retomada por עם +
+sufixo, não o objeto direto de trabalhar. A humanidade não decorre só da
+terminação masculina: exige o contexto e a continuação com homem e nome.
+A segunda relativa tem antecedente lexical expresso; inserir outro núcleo
+nominal sem análise poderia duplicar o homem ou trocar seu papel.
+Relatar uma pessoa e relatar ações não significa entregar essa pessoa como
+objeto físico. Mesmo a leitura humana precisa de uma realização compatível
+com a valência portuguesa de contar/identificar. O vínculo com Bôaz não
+prova que ele trabalhou fisicamente ao lado de Ṙut.
+
+5. RUT 3:4 — ANTECEDENTE LOCATIVO E AÇÃO A REALIZAR NO MESMO VERSO
+
+Evidência portuguesa: debug, linha 59, "saberás o região que deitará ali";
+"ele contará para seu que farás".
+
+Âncoras e estrutura:
+- Saber/observar @RUT.3.4.3.2, Vqq2fs; את @RUT.3.4.4.1;
+  nome lugar com artigo @RUT.3.4.5.1–RUT.3.4.5.2;
+  אשר @RUT.3.4.6.1 + deitar @RUT.3.4.7.1 + שם @RUT.3.4.8.1.
+  Aqui existe antecedente lexical entre marcador e relativo.
+- Dizer @RUT.3.4.15.1, Vhi3ms; sujeito livre @RUT.3.4.14.2, Pp3ms;
+  destinatária @RUT.3.4.16.1–RUT.3.4.16.2, ל + Sp2fs;
+  את @RUT.3.4.17.1 + אשר @RUT.3.4.18.1 + fazer
+  @RUT.3.4.19.1, Vqi2fs. @RUT.3.4.19.2 é Sn, não outro participante.
+- A expressão temporal inicial tem [ב + infinitivo deitar + Sp3ms]
+  @RUT.3.4.2.1–RUT.3.4.2.3, separada da relativa locativa posterior.
+
+Nós e grafo da fonte:
+O.ruth = interlocutora contextual; O.boaz = homem contextual;
+O.notice = observar/saber; O.place = lugar; O.lie = deitar;
+O.tell = dizer; O.do = fazer; O.task = ação/curso de ação a realizar.
+O.notice --participante que identifica [A para 2fs; M identidade]--> O.ruth
+O.notice --objeto identificado [A]--> O.place
+relativa locativa --modifica [A]--> O.place
+O.lie --participante [A para 3ms; M identidade]--> O.boaz
+O.lie --localização [A]--> O.place
+שם --retoma locativamente [A]--> O.place
+O.tell --locutor [A para 3ms; M identidade]--> O.boaz
+O.tell --destinatária [A função; M identidade]--> O.ruth
+O.tell --conteúdo de instrução [A/M]--> O.task
+O.do --agente prevista [A para 2fs; M identidade]--> O.ruth
+O.do --ação/conteúdo a executar [A/M]--> O.task
+
+Nós e grafo português:
+P.place = "o região"; P.lie = "deitará"; P.there = "ali";
+P.tell = "contará"; P.do = "farás"; P.you = "para seu".
+"saberás" --objeto nominal [A, apesar da concordância]--> P.place
+"que deitará ali" --modificação locativa pretendida [M]--> P.place
+P.lie --sujeito [? na superfície isolada]--> homem contextual
+P.tell --locutor [A por "ele"; M identidade]--> Bôaz
+P.tell --destinatária [?]--> P.you
+P.tell --ação a executar [?; "que farás"]--> ação não recuperada regularmente
+P.do --agente [A para segunda pessoa; M identidade]--> Ṙut
+
+Certeza e limite:
+O lugar é objeto de saber e localização interna de deitar, não sujeito de
+deitar. A retomada שם evidencia essa função. O segundo conjunto não tem
+antecedente lexical expresso e apresenta ação futura/instrução, não coisa
+material. Pode receber análise/realização portuguesa próxima de relativa
+nominal de ação ou de conteúdo interrogativo indireto; a escolha final não
+é dedutível de 853 + אשר. O hebraico não afirma apenas que Ṙut fará algo:
+o conteúdo especifica a ação a cumprir. Não se copia a nominalização de um
+produto agrícola como se fosse semanticamente idêntica aqui.
+
+6. RUT 3:16 — TOTALIDADE DE AÇÕES RELATADAS E PARTICIPANTES DIFERENTES
+
+Evidência portuguesa: debug, linha 71, "contou para ela todo que fez
+para ela o homem".
+
+Âncoras e estrutura:
+- Contar @RUT.3.16.8.2, Vhw3fs; destinatária @RUT.3.16.9.1–RUT.3.16.9.2.
+- את @RUT.3.16.10.1 + כל @RUT.3.16.11.1, Ncmsa +
+  אשר @RUT.3.16.12.1. Não há adjacência imediata 853 + אשר.
+- Fazer @RUT.3.16.13.1, Vqp3ms; complemento pessoal
+  @RUT.3.16.14.1–RUT.3.16.14.2; sujeito homem
+  @RUT.3.16.15.1–RUT.3.16.15.2.
+
+Nós e grafo da fonte:
+O.ruth = locutora contextual; O.naomi = sogra e destinatária contextual;
+O.man = homem, Bôaz no contexto; O.tell = contar; O.do = fazer;
+O.actions = totalidade das ações recuperadas pela construção quantificada.
+O.tell --locutora [A para 3fs; M identidade]--> O.ruth
+O.tell --destinatária [A função; M identidade]--> O.naomi
+O.tell --conteúdo relatado [A]--> O.actions
+O.actions --quantificação [A; כל]--> totalidade relevante
+O.do --agente [A sujeito expresso; M identidade]--> O.man
+O.do --pessoa a quem se dirigem as ações [A função; M identidade]--> O.ruth
+O.do --conteúdo/ações realizadas [A]--> O.actions
+
+Nós e grafo português:
+P.tell = "contou"; P.her1 = primeiro "para ela";
+P.all = "todo que fez"; P.do = "fez"; P.her2 = segundo "para ela";
+P.man = "o homem".
+P.tell --destinatária [A forma; M identidade]--> P.her1 = Noomí
+P.tell --conteúdo provável [M; expressão quantificada irregular]--> P.all
+P.do --agente [A]--> P.man
+P.do --pessoa afetada/favorecida [A função; M identidade]--> P.her2 = Ṙut
+P.all --totalidade sugerida [M]--> ações
+
+Certeza e limite:
+O quantificador já constitui suporte nominal expresso; não se trata do
+mesmo encaixe de 2:17. A relativa restringe/identifica a totalidade relevante
+das ações, não exige inventar um objeto físico. São ações como conteúdo de
+relato, embora a construção não seja uma simples completiva de que + oração.
+As duas ocorrências de ela têm referentes distintos. Corrigir a relativa
+sem preservar isso poderia fazer Bôaz agir para Noomí no lugar de Ṙut.
+O sujeito pós-verbal homem pertence a fazer, não a contar. A valência de
+ambos os verbos e a estrutura interna são necessárias para recuperar o grafo.
+
+7. RUT 1:6 — CONTROLE DE CONTEÚDO PROPOSICIONAL E DE CAUSA
+
+Evidência portuguesa: debug, linha 10, "porque escutou em campo Moáv
+porque castigou Yehvá povo dele para dar para eles pão".
+
+Âncoras e estrutura:
+- Retornar @RUT.1.6.4.2; כי @RUT.1.6.7.1, 3588/C;
+  ouvir @RUT.1.6.8.1, Vqp3fs.
+- Segundo כי @RUT.1.6.11.1, 3588/C, introduz a oração com
+  פקד @RUT.1.6.12.1 e Yehvá @RUT.1.6.13.1.
+- את @RUT.1.6.14.1 marca o objeto povo @RUT.1.6.15.1–RUT.1.6.15.2;
+  não há אשר nem relativa nominal nessa sequência.
+- Dar @RUT.1.6.16.2, Vqc, precedido de ל @RUT.1.6.16.1;
+  destinatários @RUT.1.6.17.1–RUT.1.6.17.2; pão @RUT.1.6.18.1.
+
+Nós e grafo da fonte:
+O.naomi = participante contextual; O.hear = ouvir; O.return = retornar;
+O.god = Yehvá; O.people = povo; O.attend = visitar/atender, leitura
+  contextual de פקד; O.give = dar; O.bread = pão/alimento;
+O.news = proposição sobre a ação divina e o fornecimento de alimento.
+O.return --participante principal [A para 3fs; M identidade]--> O.naomi
+O.return --motivação [A/M; primeiro כי]--> O.hear
+O.hear --experienciadora [A para 3fs; M identidade]--> O.naomi
+O.hear --conteúdo proposicional [A; segundo כי]--> O.news
+O.news --predicado principal [A estrutura; M acepção]--> O.attend
+O.attend --agente [A]--> O.god
+O.attend --pessoas atendidas [A objeto; M nuance lexical]--> O.people
+O.give --agente controlado [M]--> O.god
+O.give --destinatários [A função; M correferência]--> O.people
+O.give --tema [A]--> O.bread
+O.attend --desdobramento/finalidade contextual [M]--> O.give
+
+Nós e grafo português:
+P.hear = "escutou"; P.punish = "castigou";
+P.because1/P.because2 = as duas ocorrências de "porque".
+retorno --justificação reconhecível [M]--> P.hear, via P.because1
+P.hear --conteúdo ouvido [?]--> proposição de P.punish
+P.hear --causa sugerida superficialmente [M]--> P.punish, via P.because2
+P.punish --agente [A]--> Yehvá
+P.punish --objeto [A]--> povo dele
+"dar" --destinatários [A forma; M identidade]--> "eles"
+"dar" --tema [A]--> pão
+
+Certeza e limite:
+O primeiro כי justifica o retorno; o segundo apresenta o que foi ouvido.
+Transformar ambos em causa perde o encaixe de conteúdo. Não há lacuna de
+objeto interno que obrigue recuperar uma coisa por relativa nominal: a
+oração de פקד tem agente e objeto próprios. O ato de ouvir é externo à
+proposição ouvida. A sequência את + nome aqui é controle de objeto nominal
+simples, não gatilho para uma oração relativa.
+A escolha "castigou" também interfere na coerência da notícia favorável;
+não seria corrigida por tratar conectores. O valor lexical exato de פקד e
+a relação do infinitivo com ele não são encerrados sem estudo adicional.
+
+8. CONTRASTES QUE A ESPECIFICAÇÃO PRECISA PRESERVAR
+
+Resumo dos tipos de referente e das funções:
+- 2:17: produto material; objeto de bater, internamente objeto de colher.
+- 2:18a: produto material; objeto de ver, internamente objeto de colher;
+  sujeito externo e sujeito interno diferentes por contexto.
+- 2:18b: resto; tema de dar, internamente objeto de deixar sobrar.
+- 2:19a: pessoa como leitura favorecida, com alternativa de ações registrada;
+  participante identificado no relato, retomado internamente por com + sufixo.
+- 2:19b: homem antecedente expresso, retomado como associado de trabalhar.
+- 3:4a: lugar antecedente expresso, objeto de saber e localização de deitar.
+- 3:4b: ação a realizar, conteúdo de instrução e ação da interlocutora.
+- 3:16: totalidade quantificada de ações, conteúdo de relato, com agente
+  interno e beneficiária/pessoa afetada distintos da locutora/destinatária.
+- 1:6: proposição ouvida introduzida por כי, distinta da causa do retorno.
+
+Amostra contém cinco pares imediatamente adjacentes 853/To + 834/Tr:
+2:17; duas ocorrências em 2:18; primeira relativa de 2:19; última de 3:4.
+Eles não selecionam uma única classe semântica de referente. Em 3:16 há
+quantificador interveniente; em 3:4a há artigo e nome antecedente. Em 2:19b
+há antecedente lexical e retomada pronominal, sem aquele par imediato.
+
+Antes de escolher uma realização, explicitar:
+1. O predicado externo e a função que o constituinte ocupa nele.
+2. Se existe antecedente lexical, quantificador ou referente recuperado
+   pela relativa; proximidade de palavras sozinha não prova antecedência.
+3. A função interna: objeto, participante de complemento preposicional,
+   localização ou ação/conteúdo. Marcador de objeto externo não a determina.
+4. O sujeito de cada oração, inclusive mudanças entre mulheres com a mesma
+   flexão de gênero/número e entre relato e fala direta.
+5. Retomadas como שם ou עם + sufixo, que já preenchem funções internas.
+6. Se o português gerado permite uma leitura de proposição ou de causa onde
+   se pretende entidade/ação, e vice-versa.
+
+Não se deriva deste registro uma regra universal de inserção nominal após
+את, de tradução fixa de אשר ou de substituição de todo כי por um único
+conector. A adjacência é indício formal a testar junto à construção, não
+prova suficiente da função nem da realização adequada em português.
+
+9. LIMITES DE COBERTURA E CERTEZA
+
+Seis versos selecionados, sem inventário exaustivo do livro. As referências,
+as categorias dos tokens citados e os cinco pares adjacentes focais foram
+conferidos no TSV. A checagem de existência/ordem não valida por si só as
+correferências, limites de oração ou interpretações concorrentes.
+
+Não foram consultados implementação, léxicos externos ou aparato textual.
+A base de commit é informação recebida, não auditoria executada. O TSV
+oferece morfologia e glosas, mas não árvore de dependências; em especial,
+a glosa "whom" de 2:19 apoia, sem provar sozinha, a leitura humana.
+
+Não se fornecem versos prontos nem se certifica uma correção futura. Permanecem
+abertas a análise alternativa de 2:19a, a realização de conteúdo instrucional
+em 3:4b e escolhas lexicais que não se resolvem pela classificação das relativas.
