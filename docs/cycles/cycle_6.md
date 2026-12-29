@@ -39,3 +39,12 @@ de menos 12 horas integra o encerramento.
 Implementação concluída e suíte completa aprovada. ARQUITETO e DESENVOLVEDOR_2 aprovaram sem bloqueadores ou
 correções obrigatórias. D2 executou testes focais e controles C1–C5; coordenação executou `go vet ./tools/biblia/...`:
 tudo aprovado. A alteração de produção é exclusivamente a extensão lexical agrupada.
+
+## Implementação e validação
+
+- Implementação commitada em `a250f04`.
+- Build e comparação técnica aprovados: 16 traduções em 12 versículos, 2.025 segmentos e 73 versículos preservados;
+  metadados, tokens e dados intactos; formatos consistentes.
+- Avaliação linguística aprovada estritamente como realização pessoal local, mantendo explícitos os limites de
+  existência, nomeação e pertencimento, sem aprovação semântica completa dessas orações.
+  Detalhes em `cycle_6_validation.md`.

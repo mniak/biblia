@@ -2,7 +2,7 @@
 
 - **Papel:** LINGUISTA_ESPECIFICADOR.
 - **Registro:** 2026-12-29_08-13.
-- **Estado:** concluída para design; resultado futuro ainda não validado.
+- **Estado:** aprovação linguística estritamente local após implementação `a250f04` e comparação independente com a baseline C6. Confirmadas 16 mudanças em 12 versículos e controles C1–C5 preservados; as dívidas interpretativas de existência, nomeação e pertencimento continuam abertas. Evidência no [parecer de validação](../reviews/LINGUISTA_ESPECIFICADOR/cycle_6_2026-12-29_08-13.md#validação-linguística-independente-após-a250f04).
 - **Pacote:** uma regra, **C6-LAMED**, para realização pessoal local de `3807a/R + 2967a/Sp1cs` sob `para`.
 
 ## 1. Decisão e objetivo exato
@@ -15,7 +15,7 @@ Escolho somente **3807a/R + 2967a/Sp1cs**, realizando `para meu → para mim` em
 
 Alternativas adiadas: `entre mim` teria um ganho menor claro; `comigo` teria dois ganhos contextuais, mas exige fusão, alteração de dois segmentos e prefixo C em um caso. Não acumular essas alternativas neste pacote.
 
-Conferência independente dos tokens/glosas confirmou **16 pares**, em **12 versículos**, todos `para/meu`, palavra de dois segmentos H com índices 1/2. Em `RUT.3.17.6.1` a preposição tem pausa. A previsão de 16 mudanças ainda depende da implementação e validação posterior.
+Na baseline anterior à implementação, conferência independente dos tokens/glosas confirmou **16 pares**, em **12 versículos**, todos `para/meu`, palavra de dois segmentos H com índices 1/2. Em `RUT.3.17.6.1` a preposição tem pausa. A previsão de 16 mudanças foi confirmada na validação posterior.
 
 ## 2. Predicado fonte e palavra inteira
 
@@ -127,3 +127,9 @@ Reler todos os 12, especialmente existência em 1:11–12, nomeação em 1:20–
 Domínio, matriz, nova precedência e integração estão fechados; o ARQUITETO pode definir o design mínimo da extensão lexical autorizada. Não há filtro semântico a inventar nem pendência linguística para iniciar esse recorte.
 
 Continuam adiados entre/mim, comigo, outras preposições, plural/segunda pessoa, construções de ter, pertencimento, nomeação, clíticos, relativas, pontuação e formas verbais explícitas. A nova autorização substitui o adiamento formal de 3807a de C5, não suas ressalvas de semântica oracional. Não preencher tabelas, glossário ou verbos.
+
+## 9. Resultado da validação
+
+C6-LAMED aprovada somente como realização pessoal local sob `para`. A comparação independente confirmou exatamente o manifesto, 2.025 registros e 73 versículos intactos, demais campos preservados e cobertura 1.883/2.041 inalterada. Os controles C1–C5 foram mantidos, incluindo a pausa de 3:17 e os três resultados 413/C5.
+
+Relidos os 12 versículos, não se demonstrou regressão além dos riscos de construção expressamente aceitos na seção 5. Em 1:20–21, a leitura de convocação/benefício continua possível; em 2:21, destinação e correferência indevida podem ficar mais salientes. Esses trechos **não recebem aprovação de fidelidade oracional**, pertencimento ou nomeação. Não foi solicitada correção adicional para o pacote formal; persistem as tarefas de reestruturação e avaliação contextual registradas no parecer. Controles sintéticos de abstenção não são demonstrados integralmente pelo corpus.
