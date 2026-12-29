@@ -1,0 +1,322 @@
+GRAFOS SEMÂNTICOS — CICLO 7 — 2026-12-29_08-25
+Papel: LINGUISTA_AUXILIAR
+Destinatário: LINGUISTA_ESPECIFICADOR
+
+1. FONTES, ESCOPO E CONVENÇÕES
+
+Base informada: 16fe88b. Artefatos atuais examinados:
+gen/output/debug/RUT.md e gen/intermediate/1-tokens/RUT.tsv.
+Amostra: RUT 1:8, 1:11, 1:17, 1:20 e 2:21.
+Foco: complemento pessoal com Sp1cs em trato/companhia, contraste com entre,
+controles nominais e limites semânticos da realização atual de ל + Sp1cs.
+
+O.* = nó da fonte; P.* = nó do português.
+A --relação [grau]--> B = aresta semântica.
+[A] = evidência direta da forma, segmentação ou construção local.
+[M] = interpretação contextual, pragmática ou idiomática.
+[?] = relação ou referente não recuperável com segurança na superfície.
+Papel gramatical e identidade podem ter graus distintos.
+Referências @RUT... reproduzem o campo ref do TSV. Hospedeiro intrapalavra
+é o elemento ao qual o sufixo está ligado, não qualquer palavra próxima.
+
+Distinguem-se três níveis de avaliação:
+- Forma pessoal: a expressão designa uma pessoa como complemento, em vez
+  de apresentar um possessivo sem núcleo ou um pronome de outra função?
+- Ligação sintática: o complemento está ligado ao predicado ou ao sintagma
+  correto, com suas dependências preservadas?
+- Função semântica: recuperam-se companhia, trato, pessoa nomeada, afetação
+  ou pertencimento, conforme a construção?
+Acerto no primeiro nível não garante os dois seguintes.
+
+Este registro não decide fusão de preposição e pronome, sua representação
+interna nem consumo de tokens antes de um contrato de realização. As
+citações curtas são evidência, não versos corrigidos. Não se fixa tratamento
+de segunda pessoa nem uma substituição global de meu por pronome pessoal.
+
+2. RUT 1:8 — TRATO COM A LOCUTORA, NÃO COPARTICIPAÇÃO AUTOMÁTICA
+
+Evidência portuguesa: debug, linha 12, "como que fizestes com o que morrem
+e com meu"; controles "nora dela" e "casa mãe dela".
+
+Hospedeiros:
+- @RUT.1.8.19.3 Sp1cs liga-se a @RUT.1.8.19.2 עִמָּדִ, 5978/R.
+  A conjunção @RUT.1.8.19.1 está na mesma palavra, mas não hospeda o sufixo.
+- @RUT.1.8.17.1 עם, 5973/R, rege o sintagma dos mortos, sem sufixo.
+- @RUT.1.8.13.2 Sp2mp liga-se a @RUT.1.8.13.1 עם, 5973/R:
+  controle de outra pessoa, na ação desejada de Yehvá.
+- @RUT.1.8.4.2 Sp3fs liga-se ao nome noras @RUT.1.8.4.1, Ncfpc.
+- @RUT.1.8.9.2 Sp3fs liga-se ao nome mãe @RUT.1.8.9.1, Ncfsc.
+
+Nós e grafo da fonte:
+O.naomi = Noomí, locutora (@RUT.1.8.2.1).
+O.daughters = duas noras (@RUT.1.8.3.2–RUT.1.8.4.2).
+O.act = fazer/agir (@RUT.1.8.16.1, Vqp2mp).
+O.dead = os mortos (@RUT.1.8.18.1–RUT.1.8.18.2).
+O.daughters --noras de [A função; M identidade]--> O.naomi
+O.act --agentes [A para 2pl; M identidade]--> O.daughters
+O.act --pessoas com quem se agiu [A]--> {O.dead, O.naomi}
+ação desejada (@RUT.1.8.11.1) --comparação [A]--> O.act
+  (@RUT.1.8.15.1–RUT.1.8.15.2)
+
+Nós e grafo português:
+P.act = "fizestes"; P.dead = "o que morrem"; P.mine = "com meu".
+P.act --agentes [A para plural; M identidade]--> interlocutoras
+P.act --pessoa final do trato [?]--> P.mine
+P.mine --núcleo nominal elíptico possível [?]--> não fornecido pela fonte
+"nora dela" --parentesco [A função; M identidade]--> Noomí
+
+Certeza e limites:
+A primeira pessoa é participante pessoal do trato. A locutora não deve
+virar, só por estar introduzida por com, coagente das ações das noras.
+O hospedeiro 5978 está anotado separadamente de 5973: podem sustentar
+relações próximas nesta construção, mas os identificadores não se fundem
+por identidade da palavra-alvo portuguesa.
+Os controles nominais têm ligação possessiva/relacional legítima. O caso
+Sp2mp não autoriza escolher tratamento ou estender automaticamente a
+realização de primeira pessoa a todos os sufixos de עם.
+
+3. RUT 1:11 — COMPANHIA VERSUS CONTROLES NOMINAIS E EXISTÊNCIA
+
+Evidência portuguesa: debug, linha 15, "ireis com meu"; "filha meu";
+"se novamente para mim filho em corpo meu".
+
+Hospedeiros:
+- @RUT.1.11.7.2 Sp1cs liga-se a @RUT.1.11.7.1 עִמִּ, 5973/R.
+- @RUT.1.11.9.2 Sp1cs liga-se a @RUT.1.11.9.1 לִ, 3807a/R.
+- @RUT.1.11.4.2 Sp1cs liga-se ao nome filhas @RUT.1.11.4.1, Ncfpc.
+- @RUT.1.11.11.3 Sp1cs liga-se ao nome ventre/entranhas
+  @RUT.1.11.11.2, Ncmpc, dentro de [R @RUT.1.11.11.1 + N + Sp].
+
+Nós e grafo da fonte:
+O.naomi = Noomí (@RUT.1.11.2.1); O.daughters = interlocutoras contextuais.
+O.go = ir (@RUT.1.11.6.1, Vqi2fp); O.sons = filhos (@RUT.1.11.10.1).
+O.womb = ventre/entranhas; O.exist = existência/disponibilidade interrogada.
+O.go --agentes [A para 2fp; M identidade]--> O.daughters
+O.go --companhia [A função; M identidade]--> O.naomi
+O.daughters --tratamento filial de [A forma; M função afetiva]--> O.naomi
+O.womb --vínculo corporal [A função; M identidade]--> O.naomi
+O.exist --entidades consideradas [A]--> O.sons
+O.exist --polo pessoal/possuidora [A/M]--> O.naomi
+O.sons --localização no cenário [A]--> O.womb
+O.exist --modalidade [A interrogativa; M retórica]--> pergunta
+  (@RUT.1.11.8.1 Ti; @RUT.1.11.8.2 ainda)
+
+Nós e grafo português:
+P.go = "ireis"; P.with = "com meu"; P.for = "para mim".
+P.children = "filha meu"; P.body = "corpo meu".
+P.go --companhia [?]--> P.with
+P.children --vínculo nominal sugerido [M; concordância defeituosa]--> locutora
+P.body --vínculo nominal corporal [A função; M identidade]--> locutora
+P.for --pessoa designada [A função pessoal; M identidade]--> locutora
+"se novamente ... filho" --existência associada a P.for [?]--> filhos
+
+Certeza e limites:
+Neste verso, עם introduz companhia no deslocamento, não a pessoa tratada
+por uma ação como em 1:8. Os dois exemplos podem exigir forma pessoal
+sem receber a mesma etiqueta semântica.
+O atual "para mim" torna reconhecível a forma pessoal, mas não completa
+a construção existencial nem sua pergunta retórica. Não é evidência de
+evento de entrega de filhos. O nome filhos @RUT.1.11.10.1 é Ncmpa e não
+tem Sp1cs; já os nomes dos controles têm sufixo nominal expresso.
+O texto não afirma gravidez; o vocativo filhas não prova parentesco biológico.
+
+4. RUT 1:17 — ENTRE DUAS PESSOAS VERSUS AFETAÇÃO
+
+Evidência portuguesa: debug, linha 21, "fará Yehvá para mim";
+"separará entre meu e entre seu".
+
+Hospedeiros:
+- @RUT.1.17.15.2 Sp1cs liga-se a @RUT.1.17.15.1 בֵּינִ, 996/R.
+- @RUT.1.17.16.3 Sp2fs liga-se a @RUT.1.17.16.2 בֵינֵ, 996/R,
+  depois de conjunção @RUT.1.17.16.1 na mesma palavra.
+- @RUT.1.17.9.2 Sp1cs liga-se a @RUT.1.17.9.1 לִ, 3807a/R.
+
+Nós e grafo da fonte:
+O.ruth = locutora contextual; O.naomi = interlocutora contextual.
+O.do = fazer (@RUT.1.17.7.1); O.god = Yehvá (@RUT.1.17.8.1).
+O.separate = separar (@RUT.1.17.14.1); O.death = morte (@RUT.1.17.13.2).
+O.do --agente [A]--> O.god
+O.do --pessoa afetada [A função; M identidade]--> O.ruth
+O.separate --causador [A]--> O.death
+O.separate --primeiro participante [A função; M identidade]--> O.ruth
+O.separate --segundo participante [A função; M identidade]--> O.naomi
+
+Nós e grafo português:
+P.for = "para mim"; P.between1 = "entre meu"; P.between2 = "entre seu".
+"fará" --complemento pessoal reconhecível [A forma; M papel contextual]-->
+  P.for = locutora
+"separará" --extremos pessoais [?]--> {P.between1, P.between2}
+
+Certeza e limites:
+A forma pessoal já reconhecível após para não corrige os extremos de entre.
+Os extremos são as mulheres, não bens delas. Entre expressa uma relação
+com dois participantes e não pode ser tratado semanticamente como companhia.
+O tratamento da segunda pessoa permanece aberto. Melhorar apenas o primeiro
+extremo não justificaria declarar resolvida toda a relação de separação.
+A fórmula com fazer admite pessoa afetada sem benefício obrigatório.
+"Para mim" não determina sua interpretação exata; conteúdo da autoimprecação
+e alcance de כי @RUT.1.17.12.1 não são encerrados por esta análise.
+
+5. RUT 1:20 — RISCO RESIDUAL DE NOMEAÇÃO APÓS A MUDANÇA PARA MIM
+
+Evidência portuguesa: debug, linha 24, "não chameis para mim Noomí";
+"chamai para mim Mará"; "revoltou Chadáy para mim muito".
+
+Hospedeiros:
+- @RUT.1.20.5.2 Sp1cs liga-se a @RUT.1.20.5.1 לִ, 3807a/R.
+- @RUT.1.20.8.2 Sp1cs liga-se a @RUT.1.20.8.1 לִ, 3807a/R.
+- @RUT.1.20.13.2 Sp1cs liga-se a @RUT.1.20.13.1 לִ, 3807a/R.
+Os três têm o mesmo hospedeiro lexical e a mesma pessoa; os dois primeiros
+integram nomeação, o último uma construção de afetação.
+
+Nós e grafo da fonte:
+O.speaker = Noomí, locutora por continuidade com 1:19.
+O.audience = destinatárias femininas plurais (@RUT.1.20.2.2, Sp3fp).
+O.callOld = chamar (@RUT.1.20.4.1, Vqj2fp).
+O.callNew = chamar (@RUT.1.20.7.1, Vqv2fp).
+O.oldName = Noomí (@RUT.1.20.6.1); O.newName = Mará (@RUT.1.20.9.1).
+O.bitter = causar amargura (@RUT.1.20.11.1, Vhp3ms).
+O.shaddai = Chadáy (@RUT.1.20.12.1).
+O.callOld --modalidade [A; אל @RUT.1.20.3.1]--> diretiva negativa
+O.callNew --modalidade [A]--> diretiva afirmativa
+{O.callOld, O.callNew} --agentes interpeladas [A para 2fp]--> O.audience
+O.callOld --pessoa nomeada [A função; M identidade]--> O.speaker
+O.callOld --nome atribuído [A]--> O.oldName
+O.callNew --pessoa nomeada [A função; M identidade]--> O.speaker
+O.callNew --nome atribuído [A]--> O.newName
+O.bitter --causador [A]--> O.shaddai
+O.bitter --pessoa afetada [A função; M identidade]--> O.speaker
+
+Nós e grafo português:
+P.callOld = "não chameis"; P.callNew = "chamai";
+P.me = "para mim", nas duas construções de chamar.
+P.callOld/P.callNew --pessoa designada pelo complemento [A forma]--> locutora
+P.callOld/P.callNew --pessoa nomeada [? sem reparar a regência]--> locutora
+"Noomí"/"Mará" --nomes atribuídos prováveis [M; contraste contextual]-->
+  locutora
+P.callOld/P.callNew --beneficiária de eventual convocação [?; leitura alternativa]-->
+  locutora
+"revoltou" --pessoa afetada pretendida [M pelo contexto]--> "para mim"
+
+Certeza e limites:
+O problema residual não é desconhecimento da primeira pessoa: mim a marca
+regularmente. A sequência chamar para alguém + nome pode sugerir convocar
+uma pessoa para outra, em vez de atribuir nome à própria locutora. Não se
+afirma que todo leitor escolherá essa leitura; registra-se que a ligação
+de nomeação não fica garantida pela forma pessoal isolada.
+Os nomes seguintes são predicativos na análise semântica da nomeação, não
+novas pessoas a serem chamadas em benefício de Noomí. O terceiro לי não
+pertence à nomeação e não deve receber essa mesma função por repetição.
+Este é limite observável do resultado atual, não prova de regressão causada
+pelo ciclo 6: a construção anterior também era inadequada. Não foi auditado
+o código nem isolada causalmente a mudança. Não se propõe corrigir o verso
+inteiro como parte da realização de com + Sp1cs.
+
+6. RUT 2:21 — PERTENCIMENTO AINDA TRUNCADO E CENTROS DE FALA DISTINTOS
+
+Evidência portuguesa: debug, linha 50, "disse para mim";
+"com o menino que para mim colarás"; "colheita que para mim".
+
+Hospedeiros:
+- @RUT.2.21.7.2 Sp1cs liga-se a @RUT.2.21.7.1 אֵלַ, 413/R:
+  destinatária de dizer no relato de Ṙut.
+- @RUT.2.21.11.2 Sp1cs liga-se a @RUT.2.21.11.1 לִ, 3807a/R.
+- @RUT.2.21.20.2 Sp1cs liga-se a @RUT.2.21.20.1 לִ, 3807a/R.
+  Os dois últimos estão nas relativas אשר @RUT.2.21.10.1 e
+  @RUT.2.21.19.1, dentro da fala citada de Bôaz.
+- @RUT.2.21.8.1 עם, 5973/R, rege o sintagma dos trabalhadores, não Sp1cs.
+- Trabalhadores @RUT.2.21.9.2, Ncmpa, e colheita @RUT.2.21.18.2,
+  Ncmsa, não hospedam os sufixos de primeira pessoa: pertencimento é função
+  da construção relativa, não morfologia nominal possessiva desses nomes.
+
+Nós e grafo da fonte:
+O.ruth = locutora do relato (@RUT.2.21.2.1); O.boaz = locutor citado contextual.
+O.say = dizer (@RUT.2.21.6.1); O.workers = trabalhadores;
+O.harvest = colheita; O.stay = permanecer junto (@RUT.2.21.12.1, Vqi2fs).
+O.say --locutor [A para 3ms; M identidade]--> O.boaz
+O.say --destinatária [A função; M identidade]--> O.ruth
+O.workers --associação/pertencimento [A relação; M identidade e natureza]-->
+  O.boaz
+O.harvest --pertencimento/âmbito produtivo [A relação; M identidade]--> O.boaz
+O.stay --participante interpelada [A para 2fs; M identidade]--> O.ruth
+O.stay --grupo de companhia [A]--> O.workers
+O.stay --limite temporal [A]--> término da colheita
+  (@RUT.2.21.13.1–RUT.2.21.18.2)
+
+Nós e grafo português:
+P.me1 = "para mim" após disse; P.me2/P.me3 = "para mim" nas relativas.
+P.workers = "o menino"; P.harvest = "colheita"; P.stay = "colarás".
+"disse" --destinatária [A forma/função; M identidade]--> P.me1 = Ṙut
+P.workers --vínculo relativo incompleto [?]--> P.me2
+P.harvest --vínculo relativo incompleto [?]--> P.me3
+P.me2/P.me3 --referente da primeira pessoa [? sem reconstruir citação]-->
+  locutor citado
+P.stay --grupo de companhia sugerido [M]--> P.workers
+P.stay --alvo alternativo sugerido [?; ligação superficial de "para mim"]-->
+  P.me2
+
+Certeza e limites:
+As três formas mim são pessoais. A primeira refere-se a Ṙut; as duas
+seguintes referem-se a Bôaz, porque muda o centro de fala. Forma correta
+não resolve correferência por si só. A saída não explicita a fronteira da
+citação com clareza suficiente para tratá-la como marca inequívoca.
+"Que para mim" não predica regularmente pertencimento. Pode induzir
+destinação/benefício ou ligação ao verbo seguinte, sem que a fonte torne
+Bôaz alvo direto do permanecer junto. O alvo de companhia é o grupo de
+trabalhadores; Bôaz é a pessoa a quem esse grupo está associado.
+A associação laboral não estabelece propriedade literal de pessoas.
+Nenhum evento de transferência é expresso pelas duas relativas. Resolver
+forma pessoal não equivale a resolver a relativa, o plural de trabalhadores
+ou o pertencimento. Trata-se de risco residual documentado, não demonstração
+de deterioração global em comparação com a versão anterior.
+
+7. IMPLICAÇÕES PARA UM CONTRATO, SEM DECIDIR FUSÃO
+
+Contrastes que o contrato precisa conseguir representar:
+- 5978/R + Sp1cs (1:8): pessoa com quem as noras agiram, não agente adicional.
+- 5973/R + Sp1cs (1:11): companhia no deslocamento, não objeto possuído.
+- 996/R + Sp1cs (1:17): um dos dois participantes de separação, não companhia.
+- N + Sp1cs (1:11): vínculo nominal corporal ou vocativo, não complemento
+  direto da preposição inicial de uma palavra composta.
+- 3807a/R + Sp1cs: pode integrar afetação, posse existencial, nomeação ou
+  pertencimento, sem mudar de classe morfológica do hospedeiro.
+
+Aspectos que devem permanecer separados na avaliação:
+1. Reconhecimento de pessoa, número e hospedeiro.
+2. Realização formal portuguesa da sequência, inclusive se um contrato
+   posterior optar por uma unidade ou várias unidades de saída.
+3. Preservação de conjunções e de todas as relações presentes; em 1:8, o
+   conjunto tem conjunção antes da preposição, que não pode desaparecer.
+4. Regência da construção e identificação do papel semântico.
+5. Resolução do referente no nível correto de discurso.
+
+Os grafos não escolhem entre fusão, composição ou outra representação no
+gerador. Caso o contrato adote realização conjunta, ela deverá continuar
+rastreável aos subtokens pertinentes e preservar a conjunção, sem duplicar
+ou apagar o participante. Isso é requisito de preservação, não decisão
+de algoritmo, arquitetura ou conjunto de lemas a tratar.
+
+Não basta uma verificação textual de ausência de "com meu": ela não
+detectaria troca de agente/alvo, perda de conjunção, aplicação a um sufixo
+nominal ou resolução de primeira pessoa no locutor errado. Tampouco basta
+a presença de mim para certificar nomeação ou pertencimento, como mostram
+1:20 e 2:21. Os critérios de sucesso devem dizer qual nível está sendo
+avaliado antes de interpretar um resultado local como correção semântica.
+
+8. COBERTURA, CERTEZA E LIMITES
+
+Cinco trechos, dois exemplos de com + Sp1cs (lemas 5978 e 5973), um de
+entre + Sp1cs (996), controles nominais e casos atuais de 3807a/R + Sp1cs.
+Referências, pares intrapalavra e morfologia dos hospedeiros foram verificados
+no TSV. Não é levantamento exaustivo do livro, de todo עם ou de todas as
+formas pessoais portuguesas. A glosa inglesa não substitui análise sintática.
+
+A base de commit é informação recebida, não auditoria executada. Foram
+lidos os artefatos atuais, sem examinar implementação, regenerar resultados
+ou atribuir causa técnica às mudanças observadas. Não houve consulta a
+léxicos externos, variantes ou aparato textual.
+
+Permanecem abertas a interpretação precisa do juramento, escolhas lexicais
+como agir/colar e a realização final das relativas. A separação entre forma
+pessoal e função semântica permite documentar melhora local sem declarar
+resolvido o verso inteiro, nem chamar todo problema remanescente de regressão.
