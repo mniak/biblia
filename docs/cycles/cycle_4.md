@@ -46,3 +46,11 @@ e tabelas preservados no mesmo local com prefixo `biblia-cycle-4-`.
 Implementação concluída; suíte completa aprovada pelo DESENVOLVEDOR. ARQUITETO e DESENVOLVEDOR_2 aprovaram
 sem bloqueadores ou correções obrigatórias. D2 executou testes focais C4 e controles C1–C3 com sucesso.
 Coordenação executou `go vet ./tools/biblia/...` e conferiu hashes de dados `.tsv`/`.yaml`: tudo aprovado.
+
+## Implementação e validação
+
+- Implementação commitada em `c8f1545`.
+- Build e comparação técnica aprovados: nove traduções em oito versículos, 2.032 segmentos e 77 versículos
+  preservados; tokens, dados e metadados intactos; formatos consistentes.
+- Avaliação linguística local aprovada sem correções; 30 elegíveis e 56 nominais C3 confirmados.
+  Detalhes em `cycle_4_validation.md`.

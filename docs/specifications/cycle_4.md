@@ -2,7 +2,7 @@
 
 - **Papel:** LINGUISTA_ESPECIFICADOR.
 - **Registro:** 2026-12-29_07-47.
-- **Estado:** concluída para design; resultado futuro ainda não validado.
+- **Estado:** aprovação linguística local após implementação `c8f1545` e comparação independente com a baseline do ciclo 4. Confirmadas nove mudanças em oito versículos, 21 pares estáveis e controles C1/C2/C3 preservados; evidência no [parecer de validação](../reviews/LINGUISTA_ESPECIFICADOR/cycle_4_2026-12-29_07-47.md#validação-linguística-independente-após-c8f1545).
 - **Pacote:** uma regra, **C4-PREP**, para complemento pessoal de terceira pessoa após preposição realizada como `para/com`.
 
 ## 1. Seleção e fundamento
@@ -139,3 +139,9 @@ A validação linguística deve reler os oito versículos e contrastes: pessoa a
 Adiadas primeira/segunda pessoa, outros alomorfes, outros lemas/prefixos, contrações/fusões, preposições compostas, relações de posse com לִי, comparativos, objetos verbais, infinitivos e relativas. As quatro proibições explícitas continuam protegidas por C2, sem preenchimento de verbos. Pontuação de 3:11 e ambiguidade de 2:18 permanecem pendências independentes.
 
 Domínio, matrizes, precedência e composição estão decididos. O ARQUITETO pode definir a integração mínima e o reuso privado de validação sem ampliar contratos; eventual inviabilidade concreta deve voltar ao especificador. Não há decisão linguística em aberto para iniciar o design deste recorte.
+
+## 8. Resultado da validação
+
+C4-PREP aprovada localmente, sem correção adicional solicitada. A comparação independente confirmou os 30 pares elegíveis, nove mudanças do manifesto e 21 pares já corretos preservados. Permanecem iguais os 56 resultados nominais C3, os controles C1/C2, os 2.032 demais segmentos, 77 versículos e todos os campos não autorizados; cobertura 1.883/2.041 inalterada.
+
+A aprovação cobre a realização pessoal após preposição, não a regência completa, a identificação dos referentes ou as predicações e relativas restantes. Os casos sintéticos de abstenção e generalidade não são demonstrados integralmente pelo corpus de Rute.
