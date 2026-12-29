@@ -34,8 +34,10 @@ func MarkerOf(current, previous SourceSegment) Marker {
 	return NoMarker
 }
 
+const verbStems = "qNpPhHtQoOrmMkKilLfDjucvz"
+
 func imperative(morph string) bool {
-	return len(morph) == 6 && morph[0] == 'V' && strings.ContainsRune("qNpPhHtQoOrmMkKilLfDjucvz", rune(morph[1])) &&
+	return len(morph) == 6 && morph[0] == 'V' && strings.ContainsRune(verbStems, rune(morph[1])) &&
 		morph[2] == 'v' && morph[3] == '2' &&
 		(morph[4] == 'm' || morph[4] == 'f') && (morph[5] == 's' || morph[5] == 'p')
 }

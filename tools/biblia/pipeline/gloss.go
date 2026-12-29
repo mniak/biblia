@@ -24,6 +24,10 @@ var glossedHeader = []string{"ref", "lemma", "morph", "text", "translation", "pa
 
 // Gloss translates each token with the glossary of its language.
 func Gloss(tokens []Token, glossaries map[string][]GlossaryEntry, conjugator Conjugator) []Glossed {
+	return GlossWithConjugator(tokens, glossaries, func(int, Glossed) Conjugator { return conjugator })
+}
+
+func GlossWithConjugator(tokens []Token, glossaries map[string][]GlossaryEntry, selectConjugator func(index int, previous Glossed) Conjugator) []Glossed {
 	byLanguage := map[string]map[glossaryKey]string{}
 	for language, glossary := range glossaries {
 		byLanguage[language] = translationsByKey(glossary)
@@ -31,6 +35,11 @@ func Gloss(tokens []Token, glossaries map[string][]GlossaryEntry, conjugator Con
 	names := nameForms(tokens)
 	glossed := make([]Glossed, len(tokens))
 	for i, t := range tokens {
+		var previous Glossed
+		if i > 0 {
+			previous = glossed[i-1]
+		}
+		conjugator := selectConjugator(i, previous)
 		key := t.key()
 		translations := byLanguage[t.Language()]
 		translation := translations[key]

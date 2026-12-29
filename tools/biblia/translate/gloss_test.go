@@ -12,17 +12,17 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func markerConjugator(t *testing.T) pipeline.Conjugator {
+func markerConjugator(t *testing.T) (pipeline.Conjugator, func(string) pipeline.Conjugator) {
 	t.Helper()
 	tables, err := portuguese.ReadTables("../../../tables")
 	require.NoError(t, err)
 	conjugator, err := portuguese.Conjugator(tables)
 	require.NoError(t, err)
-	return conjugator
+	return conjugator, func(translation string) pipeline.Conjugator { return conjugator.WithNegativeJussive(translation) }
 }
 
 func TestGlossTokensMarkerPrecedenceAndPreservation(t *testing.T) {
-	conjugator := markerConjugator(t)
+	conjugator, negativeConjugator := markerConjugator(t)
 	tokens := []pipeline.Token{
 		{Ref: "EXO.2.3.1.1", Lang: "H", Lemma: "853", Morph: "To", Text: "אֵ֑ת"},
 		{Ref: "EXO.2.3.1.2", Lang: "H", Lemma: "+Sp3ms", Morph: "Sp3ms", Text: "וֹ"},
@@ -71,13 +71,13 @@ func TestGlossTokensMarkerPrecedenceAndPreservation(t *testing.T) {
 			for _, i := range []int{0, 3, 5} {
 				want[i].Translation = pipeline.Omit
 			}
-			got := glossTokens(tokens, glossaries, conjugator)
+			got := glossTokens(tokens, glossaries, conjugator, negativeConjugator)
 			assert.Equal(t, want, got)
 			assert.Equal(t, original, tokens)
 			assert.Equal(t, originalGlossary, glossary)
 			assert.Equal(t, "guarda", got[2].Translation)
 			assert.Equal(t, "escuta", got[4].Translation)
-			assert.Equal(t, got, glossTokens(tokens, glossaries, conjugator))
+			assert.Equal(t, got, glossTokens(tokens, glossaries, conjugator, negativeConjugator))
 			assert.True(t, got[0].Pause)
 			assert.NotEqual(t, tokens[6].Text, got[6].Text)
 			path := filepath.Join(t.TempDir(), "glossed.tsv")
@@ -90,7 +90,7 @@ func TestGlossTokensMarkerPrecedenceAndPreservation(t *testing.T) {
 }
 
 func TestGlossTokensMarkerLanguages(t *testing.T) {
-	conjugator := markerConjugator(t)
+	conjugator, negativeConjugator := markerConjugator(t)
 	glossary := []pipeline.GlossaryEntry{
 		{Lemma: "853", Class: pipeline.ClassParticle, Translation: "com"},
 		{Lemma: "1886j", Class: pipeline.ClassParticle, Translation: "para"},
@@ -107,13 +107,13 @@ func TestGlossTokensMarkerLanguages(t *testing.T) {
 				{Ref: "GEN.1.1.3.1", Lang: lang, Lemma: "1", Morph: "Vqv2ms"},
 				{Ref: "GEN.1.1.3.2", Lang: "H", Lemma: "1886j", Morph: "Sh"},
 			}
-			assert.Equal(t, pipeline.Gloss(tokens, glossaries, conjugator), glossTokens(tokens, glossaries, conjugator))
+			assert.Equal(t, pipeline.Gloss(tokens, glossaries, conjugator), glossTokens(tokens, glossaries, conjugator, negativeConjugator))
 		})
 	}
 }
 
 func TestGlossTokensImmediateHost(t *testing.T) {
-	conjugator := markerConjugator(t)
+	conjugator, negativeConjugator := markerConjugator(t)
 	for _, test := range []struct {
 		name        string
 		morphs      []string
@@ -138,15 +138,15 @@ func TestGlossTokensImmediateHost(t *testing.T) {
 			glossaries := map[string][]pipeline.GlossaryEntry{pipeline.Hebrew: {
 				{Lemma: "1886j", Class: pipeline.ClassParticle, Translation: "para"},
 			}}
-			got := glossTokens(tokens, glossaries, conjugator)
+			got := glossTokens(tokens, glossaries, conjugator, negativeConjugator)
 			assert.Equal(t, test.translation, got[len(got)-1].Translation)
 		})
 	}
-	assert.Empty(t, glossTokens(nil, nil, conjugator))
+	assert.Empty(t, glossTokens(nil, nil, conjugator, negativeConjugator))
 }
 
 func TestGlossTokensAssemblePausesAndFormats(t *testing.T) {
-	conjugator := markerConjugator(t)
+	conjugator, negativeConjugator := markerConjugator(t)
 	object := pipeline.Token{Lang: "H", Lemma: "853", Morph: "To", Text: "אֵ֑ת"}
 	paragogic := pipeline.Token{Lang: "H", Lemma: "1886j", Morph: "Sh", Text: "ה֑"}
 	verb := pipeline.Token{Lang: "H", Lemma: "8104", Morph: "Vqv2ms", Text: "שְׁמֹר"}
@@ -171,7 +171,7 @@ func TestGlossTokensAssemblePausesAndFormats(t *testing.T) {
 			for i := range test.tokens {
 				test.tokens[i].Ref = "GEN.1.1." + test.refs[i]
 			}
-			glossed := glossTokens(test.tokens, glossaries, conjugator)
+			glossed := glossTokens(test.tokens, glossaries, conjugator, negativeConjugator)
 			baseline := pipeline.Gloss(test.tokens, glossaries, conjugator)
 			for i, segment := range glossed {
 				assert.Equal(t, baseline[i].Pause, segment.Pause)
@@ -195,13 +195,13 @@ func TestGlossTokensAssemblePausesAndFormats(t *testing.T) {
 }
 
 func TestGlossTokensAssemblePreservesUntranslatedSuffix(t *testing.T) {
-	conjugator := markerConjugator(t)
+	conjugator, negativeConjugator := markerConjugator(t)
 	tokens := []pipeline.Token{
 		{Ref: "GEN.1.1.1.1", Lang: "H", Lemma: "853", Morph: "To", Text: "אֵת"},
 		{Ref: "GEN.1.1.1.2", Lang: "H", Lemma: "+Sp3ms", Morph: "Sp3ms", Text: "וֹ"},
 		{Ref: "GEN.1.1.2.1", Lang: "H", Lemma: "1", Morph: "Ncmsa", Text: "אָב"},
 	}
-	glossed := glossTokens(tokens, nil, conjugator)
+	glossed := glossTokens(tokens, nil, conjugator, negativeConjugator)
 	assert.Equal(t, pipeline.Omit, glossed[0].Translation)
 	assert.Empty(t, glossed[1].Translation)
 	assert.Empty(t, glossed[2].Translation)

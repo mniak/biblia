@@ -4,7 +4,7 @@
 
 | Pacote | Responsabilidade |
 |---|---|
-| `translate` | Comandos `build`, `serve`, `glossary` e composição da realização dos marcadores |
+| `translate` | Comandos `build`, `serve`, `glossary`, seleção contextual do conjugador e composição dos marcadores |
 | `site` | Gerador do site estático (modelos embutidos) |
 | `serve` | Servidor local com recarga automática |
 | `macula` | Baixa a tabela do MACULA e a divide em tokens |
@@ -12,7 +12,7 @@
 | `wordnet` | Sugere palavras para as glosas, cruzando dois wordnets |
 | `download` | Baixa dados de terceiros em versão fixa |
 | `pipeline` | Tokens, glossário, glosa, texto e USFM |
-| `hebrew` | Análise e transliteração hebraica; reconhecimento dos marcadores C1-OBJ e C1-PAR |
+| `hebrew` | Análise e transliteração hebraica; reconhecimento de C1-OBJ, C1-PAR e jussivo negativo C2-NEG |
 | `portuguese` | Tudo o que depende do português: conjugação, transliteração fonética e política de omissão dos marcadores |
 
 ## Uso
@@ -49,12 +49,29 @@ Na Vercel, o `vercel.json` roda `tools/vercel-build.sh`, que instala o Go se pre
 
 ## Realização dos marcadores
 
-Na glosa, `translate.glossTokens` aplica a política portuguesa sobre o resultado de `pipeline.Gloss`, antes de gravar
+Na glosa, `translate.glossTokens` aplica a política portuguesa sobre o resultado da glosa contextual, antes de gravar
 o TSV. `hebrew.MarkerOf` reconhece a função com idioma, lema, morfologia e contexto da fonte;
 `portuguese.OmitMarker` decide sua omissão. Somente `Translation` dos marcadores reconhecidos recebe `-`.
 O [design do ciclo 1](designs/cycle_1.md) define os limites e os controles de preservação.
 
+## Conjugação contextual
+
+`pipeline.GlossWithConjugator` seleciona um conjugador uma vez por token, recebendo o índice e a glosa anterior
+efetiva. `Gloss` mantém sua assinatura e delega com seleção constante. O pipeline transporta contexto sem conhecer
+as regras hebraicas ou a política portuguesa.
+
+Para C2-NEG, `translate.glossTokens` consulta `hebrew.NegativeJussive` com os antecessores imediatos e a pausa da
+negação. Quando a fonte é elegível, a adaptação de `WithNegativeJussive` fornece uma visão imutável do conjugador:
+somente a tradução negativa exatamente `não` ativa a política. Essa visão impede apenas a inserção automática da
+partícula no jussivo regular, inclusive no auxiliar passivo regular; formas preenchidas diretas, equivalentes ou
+herdadas continuam retornando antes desse caminho. Os mapas são compartilhados somente para leitura.
+
+As omissões C1 são aplicadas depois dessa glosa. Formatos, metadados e esquema TSV permanecem os mesmos. O
+[design do ciclo 2](designs/cycle_2.md) prevê três alterações no corpus atual e preserva quatro construções com
+formas explícitas de `ir`, `vir` e do auxiliar `ser`; a confirmação depende da validação após o build.
+
 ## Testes
 
 Cobrem a leitura do MACULA e de todo o AT, o download, o dicionário, preservação do glossário, classes e troncos, conjugação,
-passivos, exceções, transliteração, marcadores gramaticais, suas omissões e pausas, e o servidor local.
+passivos, exceções, transliteração, marcadores gramaticais, suas omissões e pausas, contexto negativo com preservação
+de formas preenchidas e isolamento entre ocorrências, e o servidor local.

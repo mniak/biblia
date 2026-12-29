@@ -48,6 +48,25 @@ As regras mantêm a grafia (*fiquei*, *comecei*, *vença*), mas o programa não 
 irregulares (*ser*, *vir*, *dizer*, *fazer* etc.) precisam de tabela em `verbs/`. O que não for infinitivo aparece exatamente como foi escrito. Depois do artigo, o
 particípio ativo vira *que* + presente (*o que julga*).
 
+**C2-NEG:** em uma construção hebraica reconhecida de `408/Tn` + jussivo, a geração regular deixa de acrescentar a
+partícula configurada de subjuntivo somente quando a tradução efetiva da negação é exatamente `não`, antes da
+capitalização. Vazio, `-`, `Não`, espaços extras ou qualquer outra expressão conservam o comportamento anterior.
+Os dois tokens precisam ser explicitamente hebraicos, adjacentes, em palavras consecutivas do mesmo versículo e
+ambos no segmento 1; a negação deve ser isolada e sem pausa. O domínio completo do jussivo e as guardas de referência
+estão na [especificação do ciclo 2](../docs/specifications/cycle_2.md). Prefixos interpostos impedem a regra;
+sufixos posteriores ao verbo e pausa no próprio verbo são preservados. Maqaf não decide o reconhecimento.
+
+A regra impede somente a inserção automática: não corta `que` de texto pronto, não muda a negação, a flexão,
+os pronomes reflexivos ou os complementos. Formas preenchidas diretamente, por equivalência ou por modelo permanecem
+literais. Na passiva derivada, o contexto alcança o auxiliar, mas só altera material que ele geraria por regra;
+particípio e auxiliar preenchidos mantêm sua precedência. Coortativos, jussivos afirmativos e sugestões de tabelas
+continuam com o comportamento anterior. Uma partícula configurada diferente de `que` também não é acrescentada
+no contexto elegível; uma partícula vazia não produz diferença textual.
+
+Com os preenchimentos atuais de Rute, o alcance previsto é de três formas regulares. As quatro construções de 2:8,
+3:3, 3:14 e 3:17 permanecem pendentes: o `que` pertence às formas preenchidas de `ir`, `ser` ou `vir`.
+Não há autorização para reescrever essas formas nem promessa de eliminar todo `não que`.
+
 ### Montagem do texto
 
 As palavras do glossário aparecem como preenchidas, exceto pela conjugação dos verbos e por duas omissões gramaticais

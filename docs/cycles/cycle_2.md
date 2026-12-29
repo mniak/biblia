@@ -20,7 +20,16 @@ O identificador dos registros desta rodada é `cycle_2_2026-12-29_07-21`.
 - Revisão: `cb511fa` — pareceres, grafos e adição do PUBLICADOR ao plano.
 - Especificação entregue: C2-NEG, supressão apenas de partícula automática em contexto negativo estritamente
   reconhecido. Três mudanças previstas; quatro formas explícitas e todas as melhorias do ciclo 1 preservadas.
-- ARQUITETO prepara design; implementação aguarda sua aprovação e o commit da fase.
+- Design: `5fd4c43` — especificação C2-NEG e seleção de conjugador por ocorrência aprovadas.
+- DESENVOLVEDOR concluiu o pacote e os testes. ARQUITETO e DESENVOLVEDOR_2 aprovaram sem bloqueadores ou correções.
+
+## Verificações da implementação
+
+- DESENVOLVEDOR executou testes dos quatro pacotes afetados e a suíte completa: aprovados.
+- Coordenação executou `go vet ./tools/biblia/...`: aprovado.
+- Hashes de todos os arquivos de dados `.tsv` e `.yaml` conferem com a baseline do ciclo 2.
+- DESENVOLVEDOR_2 executou testes focais C2 e controles C1 nos quatro pacotes: aprovados.
+- O novo arquivo local `docs/biblia.code-workspace` é trabalho do usuário e permanece fora dos commits do ciclo.
 
 ## Evidência inicial e preservação
 

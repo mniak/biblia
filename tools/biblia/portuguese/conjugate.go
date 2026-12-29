@@ -13,8 +13,15 @@ import (
 type slot struct{ verb, form, person string }
 
 type conjugator struct {
-	table  map[slot]string
-	tables Tables
+	table           map[slot]string
+	tables          Tables
+	negativeJussive bool
+}
+
+func (c *conjugator) WithNegativeJussive(negativeTranslation string) *conjugator {
+	contextual := *c
+	contextual.negativeJussive = negativeTranslation == "não"
+	return &contextual
 }
 
 var personNames = [6]string{"1s", "2s", "3s", "1p", "2p", "3p"}
@@ -89,7 +96,7 @@ func VerbTable(text string, tables Tables) (string, []bible.VerbForm, error) {
 			f.person = max(slices.Index(personNames[:], person), 0)
 			word := name
 			if f.tense != "infinitive" {
-				word = c.byRule(b, f)
+				word = c.byRule(b, f, false)
 			}
 			forms = append(forms, bible.VerbForm{Verb: name, Form: tableForm.Name, Person: person, Translated: word})
 		}
@@ -197,11 +204,11 @@ func (c *conjugator) Conjugate(text, morph string) (string, bool) {
 	if f.tense == "infinitive" {
 		return text, true
 	}
-	return c.byRule(b, f) + b.verb.rest, true
+	return c.byRule(b, f, c.negativeJussive && f.name == "jussive") + b.verb.rest, true
 }
 
 // byRule is the verb, with its pronoun, as the rules write it.
-func (c *conjugator) byRule(b base, f form) string {
+func (c *conjugator) byRule(b base, f form, omitSubjunctiveParticle bool) string {
 	word := inflect(b.verb, f)
 	if b.reflexive {
 		pronoun := c.tables.pronouns[personNames[f.person]].reflexive
@@ -216,7 +223,7 @@ func (c *conjugator) byRule(b base, f form) string {
 			word += "-" + gerund
 		}
 	}
-	if f.tense == "subjunctive" {
+	if f.tense == "subjunctive" && !omitSubjunctiveParticle {
 		if particle := c.tables.particles[particleSubjunctive]; particle != "" {
 			word = particle + " " + word
 		}
@@ -240,7 +247,7 @@ func (c *conjugator) Relative(text, morph string) (string, bool) {
 	}
 	word, ok := c.filled(b.tableName(), "present", personNames[person])
 	if !ok {
-		word = c.byRule(b, form{tense: "present", person: person})
+		word = c.byRule(b, form{tense: "present", person: person}, false)
 	}
 	relative := c.tables.particles[particleRelative]
 	if relative != "" {
