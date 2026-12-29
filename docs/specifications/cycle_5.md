@@ -2,7 +2,7 @@
 
 - **Papel:** LINGUISTA_ESPECIFICADOR.
 - **Registro:** 2026-12-29_08-00.
-- **Estado:** concluída para design; resultado futuro ainda não validado.
+- **Estado:** aprovação linguística local após implementação `6203be7` e comparação independente com a baseline do ciclo 5. Confirmadas três mudanças em três versículos, com 3807a e controles C1–C4 preservados; evidência no [parecer de validação](../reviews/LINGUISTA_ESPECIFICADOR/cycle_5_2026-12-29_08-00.md#validação-linguística-independente-após-6203be7).
 - **Pacote:** uma regra, **C5-FIRST**, para primeira pessoa singular após `413/R`, realizado como `para`.
 
 ## 1. Escolha e fundamento
@@ -13,7 +13,7 @@ Escolho **413/R + 2967a/Sp1cs**, com realização `para meu → para mim`. Os tr
 
 Adiar integralmente **3807a**, mesmo nos contextos em que `para mim` seria melhora clara. Seus 16 Sp1cs incluem existência, pertencimento, pessoa afetada, nomeação e destinatário: não há detector seguro dessas funções no programa. A exclusão é lexical e deliberada, não uma afirmação de que todo לִי expresse posse ou de que `para mim` seja sempre inadequado ali.
 
-Conferência independente somente de leitura confirmou três pares elegíveis, todos atualmente `para meu`, sem prefixos nem pausas. Inventário: **49 Sp1cs = 26 preposicionais + 20 nominais + três verbais**; os 26 preposicionais incluem três 413, 16 3807a e sete de outros lemas. O único Sp1cp preposicional é controle separado. Previsão: três alterações em três versículos, sem dados novos.
+Na baseline anterior à implementação, conferência independente somente de leitura confirmou três pares elegíveis, todos `para meu`, sem prefixos nem pausas. Inventário: **49 Sp1cs = 26 preposicionais + 20 nominais + três verbais**; os 26 preposicionais incluem três 413, 16 3807a e sete de outros lemas. O único Sp1cp preposicional é controle separado. A previsão de três alterações em três versículos foi confirmada na validação posterior.
 
 ## 2. Predicado fonte fechado
 
@@ -110,3 +110,9 @@ Reler o ganho como complemento pessoal de primeira pessoa singular, preservando 
 Adiados 3807a inteiro, outras preposições, primeira plural, segunda pessoa, alomorfes/prefixos adicionais, contrações/fusões, posse existencial, objetos verbais, relativas e as quatro proibições explícitas. Não se nega o potencial de ganho em destinatários claros de 3807a; sua seleção requer predicado reutilizável ou uma futura política formal própria, não exceções por verso.
 
 Domínio, fronteiras, pausas, precedência, matrizes e manifesto estão decididos. O ARQUITETO pode definir a integração específica e mínima, sem ampliar C4 genericamente. Inviabilidade técnica concreta deve voltar ao especificador; não há pendência linguística para iniciar o design deste recorte.
+
+## 8. Resultado da validação
+
+C5-FIRST aprovada localmente, sem correção adicional solicitada. Confirmados os três pares elegíveis e as três alterações `meu → mim` nas referências previstas. Os 16 casos 3807a, demais controles de primeira pessoa e resultados C1–C4 permanecem iguais. Os 2.038 demais segmentos, 82 versículos e todos os campos não autorizados foram preservados; cobertura 1.883/2.041 inalterada.
+
+A aprovação abrange a realização do complemento pessoal nos três contextos, não o conteúdo integral das falas, posse existencial, regência geral ou relativas. Controles sintéticos de abstenção, idempotência e pausas não são demonstrados integralmente por esses exemplos reais.

@@ -44,3 +44,11 @@ Implementação e suíte completa aprovadas. ARQUITETO e DESENVOLVEDOR_2 aprovar
 observação documental: esclarecer disjunção por hospedeiro e pessoa do sufixo. DESENVOLVEDOR recebeu o ajuste.
 D2 executou testes focais C5 e controles C1–C4; coordenação executou `go vet ./tools/biblia/...` e conferiu hashes
 dos dados `.tsv`/`.yaml`: tudo aprovado.
+
+## Implementação e validação
+
+- Implementação commitada em `6203be7`, com a precisão documental solicitada já aplicada.
+- Build e comparação técnica aprovados: três traduções em três versículos; 2.038 segmentos e 82 versículos
+  preservados; dados, tokens e metadados intactos; formatos consistentes.
+- Avaliação linguística local aprovada sem correções, com os 16 casos de 3807a e controles C1–C4 preservados.
+  Detalhes em `cycle_5_validation.md`.
