@@ -38,3 +38,27 @@ compatíveis e 106 campos dos manifestos C1–C9 sem divergência.
 Essa confirmação reutiliza o julgamento linguístico histórico dentro de sua cobertura; não certifica o texto
 inteiro nem reaudita recursos externos. Nenhum build ou nova leitura integral foi necessário. A triagem focal
 CAP-002 ainda está em andamento; o porte concluído não justifica por si só prosseguir para implementação.
+
+## Triagem concluída e decisão de aborto
+
+Parecer: `docs/reviews/LINGUISTA_ESPECIFICADOR/cycle_10_2026-12-29_11-41.md`. Potencial inventariado de 61 grupos
+em 40 versículos e 29 lemas; 50 ajustes de gênero singular e 11 grupos também com recuperação de plural.
+A análise reutilizou evidências, automatizou o inventário e não abriu uma rodada de revisão integral.
+
+O parecer recomendou GO condicionado a fechamento bilíngue em 15 contextos, com estimativa restante de 7–11,5 horas.
+**A coordenação decide ABORTAR o piloto antes de design/implementação**, conforme a instrução do usuário. A estimativa
+não é tempo já consumido nem duração garantida. O alcance é maior que em C9, mas o ganho de compreensão ainda não
+está confirmado, predominam ajustes de gênero singular e a proposta explicita resíduos como `todo a cidade` e
+`retribuição sua inteiro`. Investir nova sequência de auditoria, dados, design e avaliações nesse estado não tem
+retorno suficientemente demonstrado para este teste de eficiência.
+
+O inventário e as lacunas foram incorporados a CAP-002 no backlog; não se descarta a análise nem se declara inviável
+toda concordância nominal. Nenhum código, tabela linguística ou texto gerado foi alterado. Não há build, publicação
+textual ou novo ciclo automático. O último texto publicado continua C9, commit `55f7071` no repositório irmão.
+
+## Resultado do teste de fluxo
+
+Houve uma rodada de duas tarefas úteis: manutenção verificável do acervo e triagem de uma capacidade recorrente.
+Não houve preparação cerimonial de toda a equipe, repetição de grafos ou descoberta integral. A interrupção ocorreu
+antes do investimento principal, em vez de reduzir silenciosamente o objetivo para conseguir publicar microcorreção.
+Próximo trabalho, se solicitado, parte do inventário e critérios já registrados; não requer repetir este diagnóstico.

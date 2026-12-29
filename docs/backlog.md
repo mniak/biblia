@@ -142,15 +142,26 @@ inclusive questões não selecionadas. Os pareceres posteriores refinam esses de
   [BILINGUE C1, B06/B07/B08](reviews/REVISOR_BILINGUE/cycle_1_2026-12-29_07-07.md).
 - **Diagnóstico reaproveitável:** `dois filho`, `o mulher`, `filha meu`, construtos nome–nome sem relação explícita.
   O exemplo `morte` demonstra que gênero hebraico não fornece gênero português; plurais de massa impedem flexão cega.
-- **Falta:** inventário por classe e dependências, dados portugueses suficientes para uso em escala e política de
+- **Falta:** fechar as lacunas do inventário focal C10 e as dependências, dados portugueses suficientes para uso em escala e política de
   número/gênero; avaliar junto artigos, nomes, modificadores e relações necessárias ao escopo. Não restaurar
   heurísticas removidas sem fundamento nem inferir concordância por proximidade.
 - **Dependências/aceitação:** léxico nominal português, morfologia fonte e vínculos do grupo; clareza das relações e
   concordância em amostra de classes, preservando casos de massa, gênero divergente e possessores de outro gênero.
 - **Verificação C10 — parcial:** persistem `dois filho dela` (1:3), `o mulher` (1:5) e `filha meu` (1:11);
   a posse `ela → dela` está baixada em C3, não a concordância nem os construtos. Premissas de gênero português
-  versus fonte permanecem reutilizáveis. Alcance e viabilidade do pacote necessitam revalidação pela triagem
-  focal CAP-002 do piloto; nenhum inventário nominal extenso foi repetido nesta manutenção.
+  versus fonte permanecem reutilizáveis. A manutenção do backlog não repetiu o inventário; a triagem independente
+  abaixo acrescenta alcance estimado, ainda sem aprovação linguística do pacote.
+- **Triagem C10 preservada:** [parecer focal](reviews/LINGUISTA_ESPECIFICADOR/cycle_10_2026-12-29_11-41.md) inventariou
+  61 grupos potenciais em 40 versículos/29 lemas: 50 ajustes de gênero singular e 11 grupos com plural. Excluiu casos
+  adequados, massas e equivalentes problemáticos; numerais e dependências entre palavras não foram creditados.
+  Reutilizar essa distribuição e os controles, sem refazer a contagem enquanto tokens, equivalentes e regras relevantes
+  forem os mesmos. Falta fechamento contextual de 15 amostras, dados do lote e solução dos resíduos externos.
+- **Decisão da coordenação C10: piloto abortado antes do design.** O parecer recomendou GO condicionado, com estimativa
+  restante de 7–11,5 horas (não tempo medido). A coordenação não considerou demonstrado retorno suficiente: predominam
+  ajustes singulares e há risco explícito de manter `todo a cidade`/`retribuição sua inteiro`, sem ganho de compreensão
+  confirmado. Isso não refuta a capacidade nem invalida o inventário; CAP-002 permanece aberta, não selecionada.
+  Retomar exige reduzir custo ou demonstrar benefício coerente suficiente com as evidências preservadas. Não iniciar
+  outra auditoria ampla para justificar a mesma proposta; a interrupção atende ao pedido explícito do usuário.
 
 ## CAP-003 — Realização verbal contextual
 
