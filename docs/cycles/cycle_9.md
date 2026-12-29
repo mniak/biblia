@@ -156,3 +156,16 @@ Os três revisores finais concluíram avaliações independentes e aprovaram o g
 consolidou a aprovação em `docs/reviews/LINGUISTA_ESPECIFICADOR/cycle_9_2026-12-29_09-52.md`, sem regressão impeditiva.
 A retomada entregou uma melhoria narrativa delimitada; não declara resolvidos a visita inteira, nascimento ou o
 candidato relativo bloqueado. Ciclo liberado para registrar a validação e publicar o texto.
+
+## Publicação da melhoria aprovada
+
+- Validação commitada em `95ce65f`, com os três pareceres finais independentes e a síntese.
+- Texto publicado em `../biblia_ptbr`: `55f7071c5920759e301c7e6219ddfb6b2620efe3`.
+- Commit seletivo dos dois textos e `publications/cycle_9.md`, registrando ganho de ação/destino e limites.
+- Cópias e blobs conferidos byte a byte; demais arquivos e índice preservados; destino limpo.
+- Hook confirmado: execução real em 29/12/2026, 12:57:44 UTC; autor e committer em 29/12/2026, 00:57:44 UTC.
+- Texto SHA-256: `18a9435b405c3a35edf87d5dfa5b97aede69ddc2a665e94ce55db28f17b62342`.
+- USFM SHA-256: `491868bcaa5122529bac3045f5d1eda5fdd63b3d13fb17db1279f2d408a1bf13`.
+
+Ciclo 9 concluído após retomada sob o novo protocolo. O bloqueio histórico pertence ao candidato de relativas,
+não à melhoria de descida efetivamente implementada, avaliada e publicada.
