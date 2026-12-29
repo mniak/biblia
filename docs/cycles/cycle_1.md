@@ -43,6 +43,18 @@ linguística final aprovou localmente as duas regras, sem correções adicionais
 - Design: `cebd82c` — especificação linguística, arquitetura e decisões negociadas.
 - Implementação: `ba61bd2` — regras, testes, documentação e revisões aprovadas.
 - Validação: `e823ed4` — comparação de corpus e aceitação linguística local.
+- Publicação do texto em `../biblia_ptbr`: `338a487197e7452a15de9043945f60534709bc0c`.
+
+## Publicação pelo novo papel PUBLICADOR
+
+Após a solicitação do usuário durante o ciclo 2, o resultado validado do ciclo 1 foi publicado no repositório local
+`../biblia_ptbr`, branch `main`. `plaintext/RUT.txt` e `usfm/RUT.usfm` foram conferidos byte a byte contra a saída
+validada. Proveniência e hashes estão em `../biblia_ptbr/publications/cycle_1.md`; licença e aviso acompanham o texto.
+
+O hook `post-commit` usa `/Users/andrsilv/go/bin/git-utils hooks run time-shift --offset=-12h0m0s`.
+A execução real ocorreu em 29/12/2026, 10:25:22–23 UTC; autor e committer ficaram em 28/12/2026, 22:25:22 UTC,
+confirmando o deslocamento de 43.200 segundos. O hash acima é o hash final após o hook. Repositório limpo, um commit;
+nenhum remoto de publicação foi definido.
 
 ## Identificação reprodutível da linha de base
 

@@ -15,6 +15,13 @@ O LINGUISTA_ESPECIFICADOR prepara o próximo recorte com os três pareceres, os 
 
 O identificador dos registros desta rodada é `cycle_2_2026-12-29_07-21`.
 
+## Commits e escopo
+
+- Revisão: `cb511fa` — pareceres, grafos e adição do PUBLICADOR ao plano.
+- Especificação entregue: C2-NEG, supressão apenas de partícula automática em contexto negativo estritamente
+  reconhecido. Três mudanças previstas; quatro formas explícitas e todas as melhorias do ciclo 1 preservadas.
+- ARQUITETO prepara design; implementação aguarda sua aprovação e o commit da fase.
+
 ## Evidência inicial e preservação
 
 - REVISOR_LEIGO releu os 85 versículos: confirmou melhora na genealogia e registrou nova possibilidade de leitura
@@ -33,3 +40,7 @@ O identificador dos registros desta rodada é `cycle_2_2026-12-29_07-21`.
 Adicionado o papel PUBLICADOR ao plano e à equipe. O repositório irmão `../biblia_ptbr` receberá texto simples e USFM
 validados, com commit por ciclo e hook `time-shift` de `-12h`. A primeira execução publica o ciclo 1 já aprovado;
 os próximos encerramentos passam a exigir essa etapa antes de iniciar nova rodada.
+
+Publicação inicial concluída: ciclo 1 em `../biblia_ptbr`, commit
+`338a487197e7452a15de9043945f60534709bc0c`. Hook de menos 12 horas verificado nas duas datas do commit;
+cópias de texto simples e USFM conferidas byte a byte. Detalhes no registro do ciclo 1.
