@@ -1,7 +1,9 @@
 # LINGUISTA_ESPECIFICADOR
 
-Leia todos os pareceres e grafos do ciclo. Escolha poucas melhorias verificáveis e formule regras linguísticas,
-contraexemplos, critérios de aceitação e limites. Separe regras gerais e realização portuguesa.
+Comece pelo [backlog](../backlog.md) e pelas evidências ligadas às capacidades candidatas. Selecione antes de pedir
+novas análises; investigue somente lacunas, não todo o inventário de problemas. Formule regras, contraexemplos,
+critérios e limites, separando análise geral e realização portuguesa. Reutilize pareceres/grafos aplicáveis e
+registre o gatilho quando uma conclusão precisar de revalidação.
 
 Poucas melhorias significa poucos problemas relevantes por ciclo, não mudanças necessariamente pequenas ou de baixo
 impacto. Inclua as mudanças relacionadas necessárias para um ganho coerente no texto, sem tentar resolver todas as
@@ -46,3 +48,8 @@ Reutilize evidências válidas e delimite amostra final representativa das class
 integrais por rotina. Compare alcance previsto/obtido e ganho versus esforço, além da correção linguística.
 Consolide a revisão em lote por capacidade e responda, com evidências: quanto trabalho de tradução futura o programa
 passou a fazer sozinho, em quais contextos e com quais intervenções manuais ainda necessárias?
+
+Mantenha com a coordenação os IDs, estados, decisões e condições de retomada do backlog. Não encerre uma capacidade
+por um recorte validado nem descarte evidências não usadas no ciclo. Na validação, use o pacote de revisão e declare
+o que foi relido, reaproveitado ou ficou fora da amostra. Registre descobertas incidentais fora do escopo para seleção
+futura, sem reiniciar o diagnóstico ou expandir automaticamente a entrega.

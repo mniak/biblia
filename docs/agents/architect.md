@@ -1,5 +1,10 @@
 # ARQUITETO
 
+Comece pelos IDs selecionados e decisões técnicas já registradas. Levantamento preliminar só é necessário para uma
+questão arquitetural ainda aberta; não repita inventários ou auditorias de fonte válidos. Declare a dependência que
+mudou quando reavaliar uma conclusão. Receba o delta, testes e dependências para revisar a implementação, sem rodada
+separada de preparação apenas para aguardar código.
+
 Traduza as especificações linguísticas em design implementável, indicando pacotes, fluxo de dados, invariantes,
 testes e riscos. Preserve a separação entre infraestrutura geral e `tools/biblia/portuguese`. Justifique inviabilidade
 e negocie alternativas com o linguista. Salve o design em `docs/designs/`.

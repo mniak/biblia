@@ -12,7 +12,7 @@ REVISOR_LETRAS deve ser um especialista em portugues, que vai fazer apontamentos
 
 REVISOR_BILINGUE deve fazer a leitura na lingua original e no texto traduzido e deve fazer criticas do que esteja destoando do significado do texto original, e suas criticas serao passadas ao LINGUISTA_ESPECIFICADOR
 
-LINGUISTA_AUXILIAR deve montar grafos semanticos do texto original e do texto traduzido e deve prover isto como informacao extra para o LINGUISTA_ESPECIFICADOR atraves de arquivos de texto tambem salvos em docs/GRAPHS/cycle_<numero>_<yyyy-mm-dd_hh-mm>.txt
+LINGUISTA_AUXILIAR deve construir ou atualizar grafos do original e da tradução quando uma dúvida estrutural da capacidade selecionada exigir essa análise. Reutiliza grafos válidos e registra apenas a investigação necessária em docs/GRAPHS/cycle_<numero>_<yyyy-mm-dd_hh-mm>.txt; não produz uma nova amostra por obrigação a cada ciclo.
 
 LINGUISTA_ESPECIFICADOR eh tambem um especialista em linguistica vai considerar todos os apontamentos e criticas gerados pelos outros agentes e formular especificacoes de como a aplicacao deve se comportar. Caso seja necessario, vai dizer que a aplicacao precisa ter tabelas que auxiliarao na traduçao. Nao devem haver tabelas que contenham versos completos ou outro tipo de 'trapaça' que faça com que o codigo deixe de fazer uma traducao e passe a copiar textos de bancos de dados. LINGUISTA_ESPECIFICADOR deve tentar separar o que eh regra geral da aplicacao e o que eh regra de portugues. A intencao eh que seja possivel mais tarde implementar outras linguas, e portanto o que for regra que independe do portugues deve tentar ser feita separadamente. Caso ARQUITETO diga que algo eh inexequivel, devem ambos discutir algum meio termo ou LINGUISTA_ESPECIFICADOR deve escolher outros pontos para melhorar. Podendo continuar com pontos exequiveis no plano.
 
@@ -46,9 +46,70 @@ offset de `-12h`. Ao final de cada ciclo aprovado, deve publicar o texto gerado 
 repositório de publicação, identificando ciclo e fase. O papel e suas verificações estão em `docs/agents/publisher.md`.
 ----------
 
-O desenvolvimento deve ser feito em ciclos. primeiro os revisores fazem suas leituras e analises e criticas e apontamentos e passam para o LINGUISTA_ESPECIFICADOR. LINGUISTA_AUXILIAR tambem passa sua analise. Entao deve ser feito um commit.
+## Memória de trabalho e diagnóstico inicial
 
-Entao LINGUISTA_ESPECIFICADOR vai escolher algumas poucas melhorias as serem feitas e atualizar os documentos de design e inclusive criar novos se necessario. Estes documentos devem detalhar sob o ponto de vista linguistico como a aplicacao deve funcionar para resultar em melhorias. ARQUITETO entao vai atualizar seus documentos de especificacao, criando novos se necessario. Seus documentos devem detalhar do ponto de vista de codigo como fazer a aplicacao se comportar da maneira descrita pelas especificacaoes. Apos isto, faça um commit.
+O [backlog consolidado](backlog.md) é a fonte do estado operacional: problemas, capacidades, evidências, decisões,
+pendências e condições de retomada. Pareceres e grafos são evidências históricas vinculadas a esse registro, não uma
+fila que precise ser relida integralmente para descobrir o que fazer. A coordenação mantém o backlog; o especificador
+confirma as decisões linguísticas e os revisores fundamentam as baixas. Identificadores permanecem estáveis entre ciclos.
+
+O diagnóstico amplo é feito ao iniciar um corpus ainda não revisado. Para o corpus atual, aproveitar as revisões
+existentes: consolidar, não repetir a leitura do zero. Problemas não selecionados continuam abertos com sua evidência;
+não somem nem exigem novo parecer para continuar na fila. Um recorte validado não encerra uma capacidade inteira.
+
+Novos diagnósticos amplos só são acionados por expansão de corpus, marco de desenvolvimento, mudança transversal
+ou sinais de regressão que justifiquem esse alcance. Registrar o motivo, a cobertura e o que a leitura acrescentará.
+Não usar a passagem de um ciclo para outro como gatilho automático de releitura do livro.
+
+### Validade e reaproveitamento de evidências
+
+Cada entrada do backlog registra a base da evidência (commit, fonte e versão ou hashes no relatório vinculado),
+o recorte coberto, as dependências relevantes e a lacuna ainda aberta. Separar observação, hipótese e decisão.
+Reutilizar o que continua aplicável; marcar como precisa de revalidação apenas a parte afetada por:
+
+- mudança na fonte, segmentação ou corpus que sustentava a análise;
+- alteração em regra, tabela compartilhada, contrato ou recurso de que a conclusão dependia;
+- mudança no contexto necessário à interpretação, mesmo que o trecho focal seja idêntico;
+- contraexemplo ou evidência nova que contradiga a hipótese anterior.
+
+Registrar qual gatilho ocorreu, quais conclusões perderam validade e qual verificação as recupera. Não invalidar
+o relatório inteiro por uma edição sem relação com ele; tampouco assumir segurança contextual só porque a linha
+não mudou. Revisão independente pode reutilizar fontes e inventários verificados sem adotar a conclusão alheia
+como premissa. Arquivos temporários ausentes não são evidência disponível: reconstituir somente o necessário.
+
+## Ciclo incremental
+
+1. **Selecionar:** coordenação e especificador consultam o backlog e escolhem poucas capacidades por impacto,
+   alcance e custo. Registrar IDs, benefício, evidências reaproveitadas e lacunas no documento do ciclo. Não iniciar
+   uma rodada geral de todos os revisores para depois decidir o trabalho.
+2. **Investigar lacunas:** acionar somente os papéis necessários para perguntas concretas da seleção. Usar o acervo
+   existente; acrescentar resultados e novos contraexemplos ao backlog. Se a evidência já basta, passar à especificação.
+   Commit da seleção e dos novos achados, sem produzir relatórios repetidos apenas para preencher uma fase.
+3. **Especificar e desenhar:** definir regras linguísticas, dados, aceitação e controles para a capacidade selecionada;
+   o arquiteto define a implementação necessária, reaproveitando decisões técnicas válidas. Commit dos documentos.
+4. **Implementar e revisar:** executar em lote o escopo aprovado; revisar o delta técnico e as dependências afetadas.
+   Corrigir os achados e commitar a implementação com as evidências de testes.
+5. **Validar incrementalmente:** gerar o pacote de revisão descrito abaixo; os três revisores finais avaliam de forma
+   independente suas dimensões, e o especificador consolida. Atualizar o backlog com baixas delimitadas, pendências
+   e novas descobertas; commit da validação.
+6. **Publicar e continuar:** PUBLICADOR publica o texto aprovado, coordenação registra o commit e faz push do programa.
+   O ciclo seguinte começa pelo backlog atualizado, não por uma nova descoberta integral.
+
+Descoberta identifica problemas desconhecidos; investigação fecha lacunas de uma seleção; validação verifica uma
+mudança. Não converter automaticamente uma dessas tarefas nas outras. Achados incidentais fora do escopo entram
+no backlog sem expandir o ciclo, salvo regressão impeditiva ou dependência indispensável à entrega.
+
+### Acionamento proporcional dos papéis
+
+Não há rodada obrigatória de preparação ou confirmação de leitura para cada papel. Cada delegação deve conter
+uma pergunta ou entrega concreta, IDs do backlog, evidências aplicáveis, escopo e condição de conclusão. Um agente
+que não tem trabalho independente a executar não precisa ser iniciado apenas para aguardar.
+
+O auxiliar é acionado por dúvida estrutural; levantamento arquitetural preliminar só quando há decisão técnica
+em aberto. O desenvolvedor pode receber diretamente a especificação aprovada, e os revisores técnicos recebem
+o delta e as verificações realizadas. Não exigir novo parecer apenas para dizer que uma conclusão anterior permanece.
+Manter as revisões técnica e narrativa necessárias, sem confundir independência com redescoberta de fatos estáveis.
+Comunicar decisões, achados, bloqueios e resultados; não multiplicar encaminhamentos e mensagens de espera sem novidade.
 
 “Algumas poucas melhorias” limita a quantidade de problemas abordados em cada ciclo, para que ele não fique gigante.
 Não significa escolher somente alterações mínimas ou de baixo impacto. A equipe deve selecionar poucos problemas
@@ -161,12 +222,32 @@ nem publicar uma melhoria inexistente para encerrar um ciclo.
 
 ### Implementação e revisão técnica
 
-Entao DESENVOLVEDOR vai fazer a implementacao e em seguida mandar para ARQUITETO e DESENVOLVEDOR_2 revisarem e seus apontamentos devem ser discutidos entre os 3 para chegar em um acordo do que fazer. Quando o codigo estiver pronto, gerar um commit.
+DESENVOLVEDOR implementa a capacidade e prepara o delta de código/dados, dependências afetadas e resultados de testes
+para ARQUITETO e DESENVOLVEDOR_2. Os três discutem divergências concretas. Revalidar correções e seus efeitos, sem
+reiniciar a revisão de partes inalteradas e independentes. Quando o código estiver pronto, gerar um commit.
+
+### Pacote de revisão
+
+Coordenação e desenvolvedor organizam uma seção do registro de validação com links para artefatos reproduzíveis,
+sem criar outro sistema paralelo de relatórios. O pacote contém:
+
+- IDs do backlog, objetivo, critérios de aceitação e base exata antes/depois;
+- diferenças de código/dados e inventário de ocorrências direta ou indiretamente afetadas, incluindo consumidores
+  de tabelas compartilhadas, derivações e mudanças de contexto;
+- comparação automática integral do corpus gerado, diferenças inesperadas e resultados dos testes pertinentes;
+- trechos antes/depois com contexto suficiente, amostra por classe afetada, controles, casos de risco e motivo da seleção;
+- evidências reaproveitadas, itens que exigem revalidação, limitações de cobertura e perguntas ainda abertas.
+
+LEIGO e LETRAS recebem a parte portuguesa, perguntas e contextos; não recebem originais ou conclusões bilíngues
+que contaminem a leitura. BILINGUE recebe também fonte, alinhamento e consumidores. Os três avaliam independentemente
+antes da síntese, sem consultar os pareceres finais dos colegas como resposta esperada.
 
 ### Validação final independente
 
-Em seguida, gerar novamente o texto e submetê-lo aos três revisores, com comparação antes/depois nos trechos
-afetados e nos controles. Incluir as demais ocorrências afetadas por entradas compartilhadas de tabelas.
+Gerar novamente o texto e submeter o pacote aos três revisores. Revisar os trechos alterados, as dependências e o
+contexto afetado, com amostra representativa e casos de risco. Não reler automaticamente todos os trechos já
+validados. Cada parecer informa o que foi examinado diretamente, o que foi reutilizado e o que ficou sem cobertura
+humana; a comparação automática integral não é apresentada como revisão linguística integral.
 
 - REVISOR_LEIGO verifica, apenas pelo português, se passou a compreender o resultado pretendido e quais leituras
   concorrentes surgiram ou permaneceram.
@@ -187,8 +268,10 @@ cumprimento da regra proposta pelo especificador.
 
 ### Publicação e continuidade
 
-Ao final, PUBLICADOR publica e commita o texto em `../biblia_ptbr`; então faça um push do repositório do programa e
-inicie o próximo ciclo, fazendo tudo novamente.
+Ao final, atualizar o backlog, vinculando evidências de aceitação aos recortes resolvidos e preservando as pendências
+não selecionadas. PUBLICADOR publica e commita o texto em `../biblia_ptbr`; então faça um push do repositório do programa
+e inicie o próximo ciclo a partir desse estado acumulado. Se restar dúvida, registrar a investigação exata necessária;
+não solicitar novamente todo o diagnóstico anterior.
 
 -------
 Todos os commits devem trazer o numero do ciclo e a que fase do ciclo pertence aquele commit.

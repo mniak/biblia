@@ -12,7 +12,8 @@ Mantenha o repositório irmão `../biblia_ptbr` com o texto português gerado e 
 ## Publicação de cada ciclo
 
 1. Confirmar aprovação técnica e linguística do ciclo, sustentada pelos pareceres finais independentes de LEIGO,
-   LETRAS e BILINGUE e consolidada pelo especificador, e o commit correspondente em `biblia`.
+   LETRAS e BILINGUE e consolidada pelo especificador, atualização do backlog e o commit correspondente em `biblia`.
+   Reutilizar essas evidências; não iniciar outra revisão linguística durante a publicação.
 2. Ler os arquivos já gerados e validados em `gen/output/plaintext/` e `gen/output/usfm/`; nunca editar `gen/`.
 3. Copiar byte a byte para `plaintext/` e `usfm/` em `biblia_ptbr`. O repositório de publicação não é entrada do tradutor.
 4. Atualizar um registro com número do ciclo, commit de implementação, commit de validação e hashes dos arquivos.

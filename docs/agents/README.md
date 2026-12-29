@@ -5,6 +5,8 @@ Este experimento executa o [plano de desenvolvimento](../plan_automated_developm
 ## Protocolo comum
 
 - Ler `AGENTS.md` e o documento do próprio papel antes de atuar.
+- Usar [o backlog](../backlog.md) como estado operacional; pareceres e grafos vinculados são evidências acumuladas.
+  Cada tarefa informa IDs, lacuna ou mudança a avaliar, base, escopo e entrega. Não abrir rodada só para confirmar leitura.
 - Escrever documentos em português; código, identificadores e commits em inglês.
 - Não editar `gen/`: regenerar resultados com `go run ./tools/biblia build`.
 - Criar, preencher e corrigir tabelas linguísticas conforme as especificações e revisões do ciclo; avaliar as
@@ -31,17 +33,30 @@ Este experimento executa o [plano de desenvolvimento](../plan_automated_developm
 - Subagentes não fazem commits nem push no repositório do programa. O coordenador integra, verifica e versiona cada
   fase. O PUBLICADOR pode commitar no repositório irmão de publicação, conforme seu papel.
 
-## Fases
+## Fases incrementais
 
-1. Revisão: três revisores independentes e o linguista auxiliar produzem seus registros; commit.
-2. Especificação e design: o linguista escolhe poucas melhorias e o arquiteto define uma implementação viável; commit.
-3. Implementação: desenvolvedor implementa e testa; arquiteto e segundo desenvolvedor revisam; divergências e correções ficam registradas; commit.
-4. Validação: regenerar; LEIGO, LETRAS e BILINGUE avaliam independentemente antes/depois e controles, incluindo
-   ocorrências afetadas por tabelas compartilhadas. O especificador consolida as evidências de compreensão,
-   português e fidelidade; resolver divergências e regressões antes de registrar e versionar a conclusão.
-5. Publicação: o [PUBLICADOR](publisher.md) copia o texto validado para `../biblia_ptbr` e commita com hook `time-shift`
+O diagnóstico amplo inicial já existe para Rute. Não o repetir por ciclo. Descoberta ampla nova exige corpus novo,
+marco de desenvolvimento, mudança transversal ou regressão que justifique a cobertura, com motivo registrado.
+
+1. Seleção: coordenação e especificador escolhem capacidades no backlog por impacto, alcance e custo, identificando
+   evidências reutilizáveis e lacunas. A seleção precede a convocação de revisores para investigação.
+2. Investigação focal: acionar só os papéis necessários às lacunas da seleção; auxiliar produz grafos quando há dúvida
+   estrutural e arquiteto faz levantamento quando há decisão técnica em aberto. Se já há evidência suficiente, avançar.
+   Commit da seleção e novos achados; não fabricar pareceres para preencher a fase.
+3. Especificação e design: definir a capacidade e os dados em lote, reaproveitando decisões válidas; commit.
+4. Implementação e revisão técnica: desenvolver e testar; ARQUITETO e DESENVOLVEDOR_2 recebem delta e dependências,
+   sem preparação cerimonial. Discutir achados e revalidar correções afetadas; commit.
+5. Validação: regenerar e organizar pacote com baseline, diff, ocorrências e dependências afetadas, contexto, amostra,
+   controles e testes. LEIGO, LETRAS e BILINGUE avaliam independentemente suas partes; especificador consolida.
+   Atualizar o backlog com baixas delimitadas, novas evidências e pendências; commit da conclusão.
+6. Publicação: o [PUBLICADOR](publisher.md) copia o texto validado para `../biblia_ptbr` e commita com hook `time-shift`
    de `-12h`; o coordenador registra o hash e faz push da branch de experimento, sem force. Iniciar o próximo ciclo
    somente após sucesso dessas etapas.
+
+Reabrir análises apenas quando fonte, regra, dado compartilhado, contexto ou contraexemplo afetarem suas premissas;
+registrar o gatilho e o recorte que precisa de revalidação. Não repetir o diagnóstico inteiro por mudança de ciclo.
+Problemas não selecionados continuam no backlog com a evidência anterior. Independência é de julgamento, não obrigação
+de refazer inventários e auditorias estáveis. LEIGO/LETRAS recebem apenas português e perguntas, sem conclusões da fonte.
 
 Uma correção meramente formal não basta: demonstrar ganho no problema escolhido e verificar se alguma leitura
 incorreta ficou mais provável. Não aprovar uma regressão apenas acrescentando ressalvas. Infraestrutura pode ser
