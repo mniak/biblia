@@ -1,0 +1,323 @@
+GRAFOS SEMÂNTICOS — CICLO 8 — 2026-12-29_08-39
+Papel: LINGUISTA_AUXILIAR
+Destinatário: LINGUISTA_ESPECIFICADOR
+
+1. BASE, AMOSTRA E CRITÉRIOS
+
+Base informada: a38c518. Fontes atuais examinadas:
+gen/output/debug/RUT.md e gen/intermediate/1-tokens/RUT.tsv.
+Amostra: RUT 1:13, 1:16, 1:17, 1:21 e 3:12.
+Foco: primeira pessoa nas sequências hoje realizadas por em, entre e de;
+contraste entre afetação, separação, comparação e controles nominais/verbais.
+
+O.* = nó da fonte; P.* = nó da saída portuguesa.
+A --relação [grau]--> B = aresta semântica.
+[A] = evidência direta da forma, segmentação ou construção local.
+[M] = resolução contextual, pragmática ou idiomática.
+[?] = relação, referente ou alcance não assegurado pela superfície.
+Função gramatical e identidade contextual podem ter certezas diferentes.
+@RUT... remete ao campo ref do TSV. Intervalos seguem a ordem do arquivo.
+
+Hospedeiro intrapalavra é o elemento ao qual o sufixo está ligado na palavra
+segmentada; não é qualquer preposição anterior. A etiqueta Sp1cs marca uma
+pessoa, não decide por si só possessivo, objeto, sujeito ou forma portuguesa.
+Os grafos são focados, não análises completas de todos os eventos dos versos.
+
+Distinguem-se forma pessoal, ligação sintática e função semântica. Substituir
+um possessivo por forma pessoal pode resolver o primeiro nível e deixar
+abertos os demais. Não se fixa regra global para ב, בין ou מן; tampouco se
+decide antecipadamente mim versus eu numa construção comparativa portuguesa.
+As citações são evidência curta, não versos prontos ou soluções para tabelas.
+
+2. RUT 1:13 — AFETAÇÃO ADVERSA, NÃO LOCALIZAÇÃO DA MÃO
+
+Evidência portuguesa: debug, linha 17, "filha meu";
+"amargou para mim muito de seu"; "partiu em meu mão Yehvá".
+
+Hospedeiros e controles:
+- @RUT.1.13.20.2 Sp1cs liga-se a @RUT.1.13.20.1 בִ, 871a/R.
+- @RUT.1.13.15.2 Sp1cs liga-se a @RUT.1.13.15.1 לִ, 3807a/R.
+- @RUT.1.13.12.2 Sp1cs liga-se a @RUT.1.13.12.1 בְנֹתַ, Ncfpc:
+  vínculo nominal do tratamento filhas, não complemento preposicional.
+- @RUT.1.13.17.2 é Sp2mp ligado a @RUT.1.13.17.1 מן, 4480/R:
+  controle de outro número/pessoa; não é ocorrência de מן + Sp1cs.
+- Mão @RUT.1.13.21.1, Ncbsc, e Yehvá @RUT.1.13.22.1 formam a
+  relação nominal seguinte. Mão não hospeda o sufixo de @RUT.1.13.20.2.
+
+Nós e grafo da fonte:
+O.naomi = locutora contextual; O.daughters = interlocutoras contextuais.
+O.bitter = amargura (@RUT.1.13.14.1, Vqp3ms).
+O.hand = mão (@RUT.1.13.21.1); O.god = Yehvá (@RUT.1.13.22.1).
+O.goOut = sair (@RUT.1.13.19.1, Vqp3fs).
+O.daughters --tratamento filial de [A forma; M função afetiva]--> O.naomi
+O.bitter --experienciadora/pessoa afetada [A função; M identidade]--> O.naomi
+O.hand --associação nominal [A]--> O.god
+O.goOut --sujeito [A]--> O.hand
+O.goOut --alvo pessoal [A função; M identidade]--> O.naomi
+O.goOut --valor adverso/afetação [M; expressão contextual]--> situação de Noomí
+O.goOut --justificação da amargura [A/M; כי @RUT.1.13.18.1]--> O.bitter
+O.bitter --relação com interlocutoras [? quanto ao valor exato de מן]-->
+  O.daughters
+
+Nós e grafo português:
+P.bitter = "amargou"; P.me = "para mim"; P.go = "partiu".
+P.inMine = "em meu"; P.hand = "mão Yehvá".
+P.bitter --pessoa experienciadora provável [M]--> P.me
+P.go --sujeito provável [M; posição pós-verbal]--> P.hand
+P.go --alvo pessoal [?]--> P.inMine
+"meu mão" --reagrupamento possessivo possível [?; discordância]--> mão da locutora
+P.hand --associação a Yehvá sugerida [M; justaposição]--> Yehvá
+
+Certeza e limites:
+O sufixo em ב designa a locutora como alvo, não sua mão nem um lugar no
+interior dela. A relação da mão é com Yehvá; transformar a primeira pessoa
+em possessivo desse nome trocaria a associação e o participante afetado.
+Uma forma pessoal após em não bastaria para recuperar a leitura adversa:
+ela depende da construção verbal e da imagem da mão divina em ação.
+
+A glosa de מן + 2pl é "than", favorecendo comparação da amargura, mas o
+alcance de "mais que as interlocutoras" e leituras de preocupação por elas
+exigem avaliação contextual. Não se determina aqui uma equivalência única
+para essa oração. O alvo de ב e a relação nominal da mão são identificáveis
+mesmo deixando essa questão aberta. A chamada filhas é tratamento, não
+prova de filiação biológica das noras.
+
+3. RUT 1:16 — ALVO DE PRESSÃO, OBJETO DO INFINITIVO E POSSE NOMINAL
+
+Evidência portuguesa: debug, linha 20, "não toques em meu para abandonar seu";
+"povo seu povo meu e Deus seu Deus meu".
+
+Hospedeiros e controles:
+- @RUT.1.16.5.2 Sp1cs liga-se a @RUT.1.16.5.1 בִ, 871a/R.
+- @RUT.1.16.18.2 Sp1cs liga-se ao nome povo @RUT.1.16.18.1, Ncmsc.
+- @RUT.1.16.20.2 Sp1cs liga-se ao nome Deus @RUT.1.16.20.1, Ncmpc.
+- @RUT.1.16.6.3 Sp2fs liga-se ao infinitivo abandonar
+  @RUT.1.16.6.2, Vqc, precedido na mesma palavra por ל
+  @RUT.1.16.6.1. O sufixo funciona como objeto do infinitivo, não como
+  complemento direto dessa preposição nem como sujeito do infinitivo.
+- @RUT.1.16.8.3 Sp2fs liga-se a אחר @RUT.1.16.8.2, 310/R,
+  precedido por מן @RUT.1.16.8.1. Não é מן + Sp1cs direto.
+- @RUT.1.16.13.1 e @RUT.1.16.16.1 têm flexão Vqi1cs, sem Sp separado.
+
+Nós e grafo da fonte:
+O.ruth = Ṙut, locutora (@RUT.1.16.2.1); O.naomi = interlocutora contextual.
+O.press = instar/pressionar (@RUT.1.16.4.1, Vqj2fs; acepção contextual).
+O.leave = abandonar (@RUT.1.16.6.2); O.turn = retornar (@RUT.1.16.7.2).
+O.press --modalidade [A; אל @RUT.1.16.3.1]--> pedido negativo
+O.press --agente interpelada [A para 2fs; M identidade]--> O.naomi
+O.press --pessoa pressionada [A função; M identidade]--> O.ruth
+O.press --conteúdo/finalidade da pressão [M]--> {O.leave, O.turn}
+O.leave --sujeito controlado [M]--> O.ruth
+O.leave --pessoa abandonada [A função; M identidade]--> O.naomi
+O.turn --sujeito controlado [M]--> O.ruth
+povo de O.naomi --identificado no compromisso com [A/M]--> povo de O.ruth
+Deus de O.naomi --identificado no compromisso com [A/M]--> Deus de O.ruth
+
+Nós e grafo português:
+P.touch = "toques"; P.inMine = "em meu"; P.leave = "abandonar".
+P.you = "seu" depois do infinitivo; P.people = "povo meu"; P.god = "Deus meu".
+P.touch --sujeito [A para segunda pessoa; M identidade]--> interlocutora
+P.touch --alvo [?; possessivo sem núcleo]--> P.inMine
+P.leave --sujeito [? sem reparação contextual]--> não assegurado
+P.leave --objeto [?]--> P.you
+P.people --vínculo nominal [A função; M identidade]--> locutora
+P.god --vínculo nominal [A função; M identidade]--> locutora
+
+Certeza e limites:
+ב introduz a pessoa pressionada na leitura contextual de פגע; não é
+localização. A saída com tocar permite leitura física que não se elimina
+apenas regularizando o pronome. Não se afirma que a forma verbal sozinha
+determine pressão: infinitivos e contexto sustentam essa acepção.
+Meu é função nominal legítima em povo/Deus, distinta da sequência "em meu".
+O controle de abandonar mostra que um sufixo de infinitivo pode ser objeto:
+não se deve promover todo Sp que segue Vqc a sujeito. A locutora é sujeito
+inferido dos infinitivos, embora seja complemento pessoal de ב na principal.
+
+4. RUT 1:17 — SEPARAÇÃO COM DOIS PARTICIPANTES E AFETAÇÃO DISTINTA
+
+Evidência portuguesa: debug, linha 21, "fará Yehvá para mim";
+"separará entre meu e entre seu".
+
+Hospedeiros:
+- @RUT.1.17.15.2 Sp1cs liga-se a @RUT.1.17.15.1 בין, 996/R.
+- @RUT.1.17.16.3 Sp2fs liga-se a @RUT.1.17.16.2 בין, 996/R;
+  conjunção @RUT.1.17.16.1 preserva a coordenação na mesma palavra.
+- @RUT.1.17.9.2 Sp1cs liga-se a @RUT.1.17.9.1 ל, 3807a/R.
+- Morrer @RUT.1.17.3.1 e ser sepultado @RUT.1.17.5.1 são formas
+  finitas 1cs, não sufixos pessoais de preposição.
+
+Nós e grafo da fonte:
+O.ruth = locutora contextual; O.naomi = interlocutora contextual.
+O.do = fazer (@RUT.1.17.7.1); O.god = Yehvá (@RUT.1.17.8.1).
+O.separate = separar (@RUT.1.17.14.1); O.death = morte (@RUT.1.17.13.2).
+O.do --agente [A]--> O.god
+O.do --pessoa afetada [A função; M identidade]--> O.ruth
+O.separate --causador [A]--> O.death
+O.separate --primeiro participante [A função; M identidade]--> O.ruth
+O.separate --segundo participante [A função; M identidade]--> O.naomi
+
+Nós e grafo português:
+P.between1 = "entre meu"; P.between2 = "entre seu".
+"fará" --complemento pessoal [A forma; M papel contextual]--> "para mim"
+"separará" --causador [A]--> morte
+"separará" --participantes pessoais [?]--> {P.between1, P.between2}
+
+Certeza e limites:
+Entre liga participantes da separação, não posses sem núcleos nem uma
+comparação de grau. Regularizar uma ponta não garante recuperar a segunda
+nem sua coordenação. O tratamento português de segunda pessoa fica aberto.
+A afetação em ל não é necessariamente benefício. Não se fixa o conteúdo
+da autoimprecação, a leitura de כי @RUT.1.17.12.1 ou o limite temporal
+do vínculo das mulheres. A distinção de papéis locais independe disso.
+
+5. RUT 1:21 — ALVO ADVERSO VERSUS OBJETO VERBAL E SUJEITO LIVRE
+
+Evidência portuguesa: debug, linha 25, "Eu cheio fui";
+"restabeleceu eu Yehvá"; "Yehvá respondeu em meu";
+"chamareis para mim Noomí".
+
+Hospedeiros e controles:
+- @RUT.1.21.13.2 Sp1cs liga-se a @RUT.1.21.13.1 בִ, 871a/R.
+- @RUT.1.21.5.2 Sp1cs liga-se ao verbo @RUT.1.21.5.1 השיב,
+  Vhp3ms: objeto da ação causativa de trazer de volta.
+- @RUT.1.21.1.1 é Pp1cs livre, sujeito de ir @RUT.1.21.3.1, Vqp1cs.
+- @RUT.1.21.9.2 Sp1cs liga-se a @RUT.1.21.9.1 ל, 3807a/R:
+  pessoa nomeada na construção de chamar.
+- @RUT.1.21.16.2 Sp1cs liga-se a @RUT.1.21.16.1 ל, 3807a/R:
+  pessoa afetada pela ação @RUT.1.21.15.1, Vhp3ms.
+
+Nós e grafo da fonte:
+O.naomi = locutora contextual; O.god = Yehvá (@RUT.1.21.6.1;
+  @RUT.1.21.11.2); O.shaddai = Chadáy (@RUT.1.21.14.2).
+O.go = ir; O.return = trazer de volta; O.testify = ענה (@RUT.1.21.12.1).
+O.go --sujeito/participante que se desloca [A]--> O.naomi
+O.return --agente causador [A]--> O.god
+O.return --pessoa trazida de volta [A função; M identidade]--> O.naomi
+O.testify --agente [A]--> O.god
+O.testify --alvo pessoal [A função; M identidade]--> O.naomi
+O.testify --leitura contextual [M]--> testemunho/ação adversa
+chamar (@RUT.1.21.8.1) --pessoa nomeada [A função; M identidade]--> O.naomi
+ação adversa (@RUT.1.21.15.1) --causador [A]--> O.shaddai
+ação adversa --pessoa afetada [A função; M identidade]--> O.naomi
+
+Nós e grafo português:
+P.subject = "Eu"; P.return = "restabeleceu"; P.object = "eu" pós-verbal.
+P.answer = "respondeu"; P.inMine = "em meu".
+"fui" --sujeito [A]--> P.subject
+P.return --agente [A]--> Yehvá
+P.return --objeto pretendido [M; forma de sujeito]--> P.object
+P.answer --agente [A]--> Yehvá
+P.answer --alvo pessoal [?]--> P.inMine
+"chamareis" --pessoa nomeada [?; regência residual]--> "para mim"
+
+Certeza e limites:
+O mesmo referente ocupa sujeito livre, objeto verbal e complemento pessoal
+de preposição. Uniformizar todas as primeiras pessoas como eu ou mim
+apagaria essa diferença. O objeto de השיב não é abrangido por uma análise
+restrita a R + Sp1cs.
+A glosa do TSV para ענה é "testified" e ב é glosado "against". Isso apoia
+leitura adversa, mas não encerra a escolha lexical ou a natureza exata do
+testemunho/aflição. "Respondeu em meu" não conserva claramente o alvo nem
+a relação adversa. Uma forma pessoal regular ainda deixaria a regência e
+o valor do verbo por decidir; não se afirma localização interior na locutora.
+A concordância de "cheio" com a locutora é outra questão: a fonte traz
+adjetivo feminino @RUT.1.21.2.1. Não é função do sufixo preposicional.
+
+6. RUT 3:12 — PADRÃO DE COMPARAÇÃO, SEM ESCOLHA PRÉVIA MIM/EU
+
+Evidência portuguesa: debug, linha 67, "redimindo eu";
+"há redimindo próximo de meu".
+
+Hospedeiros e controles:
+- @RUT.3.12.12.2 Sp1cs liga-se a @RUT.3.12.12.1 מִמֶּ, 4480/R.
+- @RUT.3.12.7.1 אָנֹכִי é Pp1cs livre, não sufixo de מן.
+- @RUT.3.12.11.1 קרוב é Aamsa; @RUT.3.12.6.1 e
+  @RUT.3.12.10.1 são particípios Vqrmsa de גאל, não infinitivos.
+- @RUT.3.12.9.1 יש marca existência; não há nome hospedeiro possessivo
+  entre o comparativo e o Sp1cs.
+
+Nós e grafo da fonte:
+O.boaz = locutor contextual; O.other = outro participante no papel de resgatador.
+O.role = resgatador/parente com função de resgate, leitura contextual do particípio.
+O.nearer = proximidade relativa no parentesco/prioridade, leitura de קרוב + מן.
+O.boaz --papel predicado [A estrutura; M acepção contextual]--> O.role
+existência (@RUT.3.12.9.1) --participante [A]--> O.other
+O.other --papel [A estrutura; M acepção contextual]--> O.role
+O.nearer --entidade comparada [A]--> O.other
+O.nearer --padrão pessoal de comparação [A função; M identidade]--> O.boaz
+O.nearer --domínio de proximidade [M]--> parentesco/relação de resgate
+O.nearer --polo relacional comum [? expresso neste verso]--> não nomeado
+
+Nós e grafo português:
+P.me = "eu"; P.other = "redimindo" após "há";
+P.near = "próximo"; P.ofMine = "de meu".
+"redimindo eu" --papel ou atividade da primeira pessoa [?]--> P.me
+"há" --participante provável [M; particípio realizado como gerúndio]--> P.other
+P.near --entidade qualificada [M]--> P.other
+P.near --padrão comparativo [?]--> P.ofMine
+P.near --referência espacial possível [?; leitura alternativa de superfície]-->
+  algo pertencente ao locutor, sem núcleo expresso
+
+Certeza e limites:
+A construção hebraica com מן após o qualificativo sustenta comparação:
+Bôaz é o padrão, não possuidor de um objeto omitido nem origem de movimento.
+O verso não nomeia o polo em relação ao qual ambos são próximos; o contexto
+de resgate dá o domínio, mas não autoriza completar genealogias ou impor
+distância física entre os homens. "Próximo de meu" não assegura comparação
+de grau e pode sugerir outra relação espacial/possessiva.
+
+A etiqueta R + Sp1cs da fonte não decide o caso do pronome na construção
+portuguesa final. Uma realização com complemento de preposição e outra com
+oração comparativa elíptica distribuem funções sintáticas de modo diferente:
+na segunda, a primeira pessoa pode ser sujeito de predicação recuperada.
+É preciso escolher e analisar essa construção antes de avaliar mim ou eu.
+Não se declara correto "de mim" como solução suficiente, nem se prescreve
+eu sem determinar qual predicado e qual elipse estão presentes. O invariante
+é Bôaz como padrão de comparação na mesma dimensão relevante.
+
+7. SÍNTESE PARA ESPECIFICAÇÃO
+
+Inventário focal da amostra:
+- 871a/R + Sp1cs: @RUT.1.13.20.1–RUT.1.13.20.2,
+  @RUT.1.16.5.1–RUT.1.16.5.2 e @RUT.1.21.13.1–RUT.1.21.13.2.
+  Alvos pessoais em três construções distintas: ação adversa, pressão e
+  testemunho/ação adversa. A saída usa "em meu", sem garantir esses papéis.
+- 996/R + Sp1cs: @RUT.1.17.15.1–RUT.1.17.15.2.
+  Primeiro participante da separação, coordenado a uma segunda pessoa.
+- 4480/R + Sp1cs: @RUT.3.12.12.1–RUT.3.12.12.2.
+  Padrão comparativo, cuja realização portuguesa demanda decisão sintática.
+
+Controles que não pertencem à mesma classe de intervenção:
+- N + Sp1cs: filhas em 1:13, povo e Deus em 1:16.
+- V finito + Sp1cs objeto: trazer de volta em 1:21.
+- Pp1cs livre: sujeito em 1:21 e participante da predicação de papel em 3:12.
+- Vqc + Sp2fs objeto, dentro de R + V + Sp: abandonar em 1:16.
+- R + R + Sp2fs: afastar-se de seguir a interlocutora em 1:16.
+- 4480/R + Sp2mp em 1:13: outra pessoa/número e alcance interpretativo aberto.
+
+Critérios sem prescrever regra global:
+1. Preservar a pessoa e identificar seu hospedeiro antes de escolher forma.
+2. Preservar associação nominal e papéis de sujeito/objeto dos controles.
+3. Não interpretar automaticamente ב como localização nem מן como origem.
+4. Distinguir correção morfológica local de recuperação da regência e do papel.
+5. Em comparação, registrar entidade comparada, padrão e dimensão antes de
+   avaliar a forma pronominal da construção portuguesa escolhida.
+6. Na separação, verificar os dois participantes e a coordenação; uma ponta
+   corrigida não prova correção da relação inteira.
+
+8. LIMITES DE COBERTURA E EVIDÊNCIA
+
+Cinco versos selecionados, sem inventário exaustivo dos lemas ou construções.
+Referências e pares sufixo–hospedeiro foram verificados no TSV. Essa checagem
+não prova as correferências, decisões lexicais ou leituras idiomáticas, que
+permanecem explicitamente graduadas nos grafos.
+
+Não foram consultados léxicos externos, aparato textual ou implementação.
+O código de base é informação recebida, não auditoria executada. A análise
+descreve os artefatos atuais e não atribui causa técnica às saídas.
+
+As glosas inglesas ajudam a identificar leitura contextual, mas não decidem
+regência em português. Em particular, "I" na glosa do sufixo comparativo de
+3:12 não obriga eu, assim como sua classificação Sp após R não obriga mim
+numa futura oração comparativa. Mantêm-se abertas as escolhas de construção,
+as variantes interpretativas de 1:13 e o alcance do juramento em 1:17.
