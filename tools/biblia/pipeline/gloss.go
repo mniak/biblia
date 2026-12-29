@@ -14,7 +14,6 @@ type Conjugator interface {
 	Conjugate(base, morph string) (string, bool)
 	Passive(base, morph string) (string, bool)
 	Relative(base, morph string) (string, bool)
-	Agree(segments []bible.Segment)
 }
 
 var passiveStems = map[string]bool{"niphal": true, "pual": true, "hophal": true}
@@ -54,7 +53,6 @@ func Gloss(tokens []Token, glossaries map[string][]GlossaryEntry, conjugator Con
 		}
 		glossed[i] = Glossed{Ref: t.Ref, Lemma: t.Lemma, Morph: t.Morph, Text: names.text(t), Translation: translation, Pause: strings.Contains(t.Text, atnah)}
 	}
-	conjugator.Agree(glossed)
 	return glossed
 }
 

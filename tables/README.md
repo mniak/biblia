@@ -7,7 +7,7 @@ você escreveu. O que está em `gen/` é o contrário: gerado, e não deve ser e
 
 | Arquivo | O programa |
 |---|---|
-| `booknames.tsv`, `constants.tsv`, `nouns/`, `words/` | só lê |
+| `booknames.tsv`, `constants.tsv`, `words/` | só lê |
 | `verbs/` | o comando `verb` cria e atualiza, preservando o que foi preenchido |
 | `hebrew/`, `aramaic/`, `greek/glossary.tsv` | `glossary` preserva `translated`, acrescenta lemas e **recalcula** as outras colunas e a ordem; `glossary fill` preenche só os `translated` vazios |
 
@@ -48,12 +48,11 @@ As regras mantêm a grafia (*fiquei*, *comecei*, *vença*), mas o programa não 
 irregulares (*ser*, *vir*, *dizer*, *fazer* etc.) precisam de tabela em `verbs/`. O que não for infinitivo aparece exatamente como foi escrito. Depois do artigo, o
 particípio ativo vira *que* + presente (*o que julga*).
 
-### Ajustes ao contexto
+### Montagem do texto
 
-O programa também ajusta as palavras preenchidas ao que está em volta: plural e gênero (veja `nouns/` e `words/`),
-pronomes sufixos (*sogra dela*, *para mim*, *comigo*), contrações (*no*, *do*) e *não* + jussivo sem *que*. No texto, o
-*atnach* vira ponto e vírgula e o fim do versículo, ponto. Os nomes próprios sem tradução são transliterados sempre da
-mesma forma em cada livro.
+As palavras do glossário aparecem como preenchidas, exceto pela conjugação dos verbos. Não há ajuste de concordância,
+pronomes sufixos ou contrações. No texto, o *atnach* vira ponto e vírgula e o fim do versículo, ponto. Os nomes próprios
+sem tradução são transliterados sempre da mesma forma em cada livro.
 
 ### Troncos
 
@@ -104,23 +103,16 @@ arquivo tem prioridade.
 
 Rodar o comando de novo não apaga o preenchido. O `ser.yaml` é usado nos passivos.
 
-## `nouns/` e `words/`
+## `words/`
 
-As palavras da língua da tradução que não seguem as regras. O programa não conhece nenhuma palavra: sem estes
-arquivos, tudo segue as regras gerais.
+Palavras usadas pela conjugação, mantidas fora do código.
 
 | Arquivo | O que lista |
 |---|---|
-| `nouns/masculine.txt`, `nouns/feminine.txt` | os substantivos cujo gênero a terminação não diz |
-| `nouns/neutral.txt` | os de dois gêneros (*guia*, *intérprete*), que seguem o original |
-| `nouns/uncountable.txt` | os que ficam no singular mesmo com o original no plural |
-| `nouns/plural.tsv` | os plurais irregulares |
-| `words/forms.tsv` | o feminino e o plural de artigos, numerais, possessivos e demonstrativos |
-| `words/pronouns.tsv` | o que cada sufixo pronominal vira: possessivo, oblíquo, enclítico e junto da preposição |
-| `words/contractions.tsv` | as contrações (*em* + *o* = *no*) |
-| `words/particles.tsv` | as palavras que as regras usam pelo nome: *que* do subjuntivo e do relativo, *ser* da passiva, *todo* e *tudo*, e a preposição de *comigo* |
+| `words/pronouns.tsv` | os pronomes reflexivos dos verbos pronominais, por pessoa |
+| `words/particles.tsv` | *que* do subjuntivo e do relativo, e *ser* da passiva |
 
-Nos arquivos `.txt`, uma palavra por linha, no singular. Nos `.tsv`, a primeira linha é a dos nomes das colunas.
+Nos `.tsv`, a primeira linha é a dos nomes das colunas.
 
 ## `booknames.tsv`
 

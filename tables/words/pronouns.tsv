@@ -1,11 +1,7 @@
-person	possessive	oblique	enclitic	comitative	reflexive
-1s	meu	mim	me	comigo	me
-2s	seu	você			te
-3s					se
-1p	nosso	nós	nos	conosco	nos
-2p	seu	vocês			vos
-3p					se
-3ms	dele	ele			
-3fs	dela	ela			
-3mp	deles	eles			
-3fp	delas	elas			
+person	reflexive
+1s	me
+2s	te
+3s	se
+1p	nos
+2p	vos
+3p	se
