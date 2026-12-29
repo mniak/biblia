@@ -33,11 +33,14 @@ O LINGUISTA_ESPECIFICADOR selecionou C1-OBJ (32 marcadores de objeto) e C1-PAR (
 imperativos), conforme `docs/specifications/cycle_1.md`. O ARQUITETO liberou o design e o DESENVOLVEDOR iniciou
 a implementação após o commit da fase. Código e testes foram concluídos; ARQUITETO e DESENVOLVEDOR_2 aprovaram
 as mudanças independentemente, sem bloqueadores ou correções obrigatórias.
+A implementação foi commitada e o texto regenerado. A validação técnica confirmou o manifesto completo; a avaliação
+linguística final aprovou localmente as duas regras, sem correções adicionais. Ciclo pronto para publicação.
 
 ## Commits
 
 - Revisão: `c224c27` — papéis, plano, pareceres e grafos.
 - Design: `cebd82c` — especificação linguística, arquitetura e decisões negociadas.
+- Implementação: `ba61bd2` — regras, testes, documentação e revisões aprovadas.
 
 ## Identificação reprodutível da linha de base
 
@@ -76,6 +79,7 @@ imperativos locais. O ARQUITETO incorporou essa decisão no design e liberou a i
 - DESENVOLVEDOR: testes dos quatro pacotes afetados e `go test ./tools/biblia/...` aprovados.
 - Coordenação: `go vet ./tools/biblia/...` aprovado.
 - Coordenação: todos os hashes dos dados `.tsv` e `.yaml` em `tables/` conferem com a baseline.
-- A comparação de corpus será feita depois do commit de implementação, conforme o plano.
+- A comparação de corpus após o commit confirmou exatamente 35 alterações em 25 versículos; os outros 60
+  versículos e todos os campos não elegíveis foram preservados. Detalhes em `cycle_1_validation.md`.
 - DESENVOLVEDOR_2 executou os testes novos dos quatro pacotes sem cache: aprovados.
 - Revisões arquitetural e de código: aprovadas; pareceres completos em `docs/reviews/`.

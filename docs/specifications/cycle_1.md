@@ -2,7 +2,7 @@
 
 - **Papel:** LINGUISTA_ESPECIFICADOR.
 - **Registro:** 2026-12-29_07-07.
-- **Estado:** especificação para design e implementação; resultado linguístico ainda não validado após regeneração.
+- **Estado:** aprovação linguística local após implementação `ba61bd2` e leitura comparativa do resultado regenerado. C1-OBJ e C1-PAR aceitas; a aprovação não abrange a tradução completa dos versículos. Evidência e pendências no [parecer de validação](../reviews/LINGUISTA_ESPECIFICADOR/cycle_1_2026-12-29_07-07.md#validação-linguística-independente-após-ba61bd2).
 - **Decisão:** duas regras, identificadas abaixo como **C1-OBJ** e **C1-PAR**.
 
 ## 1. Fontes e evidência
@@ -17,9 +17,9 @@ Foram lidos os documentos do projeto e do papel, os três pareceres do ciclo, os
 
 Também foram examinados `pipeline.Gloss`, a classificação dos tokens, `bible.Segment`, `pipeline.Assemble`, `tables/README.md` e o diff de `424185f`.
 
-Uma conferência somente de leitura nos dois TSVs de Rute confirmou:
+Na fase de especificação, uma conferência somente de leitura nos dois TSVs de Rute confirmou a seguinte baseline:
 
-| Grupo na fonte | Quantidade | Tradução atual do segmento |
+| Grupo na fonte | Quantidade | Tradução do segmento na baseline |
 |---|---:|---|
 | Hebraico, lema `853`, morfologia `To` | 32 | `com` em todos |
 | Hebraico, lema `854`, morfologia `To` | 1 | `com` |
@@ -218,4 +218,4 @@ O relatório posterior deve listar acertos e regressões por regra e ancorar os 
 
 Este documento toma a decisão linguística de escopo e precedência. O levantamento arquitetural recebido é anterior a ela e não constitui anuência a um design específico. O ARQUITETO deve confirmar a viabilidade das duas regras, a disponibilidade do idioma e dos limites de palavra no ponto escolhido e o mecanismo de omissão rastreável. Qualquer redução de condições, ampliação de escopo ou inviabilidade deve voltar ao LINGUISTA_ESPECIFICADOR para decisão registrada antes da implementação.
 
-A aprovação linguística dependerá da comparação posterior do resultado regenerado com a seção 8, em `docs/reviews/LINGUISTA_ESPECIFICADOR/`.
+A comparação posterior foi registrada em `docs/reviews/LINGUISTA_ESPECIFICADOR/cycle_1_2026-12-29_07-07.md`: as duas regras receberam aprovação linguística local, com exatamente 35 omissões previstas, controles preservados e pendências sintáticas e lexicais explicitadas. A evidência de corpus não substitui os controles sintéticos de generalidade e fronteiras da seção 8.
