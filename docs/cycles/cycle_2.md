@@ -22,6 +22,8 @@ O identificador dos registros desta rodada é `cycle_2_2026-12-29_07-21`.
   reconhecido. Três mudanças previstas; quatro formas explícitas e todas as melhorias do ciclo 1 preservadas.
 - Design: `5fd4c43` — especificação C2-NEG e seleção de conjugador por ocorrência aprovadas.
 - Implementação: `ad14a61` — código, testes e revisões aprovadas.
+- Validação: `913abb5` — aceitação técnica e linguística local.
+- Publicação em `../biblia_ptbr`: `ccafca65af718b75625dc92ba685e27379b29178`.
 - DESENVOLVEDOR concluiu o pacote e os testes. ARQUITETO e DESENVOLVEDOR_2 aprovaram sem bloqueadores ou correções.
 
 ## Verificações da implementação
@@ -56,3 +58,18 @@ os próximos encerramentos passam a exigir essa etapa antes de iniciar nova roda
 Publicação inicial concluída: ciclo 1 em `../biblia_ptbr`, commit
 `338a487197e7452a15de9043945f60534709bc0c`. Hook de menos 12 horas verificado nas duas datas do commit;
 cópias de texto simples e USFM conferidas byte a byte. Detalhes no registro do ciclo 1.
+
+## Publicação do ciclo 2
+
+A primeira tentativa encontrou alterações do usuário em `LICENSE.md`, `NOTICE`, `README.md` e
+`publications/cycle_1.md` no destino. Nada foi copiado ou commitado nessa tentativa. O usuário autorizou continuar
+com publicação seletiva apenas do texto e do registro do ciclo 2, preservando esses arquivos fora do commit.
+PUBLICADOR retomou com essa restrição e verificação de integridade antes/depois.
+
+Publicação seletiva concluída com `--only`: `plaintext/RUT.txt`, `usfm/RUT.usfm` e `publications/cycle_2.md`.
+As alterações anteriores do usuário já estavam commitadas em `d6f34d32e3acc3b88b4ecde173c47f6026361c89` quando
+PUBLICADOR retomou. Os quatro arquivos foram preservados byte a byte. Destino limpo após publicação.
+
+Hook confirmado: execução real em 29/12/2026, 10:34:22 UTC; autor e committer em 28/12/2026, 22:34:22 UTC.
+Texto simples publicado: SHA-256 `b5a1037b6089e2925143725ae0ec0cf59b662a1c82ee660baefd5c1f212d5c5e`.
+USFM publicado: SHA-256 `ab765115b789dde7746344fa1f1c6e1988b141847192ab7f7390bfe6ee53077c`.

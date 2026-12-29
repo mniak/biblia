@@ -23,3 +23,7 @@ O PUBLICADOR está autorizado a commitar somente em `biblia_ptbr`. Não faz comm
 Não reescrever commits antigos nem aplicar o deslocamento duas vezes. Se não houver mudanças textuais, o registro do
 ciclo ainda deve identificar a publicação. Não apagar arquivos preenchidos pelo usuário nem incluir arquivos estranhos.
 Criação de remoto e push do repositório de publicação dependem de destino indicado pelo usuário.
+
+Se houver trabalho do usuário no destino, preservar arquivos e índice. Com autorização explícita, publicar somente
+os caminhos do texto e do registro do ciclo, sem incluir alterações alheias no commit. Conferir os hashes dos arquivos
+preservados antes e depois; não exigir limpeza total quando a publicação seletiva puder ser feita com segurança.
