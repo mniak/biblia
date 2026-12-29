@@ -84,7 +84,34 @@ normalmente produz transliteração. Um marcador reconhecido vazio também receb
 assim. `854/To`, `854/R`, `1886c/Sd`, idiomas ausentes ou diferentes e contextos incompletos seguem o comportamento
 anterior. Hospedeiros, complementos e sufixos pessoais não são substituídos por essas regras.
 
-Não há ajuste geral de concordância, pronomes sufixos ou contrações. No texto, o *atnach* vira ponto e vírgula quando há
+**C3-NOM** acrescenta uma exceção estreita para sufixos nominais de terceira pessoa. A palavra hebraica inteira deve
+formar um bloco único, com referências válidas e índices consecutivos desde 1. O nome construto é o penúltimo
+segmento e o sufixo autorizado, o último. Todos os segmentos devem ser explicitamente hebraicos; antes do nome,
+admitem-se somente os prefixos `C`, `R`, `C R` ou nenhum. As nove combinações de gênero `m/f/b` e número `s/p/d`
+de `Nc…c` são aceitas. Verbos, infinitivos, particípios, numerais, nomes próprios e sufixos diretamente ligados
+a preposições ficam excluídos. O [domínio do ciclo 3](../docs/specifications/cycle_3.md) define os seis pares
+lema/código e a validação da palavra, inclusive abstenção quando seu bloco reaparece de forma descontínua.
+
+O nome traduzido precisa ser uma palavra de letras Unicode e marcas combinantes, começando por letra, com UTF-8
+válido. Sua grafia é preservada literalmente. Vazio, `-`, locuções, posse já incorporada, espaços, hífen, dígitos
+ou pontuação impedem a mudança. Com fonte e nome elegíveis, somente os valores exatos abaixo podem mudar:
+
+| Sufixo | Valores aceitos | Realização |
+|---|---|---|
+| `Sp3ms` | `ele`, `dele` | `dele` |
+| `Sp3fs` | `ela`, `dela` | `dela` |
+| `Sp3mp` | `eles`, `deles` | `deles` |
+| `Sp3fp` | `elas`, `eles`, `delas` | `delas` |
+
+Vazio, `-` e qualquer outro preenchimento do sufixo permanecem iguais, inclusive formas incompatíveis com a linha,
+caixa ou espaços diferentes. Não há trim nem normalização. A mudança `eles → delas` está expressamente autorizada
+apenas no sufixo nominal feminino plural. As formas já contextualizadas são estáveis. A escolha depende do referente
+marcado no sufixo, não do gênero/número do nome: `mulher dele`, `filho dela` e `voz delas` preservam o hospedeiro.
+Prefixos, pausas e metadados permanecem intactos; nenhuma lacuna é preenchida e nenhuma omissão é desfeita.
+O glossário em disco não muda. Essa dependência nominal pode expressar filiação ou associação, além de propriedade;
+não identifica personagens nem resolve antecedentes. As guardas usam o estado anterior à própria C3.
+
+Não há ajuste geral de concordância, resolução dos demais pronomes sufixos ou contrações. No texto, o *atnach* vira ponto e vírgula quando há
 texto já emitido no versículo; em palavra inteiramente omitida no início do versículo, a pausa permanece no intermediário,
 sem sinal isolado nem transferência para texto futuro. O fim do versículo hebraico recebe ponto, substituindo eventual
 ponto e vírgula final. Os nomes próprios sem tradução são transliterados sempre da mesma forma em cada livro.

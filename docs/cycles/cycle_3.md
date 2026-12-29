@@ -37,5 +37,14 @@ nominal contextual. Nenhuma alteração de dados ou preenchimento do glossário 
 - Revisão commitada em `e22bbae`.
 - LINGUISTA_ESPECIFICADOR definiu C3-NOM em `docs/specifications/cycle_3.md`: reconhecimento intrapalavra,
   domínio morfológico fechado e matriz portuguesa exata, com 28 mudanças previstas em 21 versículos.
-- ARQUITETO prepara o design. DESENVOLVEDOR leu a especificação e não identificou dúvidas adicionais;
-  implementação aguarda design aprovado e commitado.
+- Design aprovado e commitado em `1c91f10`. DESENVOLVEDOR concluiu C3-NOM e a suíte completa passou.
+- DESENVOLVEDOR_2 preparou critérios de revisão, incluindo palavras descontínuas, guardas Unicode, precedência,
+  ausência de cascata e preservação C1/C2.
+- Comparador temporário `biblia-cycle-3-compare.go` preparado para conferir o manifesto exato, metadados,
+  cobertura e conjunto de versículos após a regeneração.
+
+## Revisão da implementação
+
+ARQUITETO e DESENVOLVEDOR_2 aprovaram o código sem bloqueadores ou correções obrigatórias. O segundo revisor
+executou testes focais C3 e controles C1/C2 com sucesso. Coordenação executou `go vet ./tools/biblia/...` com sucesso e
+conferiu os hashes de todos os dados `.tsv` e `.yaml` contra a baseline, sem alterações.

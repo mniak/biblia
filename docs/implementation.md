@@ -12,7 +12,7 @@
 | `wordnet` | Sugere palavras para as glosas, cruzando dois wordnets |
 | `download` | Baixa dados de terceiros em versão fixa |
 | `pipeline` | Tokens, glossário, glosa, texto e USFM |
-| `hebrew` | Análise e transliteração hebraica; reconhecimento de C1-OBJ, C1-PAR e jussivo negativo C2-NEG |
+| `hebrew` | Análise e transliteração hebraica; reconhecimento de C1-OBJ, C1-PAR, C2-NEG e sufixos nominais C3-NOM |
 | `portuguese` | Tudo o que depende do português: conjugação, transliteração fonética e política de omissão dos marcadores |
 
 ## Uso
@@ -69,6 +69,22 @@ herdadas continuam retornando antes desse caminho. Os mapas são compartilhados 
 As omissões C1 são aplicadas depois dessa glosa. Formatos, metadados e esquema TSV permanecem os mesmos. O
 [design do ciclo 2](designs/cycle_2.md) prevê três alterações no corpus atual e preserva quatro construções com
 formas explícitas de `ir`, `vir` e do auxiliar `ser`; a confirmação depende da validação após o build.
+
+## Dependência nominal de terceira pessoa
+
+`hebrew.NominalSuffixes` analisa o vetor original inteiro em duas passagens: agrupa blocos pelas chaves textuais
+das palavras e conta reaparecimentos, depois valida cada palavra única e reconhece nome construto e sufixo final.
+Registros malformados com a mesma chave invalidam o bloco; não são descartados para criar adjacência artificial.
+A restrição de espaços no livro é local a C3, sem alterar o parser compartilhado de C1/C2.
+
+`portuguese.NominalPossessive` recebe os traços reconhecidos e as traduções efetivas. Exige hospedeiro de palavra
+única Unicode e aplica somente a matriz autorizada de `dele/dela/deles/delas`; demais valores, lacunas e omissões
+permanecem literais. As formas não dependem do gênero/número do nome nem resolvem antecedentes.
+
+Depois de C1/C2, `translate.glossTokens` calcula todas as decisões nominais antes de atribuir os resultados aos
+sufixos. Somente `Translation` pode mudar, sem cascata entre guardas. Pipeline genérico, conjugador, montador,
+formatos e esquema TSV permanecem intactos. O [design do ciclo 3](designs/cycle_3.md) prevê 28 alterações em
+21 versículos, ainda sujeitas à comparação coordenada com a baseline C2.
 
 ## Testes
 
