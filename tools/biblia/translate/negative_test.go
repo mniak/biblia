@@ -52,11 +52,11 @@ func TestNegativeGlossTranslationGuardAndPreservation(t *testing.T) {
 						want[1].Translation = "te levantes para que veja"
 					}
 				}
-				got := glossTokens(tokens, glossaries, c, contextual)
+				got := requireGlossTokens(t, tokens, glossaries, c, contextual)
 				assert.Equal(t, want, got)
 				assert.Equal(t, original, tokens)
 				assert.Equal(t, originalGlossary, glossaries[pipeline.Hebrew])
-				assert.Equal(t, got, glossTokens(tokens, glossaries, c, contextual))
+				assert.Equal(t, got, requireGlossTokens(t, tokens, glossaries, c, contextual))
 				path := filepath.Join(t.TempDir(), "glossed.tsv")
 				if negative == "não\n" {
 					assert.Error(t, pipeline.WriteGlossed(path, got))
@@ -73,7 +73,7 @@ func TestNegativeGlossTranslationGuardAndPreservation(t *testing.T) {
 	tokens := negativeTokens()
 	glossaries := negativeGlossary("não", "guardar")
 	glossaries[pipeline.Hebrew] = glossaries[pipeline.Hebrew][1:]
-	assert.Equal(t, pipeline.Gloss(tokens, glossaries, c), glossTokens(tokens, glossaries, c, contextual))
+	assert.Equal(t, pipeline.Gloss(tokens, glossaries, c), requireGlossTokens(t, tokens, glossaries, c, contextual))
 }
 
 func TestNegativeGlossContextBoundaries(t *testing.T) {
@@ -120,7 +120,7 @@ func TestNegativeGlossContextBoundaries(t *testing.T) {
 					want[i].Translation = "guardes"
 				}
 			}
-			assert.Equal(t, want, glossTokens(tokens, glossaries, c, contextual))
+			assert.Equal(t, want, requireGlossTokens(t, tokens, glossaries, c, contextual))
 		})
 	}
 }
@@ -152,7 +152,7 @@ func TestNegativeGlossPassivePaths(t *testing.T) {
 			})
 			want := pipeline.Gloss(tokens, glossaries, c)
 			want[1].Translation = test.want
-			assert.Equal(t, want, glossTokens(tokens, glossaries, c, contextual))
+			assert.Equal(t, want, requireGlossTokens(t, tokens, glossaries, c, contextual))
 		})
 	}
 }
@@ -161,7 +161,7 @@ func TestNegativeGlossFormats(t *testing.T) {
 	c, contextual := markerConjugator(t)
 	tokens := negativeTokens()
 	glossaries := negativeGlossary("não", "guardar")
-	glossed := glossTokens(tokens, glossaries, c, contextual)
+	glossed := requireGlossTokens(t, tokens, glossaries, c, contextual)
 	book, coverage, err := pipeline.Assemble(glossed, portuguese.PhoneticTransliterator())
 	require.NoError(t, err)
 	assert.Equal(t, "Não guardes dele; que guardes.", book.Chapters[0].Verses[0].Text)

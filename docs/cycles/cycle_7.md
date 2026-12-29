@@ -23,3 +23,17 @@ Publicação seletiva com verificação do hook de menos 12 horas permanece no e
 - BILINGUE fundamentou `comigo` em 1:8 (prefixo C + 5978/R + Sp1cs) e 1:11 (5973/R + Sp1cs com pausa).
 - Todos os registros foram entregues ao especificador para fechar o pacote e o contrato de realização.
 - Baselines e manifestos SHA-256 preservados no diretório temporário aprovado com prefixo `biblia-cycle-7-`.
+
+## Especificação e desenvolvimento
+
+- Revisão commitada em `d7a8bd7`.
+- C7-WITH especificada: dois pares `com/meu → -/comigo`, quatro campos em dois versículos.
+- Design aprovado e commitado em `2320a35`; implementação em andamento.
+- DESENVOLVEDOR_2 preparou revisão de atomicidade, índices escritos, erro antes da persistência, pausas e
+  preservação dos testes C1–C6. A ressalva de nomeação em Mará permanece documentada, sem exceção por versículo.
+
+## Revisão e verificações
+
+Implementação e suíte completa aprovadas. ARQUITETO e DESENVOLVEDOR_2 aprovaram sem bloqueadores ou correções.
+D2 executou testes focais de fusão, conflitos e regressões C1–C6. Coordenação executou `go vet ./tools/biblia/...`
+com sucesso. O ajuste de expectativa C6 limita-se ao novo caso explicitamente autorizado por C7.

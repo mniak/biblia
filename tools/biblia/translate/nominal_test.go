@@ -67,14 +67,14 @@ func TestNominalGlossGuardsAndPreservation(t *testing.T) {
 				if (host == "filho" || host == "Arbitrária" || host == "Deus" || host == "ma\u0303e") && suffix == "ela" {
 					want[3].Translation = "dela"
 				}
-				got := glossTokens(tokens, glossaries, c, contextual)
+				got := requireGlossTokens(t, tokens, glossaries, c, contextual)
 				assert.Equal(t, want, got)
 				assert.Equal(t, original, tokens)
 				assert.Equal(t, originalGlossary, glossaries[pipeline.Hebrew])
-				assert.Equal(t, got, glossTokens(tokens, glossaries, c, contextual))
+				assert.Equal(t, got, requireGlossTokens(t, tokens, glossaries, c, contextual))
 				if suffix == "ela" && got[3].Translation == "dela" {
 					ready := nominalGlossary(host, "dela", "custom prefix")
-					assert.Equal(t, got, glossTokens(tokens, ready, c, contextual))
+					assert.Equal(t, got, requireGlossTokens(t, tokens, ready, c, contextual))
 				}
 			})
 		}
@@ -83,7 +83,7 @@ func TestNominalGlossGuardsAndPreservation(t *testing.T) {
 		tokens := nominalTokens("Ncfsc", "Sp3fs")
 		glossaries := nominalGlossary("mãe", "ela", "")
 		glossaries[pipeline.Hebrew] = slices.DeleteFunc(glossaries[pipeline.Hebrew], func(e pipeline.GlossaryEntry) bool { return e.Lemma == missing })
-		assert.Equal(t, pipeline.Gloss(tokens, glossaries, c), glossTokens(tokens, glossaries, c, contextual))
+		assert.Equal(t, pipeline.Gloss(tokens, glossaries, c), requireGlossTokens(t, tokens, glossaries, c, contextual))
 	}
 }
 
@@ -104,7 +104,7 @@ func TestNominalGlossReferentsAndPrefixes(t *testing.T) {
 				glossaries := nominalGlossary(test.host, test.suffix, prefixTranslation)
 				want := pipeline.Gloss(tokens, glossaries, c)
 				want[len(want)-1].Translation = test.want
-				assert.Equal(t, want, glossTokens(tokens, glossaries, c, contextual), "%+v prefixes=%v prefix=%q", test, prefixes, prefixTranslation)
+				assert.Equal(t, want, requireGlossTokens(t, tokens, glossaries, c, contextual), "%+v prefixes=%v prefix=%q", test, prefixes, prefixTranslation)
 			}
 		}
 	}
@@ -132,7 +132,7 @@ func TestNominalGlossExclusions(t *testing.T) {
 					want[i].Translation = pipeline.Omit
 				}
 			}
-			assert.Equal(t, want, glossTokens(tokens, glossaries, c, contextual))
+			assert.Equal(t, want, requireGlossTokens(t, tokens, glossaries, c, contextual))
 		})
 	}
 	first := nominalTokens("Ncmsc", "Sp3fs")
@@ -144,7 +144,7 @@ func TestNominalGlossExclusions(t *testing.T) {
 	glossaries := nominalGlossary("casa", "ela", "")
 	want := pipeline.Gloss(tokens, glossaries, c)
 	want[3].Translation = "dela"
-	assert.Equal(t, want, glossTokens(tokens, glossaries, c, contextual))
+	assert.Equal(t, want, requireGlossTokens(t, tokens, glossaries, c, contextual))
 }
 
 func TestNominalGlossCyclesRemainIndependent(t *testing.T) {
@@ -185,13 +185,13 @@ func TestNominalGlossCyclesRemainIndependent(t *testing.T) {
 	baseline[4].Translation = "te levantes para que veja"
 	want := slices.Clone(baseline)
 	want[2].Translation, want[11].Translation = "dela", "delas"
-	got := glossTokens(tokens, glossaries, c, contextual)
+	got := requireGlossTokens(t, tokens, glossaries, c, contextual)
 	assert.Equal(t, want, got)
 	assert.Equal(t, "que permaneça", got[6].Translation)
 	assert.Equal(t, "que te levantes para que veja", got[7].Translation)
 	assert.Equal(t, original, tokens)
 	assert.Equal(t, originalGlossary, glossaries[pipeline.Hebrew])
-	assert.Equal(t, got, glossTokens(tokens, glossaries, c, contextual))
+	assert.Equal(t, got, requireGlossTokens(t, tokens, glossaries, c, contextual))
 }
 
 func TestNominalGlossPausesAndFormats(t *testing.T) {
@@ -208,7 +208,7 @@ func TestNominalGlossPausesAndFormats(t *testing.T) {
 				glossaries := nominalGlossary("mãe", "ela", "para")
 				want := pipeline.Gloss(tokens, glossaries, c)
 				want[2].Translation = "dela"
-				got := glossTokens(tokens, glossaries, c, contextual)
+				got := requireGlossTokens(t, tokens, glossaries, c, contextual)
 				assert.Equal(t, want, got)
 				assert.True(t, got[pause].Pause)
 				path := filepath.Join(t.TempDir(), "nominal.tsv")

@@ -138,7 +138,7 @@ continua omissão. Combinações cruzadas de lema/preposição, caixa/espaços d
 ou remoção de `de` de texto pronto. O hospedeiro e os dados em disco permanecem intactos; a exceção altera apenas
 valores preenchidos expressamente autorizados na saída, não estabelece preservação literal irrestrita.
 
-C3, C4 e primeira pessoa C5/C6 calculam suas decisões sobre as mesmas glosas anteriores às três realizações e só então as aplicam.
+C3, C4, primeira pessoa C5/C6 e fusão C7 calculam suas decisões sobre as mesmas glosas anteriores às realizações e só então as aplicam.
 `R Nc Sp` continua nominal (`para sogra dela`), enquanto `R Sp` pode realizar `para ele`; objetos verbais,
 infinitivos, numerais, primeira/segunda pessoa e `854/To` ficam fora de C4. As formas já corretas são estáveis.
 O [domínio completo do ciclo 4](../docs/specifications/cycle_4.md) não resolve regência nem identifica referentes.
@@ -181,7 +181,35 @@ de forma pessoal, leituras concorrentes e dívida de construção, conforme a [e
 `Com/entre/de/em` e demais realizações alternativas, lacunas, omissões, caixa/espaços e textos personalizados
 permanecem sob abstenção, sem contração nem normalização. Os resultados anteriores 413/C5 ficam preservados.
 
-Não há ajuste geral de concordância, resolução dos demais pronomes sufixos ou contrações. No texto, o *atnach* vira ponto e vírgula quando há
+**C7-WITH** autoriza uma realização conjunta específica: palavra inteira `5973/R` ou `5978/R` seguida de
+`2967a/Sp1cs`, com `2050b/C` inicial opcional. Todos os registros devem ser H, com referência válida, índices
+consecutivos desde 1 e bloco único. Nenhum outro prefixo, segmento interposto ou posterior é admitido; 854/R
+fica excluído. A tradução do prefixo não é guarda e permanece literal, inclusive personalizada, vazia ou `-`.
+
+| Preposição efetiva | Sufixo efetivo | Nova preposição | Novo sufixo |
+|---|---|---|---|
+| `com` | `meu` | `-` | `comigo` |
+
+Essa é a única entrada positiva: ambos os preenchimentos são validados antes de autorizar qualquer escrita.
+Qualquer outra combinação preserva os dois campos. Isso inclui `com/mim`, `com/comigo`, `-/meu`, `com/-`,
+`comigo/meu`, vazios, caixa/espaços, nomes e locuções. `-/comigo` fica estável por abstenção; `comigo/-` também
+permanece, sem relocalização nem reparação de pares parciais.
+
+É uma nova exceção explícita sobre dois valores preenchidos: a emissão separada de `com` é suprimida e `meu`
+passa a `comigo`. Preposição e pessoa continuam semanticamente representadas na forma conjunta; não há remoção
+de participante. Ambos os registros e todos os metadados permanecem. A omissão técnica é `-`, nunca campo vazio;
+ambos continuam contando como traduzidos, embora o par emita um vocábulo a menos. A conjunção não é absorvida.
+
+Pausas em qualquer componente, inclusive na preposição omitida, permanecem nas posições originais e pontuam a
+palavra inteira. Maqaf não decide elegibilidade. As alterações C3–C7 são calculadas sobre a mesma visão; antes de
+aplicar o lote, qualquer índice duplicado ou inválido provoca erro de execução, sem atribuição parcial e sem
+persistência dessa glosa. Isso não promete rollback de outros livros já processados.
+
+A [especificação C7](../docs/specifications/cycle_7.md) mantém entre/mim, outras fusões e pessoas adiadas.
+Não se declara resolução da nomeação de Mará, existência ou pertencimento C6: os resultados desses contextos
+permanecem controles, com a aprovação anterior restrita à forma pessoal local.
+
+Não há ajuste geral de concordância, resolução dos demais pronomes sufixos ou contrações além da fusão C7 restrita. No texto, o *atnach* vira ponto e vírgula quando há
 texto já emitido no versículo; em palavra inteiramente omitida no início do versículo, a pausa permanece no intermediário,
 sem sinal isolado nem transferência para texto futuro. O fim do versículo hebraico recebe ponto, substituindo eventual
 ponto e vírgula final. Os nomes próprios sem tradução são transliterados sempre da mesma forma em cada livro.

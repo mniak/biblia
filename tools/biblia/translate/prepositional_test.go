@@ -37,11 +37,11 @@ func TestPrepositionalGlossGuards(t *testing.T) {
 				if eligible && suffix == "dele" {
 					want[1].Translation = "ele"
 				}
-				got := glossTokens(tokens, glossaries, c, contextual)
+				got := requireGlossTokens(t, tokens, glossaries, c, contextual)
 				assert.Equal(t, want, got, "lemma=%s prep=%q suffix=%q", lemma, prep, suffix)
 				assert.Equal(t, original, tokens)
 				assert.Equal(t, originalGlossary, glossaries[pipeline.Hebrew])
-				assert.Equal(t, got, glossTokens(tokens, glossaries, c, contextual))
+				assert.Equal(t, got, requireGlossTokens(t, tokens, glossaries, c, contextual))
 			}
 		}
 	}
@@ -50,7 +50,7 @@ func TestPrepositionalGlossGuards(t *testing.T) {
 		entries := []pipeline.GlossaryEntry{{Lemma: "3807a", Class: pipeline.ClassParticle, Translation: "para"}, {Lemma: "2050c", Class: pipeline.ClassParticle, Translation: "dele"}}
 		entries = slices.DeleteFunc(entries, func(e pipeline.GlossaryEntry) bool { return e.Lemma == missing })
 		glossaries := map[string][]pipeline.GlossaryEntry{pipeline.Hebrew: entries}
-		assert.Equal(t, pipeline.Gloss(tokens, glossaries, c), glossTokens(tokens, glossaries, c, contextual))
+		assert.Equal(t, pipeline.Gloss(tokens, glossaries, c), requireGlossTokens(t, tokens, glossaries, c, contextual))
 	}
 }
 
@@ -137,12 +137,12 @@ func TestPrepositionalGlossCyclesAndExclusions(t *testing.T) {
 	for i, translation := range changesC4 {
 		want[i].Translation = translation
 	}
-	got := glossTokens(tokens, glossaries, c, contextual)
+	got := requireGlossTokens(t, tokens, glossaries, c, contextual)
 	assert.Equal(t, want, got)
 	assert.Equal(t, "que permaneça", got[filledIndex].Translation)
 	assert.Equal(t, original, tokens)
 	assert.Equal(t, originalGlossary, glossaries[pipeline.Hebrew])
-	assert.Equal(t, got, glossTokens(tokens, glossaries, c, contextual))
+	assert.Equal(t, got, requireGlossTokens(t, tokens, glossaries, c, contextual))
 }
 
 func TestPrepositionalGlossBlocks(t *testing.T) {
@@ -159,7 +159,7 @@ func TestPrepositionalGlossBlocks(t *testing.T) {
 	}}
 	want := pipeline.Gloss(tokens, glossaries, c)
 	want[3].Translation = "ele"
-	assert.Equal(t, want, glossTokens(tokens, glossaries, c, contextual))
+	assert.Equal(t, want, requireGlossTokens(t, tokens, glossaries, c, contextual))
 }
 
 func TestPrepositionalGlossPausesAndFormats(t *testing.T) {
@@ -180,7 +180,7 @@ func TestPrepositionalGlossPausesAndFormats(t *testing.T) {
 				}}
 				want := pipeline.Gloss(tokens, glossaries, c)
 				want[1].Translation = "ele"
-				got := glossTokens(tokens, glossaries, c, contextual)
+				got := requireGlossTokens(t, tokens, glossaries, c, contextual)
 				assert.Equal(t, want, got)
 				path := filepath.Join(t.TempDir(), "prepositional.tsv")
 				require.NoError(t, pipeline.WriteGlossed(path, got))

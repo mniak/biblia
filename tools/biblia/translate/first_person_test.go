@@ -34,11 +34,11 @@ func TestFirstPersonGlossGuards(t *testing.T) {
 				if prep == "para" && suffix == "meu" {
 					want[1].Translation = "mim"
 				}
-				got := glossTokens(tokens, glossaries, c, contextual)
+				got := requireGlossTokens(t, tokens, glossaries, c, contextual)
 				assert.Equal(t, want, got, "lemma=%s prep=%q suffix=%q", lemma, prep, suffix)
 				assert.Equal(t, original, tokens)
 				assert.Equal(t, originalGlossary, glossaries[pipeline.Hebrew])
-				assert.Equal(t, got, glossTokens(tokens, glossaries, c, contextual))
+				assert.Equal(t, got, requireGlossTokens(t, tokens, glossaries, c, contextual))
 			}
 		}
 	}
@@ -47,7 +47,7 @@ func TestFirstPersonGlossGuards(t *testing.T) {
 			tokens := prepositionalTokens(lemma, "2967a", "Sp1cs")
 			glossaries := firstPersonGlossary("para", "meu")
 			glossaries[pipeline.Hebrew] = slices.DeleteFunc(glossaries[pipeline.Hebrew], func(e pipeline.GlossaryEntry) bool { return e.Lemma == missing })
-			assert.Equal(t, pipeline.Gloss(tokens, glossaries, c), glossTokens(tokens, glossaries, c, contextual))
+			assert.Equal(t, pipeline.Gloss(tokens, glossaries, c), requireGlossTokens(t, tokens, glossaries, c, contextual))
 		}
 	}
 }
@@ -101,7 +101,7 @@ func testFirstPersonGlossContext(t *testing.T, hostLemma string) {
 			if slices.Equal(morphs, []string{"R", "Sp1cs"}) {
 				want[1].Translation = "mim"
 			}
-			assert.Equal(t, want, glossTokens(tokens, glossaries, c, contextual))
+			assert.Equal(t, want, requireGlossTokens(t, tokens, glossaries, c, contextual))
 		})
 	}
 	for _, morph := range []string{"Vqp3ms", "Vqc"} {
@@ -113,7 +113,7 @@ func testFirstPersonGlossContext(t *testing.T, hostLemma string) {
 			{Lemma: "verb", Class: pipeline.ClassVerb, Stem: "qal", Translation: "guardar"},
 			{Lemma: "5204a", Class: pipeline.ClassParticle, Translation: "eu"},
 		}}
-		assert.Equal(t, pipeline.Gloss(tokens, glossaries, c), glossTokens(tokens, glossaries, c, contextual))
+		assert.Equal(t, pipeline.Gloss(tokens, glossaries, c), requireGlossTokens(t, tokens, glossaries, c, contextual))
 	}
 }
 
@@ -168,12 +168,12 @@ func TestFirstPersonGlossCyclesRemainIndependent(t *testing.T) {
 	baseline[firstIndex].Translation, baseline[secondIndex].Translation = "mim", "mim"
 	want := slices.Clone(baseline)
 	want[lamedIndex].Translation, want[secondLamedIndex].Translation = "mim", "mim"
-	got := glossTokens(tokens, glossaries, c, contextual)
+	got := requireGlossTokens(t, tokens, glossaries, c, contextual)
 	assert.Equal(t, want, got)
 	assert.Equal(t, "que permaneça", got[filledIndex].Translation)
 	assert.Equal(t, original, tokens)
 	assert.Equal(t, originalGlossary, glossaries[pipeline.Hebrew])
-	assert.Equal(t, got, glossTokens(tokens, glossaries, c, contextual))
+	assert.Equal(t, got, requireGlossTokens(t, tokens, glossaries, c, contextual))
 }
 
 func TestFirstPersonGlossBlocks(t *testing.T) {
@@ -193,7 +193,7 @@ func testFirstPersonGlossBlocks(t *testing.T, hostLemma string) {
 	glossaries := firstPersonGlossary("para", "meu")
 	want := pipeline.Gloss(tokens, glossaries, c)
 	want[3].Translation = "mim"
-	assert.Equal(t, want, glossTokens(tokens, glossaries, c, contextual))
+	assert.Equal(t, want, requireGlossTokens(t, tokens, glossaries, c, contextual))
 }
 
 func TestFirstPersonGlossPausesAndFormats(t *testing.T) {
@@ -217,7 +217,7 @@ func testFirstPersonGlossPausesAndFormats(t *testing.T, hostLemma string) {
 				glossaries[pipeline.Hebrew] = append(glossaries[pipeline.Hebrew], pipeline.GlossaryEntry{Lemma: "host", Class: pipeline.ClassNoun, Translation: "casa"})
 				want := pipeline.Gloss(tokens, glossaries, c)
 				want[1].Translation = "mim"
-				got := glossTokens(tokens, glossaries, c, contextual)
+				got := requireGlossTokens(t, tokens, glossaries, c, contextual)
 				assert.Equal(t, want, got)
 				path := filepath.Join(t.TempDir(), "first-person.tsv")
 				require.NoError(t, pipeline.WriteGlossed(path, got))
@@ -255,7 +255,7 @@ func TestFirstPersonGlossVerseEdges(t *testing.T) {
 					}
 					glossaries := firstPersonGlossary("para", suffix)
 					glossaries[pipeline.Hebrew] = append(glossaries[pipeline.Hebrew], pipeline.GlossaryEntry{Lemma: "host", Class: pipeline.ClassNoun, Translation: "casa"})
-					got := glossTokens(tokens, glossaries, c, contextual)
+					got := requireGlossTokens(t, tokens, glossaries, c, contextual)
 					want := pipeline.Gloss(tokens, glossaries, c)
 					want[len(want)-1].Translation = "mim"
 					assert.Equal(t, want, got)
@@ -271,14 +271,18 @@ func TestFirstPersonGlossVerseEdges(t *testing.T) {
 	}
 }
 
-func TestFirstPersonGlossOtherLemmasRemainLiteral(t *testing.T) {
+func TestFirstPersonGlossOtherLemmasRespectComitative(t *testing.T) {
 	c, contextual := markerConjugator(t)
 	for _, lemma := range []string{"5973", "854", "871a", "996", "4480", "unknown"} {
 		for _, prep := range []string{"para", "com", "entre", "de", "em"} {
 			tokens := prepositionalTokens(lemma, "2967a", "Sp1cs")
 			glossaries := firstPersonGlossary("para", "meu")
 			glossaries[pipeline.Hebrew] = append(glossaries[pipeline.Hebrew], pipeline.GlossaryEntry{Lemma: lemma, Class: pipeline.ClassParticle, Translation: prep})
-			assert.Equal(t, pipeline.Gloss(tokens, glossaries, c), glossTokens(tokens, glossaries, c, contextual))
+			want := pipeline.Gloss(tokens, glossaries, c)
+			if lemma == "5973" && prep == "com" {
+				want[0].Translation, want[1].Translation = pipeline.Omit, "comigo"
+			}
+			assert.Equal(t, want, requireGlossTokens(t, tokens, glossaries, c, contextual))
 		}
 	}
 }
