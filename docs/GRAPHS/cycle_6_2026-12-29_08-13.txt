@@ -1,0 +1,348 @@
+GRAFOS SEMÂNTICOS — CICLO 6 — 2026-12-29_08-13
+Papel: LINGUISTA_AUXILIAR
+Destinatário: LINGUISTA_ESPECIFICADOR
+
+1. BASE, ESCOPO E NOTAÇÃO
+
+Base informada: 0133431. Arquivos atuais examinados:
+- gen/output/debug/RUT.md;
+- gen/intermediate/1-tokens/RUT.tsv.
+Amostra: RUT 1:8, 1:11, 1:12, 1:17, 2:21 e 3:17.
+Foco: 3807a/R + Sp1cs em funções pessoais, posse existencial e pertencimento;
+contrastes com outros hospedeiros, especialmente os realizados por com/entre.
+
+O.* = nó da fonte; P.* = nó do português atual.
+A --relação [grau]--> B = aresta semântica.
+[A] = apoio direto na forma, segmentação ou construção local.
+[M] = interpretação contextual, pragmática ou idiomática.
+[?] = função, vínculo ou referente não recuperável com segurança.
+Papel e identidade podem receber graus diferentes. Os graus são qualitativos.
+@RUT... identifica o campo ref do TSV. Hospedeiro intrapalavra é o elemento
+ao qual o sufixo se liga na palavra segmentada, não qualquer termo anterior.
+
+Os grafos são parciais e focados nos contrastes solicitados. Citações curtas
+documentam a saída; não são versos substitutos. "Possuidor" ou "pertencimento"
+não significam necessariamente propriedade material ou jurídica de pessoas.
+Alternativas com/entre são construções contrastivas da amostra, não sugestões
+de substituir indiscriminadamente a preposição ל por essas preposições.
+
+2. RUT 1:8 — PRIMEIRA PESSOA COMO PARTICIPANTE DO TRATO
+
+Evidência portuguesa: debug, linha 12, "como que fizestes com o que morrem
+e com meu"; controle nominal "nora dela".
+
+Hospedeiros:
+- @RUT.1.8.19.3 Sp1cs liga-se a @RUT.1.8.19.2 עִמָּדִ, 5978/R;
+  conjunção anterior @RUT.1.8.19.1 na mesma palavra. Não é 3807a/R.
+- @RUT.1.8.17.1 עם, 5973/R, rege o sintagma dos mortos em outra palavra.
+- @RUT.1.8.4.2 Sp3fs liga-se ao nome noras @RUT.1.8.4.1, Ncfpc;
+  é ligação nominal, não o mesmo tipo de complemento.
+
+Nós e grafo da fonte:
+O.naomi = Noomí, locutora (@RUT.1.8.2.1).
+O.daughters = duas noras (@RUT.1.8.3.2–RUT.1.8.4.2).
+O.act = fazer/agir (@RUT.1.8.16.1, Vqp2mp).
+O.dead = mortos (@RUT.1.8.18.1–RUT.1.8.18.2).
+O.daughters --noras de [A função; M identidade]--> O.naomi
+O.act --agentes [A para 2pl; M identidade]--> O.daughters
+O.act --pessoas com quem agiram [A]--> {O.dead, O.naomi}
+
+Nós e grafo português:
+P.act = "fizestes"; P.dead = "o que morrem"; P.mine = "com meu".
+P.act --agentes [A para plural; M identidade]--> interlocutoras
+P.act --alvo final pessoal [?]--> P.mine
+"nora dela" --parentesco [A relação; M identidade]--> Noomí
+
+Certeza e limite:
+O sufixo 1cs designa Noomí como pessoa com quem as noras agiram, não uma
+posse sem nome. "Com meu" pode sugerir núcleo nominal elíptico, mas a fonte
+não o fornece. A função de trato é diferente de deslocamento em companhia
+de alguém em 1:11, embora ambos possam ser expressos com com em português.
+O hospedeiro 5978 é anotado separadamente de 5973; a afinidade semântica
+não autoriza alegar que são a mesma ocorrência lexical.
+
+3. RUT 1:11 — COMPANHIA, EXISTÊNCIA INTERROGADA E VÍNCULO CORPORAL
+
+Evidência portuguesa: debug, linha 15, "ireis com meu";
+"se novamente para meu filho em corpo meu"; "filha meu".
+
+Hospedeiros:
+- @RUT.1.11.7.2 Sp1cs liga-se a @RUT.1.11.7.1 עִמִּ, 5973/R.
+- @RUT.1.11.9.2 Sp1cs liga-se a @RUT.1.11.9.1 לִ, 3807a/R.
+- @RUT.1.11.11.3 Sp1cs liga-se a @RUT.1.11.11.2 מֵעַ, Ncmpc,
+  dentro de [R @RUT.1.11.11.1 + N + Sp]. O sufixo é nominal.
+- @RUT.1.11.4.2 Sp1cs liga-se ao nome filhas @RUT.1.11.4.1, Ncfpc.
+
+Nós e grafo da fonte:
+O.naomi = Noomí (@RUT.1.11.2.1); O.daughters = interlocutoras contextuais.
+O.go = ir (@RUT.1.11.6.1); O.sons = filhos (@RUT.1.11.10.1).
+O.womb = ventre/entranhas (@RUT.1.11.11.2).
+O.exist = existência/disponibilidade interrogada, sem verbo existencial
+  finito expresso na oração em questão.
+O.go --agentes [A para 2fp; M identidade]--> O.daughters
+O.go --companhia [A função; M identidade]--> O.naomi
+O.exist --entidades consideradas [A]--> O.sons
+O.exist --polo pessoal/possuidora [A função; M identidade]--> O.naomi
+O.sons --localização no cenário interrogado [A]--> O.womb
+O.womb --vínculo corporal [A função; M identidade]--> O.naomi
+O.exist --modalidade [A interrogativa; M retórica]--> pergunta
+  (@RUT.1.11.8.1 Ti; @RUT.1.11.8.2 ainda)
+
+Nós e grafo português:
+P.with = "com meu"; P.for = "para meu"; P.sons = "filho";
+P.body = "corpo meu"; P.frame = "se novamente".
+"ireis" --companhia [?]--> P.with
+P.frame --interrogação ou condição [?]--> cenário
+cenário --entidade sugerida [M]--> P.sons
+cenário --pessoa associada [?]--> P.for
+P.body --vínculo nominal corporal [A função; M identidade]--> locutora
+"meu filho" --reagrupamento superficial possível [?]--> posse nominal
+
+Certeza e limite:
+לי não indica recebedora de transferência: não há doador nem ato de entrega.
+A relação é possessiva/existencial no conjunto da construção. O nome filhos
+é Ncmpa sem sufixo; não se confunde essa estrutura com nome + Sp1cs.
+Isso não proíbe uma realização possessiva idiomática da oração inteira, mas
+ela seria escolha de construção, não tradução de um sufixo preso a filhos.
+A pergunta não afirma gravidez ou filhos existentes. "Meu" no vínculo
+corporal ou vocativo não constitui o mesmo problema de "com meu".
+
+4. RUT 1:12 — EXISTENCIAL EXPLÍCITO EM CENÁRIO HIPOTÉTICO
+
+Evidência portuguesa: debug, linha 16, "disse há para meu esperança";
+"de ser para homem".
+
+Hospedeiros:
+- @RUT.1.12.11.2 Sp1cs liga-se a @RUT.1.12.11.1 לִ, 3807a/R.
+- יש @RUT.1.12.10.1, Tm, e esperança @RUT.1.12.12.1, Ncfsa,
+  são palavras distintas, sem hospedar esse sufixo.
+- @RUT.1.12.6.1 מן, R, precede o infinitivo @RUT.1.12.6.2, Vqc,
+  na mesma palavra. Não há sufixo pessoal nessa palavra.
+- @RUT.1.12.2.2 Sp1cs liga-se ao nome filhas @RUT.1.12.2.1, Ncfpc.
+
+Nós e grafo da fonte:
+O.naomi = locutora contextual; O.say = dizer/pensar (@RUT.1.12.9.1).
+O.exist = יש; O.hope = esperança; O.be = infinitivo ser/estar.
+O.say --locutora [A para 1cs; M identidade]--> O.naomi
+O.say --conteúdo [A/M]--> O.exist
+O.exist --estado cuja existência se considera [A]--> O.hope
+O.exist --pessoa para quem existe/possuidora experiencial [A/M]--> O.naomi
+O.say e continuação --enquadramento hipotético/concessivo [M]--> cenário
+  (כי @RUT.1.12.8.1; גם @RUT.1.12.13.1)
+O.be --sujeito controlado [M; não há Sp1cs]--> O.naomi
+
+Nós e grafo português:
+P.exist = "há"; P.forMine = "para meu"; P.hope = "esperança".
+P.exist --entidade/estado [A]--> P.hope
+P.exist --pessoa associada [?]--> P.forMine
+P.forMine --posse nominal sugerida [?; discordância]--> P.hope
+"ser" --sujeito implícito contextual [M]--> locutora
+
+Certeza e limite:
+Há apoio explícito para uma construção existencial, ao contrário da ausência
+de יש em 1:11. Posse experiencial e existência em relação à pessoa são
+descrições compatíveis do vínculo; não se escolhe aqui entre haver, ter ou
+outra realização. O trecho não contém evento de dar esperança.
+Preservar a pessoa sem preservar o enquadramento hipotético não basta para
+traduzir a proposição. O infinitivo de ser tem sujeito inferido, distinto
+do complemento expresso de ל; não serve de ocorrência de V + Sp1cs.
+
+5. RUT 1:17 — AFETAÇÃO E RELAÇÃO ENTRE PESSOAS
+
+Evidência portuguesa: debug, linha 21, "fará Yehvá para meu";
+"separará entre meu e entre seu".
+
+Hospedeiros:
+- @RUT.1.17.9.2 Sp1cs liga-se a @RUT.1.17.9.1 לִ, 3807a/R.
+- @RUT.1.17.15.2 Sp1cs liga-se a @RUT.1.17.15.1 בֵּינִ, 996/R.
+- @RUT.1.17.16.3 Sp2fs liga-se a @RUT.1.17.16.2 בֵינֵ, 996/R;
+  conjunção anterior @RUT.1.17.16.1 não é hospedeiro do sufixo.
+
+Nós e grafo da fonte:
+O.ruth = locutora contextual; O.naomi = interlocutora contextual.
+O.do = fazer (@RUT.1.17.7.1); O.god = Yehvá (@RUT.1.17.8.1).
+O.separate = separar (@RUT.1.17.14.1); O.death = morte (@RUT.1.17.13.2).
+O.do --agente [A]--> O.god
+O.do --pessoa afetada [A função; M identidade]--> O.ruth
+O.do e acrescentar (@RUT.1.17.11.1) --função formular [M]--> juramento
+O.separate --causador [A]--> O.death
+O.separate --primeiro participante [A função; M identidade]--> O.ruth
+O.separate --segundo participante [A função; M identidade]--> O.naomi
+
+Nós e grafo português:
+P.do = "fará"; P.for = "para meu"; P.between1 = "entre meu";
+P.between2 = "entre seu".
+P.do --agente [A]--> Yehvá
+P.do --pessoa afetada [?]--> P.for
+"separará" --extremos pessoais [?]--> {P.between1, P.between2}
+
+Certeza e limite:
+O papel pessoal de לי é claro, mas benefício não é obrigatório: a fórmula
+admite autoimprecação. Não se equipara a uma oferta favorável como a cevada
+de 3:17. A pessoa em בין é participante da separação, não possuidora de
+um bem que seria separado. Ambos são complementos pessoais, mas relações
+semânticas diferentes. A forma de tratamento da interlocutora não é fixada.
+O alcance de כי @RUT.1.17.12.1 e a condição exata do juramento continuam
+abertos; a análise dos sufixos não resolve essa questão discursiva.
+
+6. RUT 2:21 — PERTENCIMENTO NAS RELATIVAS E MUDANÇA DO CENTRO DE FALA
+
+Evidência portuguesa: debug, linha 50, "disse para mim";
+"com o menino que para meu colarás"; "colheita que para meu".
+
+Hospedeiros:
+- @RUT.2.21.7.2 Sp1cs liga-se a @RUT.2.21.7.1 אֵלַ, 413/R.
+- @RUT.2.21.11.2 Sp1cs liga-se a @RUT.2.21.11.1 לִ, 3807a/R.
+- @RUT.2.21.20.2 Sp1cs liga-se a @RUT.2.21.20.1 לִ, 3807a/R.
+- Os nomes trabalhadores @RUT.2.21.9.2, Ncmpa, e colheita
+  @RUT.2.21.18.2, Ncmsa, não têm sufixo possessivo nessas palavras.
+- אשר @RUT.2.21.10.1 e @RUT.2.21.19.1 introduz as relativas.
+- עם @RUT.2.21.8.1, 5973/R, rege o sintagma dos trabalhadores;
+  não hospeda Sp1cs. O sufixo de לי pertence à relativa dentro desse grupo.
+- @RUT.2.21.12.2 é Sn, não Sp: não acrescenta participante de primeira pessoa.
+
+Nós e grafo da fonte:
+O.ruth = Ṙut, narradora do relato (@RUT.2.21.2.1).
+O.boaz = locutor citado, pelo contexto de 2:19–21.
+O.say = dizer (@RUT.2.21.6.1, Vqp3ms).
+O.workers = trabalhadores; O.harvest = colheita.
+O.stay = permanecer junto/apegar-se (@RUT.2.21.12.1, Vqi2fs).
+O.finish = terminar (@RUT.2.21.15.1, Vpp3cp).
+O.say --locutor [A para 3ms; M identidade]--> O.boaz
+O.say --destinatária [A função; M identidade]--> O.ruth
+  (primeira pessoa em אלי no relato de Ṙut)
+O.workers --associação/pertencimento [A relação; M natureza e identidade]-->
+  O.boaz (primeira ocorrência de אשר לי, dentro da citação)
+O.harvest --pertencimento/âmbito de produção [A relação; M identidade]-->
+  O.boaz (segunda ocorrência de אשר לי, dentro da citação)
+O.stay --participante interpelada [A para 2fs; M identidade]--> O.ruth
+O.stay --grupo com quem deve permanecer [A]--> O.workers
+O.stay --limite temporal [A; @RUT.2.21.13.1–RUT.2.21.14.1]--> O.finish
+O.finish --agentes [A para plural; M identidade]--> O.workers
+O.finish --objeto/atividade [A]--> totalidade de O.harvest
+  (@RUT.2.21.16.1–RUT.2.21.18.2)
+
+Nós e grafo português:
+P.say = "disse"; P.me = "para mim"; P.workers = "o menino";
+P.mine1 = primeiro "que para meu"; P.harvest = "colheita";
+P.mine2 = segundo "que para meu"; P.stay = "colarás".
+P.say --destinatária [A função; M identidade]--> P.me = Ṙut
+P.workers --vínculo relativo truncado [?]--> P.mine1
+P.harvest --vínculo relativo truncado [?]--> P.mine2
+P.stay --participante [A para segunda pessoa; M identidade]--> Ṙut
+P.stay --companhia sugerida [M]--> P.workers
+P.mine1/P.mine2 --referente [? sem recuperar a citação]--> locutor citado
+
+Certeza e limite:
+Este é o contraste novo central: a primeira pessoa do relato é Ṙut; a das
+duas relativas na fala citada é Bôaz. O mesmo código Sp1cs não assegura
+identidade entre os três referentes. A ausência de aspas claras na saída
+dificulta acompanhar essa mudança; a análise depende da estrutura do discurso.
+
+As relativas fazem associação/pertencimento dos trabalhadores e da colheita
+ao locutor citado. Não há em cada relativa um novo evento de dar, nem um
+complemento de colar cujo alvo direto seja Bôaz. A primeira relativa está
+encaixada no sintagma que funciona como grupo de companhia de Ṙut.
+
+Morfologicamente, לי continua R + Sp1cs, mesmo quando a função da relativa
+é possessiva. Uma realização possessiva portuguesa poderia ser avaliada
+como transformação da construção, não como prova de que o sufixo hebraico
+está preso ao nome. A natureza jurídica do vínculo dos trabalhadores não é
+especificada: associação laboral é contextual, propriedade de pessoas não
+é inferência obrigatória. Também não se detalha o título de propriedade da
+colheita. "Menino" singular enfraquece o plural, problema distinto do sufixo.
+
+7. RUT 3:17 — RECEBEDORA AINDA TRUNCADA E DESTINATÁRIA JÁ RECUPERÁVEL
+
+Evidência portuguesa: debug, linha 72, "deu para meu";
+"porque disse para mim"; "para sogra seu".
+
+Hospedeiros:
+- @RUT.3.17.6.2 Sp1cs liga-se a @RUT.3.17.6.1 לִ, 3807a/R.
+- @RUT.3.17.9.2 Sp1cs liga-se a @RUT.3.17.9.1 אֵלַ, 413/R.
+- @RUT.3.17.14.2 Sp2fs liga-se ao nome sogra @RUT.3.17.14.1, Ncfsc,
+  não à preposição אל @RUT.3.17.13.1 na palavra anterior.
+
+Nós e grafo da fonte:
+O.ruth = locutora contextual do relato; O.boaz = homem referido no relato.
+O.give = dar (@RUT.3.17.5.1); O.barley = porção de cevada
+  (@RUT.3.17.2.1–RUT.3.17.4.2).
+O.say = dizer (@RUT.3.17.8.1); O.mother = sogra, Noomí no contexto.
+O.give --agente [A para 3ms; M identidade]--> O.boaz
+O.give --tema [A]--> O.barley
+O.give --recebedora [A função; M identidade]--> O.ruth
+O.say --locutor [A para 3ms; M identidade]--> O.boaz
+O.say --destinatária [A função; M identidade]--> O.ruth
+vinda (@RUT.3.17.11.1) --participante interpelada [A para 2fs; M identidade]-->
+  O.ruth
+vinda --meta pessoal [A função; M identidade]--> O.mother
+O.mother --sogra de [A função; M identidade]--> O.ruth
+
+Nós e grafo português:
+P.give = "deu"; P.forMine = "para meu";
+P.say = "disse"; P.toMe = "para mim".
+P.give --tema [A/M]--> cevada
+P.give --recebedora [?]--> P.forMine
+P.say --destinatária [A função; M identidade]--> P.toMe = Ṙut
+"venhas" --meta [M]--> "sogra seu"
+
+Certeza e limite:
+O texto atual permite recuperar pessoalmente a destinatária de dizer, mas
+não realiza regularmente a recebedora de dar. Aqui, ao contrário de 2:21,
+os dois sufixos 1cs têm o mesmo referente: Ṙut, em duas funções no relato.
+Ela vira segunda pessoa dentro da fala citada de Bôaz. Noomí é meta da
+vinda e possível beneficiária indireta; não substitui Ṙut como recebedora
+gramatical da cevada nesta oração. A quantidade seis não fornece unidade
+de medida explícita. Melhorar o complemento não resolve a forma negativa
+"não que venhas" nem o sintagma nominal "sogra seu".
+
+8. SÍNTESE COMPARATIVA E QUESTÕES EM ABERTO
+
+Seis ocorrências de 3807a/R + Sp1cs nos trechos examinados:
+- 1:11 .9.1 + .9.2: polo pessoal da existência/posse interrogada, Noomí.
+- 1:12 .11.1 + .11.2: pessoa para quem existe esperança na hipótese, Noomí.
+- 1:17 .9.1 + .9.2: pessoa afetada em fórmula de juramento, Ṙut.
+- 2:21 .11.1 + .11.2: associação/pertencimento dos trabalhadores, Bôaz.
+- 2:21 .20.1 + .20.2: pertencimento/âmbito da colheita, Bôaz.
+- 3:17 .6.1 + .6.2: recebedora da cevada, Ṙut.
+As referências completas constam nas seções correspondentes.
+
+Controles de outras preposições com Sp1cs:
+- 5978/R em 1:8: pessoa com quem se age, Noomí; saída "com meu".
+- 5973/R em 1:11: acompanhante, Noomí; saída "com meu".
+- 996/R em 1:17: participante da separação, Ṙut; saída "entre meu".
+- 413/R em 2:21 e 3:17: destinatária de fala, Ṙut; saída "para mim".
+
+Conclusões sustentadas pelos grafos:
+1. A função pessoal do sufixo é compatível com uma função possessiva da
+   construção maior. Hospedeiro preposicional e pertencimento semântico
+   não são categorias mutuamente exclusivas.
+2. A superfície "para meu" está truncada nos casos observados, mas isso
+   não determina uma única reescrita adequada para cada construção inteira.
+3. Transferência, afetação, posse existencial e pertencimento relativo não
+   podem receber automaticamente a mesma etiqueta semântica de benefício.
+4. A primeira pessoa exige identificar o locutor de cada nível de discurso.
+   Em 2:21, uma regra de correferência por pessoa apenas erraria o referente.
+5. Os controles com/entre permitem avaliar complemento pessoal sem exigir
+   resolver toda construção de ל. Eles não demonstram equivalência lexical
+   entre as preposições e não devem apagar os papéis de companhia ou separação.
+
+Questões que permanecem para especificação, sem escolher uma regra única:
+- Qual realização preserva o polo pessoal e o enquadramento interrogativo
+  ou hipotético de 1:11–12, sem criar transferência nem posse factual afirmada?
+- Como realizar as relativas de pertencimento de 2:21 mantendo o antecedente,
+  o vínculo com Bôaz e a mudança do centro de fala?
+- Como avaliar uma melhoria local de pronome separadamente da naturalidade
+  da construção completa e da recuperação de seus papéis semânticos?
+
+Limites:
+- Seis versos selecionados, não um inventário exaustivo de ל + Sp1cs.
+- Referências, pares intrapalavra e lemas/morfologia focais foram conferidos
+  no TSV. Correferência, modalidade e relações discursivas continuam análises
+  linguísticas, não resultados automaticamente fornecidos pela tabela.
+- Não foram consultados implementação, léxicos externos ou aparato textual.
+  A base informada não foi auditada. Os grafos descrevem os artefatos lidos.
+- Não se infere o mecanismo do gerador a partir do contraste atual entre
+  "para mim" com 413 e "para meu" com 3807a: isso exigiria inspeção de código.
+- Não há neste registro versos prontos, escolha de tratamento da segunda
+  pessoa, regra global de substituição ou validação de uma correção futura.
