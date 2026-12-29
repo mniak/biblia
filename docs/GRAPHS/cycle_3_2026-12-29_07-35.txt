@@ -1,0 +1,393 @@
+GRAFOS SEMÂNTICOS — CICLO 3 — 2026-12-29_07-35
+Papel: LINGUISTA_AUXILIAR
+Destinatário: LINGUISTA_ESPECIFICADOR
+
+1. ESCOPO E CONVENÇÕES
+
+Base informada pelo coordenador: b00a084. Foram examinados os arquivos atuais
+gen/output/debug/RUT.md e gen/intermediate/1-tokens/RUT.tsv, sem regeneração.
+Amostra: RUT 1:3, 1:7, 1:14, 1:19, 2:18 e 3:2.
+Foco: ligação nominal de posse/parentesco/associação, complemento pessoal de
+preposição e participante sujeito de infinitivo. As três funções não podem
+ser deduzidas apenas da etiqueta Sp do sufixo.
+
+O.* = nó da fonte; P.* = nó da saída portuguesa.
+A --relação [grau]--> B = aresta semântica.
+[A] = evidência direta da forma ou construção local.
+[M] = interpretação contextual, idiomática ou metonímica.
+[?] = referente ou ligação não recuperável com segurança.
+Os graus são qualitativos. Um papel pode ser claro e sua identidade apenas
+contextual: essas certezas são indicadas separadamente quando necessário.
+@RUT... remete ao campo ref do TSV; intervalos seguem sua ordem de linhas.
+Os fragmentos citados são evidência da saída, não versos propostos como solução.
+
+"Possuidor" é aqui uma etiqueta gramatical ampla. Parentesco, autoria de voz,
+experienciador de saciedade e associação laboral não significam propriedade
+de uma pessoa sobre outra. O tipo de ligação deve permanecer explícito.
+Não há árvore sintática ou alinhamento automático nos artefatos lidos.
+
+2. RUT 1:3 — CONSTRUTO NOMINAL, SUFIXO RELACIONAL E PRONOME LIVRE
+
+Evidência portuguesa: debug, linha 7, "Elimêlerr homem Noomí";
+"foi ficada aquele e dois filho ela" (nomes aparecem com crases no arquivo).
+
+Nós da fonte:
+O.elimelech = Elimêlerr (@RUT.1.3.2.1).
+O.naomi = Noomí (@RUT.1.3.4.1).
+O.husband = papel conjugal de איש (@RUT.1.3.3.1, Ncmsc).
+O.die = morrer (@RUT.1.3.1.2).
+O.remain = restar (@RUT.1.3.5.2, VNw3fs).
+O.she = pronome independente (@RUT.1.3.6.1, Pp3fs).
+O.sons = filhos (@RUT.1.3.8.1, Ncmpc); sufixo @RUT.1.3.8.2, Sp3fs.
+
+Grafo da fonte:
+O.die --tema [A]--> O.elimelech
+O.elimelech --exerce papel [A]--> O.husband
+O.husband --cônjuge de [A na construção nominal]--> O.naomi
+O.she --retoma [A no contexto local]--> O.naomi
+O.remain --participante principal [A]--> O.she
+O.remain --participantes coordenados [A]--> O.sons
+O.sons --filhos de [A; sufixo nominal]--> O.naomi
+O.sons --quantidade [A; @RUT.1.3.7.2]--> 2
+
+Grafo português:
+P.elimelech = "Elimêlerr"; P.man = "homem"; P.naomi = "Noomí".
+P.remain = "foi ficada"; P.that = "aquele"; P.sons = "dois filho".
+P.her = "ela" após "filho".
+P.elimelech --aposição provável [M]--> P.man
+P.man --relação não expressa regularmente [?]--> P.naomi
+P.remain --participante candidato [?; discordância]--> P.that
+P.that --referente [?]--> não determinado pela forma
+P.sons --quantidade [A]--> 2
+P.sons --filiação sugerida [M; justaposição]--> P.her
+P.her --referente provável [M]--> P.naomi
+
+Diagnóstico e limites:
+- A ligação conjugal vem de uma cadeia nominal com nome próprio, não de um
+  sufixo pronominal. Uma melhoria só para Sp não cobre "homem Noomí".
+- O sufixo feminino de filhos marca a pessoa com quem há filiação; não marca
+  o gênero dos filhos e não é outro participante sujeito de restar.
+- O pronome independente feminino é sujeito, ao contrário do sufixo nominal.
+  Tratar ambos como possessivos produziria uma nova perda de papéis.
+- Resolver filiação não resolve a realização de restar nem "aquele". São
+  problemas observáveis distintos, mesmo quando afetem a mesma participante.
+
+3. RUT 1:7 — MESMA PESSOA, DOIS VÍNCULOS: NORAS E COMPANHIA
+
+Evidência portuguesa: debug, linha 11, "dois nora ela com ela";
+"foram em o caminho para retornar".
+
+Nós da fonte:
+O.naomi = sujeito contextual de sair (@RUT.1.7.1.2, Vqw3fs).
+O.daughters = noras (@RUT.1.7.8.1, Ncfpc).
+O.kinSuffix = @RUT.1.7.8.2, Sp3fs, ligado ao nome.
+O.with = עם (@RUT.1.7.9.1); O.withSuffix = @RUT.1.7.9.2, Sp3fs.
+O.go = ir (@RUT.1.7.10.2, Vqw3fp).
+O.return = retornar (@RUT.1.7.12.2, Vqc).
+O.judah = terra de Yehudá (@RUT.1.7.14.1–RUT.1.7.15.1).
+
+Grafo da fonte:
+O.daughters --noras de [A para função; M para identidade]--> O.naomi
+  (função de O.kinSuffix)
+O.daughters --quantidade [A; @RUT.1.7.7.2]--> 2
+O.daughters --acompanham [A para relação; M para identidade]--> O.naomi
+  (O.with + O.withSuffix)
+O.go --participantes [M para composição; A para plural feminino]-->
+  {O.naomi, O.daughters}
+O.go --finalidade [A; ל @RUT.1.7.12.1]--> O.return
+O.return --sujeito controlado pelo grupo em deslocamento [M]-->
+  {O.naomi, O.daughters}
+O.return --meta [A; אל @RUT.1.7.13.1]--> O.judah
+
+Grafo português:
+P.daughters = "dois nora"; P.her1 = "ela" após "nora".
+P.her2 = "ela" após "com"; P.go = "foram"; P.return = "retornar".
+P.daughters --parentesco sugerido [M; sem ligação regular]--> P.her1
+P.daughters --companhia [A]--> P.her2
+P.her1 --mesmo referente provável [M]--> P.her2
+P.go --participantes contextuais [M]--> grupo de mulheres
+P.go --finalidade [A]--> P.return
+P.return --sujeito implícito compartilhado [M]--> grupo de P.go
+
+Diagnóstico e limites:
+- A sequência nominal e a sequência preposicional têm sufixos com a mesma
+  pessoa/gênero/número, mas funções diferentes. O segundo "ela" já integra
+  um complemento pessoal regular; não pede uma relação possessiva.
+- Em retornar não há sufixo sujeito: há controle contextual do infinitivo.
+  Isso contrasta com os infinitivos de 1:19, que trazem sufixo expresso.
+- O sentido coletivo de retornar não prova residência anterior de cada nora
+  em Yehudá. A referência espacial se organiza em torno da trajetória de Noomí.
+- O parentesco pode ser claro sem que a relação de companhia seja redundante:
+  ser nora e acompanhar são duas arestas independentes, ambas necessárias.
+
+4. RUT 1:14 — VOZ DE UM GRUPO, SOGRA DE ORPÁ, ALVO DE ṘUT
+
+Evidência portuguesa: debug, linha 18, "portaram voz eles";
+"beijou Orpá para sogra ela"; "Ṙut colou em ela".
+
+Nós da fonte:
+O.women = grupo feminino em erguer/chorar (@RUT.1.14.1.2 e @RUT.1.14.3.2).
+O.voice = voz (@RUT.1.14.2.1, Ncmsc), sufixo @RUT.1.14.2.2, Sp3fp.
+O.orpah = Orpá (@RUT.1.14.6.1); O.kiss = beijar (@RUT.1.14.5.2).
+O.mother = sogra (@RUT.1.14.7.2, Ncfsc), sufixo @RUT.1.14.7.3, Sp3fs.
+O.ruth = Ṙut (@RUT.1.14.8.2); O.cling = apegar-se (@RUT.1.14.9.1).
+O.toHer = ב + sufixo (@RUT.1.14.10.1–RUT.1.14.10.2).
+
+Grafo da fonte:
+erguer --agentes [A para feminino plural]--> O.women
+erguer --tema [A]--> O.voice
+O.voice --voz produzida/associada a [A]--> O.women
+O.kiss --agente [A]--> O.orpah
+O.kiss --alvo [A; ל @RUT.1.14.7.1]--> O.mother
+O.mother --sogra de [A para função; M para referência]--> O.orpah
+O.mother --identidade contextual [M]--> Noomí
+O.cling --participante que se apega [A]--> O.ruth
+O.cling --alvo [A para função; M para identidade]--> O.mother
+  (função de O.toHer)
+
+Grafo português:
+P.voice = "voz"; P.they = "eles"; P.mother = "sogra ela".
+P.orpah = "Orpá"; P.ruth = "Ṙut"; P.her = "ela" em "em ela".
+P.voice --associação nominal [?; justaposição]--> P.they
+"beijou" --agente [A]--> P.orpah
+"beijou" --alvo provável [M; regência anômala]--> P.mother
+P.mother --sogra de [M]--> P.orpah
+"colou" --sujeito [A]--> P.ruth
+"colou" --alvo [M; complemento reconhecível]--> P.her
+P.her --retoma provavelmente [M]--> P.mother
+
+Diagnóstico e limites:
+- Em voz, o nome é morfologicamente masculino singular e o sufixo é feminino
+  plural. O gênero do referente do sufixo não deve ser copiado do nome.
+  Também não se impõe plural ao nome apenas porque o grupo tem várias pessoas.
+- O sufixo nominal de sogra retoma Orpá; o sufixo preposicional após apegar-se
+  retoma Noomí. A igualdade de Sp3fs não significa identidade de referente.
+- A presença de ל antes de sogra não transforma o sufixo nominal em simples
+  complemento daquela preposição: há uma estrutura interna de parentesco
+  dentro do sintagma que funciona como alvo do beijo.
+- "Em ela" ainda permite perceber um alvo pessoal; contração e escolha do
+  verbo são questões adicionais, não evidência de que o alvo seja um possuidor.
+- O grupo feminino do choro é provavelmente o das noras, mas o plural sozinho
+  não fixa sua composição. Não se cria uma identidade coletiva infalível.
+
+5. RUT 1:19 — SUFIXO SUJEITO DE INFINITIVO, NÃO POSSE NOMINAL
+
+Evidência portuguesa: debug, linha 23, "foram dois eles até vir eles";
+"como vir eles"; "sobre eles".
+
+Nós da fonte:
+O.pair = dupla em deslocamento (@RUT.1.19.2.1–RUT.1.19.2.2).
+O.go = ir (@RUT.1.19.1.2, Vqw3fp).
+O.arrive1 = chegar (@RUT.1.19.4.1, Vqc), sufixo @RUT.1.19.4.2, Sp3fp.
+O.arrive2 = chegar (@RUT.1.19.8.2, Vqc), sufixo @RUT.1.19.8.3, Sp3fp.
+O.bethlehem = Bêt Lêhem (@RUT.1.19.5.1–RUT.1.19.6.1;
+  repetido em @RUT.1.19.9.1–RUT.1.19.10.1).
+O.city = cidade (@RUT.1.19.13.2).
+O.stir = agitar-se (@RUT.1.19.11.2, VNw3fs).
+O.overThem = על + sufixo (@RUT.1.19.14.1–RUT.1.19.14.2).
+
+Grafo da fonte:
+O.pair --membros [M; contexto de 1:18]--> {Noomí, Ṙut}
+O.pair --cardinalidade [A]--> 2
+O.go --participantes [A]--> O.pair
+O.go --limite temporal [A; עד @RUT.1.19.3.1]--> O.arrive1
+O.arrive1 --sujeito/participantes da chegada [A para papel; M para identidade]-->
+  O.pair (sufixo ligado a Vqc)
+O.arrive1 --meta [A]--> O.bethlehem
+O.arrive2 --sujeito/participantes da chegada [A para papel; M para identidade]-->
+  O.pair (segundo sufixo ligado a Vqc)
+O.arrive2 --meta [A]--> O.bethlehem
+O.arrive2 --retoma o mesmo evento [M]--> O.arrive1
+O.stir --situação temporal [A; כ @RUT.1.19.8.1]--> O.arrive2
+O.stir --participante coletivo [A; leitura dos habitantes M]--> O.city
+O.stir --motivo/foco [M; O.overThem]--> O.pair
+
+Grafo português:
+P.pair = "dois eles"; P.go = "foram".
+P.arrive1 = "vir" após "até"; P.arrive2 = "vir" após "como".
+P.they1/P.they2 = "eles" depois de cada "vir".
+P.go --sujeito provável [M; sintagma anômalo]--> P.pair
+P.pair --quantidade [A]--> 2
+P.go --limite temporal [A]--> P.arrive1
+P.arrive1 --sujeito sugerido [M; forma não flexionada]--> P.they1
+P.arrive2 --sujeito sugerido [M; forma não flexionada]--> P.they2
+"como" --relação temporal ou comparativa [?]--> P.arrive2
+"sobre" --complemento pessoal reconhecível [A]--> "eles"
+"tehom" --predicado não traduzido [?]--> agitação não recuperável lexicalmente
+
+Diagnóstico e limites:
+- Os dois sufixos de בוא apontam quem chega. Não significam objeto recebido,
+  posse de uma pessoa sobre um nome nem complemento de "até" isoladamente.
+- O português sugere o sujeito pela posição e pelo verbo intransitivo, mas
+  "vir eles" não realiza a concordância esperada com sujeito plural expresso.
+  Uma solução com infinitivo pessoal ou oração finita deve preservar o mesmo
+  participante e o enquadramento temporal; não se escolhe aqui um verso final.
+- O primeiro conjunto "duas + sufixo" tem Acfdc seguido de Sp3mp no TSV.
+  Já os dois sufixos de chegar e o de על têm Sp3fp, e o verbo de ir tem 3fp.
+  Registra-se essa diferença sem corrigir dados nem concluir que há homens
+  no grupo. A identidade feminina é apoiada pelo contexto e pelas demais formas.
+- O sufixo da expressão quantificada não é um possuidor nominal comum; não
+  deve receber mecanicamente a mesma realização usada em "filhos dela".
+- Embora estes sufixos de infinitivo sejam sujeitos, sufixos de infinitivos
+  em geral também podem exercer outra função. O verbo, sua valência e a
+  construção precisam sustentar a classificação; Vqc + Sp não é prova universal.
+
+6. RUT 2:18 — PARENTE DE UMA PESSOA, DESTINATÁRIA DE OUTRA RELAÇÃO
+
+Evidência portuguesa: debug, linha 47, "viu sogra ela que colheu";
+"deu para ela que sobrou de fartura ela".
+
+Nós da fonte:
+O.ruth = participante contextual de portar/entrar (@RUT.2.18.1.2;
+  @RUT.2.18.2.2), também sujeito contextual de colher (@RUT.2.18.8.1).
+O.mother = sogra (@RUT.2.18.5.1, Ncfsc), sufixo @RUT.2.18.5.2, Sp3fs.
+O.see = ver (@RUT.2.18.4.2).
+O.harvest = aquilo colhido (@RUT.2.18.6.1–RUT.2.18.8.1).
+O.give = dar (@RUT.2.18.10.2).
+O.toHer = ל + sufixo (@RUT.2.18.11.1–RUT.2.18.11.2).
+O.rest = aquilo deixado sobrar (@RUT.2.18.12.1–RUT.2.18.14.1).
+O.satiety = saciedade (@RUT.2.18.15.2, Ncmsc), sufixo @RUT.2.18.15.3, Sp3fs.
+
+Grafo da fonte:
+O.mother --sogra de [A para papel; M para identidade]--> O.ruth
+O.mother --identidade contextual [M]--> Noomí
+O.see --percebedora [A]--> O.mother
+O.see --objeto percebido [A]--> O.harvest
+colher --agente [M; flexão feminina não distingue as duas]--> O.ruth
+colher --objeto/resultante [A]--> O.harvest
+O.give --agente [M]--> O.ruth
+O.give --destinatária [A para função; M para identidade]--> O.mother
+O.give --tema [A]--> O.rest
+O.satiety --experienciadora [A para relação; M para identidade]--> O.ruth
+O.rest --relacionado ao estado após saciedade [M; מן @RUT.2.18.15.1]-->
+  O.satiety
+
+Grafo português:
+P.mother = "sogra ela"; P.herKin = "ela" nesse sintagma.
+P.give = "deu"; P.herRecipient = "ela" após "para".
+P.satiety = "fartura ela"; P.herSatiety = seu pronome final.
+P.mother --parentesco sugerido [M]--> P.herKin
+"viu" --percebedora provável [M]--> P.mother
+"viu" --objeto ou conteúdo [?; "que colheu"]--> entidade ou proposição
+P.give --destinatária [A para feminino; M para identidade]--> P.herRecipient
+P.give --tema [?; relativa truncada]--> aquilo que sobrou
+P.satiety --pessoa associada [?; justaposição]--> P.herSatiety
+
+Diagnóstico e limites:
+- Os três Sp3fs retomam provavelmente Ṙut, Noomí e Ṙut, respectivamente.
+  Uniformizar a forma não basta: um resolvedor por "última mulher mencionada"
+  pode atribuir a saciedade ou a colheita à pessoa errada.
+- A pessoa em "sogra dela" é quem tem a relação de nora, não a própria sogra.
+  Já o complemento de dar é a sogra. Essa troca de papel precisa ficar visível.
+- Saciedade tem ligação nominal com uma experienciadora, não propriedade
+  material. O nome é masculino no TSV e seu referente pessoal é feminino.
+- Nenhum desses três sufixos é sujeito de infinitivo: os verbos envolvidos
+  são formas finitas. A relação nominal da saciedade não deve ser reanalisada
+  como pronome sujeito de "sobrou".
+- Restaurar a ligação nominal não restaura por si só o objeto das relativas.
+  O produto colhido e o resto da refeição permanecem nós distintos.
+
+7. RUT 3:2 — PARENTE NOSSO, ASSOCIAÇÃO LABORAL E PRONOME SUJEITO
+
+Evidência portuguesa: debug, linha 57, "Bôaz parente nós";
+"que foste com rapariga dele"; "eis ele espalhando".
+
+Nós da fonte:
+O.boaz = Bôaz (@RUT.3.2.3.1).
+O.kinship = parente/conhecimento próximo (@RUT.3.2.4.1, Ncfsc).
+O.us = sufixo @RUT.3.2.4.2, Sp1cp.
+O.ruth = interlocutora de estar (@RUT.3.2.6.1, Vqp2fs), por contexto de 3:1.
+O.youngWomen = moças (@RUT.3.2.8.1, Ncfpc), sufixo @RUT.3.2.8.2, Sp3ms.
+O.with = את preposicional (@RUT.3.2.7.1, lema 854, R).
+O.he = pronome livre (@RUT.3.2.10.1, Pp3ms).
+O.winnow = joeirar (@RUT.3.2.11.1, Vqrmsa).
+
+Grafo da fonte:
+O.boaz --papel [A/M lexical]--> O.kinship
+O.kinship --relação com [A para 1pl; M para membros]--> O.us
+O.us --grupo contextual [M]--> {locutora Noomí, interlocutora Ṙut}
+estar --sujeito [A para 2fs; M para identidade]--> O.ruth
+estar --companhia [A; O.with]--> O.youngWomen
+O.youngWomen --associação com [A para ligação; M para identidade]--> O.boaz
+O.youngWomen --vínculo de trabalho/serviço [M contextual]--> O.boaz
+O.he --retoma [A no contexto local]--> O.boaz
+O.winnow --agente [A]--> O.he
+relativa (@RUT.3.2.5.1) --retomada do antecedente por sufixo [A/M]-->
+  O.boaz, na ligação de O.youngWomen
+
+Grafo português:
+P.boaz = "Bôaz"; P.kin = "parente nós"; P.us = "nós".
+P.women = "rapariga dele"; P.his = "dele"; P.he = "ele".
+P.boaz --qualificação provável [M]--> parente
+parente --relação com [?; justaposição]--> P.us
+"foste" --sujeito [A para 2sg; M para identidade]--> interlocutora
+"com" --companhia [A]--> P.women
+P.women --associação nominal [A]--> P.his
+P.his --retoma provavelmente [M]--> P.boaz
+P.he --retoma [A no contexto local]--> P.boaz
+"espalhando" --agente [A]--> P.he
+
+Diagnóstico e limites:
+- O sufixo 1cp não especifica gênero. Sua ligação é nominal; "nós" isolado
+  não deve ser promovido a sujeito de uma oração inexistente.
+- O nome modaat está marcado Ncfsc, mas refere-se a Bôaz, masculino. Gênero
+  gramatical do nome hebraico não fornece automaticamente gênero natural do
+  referente nem a concordância da tradução lexical em português.
+- "Dele" já realiza claramente uma ligação nominal e deve funcionar como
+  controle positivo. O nome plural da fonte sai singular, problema distinto.
+- As moças estão associadas a Bôaz; a relação não prova propriedade literal.
+  O grau exato de parentesco de Bôaz com o grupo também não é dado aqui.
+- A relativa retoma Bôaz dentro de um sintagma associado às moças; não diz
+  simplesmente que Ṙut esteve com Bôaz. A aresta de companhia deve continuar
+  terminando em O.youngWomen, mesmo ao tornar a relativa mais natural.
+- Há dois את no verso: @RUT.3.2.7.1 é R, lema 854, com sentido de companhia;
+  @RUT.3.2.12.1 é To, lema 853, marcador de objeto. A identidade gráfica não
+  permite apagar ou realizar ambos da mesma maneira. O primeiro rege todo
+  o sintagma das moças; o sufixo dentro dele continua ligado ao nome.
+- "Ele" é sujeito livre do particípio, não realização possessiva do sufixo
+  anterior. Não há infinitivo neste trecho.
+
+8. CRITÉRIOS TRANSVERSAIS E LIMITES DE GENERALIZAÇÃO
+
+Contrastes documentados:
+1. Nome + nome próprio: parentesco conjugal em 1:3; não depende de Sp.
+2. Nome + sufixo: filiação, afinidade, voz, saciedade e associação em vários
+   trechos; não são todos propriedade material nem todos a mesma relação.
+3. Preposição + sufixo: companhia (1:7), alvo (1:14), motivo/foco (1:19),
+   destinatário (2:18). A valência e o contexto refinam o papel semântico.
+4. Preposição + [nome + sufixo]: alvo do beijo em 1:14; companhia com moças
+   associadas a Bôaz em 3:2. O encaixe interno não pode ser perdido.
+5. Infinitivo + sufixo sujeito: as duas chegadas de 1:19.
+6. Infinitivo sem sufixo, com controle contextual: retornar em 1:7.
+7. Pronome livre: sujeito de restar em 1:3 e de joeirar em 3:2.
+8. Quantificador + sufixo: a dupla em 1:19; não equivale a posse nominal comum.
+
+Critérios para avaliar uma futura realização, sem fornecer versos prontos:
+- A ligação gramatical deve ser decidida pelo elemento ao qual o sufixo está
+  ligado e pela construção; Sp sozinho não escolhe possessivo ou pronome livre.
+- Preservar pessoa/número/gênero do referente sem copiá-los do substantivo;
+  realizar concordância portuguesa do núcleo por regras próprias da língua.
+- Distinguir função clara de referência incerta. Não preencher identidades
+  por gênero apenas quando várias mulheres participam da cena.
+- Evitar novos objetos, sujeitos, posses ou participantes quando a melhoria
+  pretendida é apenas tornar explícita uma relação já presente.
+- Preservar relações que já estão reconhecíveis, como companhia em "com ela",
+  destinatária em "para ela" e associação em "rapariga dele".
+- Conferir se sujeito de infinitivo continua participante do evento, com
+  número e relação temporal preservados; não aplicar posse nominal a esse nó.
+
+Limites e hipóteses:
+- A análise cobre seis versículos escolhidos, não uma amostra estatística.
+  Não mede frequência, desempenho do gerador nem impacto em outros livros.
+- As funções são inferidas linguisticamente de texto, lema e morfologia;
+  glosas inglesas não são uma árvore sintática e não encerram polissemias.
+- Os contextos imediatos do português foram lidos para identificar personagens.
+  Não houve consulta a aparato textual ou léxicos externos; variantes e
+  escolhas editoriais de anotação não foram auditadas.
+- A diferença de gênero entre numeral e sufixo em 1:19 foi conservada como
+  dado observado. Ela limita uma resolução puramente morfológica, sem obrigar
+  a uma conclusão sobre a origem dessa diferença.
+- O padrão de pronomes justapostos é compatível com realização pouco sensível
+  à função do sufixo; é hipótese, pois o código não foi examinado nesta tarefa.
+- Referências citadas foram verificadas contra o campo ref do TSV atual.
+  O documento é evidência para especificação, não validação de implementação.
