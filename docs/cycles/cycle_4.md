@@ -54,3 +54,13 @@ Coordenação executou `go vet ./tools/biblia/...` e conferiu hashes de dados `.
   preservados; tokens, dados e metadados intactos; formatos consistentes.
 - Avaliação linguística local aprovada sem correções; 30 elegíveis e 56 nominais C3 confirmados.
   Detalhes em `cycle_4_validation.md`.
+
+## Publicação
+
+- Validação commitada em `0229451`.
+- Texto publicado em `../biblia_ptbr`: `c845bb479b5f967070470f940fc48ea98e7f2ef7`.
+- Commit seletivo: texto simples, USFM e `publications/cycle_4.md`; demais arquivos e índice preservados.
+- Cópias e blobs conferidos byte a byte; destino limpo.
+- Hook confirmado: execução real em 29/12/2026, 10:58:53 UTC; autor e committer em 28/12/2026, 22:58:53 UTC.
+- Texto SHA-256: `acc9a4e88498f588987e3e65aad782af7669f924abc9d87cb99146183ac5cd2d`.
+- USFM SHA-256: `edfee75f3621592500980afe88a09252746c5844a6903d3b4478704df41b5205`.
