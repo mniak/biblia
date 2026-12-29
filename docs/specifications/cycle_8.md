@@ -2,7 +2,7 @@
 
 - **Papel:** LINGUISTA_ESPECIFICADOR.
 - **Registro:** 2026-12-29_08-39.
-- **Estado:** concluída para design; resultado futuro ainda não validado.
+- **Estado:** aprovação linguística local após implementação `5618ed9` e comparação independente com a baseline C8: ganho relacional parcial em entre mim e aprovação somente formal dos três em mim. Confirmados quatro campos/versículos e controles C1–C7 preservados; evidência no [parecer de validação](../reviews/LINGUISTA_ESPECIFICADOR/cycle_8_2026-12-29_08-39.md#validação-linguística-independente-após-5618ed9).
 - **Pacote:** **C8-OBLIQUE**, realização local de primeira pessoa singular após `871a/em` e `996/entre`, com avaliação dos dois subgrupos separada.
 
 ## 1. Escolha, evidência e nível de aprovação
@@ -123,3 +123,9 @@ Reler os quatro resultados, separando **ganho de forma**, **ganho da relação l
 ## 8. Encaminhamento
 
 Domínio, prefixos excluídos, guardas por lema, matriz, precedência, pausas, integração e manifesto estão decididos. O ARQUITETO pode definir as funções mínimas, sem pendência linguística para esse recorte. Permanecem adiados 4480/comparação, contrações, outras pessoas, nomeação, pertencimento, léxico, relativas e as quatro proibições explícitas protegidas. Não preencher glossário, tabelas ou verbos.
+
+## 9. Resultado da validação
+
+C8-OBLIQUE aprovada localmente, sem correção adicional solicitada. A comparação independente confirmou os quatro pares e o manifesto exato: quatro campos meu → mim, 2.037 demais registros e 81 versículos iguais, demais campos preservados e cobertura 1.883/2.041 inalterada. 4480/de de 3:12 e controles C1–C7 permanecem intactos.
+
+Entre mim torna mais legível o primeiro participante da separação, sem resolver entre seu ou o juramento. Os três em mim têm somente aprovação da forma pessoal: as leituras física, corporal/interior ou instrumental continuam possíveis e não recuperam automaticamente pressão ou atuação adversa. Não foi demonstrada regressão além dos limites interpretativos explicitados na seção 5. Não há aprovação lexical/regencial das três orações; os controles sintéticos de abstenção continuam pertencendo à verificação técnica.

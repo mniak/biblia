@@ -38,3 +38,12 @@ do hook de menos 12 horas integra o encerramento.
 Implementação e suíte completa aprovadas. ARQUITETO e DESENVOLVEDOR_2 aprovaram sem bloqueadores ou correções.
 D2 executou testes focais C8, conflitos e regressões C1–C7; coordenação executou `go vet ./tools/biblia/...`:
 tudo aprovado. Ajustes de expectativas anteriores limitados às combinações agora autorizadas.
+
+## Implementação e validação
+
+- Implementação commitada em `5618ed9`.
+- Build e comparação técnica aprovados: quatro traduções em quatro versículos, 2.037 segmentos e 81 versículos
+  preservados; dados, tokens e metadados intactos; formatos consistentes.
+- Avaliação linguística local aprovada: ganho relacional em `entre mim` e somente formal nos três `em mim`,
+  com ressalvas semânticas explícitas e comparativo 4480 preservado.
+  Detalhes em `cycle_8_validation.md`.
