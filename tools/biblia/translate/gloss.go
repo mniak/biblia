@@ -34,19 +34,26 @@ func glossTokens(tokens []pipeline.Token, glossaries map[string][]pipeline.Gloss
 	for i, token := range tokens {
 		source[i] = sourceSegment(token)
 	}
-	type nominalTranslation struct {
+	type suffixTranslation struct {
 		index int
 		text  string
 	}
-	var nominalTranslations []nominalTranslation
+	var suffixTranslations []suffixTranslation
 	for _, candidate := range hebrew.NominalSuffixes(source) {
 		i := candidate.Index
 		translation := portuguese.NominalPossessive(candidate.Referent, glossed[i-1].Translation, glossed[i].Translation)
 		if translation != glossed[i].Translation {
-			nominalTranslations = append(nominalTranslations, nominalTranslation{i, translation})
+			suffixTranslations = append(suffixTranslations, suffixTranslation{i, translation})
 		}
 	}
-	for _, translation := range nominalTranslations {
+	for _, candidate := range hebrew.PrepositionalSuffixes(source) {
+		i := candidate.Index
+		translation := portuguese.PrepositionalPronoun(candidate.Referent, source[i-1].Lemma, glossed[i-1].Translation, glossed[i].Translation)
+		if translation != glossed[i].Translation {
+			suffixTranslations = append(suffixTranslations, suffixTranslation{i, translation})
+		}
+	}
+	for _, translation := range suffixTranslations {
 		glossed[translation.index].Translation = translation.text
 	}
 	return glossed

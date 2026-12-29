@@ -1,9 +1,6 @@
 package hebrew
 
-import (
-	"strings"
-	"unicode"
-)
+import "strings"
 
 type Referent uint8
 
@@ -21,33 +18,8 @@ type NominalSuffix struct {
 }
 
 func NominalSuffixes(segments []SourceSegment) []NominalSuffix {
-	type block struct {
-		key        string
-		start, end int
-	}
-	var blocks []block
-	counts := map[string]int{}
-	previousKey := ""
-	for i, segment := range segments {
-		parts := strings.Split(segment.Ref, ".")
-		if len(parts) < 4 {
-			previousKey = ""
-			continue
-		}
-		key := strings.Join(parts[:4], ".")
-		if key == previousKey {
-			blocks[len(blocks)-1].end = i + 1
-		} else {
-			blocks = append(blocks, block{key: key, start: i, end: i + 1})
-			counts[key]++
-		}
-		previousKey = key
-	}
 	var suffixes []NominalSuffix
-	for _, b := range blocks {
-		if counts[b.key] != 1 {
-			continue
-		}
+	for _, b := range uniqueWordBlocks(segments) {
 		if referent := nominalWord(segments[b.start:b.end]); referent != UnknownReferent {
 			suffixes = append(suffixes, NominalSuffix{Index: b.end - 1, Referent: referent})
 		}
@@ -56,14 +28,8 @@ func NominalSuffixes(segments []SourceSegment) []NominalSuffix {
 }
 
 func nominalWord(word []SourceSegment) Referent {
-	if len(word) < 2 || len(word) > 4 {
+	if len(word) < 2 || len(word) > 4 || !validHebrewWord(word) {
 		return UnknownReferent
-	}
-	for i, segment := range word {
-		parts, index, ok := segmentReference(segment.Ref)
-		if !ok || index != i+1 || segment.Lang != "H" || strings.ContainsFunc(parts[0], unicode.IsSpace) {
-			return UnknownReferent
-		}
 	}
 	switch len(word) {
 	case 3:

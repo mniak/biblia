@@ -32,3 +32,17 @@ e tabelas preservados no mesmo local com prefixo `biblia-cycle-4-`.
 - BILINGUE: 30 pares de terceira pessoa após `para/com`, com nove mudanças potenciais em oito versículos e 21
   controles já adequados. Primeira pessoa registrada como candidato separado, com decisões adicionais necessárias.
 - Todos os pareceres e grafos entregues; LINGUISTA_ESPECIFICADOR seleciona e fecha o próximo recorte.
+
+## Especificação e implementação
+
+- Revisão commitada em `bda29d3`.
+- C4-PREP especificada: nove mudanças em oito versículos, com 30 pares elegíveis e 21 estáveis.
+- Design aprovado e commitado em `349c73a`.
+- DESENVOLVEDOR implementa; DESENVOLVEDOR_2 preparou revisão de reuso da validação de palavras, matrizes exatas
+  e decisões C3/C4 calculadas sobre a mesma versão das glosas, antes de atribuições.
+
+## Revisão do código
+
+Implementação concluída; suíte completa aprovada pelo DESENVOLVEDOR. ARQUITETO e DESENVOLVEDOR_2 aprovaram
+sem bloqueadores ou correções obrigatórias. D2 executou testes focais C4 e controles C1–C3 com sucesso.
+Coordenação executou `go vet ./tools/biblia/...` e conferiu hashes de dados `.tsv`/`.yaml`: tudo aprovado.

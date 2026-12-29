@@ -75,16 +75,33 @@ formas explícitas de `ir`, `vir` e do auxiliar `ser`; a confirmação depende d
 `hebrew.NominalSuffixes` analisa o vetor original inteiro em duas passagens: agrupa blocos pelas chaves textuais
 das palavras e conta reaparecimentos, depois valida cada palavra única e reconhece nome construto e sufixo final.
 Registros malformados com a mesma chave invalidam o bloco; não são descartados para criar adjacência artificial.
-A restrição de espaços no livro é local a C3, sem alterar o parser compartilhado de C1/C2.
+A infraestrutura privada em `hebrew/word.go` é compartilhada por C3/C4: `uniqueWordBlocks` agrupa e elimina chaves
+reaparecidas; `validHebrewWord` verifica idioma, referências, chave comum e índices consecutivos. A restrição de
+espaços no livro se aplica a essas palavras, sem alterar o parser compartilhado de C1/C2.
 
 `portuguese.NominalPossessive` recebe os traços reconhecidos e as traduções efetivas. Exige hospedeiro de palavra
 única Unicode e aplica somente a matriz autorizada de `dele/dela/deles/delas`; demais valores, lacunas e omissões
 permanecem literais. As formas não dependem do gênero/número do nome nem resolvem antecedentes.
 
-Depois de C1/C2, `translate.glossTokens` calcula todas as decisões nominais antes de atribuir os resultados aos
+Depois de C1/C2, `translate.glossTokens` calcula todas as decisões nominais e preposicionais antes de atribuir os resultados aos
 sufixos. Somente `Translation` pode mudar, sem cascata entre guardas. Pipeline genérico, conjugador, montador,
 formatos e esquema TSV permanecem intactos. O [design do ciclo 3](designs/cycle_3.md) prevê 28 alterações em
 21 versículos, ainda sujeitas à comparação coordenada com a baseline C2.
+
+## Complemento preposicional de terceira pessoa
+
+`hebrew.PrepositionalSuffixes` reutiliza a validação privada de palavra inteira, mas exige exatamente dois segmentos
+`R + Sp3`, quatro lemas preposicionais e quatro pares de lema/código de sufixo. Os alomorfes `1930a` e `4993c`
+continuam aceitos apenas no domínio nominal C3. Nenhum prefixo é admitido em C4.
+
+`portuguese.PrepositionalPronoun` aplica as duas matrizes exatas: lema/tradução do hospedeiro (`3807a/413` com `para`,
+`5973/854` com `com`) e valor do sufixo por referente. Retorna o sufixo intacto quando qualquer guarda falha, sem
+contração, preenchimento de lacuna ou remoção textual de prefixo. A preposição nunca é reescrita.
+
+Na composição, C3 e C4 consultam a mesma visão de glosas anterior às duas realizações. As diferenças ficam em uma
+lista privada, aplicada por um único laço depois dos dois cálculos. Os reconhecedores têm domínios disjuntos por
+hospedeiro, testados sem interseção de índices. O [design do ciclo 4](designs/cycle_4.md) prevê nove mudanças em oito
+versículos sobre a baseline C3; a validação do corpus cabe à fase coordenada posterior.
 
 ## Testes
 

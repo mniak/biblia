@@ -111,6 +111,38 @@ Prefixos, pausas e metadados permanecem intactos; nenhuma lacuna é preenchida e
 O glossário em disco não muda. Essa dependência nominal pode expressar filiação ou associação, além de propriedade;
 não identifica personagens nem resolve antecedentes. As guardas usam o estado anterior à própria C3.
 
+**C4-PREP** autoriza outra exceção contextual, somente em palavra hebraica de exatamente dois segmentos `R + Sp3`.
+O bloco deve ser único e integralmente válido, com índices 1 e 2, sem prefixos, registros interpostos ou reaparecimento
+descontínuo. Os dois idiomas devem ser `H`. Os pares de sufixo aceitos são `2050c/Sp3ms`, `1886d/Sp3fs`,
+`3963a/Sp3mp` e `2004/Sp3fp`; os alomorfes `1930a` e `4993c` continuam exclusivos do domínio nominal C3.
+Pausas são preservadas e maqaf não decide a elegibilidade. Exigir também esta combinação exata do hospedeiro:
+
+| Lema com morfologia `R` | Tradução que habilita C4 |
+|---|---|
+| `3807a`, `413` | `para` |
+| `5973`, `854` | `com` |
+
+Com ambas as guardas satisfeitas, somente a tradução do sufixo pode mudar:
+
+| Sufixo | Valores aceitos | Realização |
+|---|---|---|
+| `Sp3ms` | `ele`, `dele` | `ele` |
+| `Sp3fs` | `ela`, `dela` | `ela` |
+| `Sp3mp` | `eles`, `deles` | `eles` |
+| `Sp3fp` | `elas`, `eles`, `delas` | `elas` |
+
+Essa autorização inclui explicitamente `eles → elas` sob Sp3fp, sem inferir gênero pelo contexto narrativo.
+Preenchimentos fora da linha, inclusive `deles` sob Sp3fp, permanecem literais. Vazio/ausente continua lacuna e `-`
+continua omissão. Combinações cruzadas de lema/preposição, caixa/espaços divergentes, `em`, `de`, `a`, `sobre`,
+`depois`, `junto de`, locuções e expressões já pronominalizadas não habilitam a regra. Não há trim, fusão, contração
+ou remoção de `de` de texto pronto. O hospedeiro e os dados em disco permanecem intactos; a exceção altera apenas
+valores preenchidos expressamente autorizados na saída, não estabelece preservação literal irrestrita.
+
+C3 e C4 calculam suas decisões sobre as mesmas glosas anteriores às duas regras e só então as aplicam.
+`R Nc Sp` continua nominal (`para sogra dela`), enquanto `R Sp` pode realizar `para ele`; objetos verbais,
+infinitivos, numerais, primeira/segunda pessoa e `854/To` ficam fora de C4. As formas já corretas são estáveis.
+O [domínio completo do ciclo 4](../docs/specifications/cycle_4.md) não resolve regência nem identifica referentes.
+
 Não há ajuste geral de concordância, resolução dos demais pronomes sufixos ou contrações. No texto, o *atnach* vira ponto e vírgula quando há
 texto já emitido no versículo; em palavra inteiramente omitida no início do versículo, a pausa permanece no intermediário,
 sem sinal isolado nem transferência para texto futuro. O fim do versículo hebraico recebe ponto, substituindo eventual
