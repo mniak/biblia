@@ -1,2 +1,30 @@
-lexeme	gender	number	singular
-eira	f	s	eira
+lexeme	gender	number	singular	plural
+amabilidade	f	s	amabilidade	-
+asa	f	s	asa	-
+capa	f	s	capa	-
+casa	f	s	casa	-
+cidade	f	s	cidade	-
+colheita	f	s	colheita	-
+comida	f	s	comida	-
+cunhada	f	s	cunhada	-
+eira	f	s	eira	-
+espiga	f	s	espiga	espigas
+filha	f	s	filha	filhas
+herança	f	s	herança	-
+homem	m	s	homem	homens
+idade	f	s	idade	-
+menino	m	s	menino	meninos
+mulher	f	s	mulher	mulheres
+mãe	f	s	mãe	-
+manhã	f	s	manhã	-
+morte	f	s	morte	-
+noite	f	s	noite	-
+nora	f	s	nora	-
+orelha	f	s	orelha	-
+palavra	f	s	palavra	-
+rapariga	f	s	rapariga	raparigas
+redenção	f	s	redenção	-
+região	f	s	região	-
+retribuição	f	s	retribuição	-
+sogra	f	s	sogra	-
+vaso	m	s	vaso	vasos
