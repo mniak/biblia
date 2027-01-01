@@ -32,11 +32,12 @@ func applyTranslationChanges(glossed []pipeline.Glossed, changes []translationCh
 }
 
 func glossTokens(tokens []pipeline.Token, glossaries map[string][]pipeline.GlossaryEntry, conjugator pipeline.Conjugator,
-	negativeConjugator func(string) pipeline.Conjugator, plans ...*motionPlan) ([]pipeline.Glossed, error) {
+	negativeConjugator func(string) pipeline.Conjugator, tables portuguese.Tables, plans ...*motionPlan) ([]pipeline.Glossed, error) {
 	if len(plans) > 1 {
 		return nil, fmt.Errorf("multiple motion plans")
 	}
 	var motionChanges []translationChange
+	var motionTargets map[int]bool
 	var verbs []int
 	glossed, err := pipeline.GlossWithBaseSelection(tokens, glossaries, func(i int, previous pipeline.Glossed) pipeline.Conjugator {
 		if i == 0 {
@@ -77,6 +78,10 @@ func glossTokens(tokens []pipeline.Token, glossaries map[string][]pipeline.Gloss
 			selected[m.Verb] = base
 			verbs = append(verbs, m.Verb)
 			motionChanges = append(motionChanges, translationChange{m.Article, article})
+			if motionTargets == nil {
+				motionTargets = map[int]bool{}
+			}
+			motionTargets[m.Article] = true
 		}
 		return selected, nil
 	})
@@ -104,6 +109,26 @@ func glossTokens(tokens []pipeline.Token, glossaries map[string][]pipeline.Gloss
 		translation := portuguese.NominalPossessive(candidate.Referent, glossed[i-1].Translation, glossed[i].Translation)
 		if translation != glossed[i].Translation {
 			changes = append(changes, translationChange{i, translation})
+		}
+	}
+	for _, candidate := range hebrew.NominalAgreements(source) {
+		article, possessive := "", ""
+		if candidate.ArticleIndex >= 0 {
+			article = glossed[candidate.ArticleIndex].Translation
+		}
+		if candidate.SuffixIndex >= 0 {
+			possessive = glossed[candidate.SuffixIndex].Translation
+		}
+		noun, article, possessive, ok := tables.RealizeNominal(glossed[candidate.NounIndex].Translation, article, possessive, candidate.Number)
+		if !ok {
+			continue
+		}
+		changes = append(changes, translationChange{candidate.NounIndex, noun})
+		if candidate.ArticleIndex >= 0 && !motionTargets[candidate.ArticleIndex] {
+			changes = append(changes, translationChange{candidate.ArticleIndex, article})
+		}
+		if candidate.SuffixIndex >= 0 {
+			changes = append(changes, translationChange{candidate.SuffixIndex, possessive})
 		}
 	}
 	for _, candidate := range hebrew.PrepositionalSuffixes(source) {

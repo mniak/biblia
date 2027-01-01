@@ -13,6 +13,7 @@ import (
 type Tables struct {
 	pronouns  map[string]pronoun
 	particles map[string]string
+	nominal   NominalTables
 }
 
 type pronoun struct {
@@ -28,10 +29,19 @@ const (
 
 // ReadTables reads the lists of the directory of the tables. Any of the files may be missing, and what is missing
 // simply follows the rules.
+func (t Tables) RealizeNominal(noun, article, possessive string, targetNumber byte) (string, string, string, bool) {
+	return t.nominal.Realize(noun, article, possessive, targetNumber)
+}
+
 func ReadTables(dir string) (Tables, error) {
 	t := Tables{
 		pronouns:  map[string]pronoun{},
 		particles: map[string]string{},
+		nominal: NominalTables{
+			nouns:       map[string]nounForm{},
+			articles:    map[string]string{},
+			possessives: map[string]map[string]string{},
+		},
 	}
 
 	read := func(name string, header []string, row func([]string)) error {
@@ -51,6 +61,24 @@ func ReadTables(dir string) (Tables, error) {
 	}
 	if err := read("words/particles.tsv", []string{"key", "value"}, func(r []string) {
 		t.particles[r[0]] = r[1]
+	}); err != nil {
+		return Tables{}, err
+	}
+	if err := read("portuguese/nouns.tsv", []string{"lexeme", "gender", "number", "singular", "plural"}, func(r []string) {
+		t.nominal.nouns[r[0]] = nounForm{gender: r[1], number: r[2], singular: r[3], plural: r[4]}
+	}); err != nil {
+		return Tables{}, err
+	}
+	if err := read("portuguese/articles.tsv", []string{"gender", "number", "definite"}, func(r []string) {
+		t.nominal.articles[r[0]+"/"+r[1]] = r[2]
+	}); err != nil {
+		return Tables{}, err
+	}
+	if err := read("portuguese/possessives.tsv", []string{"base", "gender", "number", "form"}, func(r []string) {
+		if t.nominal.possessives[r[0]] == nil {
+			t.nominal.possessives[r[0]] = map[string]string{}
+		}
+		t.nominal.possessives[r[0]][r[1]+"/"+r[2]] = r[3]
 	}); err != nil {
 		return Tables{}, err
 	}

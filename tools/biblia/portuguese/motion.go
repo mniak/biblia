@@ -10,8 +10,20 @@ import (
 	"github.com/mniak/biblia/tools/biblia/utils"
 )
 
+const (
+	verbSensesTable = "verb_senses.tsv"
+	relationsTable  = "relations.tsv"
+	nounsTable      = "nouns.tsv"
+	articlesTable   = "articles.tsv"
+
+	masculineGender = genderMasculine
+	feminineGender  = genderFeminine
+	singularNumber  = numberSingular
+	pluralNumber    = numberPlural
+)
+
 type verbSense struct{ infinitive, accepted string }
-type nounForm struct{ gender, number, singular string }
+type nounForm struct{ gender, number, singular, plural string }
 
 type MotionTables struct {
 	senses    map[string]verbSense
@@ -26,10 +38,10 @@ func ReadMotionTables(dir string) (MotionTables, error) {
 		name   string
 		header []string
 	}{
-		{"verb_senses.tsv", []string{"sense", "infinitive", "accepted_base"}},
-		{"relations.tsv", []string{"relation", "preposition"}},
-		{"nouns.tsv", []string{"lexeme", "gender", "number", "singular"}},
-		{"articles.tsv", []string{"gender", "number", "definite"}},
+		{verbSensesTable, []string{"sense", "infinitive", "accepted_base"}},
+		{relationsTable, []string{"relation", "preposition"}},
+		{nounsTable, []string{"lexeme", "gender", "number", "singular", "plural"}},
+		{articlesTable, []string{"gender", "number", "definite"}},
 	} {
 		path := filepath.Join(dir, table.name)
 		rows, err := utils.ReadStrictTable(path, table.header)
@@ -39,7 +51,7 @@ func ReadMotionTables(dir string) (MotionTables, error) {
 		seen := map[string]bool{}
 		for i, r := range rows {
 			key := r[0]
-			if table.name == "articles.tsv" {
+			if table.name == articlesTable {
 				key = r[0] + "/" + r[1]
 			}
 			if seen[key] {
@@ -48,19 +60,19 @@ func ReadMotionTables(dir string) (MotionTables, error) {
 			seen[key] = true
 			valid := true
 			switch table.name {
-			case "verb_senses.tsv":
+			case verbSensesTable:
 				_, e1 := parse(r[1])
 				_, e2 := parse(r[2])
 				valid = e1 == nil && e2 == nil && !strings.ContainsAny(r[1]+r[2], " \t")
 				t.senses[key] = verbSense{r[1], r[2]}
-			case "relations.tsv":
+			case relationsTable:
 				valid = singleWord(r[1])
 				t.relations[key] = r[1]
-			case "nouns.tsv":
-				valid = r[1] == "f" && r[2] == "s" && r[3] == r[0] && singleWord(r[0])
-				t.nouns[key] = nounForm{r[1], r[2], r[3]}
-			case "articles.tsv":
-				valid = r[0] == "f" && r[1] == "s" && singleWord(r[2])
+			case nounsTable:
+				valid = validNounRow(r)
+				t.nouns[key] = nounForm{r[1], r[2], r[3], r[4]}
+			case articlesTable:
+				valid = validArticleRow(r)
 				t.articles[key] = r[2]
 			}
 			if !valid {
@@ -74,6 +86,19 @@ func ReadMotionTables(dir string) (MotionTables, error) {
 		}
 	}
 	return t, nil
+}
+
+func validNounRow(row []string) bool {
+	gender := row[1]
+	return (gender == feminineGender || gender == masculineGender) &&
+		row[2] == singularNumber && row[3] == row[0] &&
+		(row[4] == emptyForm || singleWord(row[4])) && singleWord(row[0])
+}
+
+func validArticleRow(row []string) bool {
+	gender, number := row[0], row[1]
+	return (gender == masculineGender || gender == feminineGender) &&
+		(number == singularNumber || number == pluralNumber) && singleWord(row[2])
 }
 
 func singleWord(s string) bool {

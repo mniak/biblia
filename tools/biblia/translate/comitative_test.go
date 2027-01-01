@@ -97,6 +97,9 @@ func TestComitativeGlossExclusions(t *testing.T) {
 			pipeline.GlossaryEntry{Lemma: "other", Class: pipeline.ClassParticle, Translation: "meu"},
 			pipeline.GlossaryEntry{Lemma: "853", Class: pipeline.ClassParticle, Translation: "com"})
 		want := pipeline.Gloss(tokens, glossaries, c)
+		if slices.Equal(morphs, []string{"R", "Ncfsc", "Sp1cs"}) {
+			want[2].Translation = "minha"
+		}
 		for i, token := range tokens {
 			if token.Lemma == "853" {
 				want[i].Translation = pipeline.Omit

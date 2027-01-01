@@ -14,7 +14,8 @@ import (
 
 func TestNegativeJussiveRegularAndIsolation(t *testing.T) {
 	c := regular(t)
-	before := Tables{pronouns: maps.Clone(c.tables.pronouns), particles: maps.Clone(c.tables.particles)}
+	beforePronouns := maps.Clone(c.tables.pronouns)
+	beforeParticles := maps.Clone(c.tables.particles)
 	forms := maps.Clone(c.table)
 	_, suggestions, err := VerbTable("levantar-se", c.tables)
 	require.NoError(t, err)
@@ -59,7 +60,8 @@ func TestNegativeJussiveRegularAndIsolation(t *testing.T) {
 	_, after, err := VerbTable("levantar-se", negative.tables)
 	require.NoError(t, err)
 	assert.Equal(t, suggestions, after)
-	assert.Equal(t, before, c.tables)
+	assert.Equal(t, beforePronouns, c.tables.pronouns)
+	assert.Equal(t, beforeParticles, c.tables.particles)
 	assert.Equal(t, forms, c.table)
 	assert.False(t, c.negativeJussive)
 	assert.True(t, negative.negativeJussive)

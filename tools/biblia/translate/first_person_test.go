@@ -101,6 +101,9 @@ func testFirstPersonGlossContext(t *testing.T, hostLemma string) {
 			if slices.Equal(morphs, []string{"R", "Sp1cs"}) {
 				want[1].Translation = "mim"
 			}
+			if slices.Equal(morphs, []string{"Ncmsc", "Sp1cs"}) || slices.Equal(morphs, []string{"R", "Ncmsc", "Sp1cs"}) {
+				want[len(want)-1].Translation = "minha"
+			}
 			assert.Equal(t, want, requireGlossTokens(t, tokens, glossaries, c, contextual))
 		})
 	}

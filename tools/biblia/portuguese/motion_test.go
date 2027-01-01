@@ -53,11 +53,11 @@ func TestMotionRealization(t *testing.T) {
 func tablesForMotionTest(t *testing.T) Tables { t.Helper(); return tables(t) }
 
 func TestMotionTablesInvalid(t *testing.T) {
-	names := []string{"verb_senses.tsv", "relations.tsv", "nouns.tsv", "articles.tsv"}
+	names := []string{verbSensesTable, relationsTable, nounsTable, articlesTable}
 	for _, test := range []struct{ file, old, new string }{
-		{"verb_senses.tsv", "descer", "casa"}, {"verb_senses.tsv", "descer", "descer cedo"}, {"nouns.tsv", "\tf\ts\t", "\tm\ts\t"},
-		{"nouns.tsv", "\tf\ts\t", "\tf\tp\t"}, {"nouns.tsv", "eira\tf\ts\teira", "eira\tf\ts\teiras"},
-		{"articles.tsv", "\ta", "\t"}, {"relations.tsv", "para", " para"},
+		{verbSensesTable, "descer", "casa"}, {verbSensesTable, "descer", "descer cedo"}, {nounsTable, "eira\tf\ts\t", "eira\tx\ts\t"},
+		{nounsTable, "\tf\ts\t", "\tf\tp\t"}, {nounsTable, "eira\tf\ts\teira\t-", "eira\tf\ts\teiras\t-"},
+		{articlesTable, "\ta", "\t"}, {relationsTable, "para", " para"},
 	} {
 		dir := t.TempDir()
 		for _, name := range names {

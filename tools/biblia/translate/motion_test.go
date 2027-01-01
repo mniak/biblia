@@ -19,6 +19,13 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func motionTestTables(t *testing.T) portuguese.Tables {
+	t.Helper()
+	tables, err := portuguese.ReadTables("../../../tables")
+	require.NoError(t, err)
+	return tables
+}
+
 func descentTokens() []pipeline.Token {
 	return []pipeline.Token{
 		{Ref: "EXO.2.3.8.1", WordID: "prefix", Lang: "H", Lemma: "2050b", Morph: "C", Text: "וְ"},
@@ -59,12 +66,12 @@ func TestMotionGlossJointGuards(t *testing.T) {
 					want[1].Translation = "descerás"
 					want[2].Translation = "para a"
 				}
-				got, err := glossTokens(tokens, glossaries, c, negative, plan)
+				got, err := glossTokens(tokens, glossaries, c, negative, motionTestTables(t), plan)
 				require.NoError(t, err)
 				assert.Equal(t, want, got)
 				assert.Equal(t, original, tokens)
 				assert.Equal(t, entries, glossaries[pipeline.Hebrew])
-				again, err := glossTokens(tokens, glossaries, c, negative, plan)
+				again, err := glossTokens(tokens, glossaries, c, negative, motionTestTables(t), plan)
 				require.NoError(t, err)
 				assert.Equal(t, got, again)
 			}
@@ -73,14 +80,14 @@ func TestMotionGlossJointGuards(t *testing.T) {
 	for _, missing := range []string{"3381", "1886a", "1637"} {
 		g := descentGlossary("cair", "o", "eira", "e")
 		g[pipeline.Hebrew] = slices.DeleteFunc(g[pipeline.Hebrew], func(e pipeline.GlossaryEntry) bool { return e.Lemma == missing })
-		got, err := glossTokens(tokens, g, c, negative, plan)
+		got, err := glossTokens(tokens, g, c, negative, motionTestTables(t), plan)
 		require.NoError(t, err)
 		assert.Equal(t, requireGlossTokens(t, tokens, g, c, negative), got)
 	}
 	noEvidence, err := prepareMotion(tokens, "../../../tables", func(string, int, []pipeline.Token) ([]hebrew.MotionEvidence, error) { return nil, nil })
 	require.NoError(t, err)
 	g := descentGlossary("cair", "o", "eira", "e")
-	got, err := glossTokens(tokens, g, c, negative, noEvidence)
+	got, err := glossTokens(tokens, g, c, negative, motionTestTables(t), noEvidence)
 	require.NoError(t, err)
 	assert.Equal(t, requireGlossTokens(t, tokens, g, c, negative), got)
 }
@@ -102,7 +109,7 @@ func TestMotionGlossFormsPausesAndFormats(t *testing.T) {
 					require.NoError(t, err)
 					g := descentGlossary("cair", "o", "eira", prefix)
 					g[pipeline.Hebrew] = append(g[pipeline.Hebrew], pipeline.GlossaryEntry{Lemma: "other", Class: pipeline.ClassNoun, Translation: "casa"})
-					got, err := glossTokens(tokens, g, c, negative, plan)
+					got, err := glossTokens(tokens, g, c, negative, motionTestTables(t), plan)
 					require.NoError(t, err)
 					want := pipeline.Gloss(tokens, g, c)
 					verb := "descerás"
@@ -139,7 +146,7 @@ func TestMotionGlossFormsPausesAndFormats(t *testing.T) {
 					assert.Contains(t, pipeline.DebugMarkdown(book, "Capítulo"), book.Chapters[0].Verses[0].Debug)
 					stable := descentGlossary("descer", "para a", "eira", prefix)
 					stable[pipeline.Hebrew] = append(stable[pipeline.Hebrew], pipeline.GlossaryEntry{Lemma: "other", Class: pipeline.ClassNoun, Translation: "casa"})
-					again, err := glossTokens(tokens, stable, c, negative, plan)
+					again, err := glossTokens(tokens, stable, c, negative, motionTestTables(t), plan)
 					require.NoError(t, err)
 					assert.Equal(t, got, again)
 				}
@@ -154,7 +161,7 @@ func TestMotionGlossFormsPausesAndFormats(t *testing.T) {
 	tokens[1].Morph = "Vqw3fs"
 	plan, err := prepareMotion(tokens, "../../../tables", syntheticMotionLoader)
 	require.NoError(t, err)
-	got, err := glossTokens(tokens, descentGlossary("cair", "o", "eira", "e"), explicit, func(s string) pipeline.Conjugator { return explicit.WithNegativeJussive(s) }, plan)
+	got, err := glossTokens(tokens, descentGlossary("cair", "o", "eira", "e"), explicit, func(s string) pipeline.Conjugator { return explicit.WithNegativeJussive(s) }, motionTestTables(t), plan)
 	require.NoError(t, err)
 	assert.Equal(t, "desceu explicitamente", got[1].Translation)
 }
@@ -231,25 +238,25 @@ func TestMotionConflictsAndFailure(t *testing.T) {
 	require.NoError(t, err)
 	duplicate := *plan
 	duplicate.matches = append(slices.Clone(plan.matches), plan.matches[0])
-	got, err := glossTokens(tokens, g, c, negative, &duplicate)
+	got, err := glossTokens(tokens, g, c, negative, motionTestTables(t), &duplicate)
 	require.ErrorContains(t, err, "conflicting motion")
 	assert.Nil(t, got)
 	bad := *plan
 	bad.matches = []hebrew.MotionMatch{{Verb: -1, Article: 2, Noun: 3, Sense: "descend", Relation: "destination"}}
-	got, err = glossTokens(tokens, g, c, negative, &bad)
+	got, err = glossTokens(tokens, g, c, negative, motionTestTables(t), &bad)
 	require.ErrorContains(t, err, "out of range")
 	assert.Nil(t, got)
-	got, err = glossTokens(tokens, g, refusingMotionConjugator{c}, negative, plan)
+	got, err = glossTokens(tokens, g, refusingMotionConjugator{c}, negative, motionTestTables(t), plan)
 	require.ErrorContains(t, err, "cannot realize")
 	assert.Nil(t, got)
 	ts := slices.Clone(tokens)
 	ts[2].Lemma, ts[2].Morph = "853", "To"
 	entries := append(slices.Clone(g[pipeline.Hebrew]), pipeline.GlossaryEntry{Lemma: "853", Class: pipeline.ClassParticle, Translation: "o"})
-	got, err = glossTokens(ts, map[string][]pipeline.GlossaryEntry{pipeline.Hebrew: entries}, c, negative, plan)
+	got, err = glossTokens(ts, map[string][]pipeline.GlossaryEntry{pipeline.Hebrew: entries}, c, negative, motionTestTables(t), plan)
 	require.ErrorContains(t, err, "conflicting translation")
 	assert.Nil(t, got)
 	stable := descentGlossary("descer", "para a", "eira", "e")
-	got, err = glossTokens(tokens, stable, c, negative, &duplicate)
+	got, err = glossTokens(tokens, stable, c, negative, motionTestTables(t), &duplicate)
 	require.Error(t, err)
 	assert.Nil(t, got)
 }
@@ -305,7 +312,7 @@ func TestMotionWithPreviousRulesAndGlobalFallback(t *testing.T) {
 	want := slices.Clone(baseline)
 	want[1].Translation = "descerás"
 	want[2].Translation = "para a"
-	got, err := glossTokens(tokens, g, c, negative, plan)
+	got, err := glossTokens(tokens, g, c, negative, motionTestTables(t), plan)
 	require.NoError(t, err)
 	assert.Equal(t, want, got)
 	assert.Equal(t, baseline[5].Translation, got[5].Translation)
@@ -395,7 +402,7 @@ func TestMotionReservesStableTargetsAgainstOtherWrites(t *testing.T) {
 		require.Error(t, err)
 		assert.Equal(t, baseline, snapshot)
 	}
-	got, err := glossTokens(tokens, descentGlossary("descer", "para a", "eira", "e"), c, negative, plan)
+	got, err := glossTokens(tokens, descentGlossary("descer", "para a", "eira", "e"), c, negative, motionTestTables(t), plan)
 	require.NoError(t, err)
 	assert.Equal(t, baseline, got)
 }

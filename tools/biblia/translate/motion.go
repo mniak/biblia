@@ -126,7 +126,11 @@ func glossBookData(tokens []pipeline.Token, glossaries map[string][]pipeline.Glo
 	if err != nil {
 		return err
 	}
-	glossed, err := glossTokens(tokens, glossaries, conjugator, negative, plan)
+	tables, err := portuguese.ReadTables(dataDir)
+	if err != nil {
+		return err
+	}
+	glossed, err := glossTokens(tokens, glossaries, conjugator, negative, tables, plan)
 	if err != nil {
 		return err
 	}

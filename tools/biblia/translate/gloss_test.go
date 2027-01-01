@@ -24,7 +24,9 @@ func markerConjugator(t *testing.T) (pipeline.Conjugator, func(string) pipeline.
 func requireGlossTokens(t *testing.T, tokens []pipeline.Token, glossaries map[string][]pipeline.GlossaryEntry, conjugator pipeline.Conjugator,
 	negativeConjugator func(string) pipeline.Conjugator) []pipeline.Glossed {
 	t.Helper()
-	glossed, err := glossTokens(tokens, glossaries, conjugator, negativeConjugator)
+	tables, err := portuguese.ReadTables("../../../tables")
+	require.NoError(t, err)
+	glossed, err := glossTokens(tokens, glossaries, conjugator, negativeConjugator, tables)
 	require.NoError(t, err)
 	return glossed
 }
